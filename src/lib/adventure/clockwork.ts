@@ -28,7 +28,7 @@ export const CLOCKWORK_GLIMMERS: (GlimmerDef & { id: ClockworkGlimmerId })[] = [
   { id: 'sandhog', source: 'native', world: 'clockwork', name: 'Hourglass Hedgehog', rarity: 'rare', element: 'sun',
     quirk: 'Turns itself upside down whenever it needs a little more time.',
     power: { kind: 'coolhead', name: 'Slow Sand', base: 3, text: l => `Gives you ${pn(3, l, 8)} more seconds to block rain and zaps.` } },
-  { id: 'gearlion', source: 'native', world: 'clockwork', champion: 'clockwork', pending: true, name: 'Gearmane Lion', rarity: 'legendary', element: 'sun', cloud: 'fox',
+  { id: 'gearlion', source: 'native', world: 'clockwork', champion: 'clockwork', name: 'Gearmane Lion', rarity: 'legendary', element: 'sun', cloud: 'fox',
     quirk: 'Its mane of gears ticks while it thinks. It roars exactly on the hour.',
     power: { kind: 'lanterns', name: 'On the Hour', base: 12, text: l => `Every 3rd right answer strikes the hour: ${pn(12, l, 3)} big cheer.` } },
 ];

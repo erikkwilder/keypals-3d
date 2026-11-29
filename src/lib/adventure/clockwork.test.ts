@@ -42,9 +42,9 @@ describe('Clockwork Isle', () => {
     const pool2 = mathPool(p, 'measure') as MathPool;
     expect(pool2.skills!.map(s => s.key).sort()).toEqual(['ms-hour:oclock', 'ms-ruler:read']);
   });
-  it('has a Champion at the clock tower and cuckoo clocks for weather', () => {
+  it('has its own Champion at the clock tower now that the Gearmane Lion has its model (ownChampion), and cuckoo clocks for weather', () => {
     const p = newProfile('Kid', 'dino'), pool = mathPool(p, 'measure');
-    expect(foeFor(p, NODE['clockwork-5'], pool, 1)).toMatchObject({ glimmer: ISLAND.clockwork.champion, champion: true, mischief: { kind: 'zap' } });
+    expect(foeFor(p, NODE['clockwork-5'], pool, 1)).toMatchObject({ glimmer: 'gearlion', champion: true, mischief: { kind: 'zap' } });
     for (let s = 1; s <= 60; s++) expect(foeFor(p, NODE['clockwork-1'], pool, s).mischief?.name).toMatch(/cuckoo/);
     for (const g of ISLAND.clockwork.natives!) expect(GLIMMER[g], g).toBeTruthy();
   });
