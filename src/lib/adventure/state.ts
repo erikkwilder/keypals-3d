@@ -40,7 +40,9 @@ export type Island = {
   tier: number;
   /** a math world's area: its battles are always math, every card from this area */
   area?: AreaId;
-  /** Glimmers that live here besides the ones whose home it is (a world borrows a few from the islands) */
+  /** Glimmers its battles turn up more often, besides the ones whose home it is. Only Glimmers a roll can
+   *  give (GLIMMERS): a world's own natives come from its goals (ladder.ts) and a roll never gives one, so
+   *  species() would skip them and the island would have no Grumbles of its own (islands.test.ts). */
   natives?: GlimmerId[];
   /** its own weather: every Grumble here sends this instead of its element's mischief */
   mischief?: { kind: MischiefKind; name: string };
@@ -50,7 +52,9 @@ export const ISLANDS: Island[] = [
   { id: 'treetops', world: 'sky', tier: 1, name: 'Treetop Hollow', element: 'leaf', region: 'treetops', champion: 'bloomdrake', blurb: 'Rope bridges, giant leaves and grumbling up in the branches.', odds: { common: 50, uncommon: 28, rare: 14, epic: 7.7, mythic: 0.3 } },
   { id: 'bay', world: 'sky', tier: 2, name: 'Cloudwhale Bay', element: 'tide', region: 'shores', champion: 'skywhale', blurb: 'Turquoise water, a lighthouse, and something huge in the clouds.', odds: { common: 40, uncommon: 30, rare: 18, epic: 11.5, mythic: 0.5 } },
   // Fraction Falls: a pie shop at the top of the falls, little bridges from pool to pool, and a thundercloud
-  // at the top that sprays everyone
+  // at the top that sprays everyone. Its own Glimmers (glimmers2.ts), the Piecrust Otter, the Halfshell Crab
+  // and the Waterwheel Beaver, come from winning 10, 40 and 120 battles here. No battle rolls them
+  // (ladder.ts), so watery Glimmers from the islands are its Grumbles; the Thundercloud Lamb is its Champion.
   { id: 'falls', world: 'falls', tier: 1, name: 'Fraction Falls', element: 'tide', region: 'cliffs', champion: 'stormlamb', area: 'fractions',
     natives: ['bubbleocto', 'rainbootfrog', 'frostjelly'], mischief: { kind: 'rain', name: 'Waterfall spray is coming' },
     blurb: 'A pie shop, bridges from pool to pool, and a waterfall for every fraction.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
@@ -66,49 +70,58 @@ export const ISLANDS: Island[] = [
     blurb: 'Striped stalls, a coin fountain and a golden market hall. Every battle card is money or decimals.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // Clockwork Isle: cuckoo-clock houses, turning brass gears, a sundial, a great balance scale and a water
   // wheel filling measuring jugs, with a clock tower at the top; its Grumbles set the cuckoo clocks off.
-  // (Its own Glimmers, the Cuckoo Chick, the Cogwheel Beetle, the Hourglass Hedgehog and the Gearmane Lion
-  // Champion, are written in adventure/clockwork.ts and wait for their 3D models: until then it borrows
-  // Glimmers who fit, and the Comet Cat holds the clock tower.)
-  { id: 'clockwork', world: 'clockwork', tier: 1, name: 'Clockwork Isle', element: 'sun', region: 'ridge', champion: 'cometcat', area: 'measure',
+  // Its own Glimmers are in adventure/clockwork.ts: the Gearmane Lion holds the clock tower, and the Cuckoo
+  // Chick, the Cogwheel Beetle and the Hourglass Hedgehog come from winning 10, 40 and 120 battles here. No
+  // battle rolls them (ladder.ts), so Glimmers from the islands who fit are its Grumbles.
+  { id: 'clockwork', world: 'clockwork', tier: 1, name: 'Clockwork Isle', element: 'sun', region: 'ridge', champion: 'gearlion', area: 'measure',
     natives: ['sunsnail', 'teakettledrake', 'pebbletort', 'rollodillo'], mischief: { kind: 'zap', name: 'The cuckoo clocks are ringing' },
     blurb: 'Cuckoo-clock houses, turning gears, a great balance scale and a clock tower at the top. Every battle card is time or measuring.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // Shape Peaks: crystal mountains, a meadow of giant crystal shapes, a sundial ridge and a crystal palace
-  // at the top; its Grumbles shake crystals loose to fall like hail. Its own Glimmers live here
-  // (adventure/shapesGlimmers.ts), and the Prism Gryphon is its Champion.
+  // at the top; its Grumbles shake crystals loose to fall like hail. Its own Glimmers are in
+  // adventure/shapesGlimmers.ts: the Prism Gryphon is its Champion, and the Pyramid Pika, the Hexabee and
+  // the Tessel Gecko come from winning 10, 40 and 120 battles here. No battle rolls them (ladder.ts), so
+  // crystal-loving Glimmers from the islands are its Grumbles.
   { id: 'peaks', world: 'peaks', tier: 1, name: 'Shape Peaks', element: 'frost', region: 'cliffs', champion: 'prismgryphon', area: 'shapes',
-    natives: ['pyramidpika', 'hexabee', 'tesselgecko'], mischief: { kind: 'pebbles', name: 'Falling crystals are coming' },
+    natives: ['prismhorn', 'frostowl', 'mittenyeti', 'frostjelly'], mischief: { kind: 'pebbles', name: 'Falling crystals are coming' },
     blurb: 'Crystal mountains, a sundial ridge and a crystal palace at the top. Every battle card is about shapes and angles.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // Juice Jungle: a fruit jungle on a floating island, juice waterfalls, a smoothie hut, a juice fountain and a
   // golden mango treehouse at the top; its Grumbles shake a shower of juice from the waterfalls. Its own
-  // Glimmers (adventure/jungleGlimmers.ts) are still being made, so leafy and sunny ones from the islands
-  // live here until then, and the Pinecone Pangolin is its Champion
-  { id: 'jungle', world: 'jungle', tier: 1, name: 'Juice Jungle', element: 'leaf', region: 'treetops', champion: 'pinepango', area: 'ratios',
+  // Glimmers are in adventure/jungleGlimmers.ts: the Mango Jaguar is its Champion, and the Smoothie Sloth,
+  // the Pineapple Porcupine and the Coconut Crab come from winning 10, 40 and 120 battles here. No battle
+  // rolls them (ladder.ts), so leafy and sunny Glimmers from the islands are its Grumbles.
+  { id: 'jungle', world: 'jungle', tier: 1, name: 'Juice Jungle', element: 'leaf', region: 'treetops', champion: 'mangojaguar', area: 'ratios',
     natives: ['mushmouse', 'cactuskit', 'sproutbun', 'popcornpuff'], mischief: { kind: 'rain', name: 'A juice shower is coming' },
     blurb: 'Fruit trees, juice waterfalls and a golden mango treehouse. Every battle card is ratios or percents.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // Below Zero Caves: a glacier island in the clouds, a frozen harbour with a sea-level post, a glowing ice
   // cave, a thermometer tower and an ice palace under the aurora at the top; icicles fall when a Grumble
-  // sulks. Its own Glimmers (adventure/frostGlimmers.ts) wait for their 3D models: until then the island's
-  // frosty Glimmers live here, and the Comet Cat is its Champion.
-  { id: 'frost', world: 'frost', tier: 1, name: 'Below Zero Caves', element: 'frost', region: 'ridge', champion: 'cometcat', area: 'integers',
+  // sulks. Its own Glimmers are in adventure/frostGlimmers.ts: the Aurora Narwhal is its Champion, and the
+  // Snowball Hedgehog, the Glowfin Angler and the Compass Crab come from winning 10, 40 and 120 battles here.
+  // No battle rolls them (ladder.ts), so the islands' frosty Glimmers are its Grumbles.
+  { id: 'frost', world: 'frost', tier: 1, name: 'Below Zero Caves', element: 'frost', region: 'ridge', champion: 'auroranarwhal', area: 'integers',
     natives: ['snowseal', 'mittenyeti', 'frostjelly', 'frostowl'], mischief: { kind: 'snow', name: 'An icicle shower is coming' },
     blurb: 'A frozen harbour, a glowing ice cave and an ice palace under the aurora. Every battle card is about negative numbers and the map.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // The Chance Fair: a carnival in the clouds, with striped tents, a Ferris wheel, a big spinner wheel and a
-  // golden prize tent at the top; gusts of confetti are its weather. Its own Glimmers (Dice Bunny, Pinwheel
-  // Finch, Balloon Puffer and the Champion Spinwheel Peacock: fairGlimmers.ts) wait for their 3D models,
-  // so for now the fair borrows Glimmers that suit it, and Pinecone Pangolin guards the prize tent.
-  { id: 'fair', world: 'fair', tier: 1, name: 'Chance Fair', element: 'leaf', region: 'treetops', champion: 'pinepango', area: 'data',
+  // golden prize tent at the top; gusts of confetti are its weather. Its own Glimmers are in fairGlimmers.ts:
+  // the Spinwheel Peacock guards the prize tent, and the Dice Bunny, the Pinwheel Finch and the Balloon
+  // Puffer come from winning 10, 40 and 120 battles here. No battle rolls them (ladder.ts), so Glimmers
+  // from the islands that suit a fair are its Grumbles.
+  { id: 'fair', world: 'fair', tier: 1, name: 'Chance Fair', element: 'leaf', region: 'treetops', champion: 'spinpeacock', area: 'data',
     natives: ['popcornpuff', 'mushmouse', 'cactuskit', 'teakettledrake'], mischief: { kind: 'gust', name: 'A gust of confetti is coming' },
     blurb: 'Striped tents, a Ferris wheel, a big spinner wheel and a golden prize tent. Every battle card is graphs, data or chance.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // Star Lab: a sky observatory among the stars, with brass telescopes, golden balances and a great domed
-  // observatory at the top; its Grumbles send shooting stars. Its own Glimmers (adventure/starGlimmers.ts)
-  // are still waiting for their 3D models, so for now star-ish Glimmers from the other islands live here
-  // and the Comet Cat is its Champion.
-  { id: 'stars', world: 'stars', tier: 1, name: 'Star Lab', element: 'frost', region: 'ridge', champion: 'cometcat', area: 'algebra',
+  // observatory at the top; its Grumbles send shooting stars. Its own Glimmers are in
+  // adventure/starGlimmers.ts: the Starmane Lion is its Champion, and the Moonbeam Bat, the Stardust Hamster
+  // and the Orbit Otter come from winning 10, 40 and 120 battles here. No battle rolls them (ladder.ts), so
+  // star-ish Glimmers from the islands are its Grumbles.
+  { id: 'stars', world: 'stars', tier: 1, name: 'Star Lab', element: 'frost', region: 'ridge', champion: 'starmanelion', area: 'algebra',
     natives: ['sparkmoth', 'frostowl', 'frostjelly', 'whalecalf'], mischief: { kind: 'zap', name: 'Shooting stars are coming' },
     blurb: 'Telescopes, golden balances and a great domed observatory. Every battle card is an equation.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
 ];
 export const islandsOf = (w: WorldId) => ISLANDS.filter(i => i.world === w);
 export const ISLAND: Record<IslandId, Island> = Object.fromEntries(ISLANDS.map(i => [i.id, i])) as Record<IslandId, Island>;
+/** The Champion at an island's last stop: its own once its model is in (ownChampion: Counting Caves and Market
+ *  Isle still list a stand-in), else the one in its ISLANDS entry. The battle, the stop's card and the Book use it. */
+export const championOf = (id: IslandId): GlimmerId => ownChampion(id) ?? ISLAND[id].champion;
 const PATH: NodeKind[] = ['battle', 'battle', 'practice', 'battle', 'battle', 'champion'];
 export const NODES: MapNode[] = ISLANDS.flatMap(isl => PATH.map((kind, n) => ({ id: `${isl.id}-${n}`, island: isl.id, kind, n })));
 export const NODE: Record<string, MapNode> = Object.fromEntries(NODES.map(n => [n.id, n]));
@@ -372,8 +385,7 @@ export function foeFor(p: Profile, node: MapNode, pool: Pool, seed: number): Map
   const a = advOf(p), isl = ISLAND[node.island], rng = mulberry32(seed);
   const islandN = isl.tier, weather = isl.mischief ? { mischief: isl.mischief } : {};
   if (node.kind === 'champion') {
-    // the island's own Champion once its model is in (ladder: Counting Caves and Market Isle)
-    const g = GLIMMER[ownChampion(isl.id) ?? isl.champion];
+    const g = GLIMMER[championOf(isl.id)];
     const max = grumpFor(pool, true);
     // the third island's Champion has grown up: it comes evolved, glowing, for a bigger finale
     return { glimmer: g.id, rarity: g.rarity, champion: true, element: g.element, grump: max, max, evolved: islandN >= 2, ...weather };

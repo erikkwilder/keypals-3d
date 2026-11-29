@@ -38,7 +38,7 @@ import { mathOf } from '../math/progress';
 import { AREA, AREAS, skillsOf } from '../math/skills/registry';
 import { STRAND_SKILL, decayed } from '../math/skills/ability';
 import { ALL_GLIMMERS, GLIMMER, GLIMMER_TOTAL, RARITY, rarityRank, type GlimmerDef, type GlimmerId, type GlimmerSource } from './glimmers';
-import { ISLAND, ISLANDS, MAX_LEVEL, NODES, advView, advOf, cleared, worldOpen, type Adventure, type Egg, type WorldId } from './state';
+import { ISLAND, ISLANDS, MAX_LEVEL, NODES, championOf, advView, advOf, cleared, worldOpen, type Adventure, type Egg, type WorldId } from './state';
 import { WORLD_PIN, WORLD_PINS } from './worlds';
 import { DAY_MIN, SEASON_DAYS, dayDue, ladderOf, ladderView, nextOpening, noteDay, windowNow, windowsOf, type LadderSave, type SeasonId, type SecretId } from './ladderSave';
 import type { AreaId } from '../math/skills/types';
@@ -268,7 +268,7 @@ export function standing(id: GlimmerId, x: Ctx): Standing {
   const g = GLIMMER[id], source = g.source ?? 'roll', pending = !!g.pending;
   const owned = !!x.a.glimmers[id];
   if (source === 'roll') {
-    const champ = ISLANDS.find(i => i.champion === id);
+    const champ = ISLANDS.find(i => championOf(i.id) === id);
     return { id, source, state: owned ? 'met' : 'open', pending, have: owned ? 1 : 0, need: 1, reached: owned,
       hint: champ ? `The Champion of ${champ.name}. Cheer it up at the end of the island.` : `${RARITY[g.rarity].name}: meet it in battles or eggs.`,
       short: champ ? `Champion of ${champ.name}` : 'Battles and eggs' };
