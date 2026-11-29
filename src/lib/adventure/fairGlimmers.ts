@@ -21,7 +21,7 @@ export const FAIR_GLIMMERS: (GlimmerDef & { id: FairGlimmerId })[] = [
   { id: 'dicebun', source: 'native', world: 'fair', name: 'Dice Bunny', rarity: 'common', element: 'stone',
     quirk: 'Rolls over to say hello. Never lands the same way twice.',
     power: { kind: 'dig', name: 'Roll Out', base: 3, text: l => `When you win a battle, it rolls up ${pn(3, l)} extra shells.` } },
-  { id: 'pinwheelfinch', source: 'native', world: 'fair', pending: true, name: 'Pinwheel Finch', rarity: 'uncommon', element: 'leaf',
+  { id: 'pinwheelfinch', source: 'native', world: 'fair', name: 'Pinwheel Finch', rarity: 'uncommon', element: 'leaf',
     quirk: 'Its tail spins whenever it\'s happy. It\'s usually spinning.',
     power: { kind: 'opener', name: 'Spin Up', base: 5, text: l => `Your first right answer spins ${pn(5, l)} extra cheer.` } },
   { id: 'balloonpuff', source: 'native', world: 'fair', name: 'Balloon Puffer', rarity: 'rare', element: 'tide',

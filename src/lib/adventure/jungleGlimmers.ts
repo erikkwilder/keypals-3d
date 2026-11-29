@@ -19,11 +19,11 @@ export type JungleGlimmerId = 'smoothiesloth' | 'pineapplepine' | 'coconutcrab' 
 const pn = (base: number, lvl: number, every = 4) => base + Math.floor((Math.max(1, lvl) - 1) / every);
 
 export const JUNGLE_GLIMMERS: (GlimmerDef & { id: JungleGlimmerId; look: string })[] = [
-  { id: 'smoothiesloth', source: 'native', world: 'jungle', pending: true, name: 'Smoothie Sloth', rarity: 'common', element: 'leaf',
+  { id: 'smoothiesloth', source: 'native', world: 'jungle', name: 'Smoothie Sloth', rarity: 'common', element: 'leaf',
     quirk: 'Drinks its smoothie upside down, so it takes the long way down.',
     look: 'A soft mint-green baby sloth with leafy tufts on its head, hugging a little cup of pink smoothie with a straw, one arm hanging from a vine.',
     power: { kind: 'nibble', name: 'Slow Sip', text: l => `Gives you ${pn(1, l, 6)} energy back after each answer.` } },
-  { id: 'pineapplepine', source: 'native', world: 'jungle', pending: true, name: 'Pineapple Porcupine', rarity: 'uncommon', element: 'sun',
+  { id: 'pineapplepine', source: 'native', world: 'jungle', name: 'Pineapple Porcupine', rarity: 'uncommon', element: 'sun',
     quirk: 'Its spikes are leaves. Its leaves are spikes. Nobody is sure.',
     look: 'A round golden baby porcupine whose back is pineapple skin with soft quills, a crown of green pineapple leaves, a cheeky grin.',
     power: { kind: 'opener', name: 'Prickly Start', base: 6, text: l => `Your first right answer pops ${pn(6, l)} extra cheer.` } },

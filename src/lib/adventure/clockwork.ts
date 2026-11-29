@@ -22,7 +22,7 @@ export const CLOCKWORK_GLIMMERS: (GlimmerDef & { id: ClockworkGlimmerId })[] = [
   { id: 'cuckoochick', source: 'native', world: 'clockwork', name: 'Cuckoo Chick', rarity: 'common', element: 'leaf',
     quirk: 'Pops out of its little clock house to say cuckoo. Always one minute early.',
     power: { kind: 'opener', name: 'First Cuckoo', base: 5, text: l => `Your first right answer cuckoos ${pn(5, l)} extra cheer.` } },
-  { id: 'cogbeetle', source: 'native', world: 'clockwork', pending: true, name: 'Cogwheel Beetle', rarity: 'uncommon', element: 'stone',
+  { id: 'cogbeetle', source: 'native', world: 'clockwork', name: 'Cogwheel Beetle', rarity: 'uncommon', element: 'stone',
     quirk: 'Its shell is a brass gear. It spins round when it giggles.',
     power: { kind: 'shell', name: 'Gear Shell', text: () => 'Blocks the first rain or zap in every battle for you.' } },
   { id: 'sandhog', source: 'native', world: 'clockwork', name: 'Hourglass Hedgehog', rarity: 'rare', element: 'sun',

@@ -21,7 +21,7 @@ export const STAR_GLIMMERS: (GlimmerDef & { id: StarGlimmerId })[] = [
   { id: 'moonbeambat', source: 'native', world: 'stars', name: 'Moonbeam Bat', rarity: 'common', element: 'frost',
     quirk: 'Sleeps all day. Counts the stars all night, and never loses count.',
     power: { kind: 'boost', name: 'Moonbeam', base: 2, text: l => `Ice cards add ${pn(2, l)} more cheer.` } },
-  { id: 'stardusthamster', source: 'native', world: 'stars', pending: true, name: 'Stardust Hamster', rarity: 'uncommon', element: 'sun',
+  { id: 'stardusthamster', source: 'native', world: 'stars', name: 'Stardust Hamster', rarity: 'uncommon', element: 'sun',
     quirk: 'Stuffs its cheeks with stardust, then sneezes sparkles everywhere.',
     power: { kind: 'opener', name: 'Stardust Sneeze', base: 6, text: l => `Your first right answer sneezes ${pn(6, l)} extra cheer.` } },
   { id: 'orbitotter', source: 'native', world: 'stars', pending: true, name: 'Orbit Otter', rarity: 'rare', element: 'tide',
