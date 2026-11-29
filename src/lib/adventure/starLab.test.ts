@@ -34,9 +34,9 @@ describe('Star Lab', () => {
     const pl = mathPool(newProfile('Ava', 'dino'), 'algebra');
     expect(pl.subject === 'math' && pl.skills!.every(s => s.key.startsWith('al-missing:'))).toBe(true);
   });
-  it('its Grumbles send shooting stars; the Comet Cat is its Champion; the natives turn up', () => {
+  it('its Grumbles send shooting stars; the Starmane Lion is its Champion now that its model exists (ownChampion); the natives turn up', () => {
     const p = newProfile('Ava', 'dino'), pl = mathPool(p, 'algebra');
-    expect(foeFor(p, NODE['stars-5'], pl, 1)).toMatchObject({ glimmer: 'cometcat', champion: true, mischief: { kind: 'zap' } });
+    expect(foeFor(p, NODE['stars-5'], pl, 1)).toMatchObject({ glimmer: 'starmanelion', champion: true, mischief: { kind: 'zap' } });
     const seen = new Set<string>();
     for (let s = 1; s <= 300; s++) { const f = foeFor(p, NODE['stars-1'], pl, s); expect(f.mischief?.name).toMatch(/shooting stars/i); seen.add(f.glimmer); }
     expect(ISLAND.stars.natives!.every(id => seen.has(id))).toBe(true);

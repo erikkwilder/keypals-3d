@@ -27,7 +27,7 @@ export const STAR_GLIMMERS: (GlimmerDef & { id: StarGlimmerId })[] = [
   { id: 'orbitotter', source: 'native', world: 'stars', name: 'Orbit Otter', rarity: 'rare', element: 'tide',
     quirk: 'A tiny moon follows it everywhere. It throws the moon. The moon comes back.',
     power: { kind: 'bubbles', name: 'Little Moon', base: 4, text: () => 'Every 4th right answer its little moon makes a shield that stops the next rain or zap. 2 shields a battle at most.' } },
-  { id: 'starmanelion', source: 'native', world: 'stars', champion: 'stars', cloud: 'fox', pending: true, name: 'Starmane Lion', rarity: 'legendary', element: 'sun',
+  { id: 'starmanelion', source: 'native', world: 'stars', champion: 'stars', cloud: 'fox', name: 'Starmane Lion', rarity: 'legendary', element: 'sun',
     quirk: 'Its mane is a whole night sky. It has named every star in it.',
     power: { kind: 'lanterns', name: 'Constellation', base: 10, text: l => `Every 3rd right answer joins up the stars for ${pn(10, l, 3)} big cheer.` } },
 ];
