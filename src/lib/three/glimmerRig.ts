@@ -80,6 +80,13 @@ export type Landmarks = {
    *  line, [where it leaves the head, its tip]: it marks the ear's skin only, so the bones and their reach stay as
    *  they were, and so does every weight away from the ear. */
   earsOnWings?: [V3, V3][];
+  /** parts of its skin that move as one piece with its body, each [a point where the part meets the rest of it,
+   *  a point in the part] (the Prism Peacock's tail wheel, which stands right behind its neck and reaches down
+   *  beside its thin legs): the skin past the plane through the first
+   *  point, square to the line to the second, rides alone the body bone (its hips or its middle) nearest the
+   *  first point, eased in over BODY_PART_BAND in front of that plane. Tied to the bones near it, the wheel was
+   *  pulled between the tail, the neck, the wings and the legs at once, and tore whichever way it was rigged. */
+  ridesBody?: [V3, V3][];
   /** a jelly's tentacles: root ... tip each */
   tentacles?: V3[][];
   /** the middle of each eye, on its skin (-x first): the face round them rides the head bone alone, so
@@ -508,6 +515,13 @@ export function skinWeights(rig: Rig, pos: Float32Array, tris?: ArrayLike<number
     const root = bones[chain[0]], out = bones[chain[chain.length - 1]].end.clone().sub(root.at);
     return { chain, root, out, L2: Math.max(1e-10, out.lengthSq()) };
   });
+  // each part that rides the body as one piece (ridesBody): its plane, the way into it, and the body bone it rides
+  const bodyParts = (rig.lm.ridesBody ?? []).map(([a3, b3]) => {
+    const a = v(a3), into = v(b3).sub(a).normalize();
+    let to = -1, bd = Infinity;
+    bones.forEach((b, j) => { if (b.role !== 'root' && b.role !== 'spine') return; const d = segD(a, b.at, b.end, ab[j], l2[j]); if (d < bd) { bd = d; to = j; } });
+    return { a, into, to };
+  }).filter(q => q.to >= 0);
   for (let i = 0; i < n; i++) {
     p.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
     let best = 0, bs = Infinity;
@@ -544,6 +558,12 @@ export function skinWeights(rig: Rig, pos: Float32Array, tris?: ArrayLike<number
       const pj = e.root.parent, outside = pj >= 0 ? pd[pj] / bones[pj].r : Infinity;
       const f = sstep(EAR_OWN[0], EAR_OWN[1], t) * sstep(EAR_OUT[0], EAR_OUT[1], outside) * sstep(EAR_NEARER[0], EAR_NEARER[1], dE / Math.max(1e-9, dO)) * (e.root.cuts.length ? cutK(e.root, p, band) : 1);
       if (f > 0) give(index, weight, i, e.chain, to, f);
+    }
+    // a part that rides the body (ridesBody): all of it past its plane, less and less over the band in front
+    for (const q of bodyParts) {
+      const s = (p.x - q.a.x) * q.into.x + (p.y - q.a.y) * q.into.y + (p.z - q.a.z) * q.into.z;
+      const f = sstep(-BODY_PART_BAND * H, 0, s);
+      if (f > 0) pin(index, weight, i, q.to, f);
     }
     // the eyes and the face between and round them ride the head and nothing else (an owl's eyes sit
     // right where its head meets its body, beside its wings' roots: they bent as it moved)
@@ -680,6 +700,9 @@ function give(index: Uint16Array, weight: Float32Array, i: number, chain: number
 
 /** round the eyes: all of it rides the head this close (a share of the Glimmer's height), none past this */
 export const EYE_ZONE: [number, number] = [0.1, 0.16];
+/** a part that rides the body (Landmarks.ridesBody): the band in front of its plane over which it lets go, a share
+ *  of the Glimmer's height */
+export const BODY_PART_BAND = 0.04;
 /** an eye on a stalk: the ball round it that rides the stalk's tip */
 export const EYE_BALL: [number, number] = [0.06, 0.09];
 const sstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

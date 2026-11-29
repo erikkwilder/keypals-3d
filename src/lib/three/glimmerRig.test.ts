@@ -292,9 +292,29 @@ describe("Moonbeambat's right ear", () => {
   }, 120_000);
 });
 
-/** For a Glimmer with an ear that runs into its wing: the most of each part's edges (each point's part by its nearest
- *  bone) that stretch past 1.5 times their length in any frame of any move, skinned as the game does it; the same for
- *  the real ear (the skin nearer that ear's line than any other bone); and how freely each bone moves. */
+// The Prism Peacock (2026-11-29): its tail wheel of prism feathers stands right behind its neck and reaches down beside
+// its thin legs. Tied to the bones near it (a tail up its middle or just behind it, or its two halves as wings), the
+// wheel was pulled between the tail, the neck, the wings and the legs at once, and some part stretched 19 to 26%.
+// ridesBody makes the skin behind the wheel's front ride its hips as one piece (glimmerRig.ts). Every move, skinned as
+// the game does it: before, 12.0% of the wheel's edges went past 1.5 times their length, 15.7% of its body's, 10.3% and
+// 13.4% of its wings' and 17.2% of a leg's; after, 0.2% of the wheel's, and no part stretches more than before (no
+// share rises by more than 0.09 points).
+describe('a part that rides the body as one piece (ridesBody)', () => {
+  it('the Glimmers whose part rides the body say so in meta.json, and only they', () => {
+    expect(Object.keys(meta).filter(id => (meta[id].rig?.ridesBody?.length ?? 0) > 0).sort()).toEqual(['prismpeacock']);
+  });
+  it("the Prism Peacock's tail wheel stops tearing, and no other part stretches more", () => {
+    const before = partShares('prismpeacock', { ridesBody: undefined }), after = partShares('prismpeacock');
+    expect(before.piece, 'the wheel before').toBeGreaterThan(0.1);
+    expect(after.piece, 'the wheel').toBeLessThan(0.005);
+    for (const k of Object.keys(before.parts)) expect(after.parts[k], k).toBeLessThanOrEqual(before.parts[k] + 0.0009);
+  }, 120_000);
+});
+
+/** For a Glimmer with an ear that runs into its wing, or a part that rides its body: the most of each part's edges (each
+ *  point's part by its nearest bone) that stretch past 1.5 times their length in any frame of any move, skinned as the
+ *  game does it; the same for the real ear (the skin nearer that ear's line than any other bone) and for the part that
+ *  rides the body (the skin past its plane); and how freely each bone moves. */
 function partShares(id: string, over: Partial<Landmarks> = {}) {
   const { pos, index } = glbPoints(`public/models/glimmers/${id}.glb`);
   const c = cloudOf(pos), rig = buildRig({ ...meta[id].rig!, ...over } as Landmarks, c), n = pos.length / 3;
@@ -302,20 +322,23 @@ function partShares(id: string, over: Partial<Landmarks> = {}) {
   fitFreedom(rig, pos, { index: si, weight: sw });
   const p = new THREE.Vector3(), ab = new THREE.Vector3(), q = new THREE.Vector3();
   const seg = (a: THREE.Vector3, b: THREE.Vector3) => { ab.subVectors(b, a); const l2 = ab.lengthSq(), t = l2 > 0 ? Math.min(1, Math.max(0, q.subVectors(p, a).dot(ab) / l2)) : 0; return p.distanceTo(q.copy(a).addScaledVector(ab, t)); };
-  const [la, lb] = meta[id].rig!.earsOnWings![0].map(v => new THREE.Vector3(...v)), side = Math.sign(la.x - rig.bones.find(b => b.role === 'head')!.at.x);
+  const ew = meta[id].rig!.earsOnWings?.[0]?.map(v => new THREE.Vector3(...v)), side = ew ? Math.sign(ew[0].x - rig.bones.find(b => b.role === 'head')!.at.x) : 0;
+  const pieces = (meta[id].rig!.ridesBody ?? []).map(([a, b]) => ({ a: new THREE.Vector3(...a), into: new THREE.Vector3(...b).sub(new THREE.Vector3(...a)) })), r = new THREE.Vector3();
   const key = (j: number) => { const b = rig.bones[j]; return b.role === 'head' ? 'head' : ['root', 'spine', 'neck'].includes(b.role) ? 'body' : `${b.role}${b.chain}`; };
-  const part: string[] = [], onEar: boolean[] = [];
+  const part: string[] = [], onEar: boolean[] = [], inPiece: boolean[] = [];
   for (let i = 0; i < n; i++) {
     p.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
     let bd = Infinity, bo = Infinity;
     rig.bones.forEach((b, j) => { const d = seg(b.at, b.end); if (d < bd) { bd = d; part[i] = key(j); } if (!(b.role === 'ear' && b.side === side) && d < bo) bo = d; });
-    onEar[i] = seg(la, lb) < bo;
+    onEar[i] = !!ew && seg(ew[0], ew[1]) < bo;
+    inPiece[i] = pieces.some(({ a, into }) => r.subVectors(p, a).dot(into) > 0);
   }
   const edges = new Map<string, number[]>(), add = (k: string, a: number, b: number) => (edges.get(k) ?? edges.set(k, []).get(k)!).push(a, b);
   for (let t = 0; t < index.length; t += 3) for (const [a, b] of [[index[t], index[t + 1]], [index[t + 1], index[t + 2]], [index[t + 2], index[t]]]) {
     if (dist(pos, a, pos, b) <= c.height * 0.002) continue;
     add(part[a], a, b); if (part[b] !== part[a]) add(part[b], a, b);
     if (onEar[a] || onEar[b]) add('ear', a, b);
+    if (inPiece[a] || inPiece[b]) add('piece', a, b);
   }
   const { bones, inverses } = makeBones(rig), mats = bones.map(() => new THREE.Matrix4()), out = new Float32Array(pos.length), v = new THREE.Vector3(), acc = new THREE.Vector3(), tmp = new THREE.Vector3();
   const worst: Record<string, number> = Object.fromEntries([...edges.keys()].map(k => [k, 0]));
@@ -343,8 +366,8 @@ function partShares(id: string, over: Partial<Landmarks> = {}) {
       }
     }
   }
-  const { ear, ...parts } = worst;
-  return { ear, parts, free: rig.bones.map(b => +b.free.toFixed(3)) };
+  const { ear, piece, ...parts } = worst;
+  return { ear, piece, parts, free: rig.bones.map(b => +b.free.toFixed(3)) };
 }
 
 /** the most of an ear's edges that may stretch past 1.5 times their length in any frame of any move */

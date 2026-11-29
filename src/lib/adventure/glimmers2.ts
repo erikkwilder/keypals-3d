@@ -96,7 +96,7 @@ export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
     quirk: 'Little birds nest in its antlers all winter.', power: P.shell('Pine Antlers', 2) },
   { id: 'seasonstanuki', name: 'Four Seasons Tanuki', rarity: 'legendary', element: 'leaf', source: 'milestone',
     quirk: 'Its fur changes with the seasons. It has seen a whole year with you.', power: P.boost('Season Change', 'Leaf', 5) },
-  { id: 'eldertreeturtle', name: 'Elder Tree Turtle', rarity: 'mythic', element: 'stone', source: 'milestone', pending: true,
+  { id: 'eldertreeturtle', name: 'Elder Tree Turtle', rarity: 'mythic', element: 'stone', source: 'milestone',
     quirk: 'Very, very old. Someone tiny lives in the house on its back.', power: P.shell('Ancient Shell', 3) },
   // ---------- milestones: typing speed ----------
   { id: 'keycricket', name: 'Keycap Cricket', rarity: 'rare', element: 'leaf', source: 'milestone',
@@ -120,7 +120,7 @@ export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
     quirk: 'Lives in a treasure chest. Polishes it every night.', power: P.crystal('Treasure Luck') },
   { id: 'nestdragon', name: 'Nest Dragon', rarity: 'legendary', element: 'leaf', source: 'collection',
     quirk: 'Keeps every egg warm. Hums them lullabies.', power: P.boost('Warm Nest', 'Leaf', 6) },
-  { id: 'prismpeacock', name: 'Prism Peacock', rarity: 'mythic', element: 'frost', source: 'collection', pending: true,
+  { id: 'prismpeacock', name: 'Prism Peacock', rarity: 'mythic', element: 'frost', source: 'collection',
     quirk: 'Opens its tail and fills the room with rainbows.', power: P.boost('Prism Fan', 'Ice', 7) },
   { id: 'acornsprite', name: 'Acorn Sprite', rarity: 'epic', element: 'leaf', source: 'collection',
     quirk: 'Grows a little taller every time a friend grows up.', power: P.bubbles('Acorn Cap', 4, 'pops on an acorn-cap shield') },
@@ -146,7 +146,7 @@ export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
     quirk: 'Has read every book in the Seed Library. Twice.', power: P.glow('Bookworm Tip', 'reads you a trick for the answer') },
   { id: 'whisperparrot', name: 'Whisper Parrot', rarity: 'epic', element: 'leaf', source: 'secret',
     quirk: 'Knows a secret word. Only whispers it to friends.', power: P.freeze('Shh!', 'whispers "shh" to the grumpy Glimmer') },
-  { id: 'goldgecko', name: 'Golden Gecko', rarity: 'epic', element: 'stone', source: 'secret', pending: true,
+  { id: 'goldgecko', name: 'Golden Gecko', rarity: 'epic', element: 'stone', source: 'secret',
     quirk: 'Sleeps on a pile of coins in the treasure room. Very comfy.', power: P.dig('Gold Rush', 8) },
 
   // ---------- legends: the four hardest of all ----------
