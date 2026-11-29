@@ -301,11 +301,19 @@ describe("Moonbeambat's right ear", () => {
 // share rises by more than 0.09 points).
 describe('a part that rides the body as one piece (ridesBody)', () => {
   it('the Glimmers whose part rides the body say so in meta.json, and only they', () => {
-    expect(Object.keys(meta).filter(id => (meta[id].rig?.ridesBody?.length ?? 0) > 0).sort()).toEqual(['prismpeacock']);
+    expect(Object.keys(meta).filter(id => (meta[id].rig?.ridesBody?.length ?? 0) > 0).sort()).toEqual(['prismpeacock', 'spinpeacock']);
   });
   it("the Prism Peacock's tail wheel stops tearing, and no other part stretches more", () => {
     const before = partShares('prismpeacock', { ridesBody: undefined }), after = partShares('prismpeacock');
     expect(before.piece, 'the wheel before').toBeGreaterThan(0.1);
+    expect(after.piece, 'the wheel').toBeLessThan(0.005);
+    for (const k of Object.keys(before.parts)) expect(after.parts[k], k).toBeLessThanOrEqual(before.parts[k] + 0.0009);
+  }, 120_000);
+  // The Spinwheel Peacock is a blob (as a flyer its body tore in the cheer's wing flap, legs or none): 1.22% of its
+  // wheel's edges went past 1.5 times their length without the rule and 0.01% with it; its body 0.85% and 0.40%.
+  it("the Spinwheel Peacock's wheel, a board standing behind it, moves as one piece too, and no other part stretches more", () => {
+    const before = partShares('spinpeacock', { ridesBody: undefined }), after = partShares('spinpeacock');
+    expect(before.piece, 'the wheel before').toBeGreaterThan(0.01);
     expect(after.piece, 'the wheel').toBeLessThan(0.005);
     for (const k of Object.keys(before.parts)) expect(after.parts[k], k).toBeLessThanOrEqual(before.parts[k] + 0.0009);
   }, 120_000);

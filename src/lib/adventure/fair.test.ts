@@ -39,9 +39,9 @@ describe('the Chance Fair', () => {
       expect(b.cards.every(c => c.item && SKILL[c.item.skill].area === 'data')).toBe(true);
     }
   });
-  it('its Grumbles send confetti; the Champion guards the prize tent; only Glimmers with models turn up', () => {
+  it('its Grumbles send confetti; its own Spinwheel Peacock guards the prize tent (the Pinecone Pangolin stood in until its model came); only Glimmers with models turn up', () => {
     const p = newProfile('Ava', 'dino'), pl = mathPool(p, 'data');
-    expect(foeFor(p, NODE['fair-5'], pl, 1)).toMatchObject({ glimmer: ISLAND.fair.champion, champion: true, mischief: { kind: 'gust' } });
+    expect(foeFor(p, NODE['fair-5'], pl, 1)).toMatchObject({ glimmer: 'spinpeacock', champion: true, mischief: { kind: 'gust' } });
     const seen = new Set<string>();
     for (let s = 1; s <= 200; s++) { const f = foeFor(p, NODE['fair-1'], pl, s); expect(f.mischief?.name).toMatch(/confetti/); seen.add(f.glimmer); expect(GLIMMER[f.glimmer as keyof typeof GLIMMER]).toBeTruthy(); }
     expect(ISLAND.fair.natives!.some(id => seen.has(id))).toBe(true);

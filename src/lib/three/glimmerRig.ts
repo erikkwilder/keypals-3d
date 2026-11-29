@@ -82,7 +82,7 @@ export type Landmarks = {
   earsOnWings?: [V3, V3][];
   /** parts of its skin that move as one piece with its body, each [a point where the part meets the rest of it,
    *  a point in the part] (the Prism Peacock's tail wheel, which stands right behind its neck and reaches down
-   *  beside its thin legs): the skin past the plane through the first
+   *  beside its thin legs; the Spinwheel Peacock's wheel, a board standing behind it): the skin past the plane through the first
    *  point, square to the line to the second, rides alone the body bone (its hips or its middle) nearest the
    *  first point, eased in over BODY_PART_BAND in front of that plane. Tied to the bones near it, the wheel was
    *  pulled between the tail, the neck, the wings and the legs at once, and tore whichever way it was rigged. */

@@ -27,7 +27,7 @@ export const FAIR_GLIMMERS: (GlimmerDef & { id: FairGlimmerId })[] = [
   { id: 'balloonpuff', source: 'native', world: 'fair', name: 'Balloon Puffer', rarity: 'rare', element: 'tide',
     quirk: 'Floats on a ribbon. Lets go of it when it giggles.',
     power: { kind: 'bubbles', name: 'Balloon Shield', base: 4, text: () => 'Every 4th right answer floats a balloon that stops the next rain or zap. 2 shields a battle at most.' } },
-  { id: 'spinpeacock', source: 'native', world: 'fair', champion: 'fair', pending: true, name: 'Spinwheel Peacock', rarity: 'legendary', element: 'leaf',
+  { id: 'spinpeacock', source: 'native', world: 'fair', champion: 'fair', name: 'Spinwheel Peacock', rarity: 'legendary', element: 'leaf',
     quirk: 'Its tail is a wheel of eight colours. It never says which one it likes best.',
     power: { kind: 'lanterns', name: 'Grand Spin', base: 9, text: l => `Every 3rd right answer spins ${pn(9, l, 3)} big cheer.` } },
 ];
