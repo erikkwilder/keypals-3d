@@ -18,7 +18,7 @@ export type FrostGlimmerId = 'snowhog' | 'glowfin' | 'compasscrab' | 'auroranarw
 const pn = (base: number, lvl: number, every = 4) => base + Math.floor((Math.max(1, lvl) - 1) / every);
 
 export const FROST_GLIMMERS: (GlimmerDef & { id: FrostGlimmerId })[] = [
-  { id: 'snowhog', source: 'native', world: 'frost', pending: true, name: 'Snowball Hedgehog', rarity: 'common', element: 'frost',
+  { id: 'snowhog', source: 'native', world: 'frost', name: 'Snowball Hedgehog', rarity: 'common', element: 'frost',
     quirk: 'Curls up into a snowball to keep warm. It is always a little bit cold.',
     power: { kind: 'coolhead', name: 'Snow Spines', text: l => `Gives you ${pn(2, l, 8)} more seconds to block rain and zaps.` } },
   { id: 'glowfin', source: 'native', world: 'frost', name: 'Glowfin Angler', rarity: 'uncommon', element: 'tide',
