@@ -173,7 +173,7 @@ describe('the eggs', () => {
     expect(ladderPlan(p, now).eggs.map(e => e.id)).not.toContain('fireflyfawn');
     checkLadder(p, now);
     expect(a.ladder!.waiting).toContain('fireflyfawn');
-    expect([...a.incubator, ...a.nest].some(e => e?.glimmer)).toBe(false);
+    expect([...a.incubator, ...a.nest].some(e => e?.glimmer === 'fireflyfawn')).toBe(false);
     // later its model ships: the egg comes at once, ready, and hatches into exactly that Glimmer
     ship('fireflyfawn');
     expect(ladderNeedsWrite(p, now + DAY)).toBe(true);

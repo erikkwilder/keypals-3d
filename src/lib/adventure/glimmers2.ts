@@ -79,7 +79,7 @@ export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
   // ---------- milestones: right answers ever ----------
   { id: 'fireflyfawn', name: 'Firefly Fawn', rarity: 'rare', element: 'leaf', source: 'milestone',
     quirk: 'Every right answer you give lights up one of its fireflies.', power: P.opener('First Light', 6, 'lights up') },
-  { id: 'lighthousepuffin', name: 'Lighthouse Puffin', rarity: 'epic', element: 'tide', source: 'milestone', pending: true,
+  { id: 'lighthousepuffin', name: 'Lighthouse Puffin', rarity: 'epic', element: 'tide', source: 'milestone',
     quirk: 'Wears its lighthouse hat to bed. Blinks it for passing boats.', power: P.bubbles('Lighthouse Beam', 5, 'shines a beam') },
   { id: 'meteorram', name: 'Meteor Ram', rarity: 'epic', element: 'frost', source: 'milestone', pending: true,
     quirk: 'Makes a wish on its own horns. They always come true, a little.', power: P.secondwind('Shooting Star', 10) },
@@ -88,7 +88,7 @@ export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
   { id: 'galaxynarwhal', name: 'Galaxy Narwhal', rarity: 'legendary', element: 'tide', source: 'milestone',
     quirk: 'Swims through the night sky. Knows every star by name.', power: P.boost('Starhorn', 'Water', 6) },
   // ---------- milestones: days played ----------
-  { id: 'sunriserobin', name: 'Sunrise Robin', rarity: 'rare', element: 'sun', source: 'milestone', pending: true,
+  { id: 'sunriserobin', name: 'Sunrise Robin', rarity: 'rare', element: 'sun', source: 'milestone',
     quirk: 'Sings the sun up on every day you play.', power: P.coolhead('Early Bird') },
   { id: 'blossomhog', name: 'Blossom Hedgehog', rarity: 'epic', element: 'leaf', source: 'milestone',
     quirk: 'One more bud opens on its back for every day you play.', power: P.nibble('Bud Snack') },
@@ -126,13 +126,13 @@ export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
     quirk: 'Grows a little taller every time a friend grows up.', power: P.bubbles('Acorn Cap', 4, 'pops on an acorn-cap shield') },
 
   // ---------- seasons ----------
-  { id: 'maplepanda', name: 'Maple Red Panda', rarity: 'rare', element: 'sun', source: 'season', pending: true,
+  { id: 'maplepanda', name: 'Maple Red Panda', rarity: 'rare', element: 'sun', source: 'season',
     quirk: 'Jumps into every leaf pile. Every single one.', power: P.boost('Maple Glow', 'Sun', 3) },
-  { id: 'snowglobepenguin', name: 'Snowglobe Penguin', rarity: 'rare', element: 'frost', source: 'season', pending: true,
+  { id: 'snowglobepenguin', name: 'Snowglobe Penguin', rarity: 'rare', element: 'frost', source: 'season',
     quirk: 'It snows inside its helmet all winter long.', power: P.coolhead('Snow Globe') },
-  { id: 'petalduckling', name: 'Petal Duckling', rarity: 'rare', element: 'tide', source: 'season', pending: true,
+  { id: 'petalduckling', name: 'Petal Duckling', rarity: 'rare', element: 'tide', source: 'season',
     quirk: 'Splashes in spring puddles in its petal raincoat.', power: P.splash('Puddle Jump', 3) },
-  { id: 'watermelonturtle', name: 'Watermelon Turtle', rarity: 'rare', element: 'tide', source: 'season', pending: true,
+  { id: 'watermelonturtle', name: 'Watermelon Turtle', rarity: 'rare', element: 'tide', source: 'season',
     quirk: 'Smells like summer. Shares its shell with no one.', power: P.shell('Melon Shell') },
   { id: 'fireworksquirrel', name: 'Firework Squirrel', rarity: 'epic', element: 'sun', source: 'season',
     quirk: 'Stays up until midnight once a year. Then sleeps for a week.', power: P.opener('New Year Pop', 8, 'bursts into') },
