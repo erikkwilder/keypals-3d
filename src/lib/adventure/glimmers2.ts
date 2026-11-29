@@ -114,7 +114,7 @@ export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
     quirk: 'Reads the stars like a book and knows how many there are.', power: P.glow('Star Wisdom', 'reads you a trick for the answer from the stars') },
 
   // ---------- collection ----------
-  { id: 'gemmagpie', name: 'Gem Magpie', rarity: 'rare', element: 'stone', source: 'collection', pending: true,
+  { id: 'gemmagpie', name: 'Gem Magpie', rarity: 'rare', element: 'stone', source: 'collection',
     quirk: 'Collects shiny things. Gives the best ones to friends.', power: P.dig('Shiny Finds', 6) },
   { id: 'treasurecrab', name: 'Treasure Hermit Crab', rarity: 'epic', element: 'tide', source: 'collection',
     quirk: 'Lives in a treasure chest. Polishes it every night.', power: P.crystal('Treasure Luck') },
@@ -152,9 +152,9 @@ export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
   // ---------- legends: the four hardest of all ----------
   { id: 'crownedlion', name: 'Crowned Lion', rarity: 'mythic', element: 'sun', source: 'apex',
     quirk: 'Only bows to keepers whose Champions have all grown up. Its crown has a gem for each element.', power: P.ember('Royal Roar', 8) },
-  { id: 'moonrabbit', name: 'Moon Rabbit', rarity: 'mythic', element: 'frost', source: 'apex', pending: true,
+  { id: 'moonrabbit', name: 'Moon Rabbit', rarity: 'mythic', element: 'frost', source: 'apex',
     quirk: 'Lives on the moon. Comes down for friends who never give up.', power: P.aurora('Moonrise') },
-  { id: 'rainbowunicorn', name: 'Rainbow Unicorn', rarity: 'mythic', element: 'stone', source: 'apex', pending: true,
+  { id: 'rainbowunicorn', name: 'Rainbow Unicorn', rarity: 'mythic', element: 'stone', source: 'apex',
     quirk: 'Only visits keepers who have raised twenty Glimmers all the way to the top.', power: P.secondwind('Rainbow Heart', 16) },
   { id: 'dragonkoi', name: 'Rainbow Dragon Koi', rarity: 'mythic', element: 'tide', source: 'apex',
     quirk: 'A koi that swam up every waterfall in the world and became a dragon.', power: P.lanterns('Waterfall Leap', 16) },
