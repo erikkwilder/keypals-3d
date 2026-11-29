@@ -1,14 +1,12 @@
 // Shape Peaks' own Glimmers: three natives and a Champion, in the 100-Glimmer ladder's shape (ladder.ts):
-// source 'native', world 'peaks', the Prism Gryphon the island's Champion. All four have their models
-// (the Pyramid Pika came last, on 2026-11-24), so they are Shape Peaks' natives (adventure/state.ts) and the
-// Prism Gryphon is its Champion. While a Glimmer is `pending` the Glimmer Book shows it "On its way". Their
-// paintings, faces and outlines are in public/game/glimmers (made with scripts/glimmers/concepts-finish.py
-// from the concepts in keypals-round9/SHP/glimmers); `looks` is what the model is made from.
-//
-// When a model ships: take its `pending` off (glimmers.ts spreads these in), and once all four are in, put
-// the natives in ISLANDS.peaks.natives and make the Prism Gryphon the island's champion.
-//
-// This file only imports types from glimmers.ts (which spreads these in), so neither waits on the other.
+// source 'native', world 'peaks', the Prism Gryphon the island's Champion. All four have their 3D models (the last
+// came on 2026-11-24). A child earns the natives from the world's win goals (10, 40 and 120 battles won
+// there) and the Prism Gryphon from its Champion stop (state.ts championOf, which the battle, the stop's card and
+// the Glimmer Book all read). They are NOT put in state.ts ISLANDS `natives`: that list is the Glimmers a
+// roll can give in the island's battles, and a roll never gives a ladder Glimmer (ladder.ts; held by
+// adventure/islands.test.ts), or the win goals would mean nothing.
+// Their paintings, faces and outlines are in public/game/glimmers (made with scripts/glimmers/concepts-finish.py from
+// the concepts in keypals-round9/SHP/glimmers); `looks` is what the model is made from.
 import type { GlimmerDef } from './glimmers';
 
 export type ShapesGlimmerId = 'pyramidpika' | 'hexabee' | 'tesselgecko' | 'prismgryphon';

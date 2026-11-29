@@ -1,15 +1,12 @@
-// The Star Lab's own Glimmers: three that live there and its Champion, in the 100-Glimmer ladder's shape
-// (ladder.ts): source 'native', world 'stars', the Starmane Lion the island's Champion. Their 3D models come
-// later from the model pipeline, so they are `pending`: the Glimmer Book shows them "On its way" and no egg,
-// battle or shop gives one yet. Until then the Star Lab borrows star-ish Glimmers from the other islands
-// (state.ts ISLANDS: Spark Moth, Frost Owl, Snowflake Jelly, Cloud Whale Calf) and the Comet Cat is its
-// Champion. Their paintings, faces and outlines are in public/game/glimmers (made with
-// scripts/glimmers/concepts-finish.py from the concepts in keypals-round9/ALG/glimmers).
-//
-// When a model ships: take its `pending` off (glimmers.ts spreads these in), and once all four are in, swap
-// the natives into the island and make the Starmane Lion its champion.
-//
-// This file only imports types from glimmers.ts (which spreads these in), so neither waits on the other.
+// The Star Lab's own Glimmers: three natives and a Champion, in the 100-Glimmer ladder's shape (ladder.ts):
+// source 'native', world 'stars', the Starmane Lion the island's Champion. All four have their 3D models (the last
+// came on 2026-11-29). A child earns the natives from the world's win goals (10, 40 and 120 battles won
+// there) and the Starmane Lion from its Champion stop (state.ts championOf, which the battle, the stop's card and
+// the Glimmer Book all read). They are NOT put in state.ts ISLANDS `natives`: that list is the Glimmers a
+// roll can give in the island's battles, and a roll never gives a ladder Glimmer (ladder.ts; held by
+// adventure/islands.test.ts), or the win goals would mean nothing.
+// Their paintings, faces and outlines are in public/game/glimmers (made with scripts/glimmers/concepts-finish.py from
+// the concepts in keypals-round9/ALG/glimmers).
 import type { GlimmerDef } from './glimmers';
 
 export type StarGlimmerId = 'moonbeambat' | 'stardusthamster' | 'orbitotter' | 'starmanelion';

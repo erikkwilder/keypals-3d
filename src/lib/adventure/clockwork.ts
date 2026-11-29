@@ -1,16 +1,12 @@
-// Clockwork Isle's own Glimmers: three natives and a Champion that belong to the world of clocks, gears
-// and scales, in the 100-Glimmer ladder's shape (ladder.ts): source 'native', world 'clockwork', the
-// Gearmane Lion the island's Champion. They're `pending` until their 3D models are made (scripts/glimmers),
-// so the Glimmer Book shows them "On its way" and nobody can meet, hatch or battle one yet; meanwhile the
-// world borrows Glimmers who fit (state.ts ISLANDS: Sunny Snail, Teakettle Dragon, Pebble Tortoise and Rock
-// Candy Armadillo, with the Comet Cat holding the clock tower). Their paintings, faces and outlines are in
-// public/game/glimmers (made with scripts/glimmers/concepts-finish.py from the concepts in
-// keypals-round9/MSR/glimmers).
-//
-// When a model ships: take its `pending` off (glimmers.ts spreads these in), and once all four are in, put
-// the natives in ISLANDS.clockwork.natives and make the Gearmane Lion the island's champion.
-//
-// This file only imports types from glimmers.ts (which spreads these in), so neither waits on the other.
+// Clockwork Isle's own Glimmers: three natives and a Champion, in the 100-Glimmer ladder's shape (ladder.ts):
+// source 'native', world 'clockwork', the Gearmane Lion the island's Champion. All four have their 3D models (the last
+// came on 2026-11-29). A child earns the natives from the world's win goals (10, 40 and 120 battles won
+// there) and the Gearmane Lion from its Champion stop (state.ts championOf, which the battle, the stop's card and
+// the Glimmer Book all read). They are NOT put in state.ts ISLANDS `natives`: that list is the Glimmers a
+// roll can give in the island's battles, and a roll never gives a ladder Glimmer (ladder.ts; held by
+// adventure/islands.test.ts), or the win goals would mean nothing.
+// Their paintings, faces and outlines are in public/game/glimmers (made with scripts/glimmers/concepts-finish.py from
+// the concepts in keypals-round9/MSR/glimmers).
 import type { GlimmerDef } from './glimmers';
 
 export type ClockworkGlimmerId = 'cuckoochick' | 'cogbeetle' | 'sandhog' | 'gearlion';
