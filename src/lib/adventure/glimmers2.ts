@@ -51,7 +51,7 @@ const P = {
 
 export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
   // ---------- Fraction Falls: a pie shop, pools and waterfalls (its Champion stays Thundercloud Lamb) ----------
-  { id: 'pieotter', name: 'Piecrust Otter', rarity: 'uncommon', element: 'tide', source: 'native', world: 'falls', pending: true,
+  { id: 'pieotter', name: 'Piecrust Otter', rarity: 'uncommon', element: 'tide', source: 'native', world: 'falls',
     quirk: 'Cuts every pie into equal slices, then shares them all.', power: P.nibble('Pie Break') },
   { id: 'halfcrab', name: 'Halfshell Crab', rarity: 'rare', element: 'stone', source: 'native', world: 'falls', pending: true,
     quirk: 'Its shell is half pink and half blue. It can\'t pick a favourite half.', power: P.shell('Half and Half') },
