@@ -53,9 +53,9 @@ export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
   // ---------- Fraction Falls: a pie shop, pools and waterfalls (its Champion stays Thundercloud Lamb) ----------
   { id: 'pieotter', name: 'Piecrust Otter', rarity: 'uncommon', element: 'tide', source: 'native', world: 'falls',
     quirk: 'Cuts every pie into equal slices, then shares them all.', power: P.nibble('Pie Break') },
-  { id: 'halfcrab', name: 'Halfshell Crab', rarity: 'rare', element: 'stone', source: 'native', world: 'falls', pending: true,
+  { id: 'halfcrab', name: 'Halfshell Crab', rarity: 'rare', element: 'stone', source: 'native', world: 'falls',
     quirk: 'Its shell is half pink and half blue. It can\'t pick a favourite half.', power: P.shell('Half and Half') },
-  { id: 'wheelbeaver', name: 'Waterwheel Beaver', rarity: 'epic', element: 'tide', source: 'native', world: 'falls', pending: true,
+  { id: 'wheelbeaver', name: 'Waterwheel Beaver', rarity: 'epic', element: 'tide', source: 'native', world: 'falls',
     quirk: 'Builds dams in perfectly equal parts. Measures twice.', power: P.song('Wheel Song') },
   // ---------- Counting Caves: crystal caves, mine carts, number veins ----------
   { id: 'abacuspillar', name: 'Abacus Caterpillar', rarity: 'uncommon', element: 'leaf', source: 'native', world: 'caves',
@@ -67,11 +67,11 @@ export const LADDER_GLIMMERS: (GlimmerDef & { id: LadderGlimmerId })[] = [
   { id: 'crystalmammoth', name: 'Crystal Mammoth', rarity: 'legendary', element: 'stone', source: 'native', world: 'caves', champion: 'caves',
     quirk: 'Remembers every number it has ever heard.', power: P.secondwind('Mammoth Heart', 12) },
   // ---------- Market Isle: striped stalls, a coin fountain, a golden market hall ----------
-  { id: 'pennypiglet', name: 'Penny Piglet', rarity: 'uncommon', element: 'sun', source: 'native', world: 'market', pending: true,
+  { id: 'pennypiglet', name: 'Penny Piglet', rarity: 'uncommon', element: 'sun', source: 'native', world: 'market',
     quirk: 'Jingles when it trots. Saves every coin it finds.', power: P.dig('Piggy Bank', 5) },
-  { id: 'fruittoucan', name: 'Fruit Stall Toucan', rarity: 'rare', element: 'sun', source: 'native', world: 'market', pending: true,
+  { id: 'fruittoucan', name: 'Fruit Stall Toucan', rarity: 'rare', element: 'sun', source: 'native', world: 'market',
     quirk: 'Balances fruit on its beak like a market scale. Never drops one.', power: P.ember('Fruit Toss', 4) },
-  { id: 'stripechameleon', name: 'Awning Chameleon', rarity: 'epic', element: 'leaf', source: 'native', world: 'market', pending: true,
+  { id: 'stripechameleon', name: 'Awning Chameleon', rarity: 'epic', element: 'leaf', source: 'native', world: 'market',
     quirk: 'Its stripes match whichever stall it stands next to.', power: P.glow('Colour Trick') },
   { id: 'goldgriffin', name: 'Goldcrest Griffin', rarity: 'legendary', element: 'sun', source: 'native', world: 'market', champion: 'market',
     quirk: 'Keeps one shiny coin under its wing for luck.', power: P.lanterns('Golden Wings', 11) },

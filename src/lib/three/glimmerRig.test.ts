@@ -243,7 +243,7 @@ describe("the other Glimmers' ears", () => {
     sproutbun: ['earsFree'], hydrahatchling: ['earsOnBody'], sparkmoth: ['earsFused'], moonbeambat: ['earsOnWings'],
     dicebun: ['earsFused', 'earsOnHead'], lanternfox: ['earsFused', 'earsOnHead'], potgolem: ['earsFused', 'earsOnHead'],
     puddlepup: ['earsFused', 'earsOnHead'], stormlamb: ['earsFused', 'earsOnHead'], sunsnail: ['earsFused', 'earsOnHead'],
-    cogbeetle: ['earsFree'],
+    cogbeetle: ['earsFree'], halfcrab: ['earsFused'],
   };
   it('the Glimmers whose ears were fixed say so in meta.json, and only they', () => {
     const got = Object.fromEntries(Object.entries(meta).flatMap(([id, m]) => {
