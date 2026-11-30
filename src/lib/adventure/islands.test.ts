@@ -3,9 +3,9 @@
 // who a child meets in each, and that a save made before then keeps every Glimmer it had.
 import { describe, expect, it } from 'vitest';
 import { migrate, newProfile } from '../engine/profile';
-import { advOf, applyBattle, championOf, foeFor, ISLAND, ISLANDS, mathPool, NODE, teamOf, type IslandId, type Owned } from './state';
+import { advOf, applyBattle, championOf, foeFor, ISLAND, ISLANDS, mathPool, NODE, ownWild, teamOf, type IslandId, type Owned } from './state';
 import { ALL_GLIMMERS, GLIMMER, GLIMMERS, type GlimmerId } from './glimmers';
-import { checkLadder } from './ladder';
+import { checkLadder, ladderPlan } from './ladder';
 
 const WORLDS: { id: IslandId; area: Parameters<typeof mathPool>[1]; champion: GlimmerId }[] = [
   { id: 'falls', area: 'fractions', champion: 'stormlamb' },
@@ -16,11 +16,11 @@ const WORLDS: { id: IslandId; area: Parameters<typeof mathPool>[1]; champion: Gl
   { id: 'stars', area: 'algebra', champion: 'starmanelion' },
   { id: 'peaks', area: 'shapes', champion: 'prismgryphon' },
 ];
-/** a world's own natives: they come from winning 10, 40 and 120 battles there (ladder.ts), never from a roll */
+/** a world's own natives: they come from winning 10, 40 and 120 battles there (ladder.ts) and are its wild ones too */
 const ownNatives = (w: string) => ALL_GLIMMERS.filter(g => g.source === 'native' && g.world === w && !g.champion).map(g => g.id);
 
 describe('the islands whose own Glimmers came after them', () => {
-  it('every island turns up Glimmers a roll can give, never a world\'s own natives', () => {
+  it('every island\'s borrowed natives are Glimmers a roll can give', () => {
     for (const isl of ISLANDS) for (const id of isl.natives ?? []) {
       expect(GLIMMERS.some(g => g.id === id), `${isl.id}: ${id} must be a Glimmer a roll can give (a world's own natives come from winning battles there, and species() never rolls them)`).toBe(true);
     }
@@ -36,24 +36,41 @@ describe('the islands whose own Glimmers came after them', () => {
     }
   });
 
-  it('its Grumbles are mostly the Glimmers that live there, and its own natives never turn up in a battle', () => {
+  it('its Grumbles are mostly its own Glimmers (Erik, 2026-11-30: "Swap them")', () => {
     const p = newProfile('Ava', 'dino');
-    const meet = (w: (typeof WORLDS)[number]) => {
-      const pl = mathPool(p, w.area), seen = new Map<string, number>();
-      for (const n of [0, 1, 3, 4]) for (let s = n * 1000 + 1; s <= n * 1000 + 300; s++) { const g = foeFor(p, NODE[`${w.id}-${n}`], pl, s).glimmer; seen.set(g, (seen.get(g) ?? 0) + 1); }
-      return seen;
-    };
     for (const w of WORLDS) {
-      const isl = ISLAND[w.id], natives = isl.natives!, own = ownNatives(w.id), seen = meet(w);
+      const own = ownNatives(w.id), pl = mathPool(p, w.area), seen = new Map<string, number>();
+      for (const node of [0, 1, 3, 4]) for (let s = node * 1000 + 1; s <= node * 1000 + 300; s++) {
+        const g = foeFor(p, NODE[`${w.id}-${node}`], pl, s).glimmer; seen.set(g, (seen.get(g) ?? 0) + 1);
+      }
       expect(own, w.id).toHaveLength(3);
-      for (const id of natives) expect(seen.has(id), `${w.id}: ${id} turns up`).toBe(true);
-      for (const id of own) expect(seen.has(id), `${w.id}: its own ${id} comes from winning battles there, not from one`).toBe(false);
-      // they turn up because they live there: more often than they would if they didn't (with no favouring the
-      // two shares are the same; a native that is 3 of its rarity's 5 is favoured about 1.5 times)
-      const share = (m: Map<string, number>) => natives.reduce((t, id) => t + (m.get(id) ?? 0), 0);
-      isl.natives = [];
-      try { expect(share(seen), w.id).toBeGreaterThan(1.3 * share(meet(w))); } finally { isl.natives = natives; }
+      expect(ownWild(w.id).map(g => g.id).sort(), w.id).toEqual([...own].sort());
+      for (const id of own) expect(seen.has(id), `${w.id}: its own ${id} turns up`).toBe(true);
+      // at each rarity the world has one of its own, it is the one you meet: 7 in 10 of those battles
+      for (const g of ownWild(w.id)) {
+        const atRarity = [...seen].filter(([id]) => GLIMMER[id as GlimmerId].rarity === g.rarity).reduce((t, [, k]) => t + k, 0);
+        expect(seen.get(g.id)! / atRarity, `${w.id}: ${g.id} at ${g.rarity}`).toBeGreaterThan(0.6);
+      }
     }
+  });
+
+  it('cheering one up does not give it early: its win goal still brings it', () => {
+    const p = newProfile('Ava', 'dino'), a = advOf(p), pl = mathPool(p, 'ratios'), node = NODE['jungle-1'];
+    let foe = foeFor(p, node, pl, 1);
+    for (let s = 2; !ownNatives('jungle').includes(foe.glimmer) && s < 500; s++) foe = foeFor(p, node, pl, s);
+    expect(ownNatives('jungle')).toContain(foe.glimmer);
+    const out = applyBattle(p, { node: node.id, subject: 'math', won: true, perfect: false, foe, ms: 60000, answers: 6, right: 6, answered: [], team: [], crystal: false, treasureNose: false, at: Date.UTC(2026, 10, 30), seed: 1 });
+    expect(a.glimmers[foe.glimmer]).toBeUndefined();
+    expect(out.met).toMatchObject({ id: foe.glimmer, isNew: false, later: true, ups: 0 });
+    expect(out.shells).toBeGreaterThan(0);
+    // after enough wins in the world its egg comes, as before
+    a.nodes['jungle-0'] = 10;
+    expect(ladderPlan(p, Date.UTC(2026, 10, 30)).eggs.map(e => e.id)).toContain(ownWild('jungle').find(g => g.rarity === 'common')!.id);
+    // once it is yours, a wild meeting makes it stronger, like any Glimmer
+    a.glimmers[foe.glimmer] = { level: 1, xp: 0, got: 1 };
+    const again = applyBattle(p, { node: node.id, subject: 'math', won: true, perfect: false, foe, ms: 60000, answers: 6, right: 6, answered: [], team: [], crystal: false, treasureNose: false, at: Date.UTC(2026, 10, 30), seed: 2 });
+    expect(again.met).toMatchObject({ id: foe.glimmer, isNew: false });
+    expect(again.met!.later).toBeFalsy();
   });
 
   it('a save made before the change keeps every Glimmer it had, with its team, levels and evolutions', () => {

@@ -29,6 +29,7 @@
   import { canEvolve } from '../adventure/evolve';
   import { newBattle, play, block as doBlock, finale as doFinale, swap as doSwap, openFact, sparkFor, hitFor, useGlow, glowLeft, signedBlock, typePower, FINALE_AT, type Battle, type BEvent, type Card, type Foe } from '../adventure/battle';
   import { advOf, advView, applyBattle, foeFor, ISLAND, markSeen, mathPool, NODE, teamOf, typingPool, type BattleOutcome } from '../adventure/state';
+  import { ctxOf, standing } from '../adventure/ladder';
   import { learnedTrick } from '../math/learn';
   import { ITEM, SLOT_NAME, SLOTS, battleWornOf, kitOf, startPerks } from '../adventure/gear';
   import { mathOf as mathOfLearn } from '../math/progress';
@@ -596,7 +597,11 @@
       <div class="rtitle"><small>{foeName} is happy again!</small><b>{RARITY[m.rarity].name}</b><em>{RARE_WORDS[m.rarity]}</em></div>
       <div class="rcard"><GlimmerCard id={m.id} width={revealW} level={m.level} shine evolved={!!advView(game.profile!).glimmers[m.id]?.evolved} /></div>
       <div class="rinfo" class:in={step >= 1}>
-        {#if m.isNew}
+        {#if m.later}
+          <!-- a world's own Glimmer met in a wild battle: its world's win goal brings it (state.ts applyBattle) -->
+          <h2>{ownName(m.id)} stays here for now</h2>
+          <p class="pw">{standing(m.id, ctxOf(game.profile!)).hint}</p>
+        {:else if m.isNew}
           <h2>{ownName(m.id)} joined you!</h2>
           <p class="pw"><b>In battles it helps you:</b> {GLIMMER[m.id].power.text(1 + (advView(game.profile!).glimmers[m.id]?.evolved ? EVOLVE_BOOST : 0))}</p>
           {#if advView(game.profile!).glimmers[m.id]?.evolved}<p class="pw"><b>Grown-up power:</b> {EVOLVED[m.id].perk}</p>{/if}

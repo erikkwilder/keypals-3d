@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { newProfile, dayKey, buddyPal } from '../engine/profile';
 import { answerOf } from '../math/facts';
 import { newBattle, play, block, finale, deal, openFact, sparkFor, hitFor, FINALE_AT, type Pool, type Foe } from './battle';
-import { advOf, applyBattle, buy, currentNode, foeFor, hatch, mathPool, NODE, nodesOf, nodeOpen, notePractice, playLeft, reachStop, typingPool, collectStop, practiceDone, worldOpen, BATTLE_FRIENDSHIP } from './state';
+import { advOf, applyBattle, buy, currentNode, foeFor, hatch, mathPool, NODE, nodesOf, nodeOpen, notePractice, playLeft, reachStop, typingPool, collectStop, practiceDone, worldOpen, BATTLE_FRIENDSHIP, ownWild, ISLAND } from './state';
 import { mathOf } from '../math/progress';
 import { noteSkillAnswers } from '../math/skills/progress';
 import { GLIMMERS, GLIMMER, type GlimmerId } from './glimmers';
@@ -276,13 +276,15 @@ describe('Fraction Falls', () => {
     const b = newBattle({ pool: pl, seed: 4, sparkMax: 20, role: 'heart', gear: null, team: [], foe: { ...foeFor(p, NODE['falls-0'], pl, 4), hit: 3 } });
     expect(b.cards.every(c => c.item?.skill.startsWith('fr-'))).toBe(true);
   });
-  it('its Grumbles send waterfall spray and live there; the Champion is the Thundercloud Lamb', () => {
+  it('its Grumbles send waterfall spray and its own Glimmers live there; the Champion is the Thundercloud Lamb', () => {
     const p = newProfile('Ava', 'dino'), pl = mathPool(p, 'fractions');
     const champ = foeFor(p, NODE['falls-5'], pl, 1);
     expect(champ).toMatchObject({ glimmer: 'stormlamb', champion: true, mischief: { kind: 'rain' } });
     const seen = new Set<string>();
     for (let s = 1; s <= 200; s++) { const f = foeFor(p, NODE['falls-1'], pl, s); expect(f.mischief?.name).toMatch(/spray/); seen.add(f.glimmer); }
-    expect(['bubbleocto', 'rainbootfrog', 'frostjelly'].every(id => seen.has(id))).toBe(true);
+    // the world's own wild ones, and a borrowed native only at a rarity it has none of (Erik, 2026-11-30: "Swap them")
+    const own = ownWild('falls'), fill = ISLAND.falls.natives!.filter(id => !own.some(g => g.rarity === GLIMMER[id].rarity));
+    expect([...own.map(g => g.id), ...fill].every(id => seen.has(id))).toBe(true);
     // the sky islands keep their own mischief
     expect(foeFor(p, NODE['meadow-1'], pl, 3).mischief).toBeUndefined();
   });
@@ -332,12 +334,14 @@ describe('Below Zero Caves', () => {
     const p = newProfile('Ava', 'dino'), pl = mathPool(p, 'integers');
     expect(pl.subject === 'math' && pl.skills!.every(s => s.key.startsWith('in-plot:'))).toBe(true);
   });
-  it('icicles fall when its Grumbles sulk, the frosty Glimmers live there, and its own Aurora Narwhal is its Champion (the Comet Cat stood in until its model came)', () => {
+  it('icicles fall when its Grumbles sulk, its own frosty Glimmers live there, and its own Aurora Narwhal is its Champion (the Comet Cat stood in until its model came)', () => {
     const p = newProfile('Ava', 'dino'), pl = mathPool(p, 'integers');
     expect(foeFor(p, NODE['frost-5'], pl, 1)).toMatchObject({ glimmer: 'auroranarwhal', champion: true, mischief: { kind: 'snow' } });
     const seen = new Set<string>();
     for (let s = 1; s <= 200; s++) { const f = foeFor(p, NODE['frost-1'], pl, s); expect(f.mischief?.name).toMatch(/icicle/); seen.add(f.glimmer); }
-    expect(['snowseal', 'mittenyeti', 'frostjelly'].every(id => seen.has(id))).toBe(true);
+    // the world's own wild ones, and a borrowed native only at a rarity it has none of (Erik, 2026-11-30: "Swap them")
+    const own = ownWild('frost'), fill = ISLAND.frost.natives!.filter(id => !own.some(g => g.rarity === GLIMMER[id].rarity));
+    expect([...own.map(g => g.id), ...fill].every(id => seen.has(id))).toBe(true);
   });
   it('its own Glimmers are natives of the world, on their way until their models come (never in a random roll)', async () => {
     const { FROST_GLIMMERS } = await import('./frostGlimmers');

@@ -17,7 +17,7 @@ import { nextSkillLesson } from '../math/skills/course';
 import { noteSkillAnswers } from '../math/skills/progress';
 import { factAnswers, noteAbility, strandOf, thetaOf } from '../math/skills/ability';
 import type { AreaId } from '../math/skills/types';
-import { EVOLVE_BOOST, GLIMMER, GLIMMERS, RARITIES, RARITY, glimmersOf, ownChampion, powerBase, powerNum, rarityRank, type Element, type GlimmerId, type GlimmerSource, type Rarity } from './glimmers';
+import { ALL_GLIMMERS, EVOLVE_BOOST, GLIMMER, GLIMMERS, RARITIES, RARITY, glimmersOf, ownChampion, powerBase, powerNum, rarityRank, type Element, type GlimmerDef, type GlimmerId, type GlimmerSource, type Rarity } from './glimmers';
 import { noteLadder } from './ladderSave'; // 100-Glimmer ladder: right answers and days played count
 import { grumpFor, type MapFoe, type MischiefKind, type Pool, type Subject } from './battle';
 import { championPrize, type BuddyGear, type GearItem, type Wardrobe } from './gear';
@@ -40,9 +40,9 @@ export type Island = {
   tier: number;
   /** a math world's area: its battles are always math, every card from this area */
   area?: AreaId;
-  /** Glimmers its battles turn up more often, besides the ones whose home it is. Only Glimmers a roll can
-   *  give (GLIMMERS): a world's own natives come from its goals (ladder.ts) and a roll never gives one, so
-   *  species() would skip them and the island would have no Grumbles of its own (islands.test.ts). */
+  /** Borrowed Glimmers its battles turn up more often, besides the ones whose home it is: Glimmers a roll can
+   *  give (GLIMMERS). A world with Glimmers of its own meets those instead (ownWild, below); these borrowed ones
+   *  fill only the rarity it has none of (islands.test.ts). */
   natives?: GlimmerId[];
   /** its own weather: every Grumble here sends this instead of its element's mischief */
   mischief?: { kind: MischiefKind; name: string };
@@ -53,8 +53,8 @@ export const ISLANDS: Island[] = [
   { id: 'bay', world: 'sky', tier: 2, name: 'Cloudwhale Bay', element: 'tide', region: 'shores', champion: 'skywhale', blurb: 'Turquoise water, a lighthouse, and something huge in the clouds.', odds: { common: 40, uncommon: 30, rare: 18, epic: 11.5, mythic: 0.5 } },
   // Fraction Falls: a pie shop at the top of the falls, little bridges from pool to pool, and a thundercloud
   // at the top that sprays everyone. Its own Glimmers (glimmers2.ts), the Piecrust Otter, the Halfshell Crab
-  // and the Waterwheel Beaver, come from winning 10, 40 and 120 battles here. No battle rolls them
-  // (ladder.ts), so watery Glimmers from the islands are its Grumbles; the Thundercloud Lamb is its Champion.
+  // and the Waterwheel Beaver, come from winning 10, 40 and 120 battles here (they are also its wild
+  // ones: ownWild); borrowed watery Glimmers fill the rarity it has none of; the Thundercloud Lamb is its Champion.
   { id: 'falls', world: 'falls', tier: 1, name: 'Fraction Falls', element: 'tide', region: 'cliffs', champion: 'stormlamb', area: 'fractions',
     natives: ['bubbleocto', 'rainbootfrog', 'frostjelly'], mischief: { kind: 'rain', name: 'Waterfall spray is coming' },
     blurb: 'A pie shop, bridges from pool to pool, and a waterfall for every fraction.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
@@ -69,50 +69,53 @@ export const ISLANDS: Island[] = [
     natives: ['geodemole', 'popcornpuff', 'rollodillo', 'teakettledrake'], mischief: { kind: 'gust', name: 'A gust from the awnings is coming' },
     blurb: 'Striped stalls, a coin fountain and a golden market hall. Every battle card is money or decimals.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // Clockwork Isle: cuckoo-clock houses, turning brass gears, a sundial, a great balance scale and a water
-  // wheel filling measuring jugs, with a clock tower at the top; its Grumbles set the cuckoo clocks off.
-  // Its own Glimmers are in adventure/clockwork.ts: the Gearmane Lion holds the clock tower, and the Cuckoo
-  // Chick, the Cogwheel Beetle and the Hourglass Hedgehog come from winning 10, 40 and 120 battles here. No
-  // battle rolls them (ladder.ts), so Glimmers from the islands who fit are its Grumbles.
+  // wheel filling measuring jugs, with a clock tower at the top; its Grumbles set the cuckoo clocks off. Its
+  // own Glimmers are in adventure/clockwork.ts: the Gearmane Lion holds the clock tower, and the Cuckoo Chick,
+  // the Cogwheel Beetle and the Hourglass Hedgehog come from winning 10, 40 and 120 battles here. They are its
+  // wild Grumbles too (ownWild below): cheering one up there doesn't give it, the wins do. Borrowed ones fill
+  // the rarity it has none of.
   { id: 'clockwork', world: 'clockwork', tier: 1, name: 'Clockwork Isle', element: 'sun', region: 'ridge', champion: 'gearlion', area: 'measure',
     natives: ['sunsnail', 'teakettledrake', 'pebbletort', 'rollodillo'], mischief: { kind: 'zap', name: 'The cuckoo clocks are ringing' },
     blurb: 'Cuckoo-clock houses, turning gears, a great balance scale and a clock tower at the top. Every battle card is time or measuring.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
-  // Shape Peaks: crystal mountains, a meadow of giant crystal shapes, a sundial ridge and a crystal palace
-  // at the top; its Grumbles shake crystals loose to fall like hail. Its own Glimmers are in
-  // adventure/shapesGlimmers.ts: the Prism Gryphon is its Champion, and the Pyramid Pika, the Hexabee and
-  // the Tessel Gecko come from winning 10, 40 and 120 battles here. No battle rolls them (ladder.ts), so
-  // crystal-loving Glimmers from the islands are its Grumbles.
+  // Shape Peaks: crystal mountains, a meadow of giant crystal shapes, a sundial ridge and a crystal palace at
+  // the top; its Grumbles shake crystals loose to fall like hail. Its own Glimmers are in
+  // adventure/shapesGlimmers.ts: the Prism Gryphon is its Champion, and the Pyramid Pika, the Hexabee and the
+  // Tessel Gecko come from winning 10, 40 and 120 battles here. They are its wild Grumbles too (ownWild below):
+  // cheering one up there doesn't give it, the wins do. Borrowed ones fill the rarity it has none of.
   { id: 'peaks', world: 'peaks', tier: 1, name: 'Shape Peaks', element: 'frost', region: 'cliffs', champion: 'prismgryphon', area: 'shapes',
     natives: ['prismhorn', 'frostowl', 'mittenyeti', 'frostjelly'], mischief: { kind: 'pebbles', name: 'Falling crystals are coming' },
     blurb: 'Crystal mountains, a sundial ridge and a crystal palace at the top. Every battle card is about shapes and angles.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // Juice Jungle: a fruit jungle on a floating island, juice waterfalls, a smoothie hut, a juice fountain and a
   // golden mango treehouse at the top; its Grumbles shake a shower of juice from the waterfalls. Its own
-  // Glimmers are in adventure/jungleGlimmers.ts: the Mango Jaguar is its Champion, and the Smoothie Sloth,
-  // the Pineapple Porcupine and the Coconut Crab come from winning 10, 40 and 120 battles here. No battle
-  // rolls them (ladder.ts), so leafy and sunny Glimmers from the islands are its Grumbles.
+  // Glimmers are in adventure/jungleGlimmers.ts: the Mango Jaguar is its Champion, and the Smoothie Sloth, the
+  // Pineapple Porcupine and the Coconut Crab come from winning 10, 40 and 120 battles here. They are its wild
+  // Grumbles too (ownWild below): cheering one up there doesn't give it, the wins do. Borrowed ones fill the
+  // rarity it has none of.
   { id: 'jungle', world: 'jungle', tier: 1, name: 'Juice Jungle', element: 'leaf', region: 'treetops', champion: 'mangojaguar', area: 'ratios',
     natives: ['mushmouse', 'cactuskit', 'sproutbun', 'popcornpuff'], mischief: { kind: 'rain', name: 'A juice shower is coming' },
     blurb: 'Fruit trees, juice waterfalls and a golden mango treehouse. Every battle card is ratios or percents.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // Below Zero Caves: a glacier island in the clouds, a frozen harbour with a sea-level post, a glowing ice
-  // cave, a thermometer tower and an ice palace under the aurora at the top; icicles fall when a Grumble
-  // sulks. Its own Glimmers are in adventure/frostGlimmers.ts: the Aurora Narwhal is its Champion, and the
-  // Snowball Hedgehog, the Glowfin Angler and the Compass Crab come from winning 10, 40 and 120 battles here.
-  // No battle rolls them (ladder.ts), so the islands' frosty Glimmers are its Grumbles.
+  // cave, a thermometer tower and an ice palace under the aurora at the top; icicles fall when a Grumble sulks.
+  // Its own Glimmers are in adventure/frostGlimmers.ts: the Aurora Narwhal is its Champion, and the Snowball
+  // Hedgehog, the Glowfin Angler and the Compass Crab come from winning 10, 40 and 120 battles here. They are
+  // its wild Grumbles too (ownWild below): cheering one up there doesn't give it, the wins do. Borrowed ones
+  // fill the rarity it has none of.
   { id: 'frost', world: 'frost', tier: 1, name: 'Below Zero Caves', element: 'frost', region: 'ridge', champion: 'auroranarwhal', area: 'integers',
     natives: ['snowseal', 'mittenyeti', 'frostjelly', 'frostowl'], mischief: { kind: 'snow', name: 'An icicle shower is coming' },
     blurb: 'A frozen harbour, a glowing ice cave and an ice palace under the aurora. Every battle card is about negative numbers and the map.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // The Chance Fair: a carnival in the clouds, with striped tents, a Ferris wheel, a big spinner wheel and a
   // golden prize tent at the top; gusts of confetti are its weather. Its own Glimmers are in fairGlimmers.ts:
-  // the Spinwheel Peacock guards the prize tent, and the Dice Bunny, the Pinwheel Finch and the Balloon
-  // Puffer come from winning 10, 40 and 120 battles here. No battle rolls them (ladder.ts), so Glimmers
-  // from the islands that suit a fair are its Grumbles.
+  // the Spinwheel Peacock guards the prize tent, and the Dice Bunny, the Pinwheel Finch and the Balloon Puffer
+  // come from winning 10, 40 and 120 battles here. They are its wild Grumbles too (ownWild below): cheering one
+  // up there doesn't give it, the wins do. Borrowed ones fill the rarity it has none of.
   { id: 'fair', world: 'fair', tier: 1, name: 'Chance Fair', element: 'leaf', region: 'treetops', champion: 'spinpeacock', area: 'data',
     natives: ['popcornpuff', 'mushmouse', 'cactuskit', 'teakettledrake'], mischief: { kind: 'gust', name: 'A gust of confetti is coming' },
     blurb: 'Striped tents, a Ferris wheel, a big spinner wheel and a golden prize tent. Every battle card is graphs, data or chance.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
   // Star Lab: a sky observatory among the stars, with brass telescopes, golden balances and a great domed
   // observatory at the top; its Grumbles send shooting stars. Its own Glimmers are in
   // adventure/starGlimmers.ts: the Starmane Lion is its Champion, and the Moonbeam Bat, the Stardust Hamster
-  // and the Orbit Otter come from winning 10, 40 and 120 battles here. No battle rolls them (ladder.ts), so
-  // star-ish Glimmers from the islands are its Grumbles.
+  // and the Orbit Otter come from winning 10, 40 and 120 battles here. They are its wild Grumbles too (ownWild
+  // below): cheering one up there doesn't give it, the wins do. Borrowed ones fill the rarity it has none of.
   { id: 'stars', world: 'stars', tier: 1, name: 'Star Lab', element: 'frost', region: 'ridge', champion: 'starmanelion', area: 'algebra',
     natives: ['sparkmoth', 'frostowl', 'frostjelly', 'whalecalf'], mischief: { kind: 'zap', name: 'Shooting stars are coming' },
     blurb: 'Telescopes, golden balances and a great domed observatory. Every battle card is an equation.', odds: { common: 46, uncommon: 30, rare: 16, epic: 7.6, mythic: 0.4 } },
@@ -368,12 +371,19 @@ function roll(rng: Rng, odds: Partial<Record<Rarity, number>>): Rarity {
   for (const r of RARITIES) { x -= odds[r] ?? 0; if (x < 0) return r; }
   return 'common';
 }
+/** A world's own Glimmers (not its Champion) with their models: they are its wild ones (Erik, 2026-11-30:
+ *  "Swap them"). Meeting one in a battle doesn't give it to you: it comes from the world's win goals
+ *  (ladder.ts), or winning would skip them (applyBattle below). */
+export const ownWild = (island: IslandId): GlimmerDef[] =>
+  ALL_GLIMMERS.filter(g => g.source === 'native' && g.world === ISLAND[island].world && !g.champion && !g.pending);
 /** A Glimmer of a rarity, more likely one you don't have yet, and usually one that lives on this island
- *  (so each island has creatures of its own). */
+ *  (so each island has creatures of its own): the world's own Glimmers of that rarity, else the island's
+ *  borrowed ones. */
 function species(rng: Rng, a: Adventure, r: Rarity, notChampions = true, island?: IslandId): GlimmerId {
   const all = glimmersOf(r).filter(g => !notChampions || !g.champion || r !== 'legendary');
   const any = all.length ? all : glimmersOf(r);
-  const home = island ? any.filter(g => g.home === island || ISLAND[island].natives?.includes(g.id)) : [];
+  const own = island ? ownWild(island).filter(g => g.rarity === r) : [];
+  const home = own.length ? own : island ? any.filter(g => g.home === island || ISLAND[island].natives?.includes(g.id)) : [];
   const list = home.length && rng() < 0.7 ? home : any;
   const newOnes = list.filter(g => !owns(a, g.id));
   const from = newOnes.length && rng() < 0.65 ? newOnes : list;
@@ -513,7 +523,7 @@ export type BattleRun = {
 export type BattleOutcome = {
   profile: Profile;
   /** the Glimmer you cheered up, and whether a Perfect Cheer made it rarer */
-  met: { id: GlimmerId; rarity: Rarity; isNew: boolean; level: number; ups: number; shimmered: Rarity | null } | null;
+  met: { id: GlimmerId; rarity: Rarity; isNew: boolean; level: number; ups: number; shimmered: Rarity | null; /** a world's own Glimmer, cheered up in a wild battle: it comes from its goal, not yet */ later?: boolean } | null;
   shells: number; egg: Egg | null; eggWhere: 'incubator' | 'nest' | 'full' | null;
   xp: XpInfo; rewards: Reward[];
   /** stickers this game earned (friendship ones, mostly) */
@@ -562,7 +572,9 @@ export function applyBattle(p: Profile, r: BattleRun): BattleOutcome {
   // a Champion gives its piece of gear to the buddy who beat it
   if (node.kind === 'champion') out.gear = championPrize(a, p.buddy, isl.id);
   const id = r.foe.glimmer, rarity = r.foe.rarity, shimmered: Rarity | null = null;
-  out.met = { id, rarity, shimmered, ...meet(a, id) };
+  // a world's own Glimmer met in a wild battle goes back to its world: its win goal brings it (ladder.ts)
+  const later = node.kind !== 'champion' && (GLIMMER[id].source ?? 'roll') !== 'roll' && !a.glimmers[id];
+  out.met = later ? { id, rarity, shimmered, isNew: false, level: 1, ups: 0, later } : { id, rarity, shimmered, ...meet(a, id) };
   // an evolved Champion stays grown up when it joins you
   if (r.foe.evolved && a.glimmers[id]) a.glimmers[id]!.evolved = true;
   // shells

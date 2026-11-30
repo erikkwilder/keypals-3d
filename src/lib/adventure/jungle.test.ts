@@ -7,7 +7,7 @@ import { newProfile } from '../engine/profile';
 import { mathOf } from '../math/progress';
 import { noteSkillAnswers } from '../math/skills/progress';
 import { newBattle } from './battle';
-import { advOf, currentNode, foeFor, ISLAND, mathPool, NODE, nodesOf, worldOpen } from './state';
+import { advOf, currentNode, foeFor, ISLAND, mathPool, NODE, nodesOf, worldOpen, ownWild } from './state';
 import { GLIMMER, GLIMMERS } from './glimmers';
 import { JUNGLE_GLIMMERS } from './jungleGlimmers';
 import { WORLD_PIN } from './worlds';
@@ -42,12 +42,14 @@ describe('Juice Jungle', () => {
       expect(b.cards.every(c => c.item?.skill.startsWith('rt-'))).toBe(true);
     }
   });
-  it('its Grumbles send juice showers and live there; the Champion is its own Mango Jaguar (the Pinecone Pangolin stood in until its model came)', () => {
+  it('its Grumbles send juice showers and its own Glimmers live there; the Champion is its own Mango Jaguar (the Pinecone Pangolin stood in until its model came)', () => {
     const p = newProfile('Ava', 'dino'), pl = mathPool(p, 'ratios');
     expect(foeFor(p, NODE['jungle-5'], pl, 1)).toMatchObject({ glimmer: 'mangojaguar', champion: true, mischief: { kind: 'rain' } });
     const seen = new Set<string>();
     for (let s = 1; s <= 200; s++) { const f = foeFor(p, NODE['jungle-1'], pl, s); expect(f.mischief?.name).toMatch(/juice/); seen.add(f.glimmer); }
-    expect(ISLAND.jungle.natives!.every(id => seen.has(id))).toBe(true);
+    // the world's own wild ones, and a borrowed native only at a rarity it has none of (Erik, 2026-11-30: "Swap them")
+    const own = ownWild('jungle'), fill = ISLAND.jungle.natives!.filter(id => !own.some(g => g.rarity === GLIMMER[id].rarity));
+    expect([...own.map(g => g.id), ...fill].every(id => seen.has(id))).toBe(true);
   });
   it('its own Glimmers (three natives and a Champion) are natives of the world, on their way until their models come', () => {
     expect(JUNGLE_GLIMMERS.length).toBe(4);

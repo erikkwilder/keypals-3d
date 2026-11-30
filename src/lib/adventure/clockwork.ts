@@ -2,9 +2,9 @@
 // source 'native', world 'clockwork', the Gearmane Lion the island's Champion. All four have their 3D models (the last
 // came on 2026-11-29). A child earns the natives from the world's win goals (10, 40 and 120 battles won
 // there) and the Gearmane Lion from its Champion stop (state.ts championOf, which the battle, the stop's card and
-// the Glimmer Book all read). They are NOT put in state.ts ISLANDS `natives`: that list is the Glimmers a
-// roll can give in the island's battles, and a roll never gives a ladder Glimmer (ladder.ts; held by
-// adventure/islands.test.ts), or the win goals would mean nothing.
+// the Glimmer Book all read). They are the island's wild Glimmers too (state.ts ownWild), but
+// cheering one up in a battle doesn't give it: the win goals do, or they would mean nothing (islands.test.ts).
+// They are not put in state.ts ISLANDS `natives`, which is the borrowed ones.
 // Their paintings, faces and outlines are in public/game/glimmers (made with scripts/glimmers/concepts-finish.py from
 // the concepts in keypals-round9/MSR/glimmers).
 import type { GlimmerDef } from './glimmers';

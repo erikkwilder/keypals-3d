@@ -4,7 +4,7 @@ import { newProfile, dayKey } from '../engine/profile';
 import { mathOf } from '../math/progress';
 import { ALL_GLIMMERS, EVOLVED, GLIMMER, GLIMMERS, GLIMMER_TOTAL, glimmersOf, ownChampion, RARITIES, type GlimmerId } from './glimmers';
 import { LADDER_GLIMMERS } from './glimmers2';
-import { advOf, foeFor, hatch, NODE, notePractice, type Egg } from './state';
+import { advOf, foeFor, hatch, NODE, notePractice, type Egg, ownWild } from './state';
 import { COMING_WORLDS, ladderIds, bookOf, checkLadder, ctxOf, goalOf, isLadderEgg, ladderNeedsWrite, ladderPlan, placeSpecial, standing, worldSlots } from './ladder';
 import { ladderOf, ladderView, noteSecret, seedLadder, windowsOf, nextOpening } from './ladderSave';
 import type { Pool } from './battle';
@@ -152,14 +152,18 @@ describe('goals read the save', () => {
 });
 
 describe('the eggs', () => {
-  it('random rolls never give ladder Glimmers: battles, eggs, the Grumbles you meet', () => {
+  it('random rolls never give ladder Glimmers: eggs never hatch one, and battles never hand one over (only a world\'s own wild ones are met there)', () => {
     ship();
     for (const r of RARITIES) for (const g of glimmersOf(r)) expect(g.source ?? 'roll').toBe('roll');
     const p = player(), a = advOf(p);
     const pool: Pool = { subject: 'math', facts: [{ f: { a: 3, b: 4, op: '+' }, stage: 1 }], open: false };
     for (let s = 1; s < 400; s++) {
-      // every stop but a Champion's rolls its Grumble (a world's own Champion is met at its Champion stop: below)
-      for (const n of ['meadow-0', 'treetops-3', 'bay-4', 'caves-1', 'market-3', 'falls-4']) expect(ladderIds()).not.toContain(foeFor(p, NODE[n], pool, s).glimmer);
+      // every stop but a Champion's rolls its Grumble (a world's own Champion is met at its Champion stop: below). A
+      // world's own wild ones turn up in that world only, and cheering one up doesn't give it (islands.test.ts)
+      for (const n of ['meadow-0', 'treetops-3', 'bay-4', 'caves-1', 'market-3', 'falls-4']) {
+        const g = foeFor(p, NODE[n], pool, s).glimmer;
+        if (ladderIds().includes(g)) expect(ownWild(NODE[n].island).map(x => x.id), `${n}: ${g}`).toContain(g);
+      }
       a.incubator[0] = { id: `e${s}`, rarity: RARITIES[s % 6], need: 1, have: 1, got: 0 };
       const h = hatch(p, 0, s)!;
       expect(ladderIds()).not.toContain(h.id);
