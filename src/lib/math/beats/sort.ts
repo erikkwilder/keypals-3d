@@ -2,15 +2,14 @@
 // they are gives, which kind there is more of, and the two wrong ideas children really bring, each as a
 // function, so the world can act them out and the test can check them without a screen.
 //
-// Where the wrong ideas come from (named from memory of the literature, not checked against the vault's notes):
+// Where the wrong ideas come from:
 // - "The longer row has more." Piaget's conservation of number (The Child's Conception of Number, 1952): a child
 //   who agreed two rows had the same number says the one pushed apart has more, without counting. Clements and
-//   Sarama's learning trajectories call this child a perceptual comparer; the next step is matching one to one
-//   and counting (Learning and Teaching Early Math, 2014, the chapter on comparing).
+//   Sarama's learning trajectories put judging a group by how it looks before matching one to one and counting
+//   (Learning and Teaching Early Math, 2014, the chapter on comparing).
 // - "It goes with the ones it looks like." Sorting by the property that stands out (colour) when the groups are
 //   by another (kind): Inhelder and Piaget, The Early Growth of Logic in the Child (1964), on children who change
-//   what they sort by in the middle of a sort; and colour winning over shape in young children's sorting (the
-//   card sort of Zelazo, 2006).
+//   what they sort by in the middle of a sort.
 
 /** what a prize is: the property the rows are for */
 export type Kind = 'ball' | 'block';
