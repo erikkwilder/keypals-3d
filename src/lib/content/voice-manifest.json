@@ -2165,7 +2165,7 @@
   },
   "ep.counton.try.both": {
     "voice": "coach",
-    "ms": 6815
+    "ms": 6795
   },
   "ep.counton.right": {
     "voice": "coach",
@@ -2273,7 +2273,7 @@
   },
   "ep.counton.alone.why": {
     "voice": "coach",
-    "ms": 9194
+    "ms": 9249
   },
   "ep.counton.sum.2": {
     "voice": "coach",

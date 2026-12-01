@@ -180,5 +180,13 @@
   "ep.crate.few": {
     "seed": 104,
     "why": "the old take let a stop go alone between two hushes at 6.49 s (\"isn't\") and started a word in creak at 7.12 s (\"yet\"); chosen from seeds 101-108 by measure (takes.mjs)"
+  },
+  "ep.counton.try.both": {
+    "seed": 101,
+    "why": "first take heard as 'each bum' for 'each bun'"
+  },
+  "ep.counton.alone.why": {
+    "seed": 101,
+    "why": "first take heard as 'how many bums' for 'how many buns'"
   }
 }

@@ -74,72 +74,76 @@ export interface OnWorld extends World {
 }
 
 // When each picture comes, in seconds into its line. A picture: the second its words begin. A movement: [the
-// second it begins, how many seconds it takes]. No line is recorded yet, so every second below is an estimate
-// from the words at 2.5 words a second (a count word said alone: 0.7 s), to be read off the clips' word times.
+// second it begins, how many seconds it takes], so that it ends with the line. Every second is read off the
+// clip's word times, to a tenth of a second: a line recorded again needs its seconds read again. A known
+// number stands at a fixed place over the tray, so it comes when its tray has come to rest.
 const AT = {
-  /** "Here are five blue buns"; "blue buns on the tray", the tray at rest; "and here come two pink buns" */
-  intro: { tray: [2.8, 1.2], known: 4.2, more: [6.4, 1.6] }, // TODO retime after recording
+  /** "Here are five blue buns on the tray": the tray, at rest by "blue buns", where its 5 comes; "here come two pink buns" */
+  intro: { tray: [2.8, 0.9], known: 3.8, more: [5.5, 1.8] },
   /** "wears a cherry" */
-  need: [2, 0.8], // TODO retime after recording
+  need: [1.9, 0.8],
   /** "five blue buns" */
-  demo: 2.4, // TODO retime after recording
+  demo: 2.7,
   /** each count word after "for each pink bun" */
-  demoCount: [6.2, 6.9], // TODO retime after recording
-  /** "five buns"; "two more"; "gets seven cherries" */
-  full: { a: 2.4, b: 3.6, top: [6.4, 2.4] }, // TODO retime after recording
-  /** "Here is a new tray"; "six blue buns"; "now three pink buns come" */
-  turn: { tray: [1.6, 1.4], known: 4.4, more: [6, 1.6] }, // TODO retime after recording
+  demoCount: [6.2, 7.1],
+  /** "five buns"; "two more"; "So Sprout Bunny gets seven cherries" */
+  full: { a: 2.5, b: 3.6, top: [5.7, 2.4] },
+  /** "This tray", at rest by "six blue buns", where its 6 comes; "now three pink buns come" */
+  turn: { tray: [1.6, 0.9], known: 2.6, more: [4.2, 1.9] },
   /** "get as many cherries as you said, and put one on each bun, and see" */
-  you: [0.5, 3.2], // TODO retime after recording
-  /** "Let's get eight cherries and put one on each bun, and see" */
-  both: [4, 3], // TODO retime after recording
+  you: [0.4, 4.4],
+  /** "get eight cherries and put one on each bun, and see" */
+  both: [3.7, 3], // TODO retime after recording
   /** the words that point at what is left over: "Look, not every bun", "Look, not every cherry", "Look, each of these buns" */
-  left: { few: 3.2, over: 3.2, zero: 2.4 }, // TODO retime after recording
+  left: { few: 2.6, over: 2.7, zero: 2.1 },
   /** each of the buddy's count words; "we already said six for the blue buns"; "the first pink bun"; "Seven" */
-  bothWhy: { count: [4.8, 5.5, 6.2], blue: 7.4, first: 11, more: 15.8 }, // TODO retime after recording
+  bothWhy: { count: [4.6, 5.4, 6.4], blue: 7.6, first: 10.3, more: 14.5 },
   /** the buns whose number is known ("The blue buns are six", "The bigger number is five, the pink buns"); each count word; "There are nine buns" */
   show: {
-    p9: { known: 1.6, count: [8.8, 9.5, 10.2], all: 11 }, // TODO retime after recording
-    p8: { known: 1.6, count: [10, 10.7, 11.4], all: 12.2 }, // TODO retime after recording
+    p9: { known: 1.9, count: [8.1, 9, 10], all: 11 },
+    p8: { known: 1.8, count: [9, 9.8, 10.8], all: 11.8 },
   } as Record<Shown, { known: number; count: number[]; all: number }>,
   /** "Here is another tray"; "four blue buns" */
-  buddyIn: { tray: [0.2, 1.4], known: 2.4 }, // TODO retime after recording
+  buddyIn: { tray: [0, 1.1], known: 1.6 },
   /** each count word after "your buddy's count" */
-  buddy: [5.2, 5.9, 6.6], // TODO retime after recording
+  buddy: [4.6, 5.4, 6.6],
   /** "get six cherries and put one on each bun, and see" */
-  six: [3.2, 3], // TODO retime after recording
+  six: [3, 3],
   /** "one bun has none" */
-  bare: 2, // TODO retime after recording
-  /** the buddy's numbers come back onto the pink buns under "The count went wrong on one pink bun"; the light is off before "Tap" */
-  ask: { count: [0.5, 0.9, 1.3], dark: 2 }, // TODO retime after recording
+  bare: 2,
+  /** the buddy's numbers come back onto the pink buns under "The count went wrong on one pink bun", said by 2.2; the light is off before "Tap", 2.8 */
+  ask: { count: [0.5, 0.9, 1.3], dark: 2.3 },
   /** "We already said four for the blue buns"; "the first pink bun"; "Five" */
-  found: { blue: 1.2, first: 4.8, more: 9.6 }, // TODO retime after recording
-  /** "this one"; then as in `found`, one word later */
-  look: { one: 0.4, blue: 1.6, first: 5.2, more: 10 }, // TODO retime after recording
+  found: { blue: 1.5, first: 4.2, more: 8.3 },
+  /** "this one"; then as in `found` */
+  look: { one: 0.4, blue: 1.5, first: 4.4, more: 8.7 },
   /** each count word after "like this"; "There are seven buns" */
-  so: { count: [3.2, 3.9, 4.6], all: 5.4 }, // TODO retime after recording
-  /** the tray comes under "has an idea too"; "two blue buns"; "six pink buns" */
-  palIn: { tray: [1.2, 1.4], a: 3.6, b: 5.2 }, // TODO retime after recording
+  so: { count: [2.8, 3.5, 4.4], all: 5.3 },
+  /** "This tray", at rest by "two blue buns", where its 2 comes; "six pink buns" */
+  palIn: { tray: [2.6, 0.9], a: 3.6, b: 4.9 },
   /** "starts at two, the blue buns"; each count word */
-  pal: { blue: 1.2, count: [6.8, 7.5, 8.2, 8.9, 9.6, 10.3] }, // TODO retime after recording
+  pal: { blue: 0.7, count: [6.8, 7.6, 8.6, 9.4, 10.1, 11.1] },
   /** "six pink buns already"; "the two blue buns" */
-  big: { b: 3.2, a: 5.6 }, // TODO retime after recording
+  big: { b: 2.8, a: 5 },
   /** "left six buns to count"; "If we start at six"; "the two blue buns" */
-  small: { six: 2, start: 4.4, a: 6.4 }, // TODO retime after recording
+  small: { six: 2.2, start: 4.4, a: 6.4 },
   /** "Start at six" */
-  palTap: 1.6, // TODO retime after recording
+  palTap: 1.5,
   /** "only two numbers"; "the same buns either way"; "the bigger number" */
-  done: { two: 0.4, same: 5, bigger: 8.4 }, // TODO retime after recording
+  done: { two: 0.6, same: 4.1, bigger: 6.7 },
   /** "This last tray"; "seven blue buns"; "Start at seven" */
-  extra: { tray: [0.2, 1.6], known: 3.6, start: 7.2 }, // TODO retime after recording
+  extra: { tray: [0, 1.2], known: 2.8, start: 6.5 },
   /** "started at seven"; "eight, nine, ten"; "how many buns there are" */
-  why: { start: 2, count: [4, 4.5, 5], all: 7.6 }, // TODO retime after recording
-  /** "write"; the blue buns' number; the pink buns' number; the total; "the bigger number"; "count on" the smaller one */
-  sum: { write: 0.4, a: 2.8, b: 3.6, all: 4.4, bigger: 7.4, more: 9 }, // TODO retime after recording
-  /** "Each bun gets its cherry"; "the tray is carried out" */
-  off: { top: [4.6, 2.6], go: [7.6, 1.6] }, // TODO retime after recording
+  why: { start: 1.6, count: [3.2, 3.8, 4.5], all: 7.8 }, // TODO retime after recording
+  /** by the tray's blue buns, 2 or 7, a line each: "write"; the blue buns' number; the pink buns' number; the total; "the bigger number"; "count on" the smaller one */
+  sum: {
+    2: { write: 0.3, a: 3, b: 3.5, all: 4.4, bigger: 7.1, more: 9 },
+    7: { write: 0.2, a: 3, b: 3.7, all: 4.6, bigger: 7.2, more: 9.1 },
+  } as Record<number, { write: number; a: number; b: number; all: number; bigger: number; more: number }>,
+  /** "Each bun gets one", every cherry on before the tray goes; "to the party they go" */
+  off: { top: [4.2, 1.7], go: [6, 1.2] },
   /** "a new tray"; "three blue buns"; "five pink buns" */
-  check: { tray: [0.6, 1.6], a: 4.8, b: 6.4 }, // TODO retime after recording
+  check: { tray: [1.2, 1.1], a: 3.6, b: 4.9 },
 };
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the three the kit asks for
@@ -190,9 +194,10 @@ async function howMany(t: Teller, w: OnWorld, tray: Tray, shown: Shown, friend =
     t.thought('buddy', null);
   }
   const c = counted(tray), from = start(tray), s = AT.show[shown];
-  // (a wrong number's cherries go at the line's start, or the slip's numbers when the cherries have gone
-  // already; the right child's cherries stay on their buns)
-  const off: Cue[] = right ? [] : [[0, () => (both ? w.uncount() : w.topOff())]];
+  // (a wrong number's cherries go at the line's start; the right child's cherries stay on their buns. When the
+  // cherries have gone already, the slip's numbers go as the blue buns are lit: the first of them has only just
+  // turned into 7, and stands into this line to be seen)
+  const off: Cue[] = right ? [] : [both ? [s.known, () => w.uncount()] : [0, () => w.topOff()]];
   await t.sayWith(`ep.counton.${shown}.show`, [...off, [s.known, () => w.light(c === 'b' ? 'a' : 'b')],
     ...countOn(from, total(tray) - from).map((k, i): Cue => [s.count[i], () => w.count(i + 1, k, c)]), [s.all, () => w.light('ab')]]);
   await t.go('Next');
@@ -301,9 +306,9 @@ async function play(t: Teller, w: OnWorld): Promise<Notes> {
   // The written form comes last, from the tray on the table: each number is lit on its buns as it is read,
   // then the bigger group at "the bigger number" and the smaller at "count on". It stays until the child moves on.
   t.beat(6);
-  const small = counted(last), big = small === 'b' ? 'a' : 'b';
-  await t.sayWith(`ep.counton.sum.${last[0]}`, [[AT.sum.write, () => w.writeSum(last[0], last[1])], [AT.sum.a, () => w.light('a')], [AT.sum.b, () => w.light('b')], [AT.sum.all, () => w.light('ab')],
-    [AT.sum.bigger, () => w.light(big)], [AT.sum.more, () => w.light(small)]]);
+  const small = counted(last), big = small === 'b' ? 'a' : 'b', sm = AT.sum[last[0]];
+  await t.sayWith(`ep.counton.sum.${last[0]}`, [[sm.write, () => w.writeSum(last[0], last[1])], [sm.a, () => w.light('a')], [sm.b, () => w.light('b')], [sm.all, () => w.light('ab')],
+    [sm.bigger, () => w.light(big)], [sm.more, () => w.light(small)]]);
   await t.go('Next');
 
   // This story's own ending: every bun gets its cherry, and the tray goes to the party.

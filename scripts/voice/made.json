@@ -3248,8 +3248,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 1532210400,
-  "h": "582f368a24"
+  "seed": 101,
+  "h": "1d877b2717"
  },
  "ep.counton.both.why": {
   "engine": "eleven",
@@ -3633,8 +3633,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 3643314999,
-  "h": "279705ca78"
+  "seed": 101,
+  "h": "ccae77ed6d"
  },
  "ep.counton.try.buddy": {
   "engine": "eleven",
