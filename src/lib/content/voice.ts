@@ -1264,7 +1264,7 @@ export const BEAT_LINES: Line[] = [
   // Sort and Count (math/beats/sortLesson.ts): Kindergarten, for a child who cannot read yet, so short plain
   // sentences, and the picture carries each one. Each spoken form begins with how the new narrator (ElevenLabs
   // v4) should feel it, in square brackets: for the voice alone, never in the words shown and never counted as
-  // words (wordsOf() in scripts/voice/eleven.mjs takes them out). NOT RECORDED YET: no clip exists for any of these lines.
+  // words (wordsOf() in scripts/voice/eleven.mjs takes them out). Recorded in the new narrator's voice (George).
   ep('ep.sort.intro', "This is Popcorn Puffling's prize booth. The prizes are balls and blocks, and they are all mixed up.", "[calm, warm] This is Popcorn Puffling's prize booth. The prizes are balls and blocks, and they are all mixed up."),
   ep('ep.sort.need', 'Each winner gets one ball and one block. If there are more balls than blocks, some balls will be left over. So Popcorn Puffling wants to know: are there more balls, or more blocks?', '[curious] Each winner gets one ball and one block. If there are more balls than blocks, some balls will be left over. So Popcorn Puffling wants to know. Are there more balls, or more blocks?'),
   ep('ep.sort.demo.sort', 'Watch. Each ball goes in the row for balls, and each block goes in the row for blocks.', '[slowly, clearly] Watch. Each ball goes in the row for balls, and each block goes in the row for blocks.'),
@@ -1304,11 +1304,11 @@ export const BEAT_LINES: Line[] = [
   ep('ep.sort.slip.twice', 'You already counted that one. Tap one with no number yet.', '[gently] You already counted that one. Tap one with no number yet.'),
   ep('ep.sort.slip.count.ball', 'That one is a block. Now we are counting the balls.', '[gently] That one is a block. Now we are counting the balls.'),
   ep('ep.sort.slip.count.block', 'That one is a ball. Now we are counting the blocks.', '[gently] That one is a ball. Now we are counting the blocks.'),
-  // Count On (math/beats/countonLesson.ts): grade 1. The buns that were counted when they went on the tray are
-  // blue and the ones that come after are pink; a count is said one number at a time (a full stop after each
-  // count word in the spoken form). NOT RECORDED YET: the narrator's new voice is being chosen, so each spoken
-  // form begins with a feeling tag in square brackets for it ("[warmly]"). A tag steers how the line is said and
-  // is never said or shown: the words rules read a spoken form without its tags (spoken(), math/beats/rules.ts).
+  // Count On (math/beats/countonLesson.ts): grade 1. The blue buns are the ones already on the tray, with their
+  // number known, and the pink ones come after; a count is said one number at a time (a full stop after each
+  // count word in the spoken form). Recorded in the new narrator's voice (George): each spoken form begins with
+  // the feeling it is said with, in square brackets, which is never said or shown and never counted as words
+  // (wordsOf() in scripts/voice/eleven.mjs takes them out).
   ep('ep.counton.intro', 'Sprout Bunny is baking for a party. Here are 5 blue buns on the tray, and here come 2 pink buns.', '[calm, warm] Sprout Bunny is baking for a party. Here are five blue buns on the tray, and here come two pink buns.'),
   ep('ep.counton.need', 'At this party every bun wears a cherry. To get the right number of cherries, Sprout Bunny needs to know how many buns are on the tray.', '[curious] At this party every bun wears a cherry. To get the right number of cherries, Sprout Bunny needs to know how many buns are on the tray.'),
   ep('ep.counton.demo', 'Watch first. We know there are 5 blue buns. We do not have to count them again.', '[slowly, clearly] Watch first. We know there are five blue buns. We do not have to count them again.'),
