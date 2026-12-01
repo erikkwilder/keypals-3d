@@ -314,6 +314,14 @@ The full text, with Erik's words and why each exists, is `docs/lesson-rules.md`.
 **I. Erik on How Many Cookies? with its pictures**
 - 45. Movement begins while the line about it is being said, and the two finish together; a stop is kept only where it teaches better.
 - 46. Every recorded line is checked for blips inside it, not only at its edges.
+- 47. The child does the lesson's own step alone at least once, nothing handed over: on the solo tray and the next day, ask first and show the working after.
+- 48. The closing line says what this child really did.
+- 49. A new word comes after the thing it names, and means one thing.
+- 50. The narrator gives a command only when the child's hands are asked for.
+- 51. A wrong move gets words the first time, with its reason, and is shown kindly after the second.
+- 52. What marks a mistake never marks the answer, and the answer is never marked just before it is asked for.
+- 53. A line that fits any number says "not every", never "a" or "one".
+- 54. The step is given its purpose before it is done.
 
 ## 15. Traps others fell into
 
@@ -363,3 +371,5 @@ Each script is read once more by someone who did not write it, before it is reco
 - **Count words belong to the narrator's voice.** A lesson recorded in the new voice has its voice key in `NEW_VOICE` (`src/lib/content/voice.ts`); the others hear the earlier voice's count words.
 - **Sources.** Name a study in the code only when you are sure of what it says; put the rest, and every working note, in your hand-off note. Code comments are public.
 - **Send the script for its second read when the lines are written**, before the lesson's code is: notes then cost nothing.
+- **The child chooses the lesson's step at least once** (rule 47). A script that says "tap a pink bun to move it over" on every tray, or gives every double before asking, only ever checks the last small sum. On the solo tray and the next day, ask cold and let the working make the move after.
+- **Purpose before the step** (rule 54): "A full tray is 10, and 10 is easy to add to. So Sprout Bunny moves one pink bun over."
