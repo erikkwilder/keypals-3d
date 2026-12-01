@@ -4762,20 +4762,21 @@
  },
  "n.18": {
   "id": "n.18",
-  "gain": 2.2,
-  "rawLufs": -21.8,
+  "gain": 1.3,
+  "rawLufs": -21.3,
   "notes": [
-   "one word: kept 25-750ms"
+   "cut end burst 5ms@-58dB",
+   "one word: kept 20-760ms"
   ],
-  "ms": 798,
+  "ms": 813,
   "lufs": -20,
-  "tp": -4.3,
-  "maxAbs": 0.6058,
+  "tp": -2.5,
+  "maxAbs": 0.7472,
   "fullScale": 0,
-  "head50Rms": -59.4,
-  "head50Peak": -43.3,
-  "tail50Rms": -55.9,
-  "tail50Peak": -42.2,
+  "head50Rms": -49.5,
+  "head50Peak": -28.9,
+  "tail50Rms": -56.7,
+  "tail50Peak": -43.6,
   "voice": "coach"
  },
  "n.19": {
