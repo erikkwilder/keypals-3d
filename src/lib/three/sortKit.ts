@@ -18,7 +18,10 @@
 // hides the table behind it, and a mark lying on the table there could not be seen.
 //
 // A right drop lands in the row's next place with a clack. A wrong drop shakes where it was dropped, thuds, and
-// goes back to where it lay. A thing can be dragged, or tapped and then its row tapped. A place is 62 board
+// goes back to where it lay. A shake always means "not that one": a wrong drop, a thing tapped twice in a count,
+// a thing of the other row. The first time each happens, a short line says why (three/slips.ts), if the lesson
+// gave the kit one. A thing with no partner is not a mistake: it gets its red circle and one small hop.
+// A thing can be dragged, or tapped and then its row tapped. A place is 62 board
 // units wide (56 on a phone) and a ball fills 0.84 of it, a block 0.74. A row is never wrapped on a phone: that
 // would break the lining up.
 //
@@ -37,6 +40,7 @@ import type { Pin } from '../math/beats/types';
 import type { SortWorld } from '../math/beats/sortLesson';
 import { bSfx } from '../math/beats/sounds';
 import { COUNT_WORDS, countWord } from '../content/voice';
+import { OnceEach, slipIds, type Slips } from './slips';
 
 /** something to sort: what it is, and what colour it is */
 export type Item = { kind: string; hue: string };
@@ -126,18 +130,25 @@ export class SortKit implements SortWorld {
   private geo: { sphere?: THREE.BufferGeometry; box?: THREE.BufferGeometry; cone?: THREE.BufferGeometry; ring?: THREE.BufferGeometry; flag?: THREE.BufferGeometry; runner?: THREE.BufferGeometry; mat?: THREE.BufferGeometry; line?: THREE.BufferGeometry } = {};
   private mat: { felt?: THREE.Material; pad?: THREE.Material; white?: THREE.Material; mark?: THREE.MeshBasicMaterial; bad?: THREE.MeshBasicMaterial; flag?: THREE.MeshBasicMaterial; line?: THREE.MeshBasicMaterial } = {};
   private paint = new Map<string, THREE.Material>();
+  /** the lines for a wrong move, each said once at most */
+  private slips: Slips;
+  private once = new OnceEach(id => this.onWord?.(id));
 
-  /** `rows`: the kind each row is for, the far row first; `cols`: how many places a row has */
-  constructor(private sc: EpisodeScene, o: { rows?: string[]; cols?: number } = {}) {
-    this.kinds = o.rows ?? ['ball', 'block']; this.cols = o.cols ?? 5;
-    this.words = COUNT_WORDS.slice(0, this.cols).map(l => l.id);
+  /** `rows`: the kind each row is for, the far row first; `cols`: how many places a row has; `slips`: the
+   *  lesson's lines for a wrong move (three/slips.ts) */
+  constructor(private sc: EpisodeScene, o: { rows?: string[]; cols?: number; slips?: Slips } = {}) {
+    this.kinds = o.rows ?? ['ball', 'block']; this.cols = o.cols ?? 5; this.slips = o.slips ?? {};
+    this.words = [...COUNT_WORDS.slice(0, this.cols).map(l => l.id), ...slipIds(this.slips)];
     sc.root.add(this.root);
     // (close and from higher up on a wide screen, so the far row is seen over the near one; on a phone the
     // picture sits in the middle of the screen with the room above it)
     if (this.L === WIDE) { sc.closeUp(); sc.widePitch = WIDE_PITCH; } else sc.tallShare = 0.5;
     sc.workZoom = this.L.zoom;
-    // (the friends and the corner props keep clear of the rows and the things)
-    sc.extraWork = () => [...this.rows.map(r => r.g), ...this.all().filter(t => t.g.visible).map(t => t.g)];
+    // (The rows and the things are not handed to the scene as work to keep clear of: `bounds()` already wraps them
+    // all, and the friends stand behind the table's back edge. The scene steps a friend to the side of anything on
+    // the table 8 to 30 cm tall that lies within half a metre in front of it. That is right for a bowl a friend
+    // would stand in and not wanted for a row's sign: on a phone the buddy left the picture as it shrugged, arms
+    // out, and stayed out to the end of the lesson.)
   }
 
   async load() {
@@ -432,10 +443,12 @@ export class SortKit implements SortWorld {
     pairs.forEach(([a, b], i) => this.join(a, b, i * gap));
     await this.wait(Math.max(0, n - 1) * gap * 1000 + 300);
   }
-  async tryMore(kind: string, over?: number) {
+  async tryMore(kind: string, over?: number, wait = 0) {
     this.unmark(); this.heat(null);
-    const row = this.rows[this.kinds.indexOf(kind)];
+    const row = this.rows[this.kinds.indexOf(kind)], gen = this.gen;
     if (row) this.setFlag(row.sign);
+    if (wait > 0) await this.wait(wait * 1000);
+    if (gen !== this.gen) return;
     await this.match(over);
   }
   async showLeft() {
@@ -443,7 +456,8 @@ export class SortKit implements SortWorld {
     const least = Math.min(...this.rows.map(r => r.things.length));
     const bare = this.rows.flatMap(r => r.things.slice(least));
     this.markOn(bare.map(t => t.g), true);
-    for (const t of bare) t.shakeUntil = this.now + 0.5;
+    // (one small hop where it stands, never a shake: a shake is what a wrong move gets)
+    for (const t of bare) if (!this.moves.has(t.g)) this.go(t.g, t.g.position, 0.45, { arc: t.h * 0.3 });
     await this.wait(500);
   }
   count(kind: string) {
@@ -541,7 +555,11 @@ export class SortKit implements SortWorld {
       return true;
     }
     // counting: one already counted, or one in the other row, shakes and gets no number
-    if (t.row !== j.row || t.num) { t.shakeUntil = this.now + 0.5; bSfx.tick(0); return true; }
+    if (t.row !== j.row || t.num) {
+      t.shakeUntil = this.now + 0.5; bSfx.tick(0);
+      this.once.say(t.row !== j.row ? this.slips.count?.[this.kinds[j.row]] : this.slips.twice);
+      return true;
+    }
     this.countOne(t);
     if (!this.rows[j.row].things.some(q => !q.num)) j.done();
     return true;
@@ -588,7 +606,7 @@ export class SortKit implements SortWorld {
   /** a loose thing is let go on a row: its own takes it; another shakes it off, and it goes back to where it lay */
   private drop(j: Job, t: Thing, r: number) {
     this.unmark();
-    if (this.kinds[r] !== t.kind) { t.shakeUntil = this.now + 0.5; bSfx.thunk(); this.putBack(t, 0.3); return; }
+    if (this.kinds[r] !== t.kind) { t.shakeUntil = this.now + 0.5; bSfx.thunk(); this.once.say(this.slips.drop?.[t.kind]); this.putBack(t, 0.3); return; }
     this.place(t, r, 0.25);
     if (!this.todo().length) j.done();
   }
@@ -646,7 +664,6 @@ export class SortKit implements SortWorld {
     this.root.removeFromParent();
     for (const g of Object.values(this.geo)) g?.dispose();
     for (const m of [...Object.values(this.mat), ...this.paint.values()]) m?.dispose();
-    this.sc.extraWork = () => [];
     this.sc.workZoom = 1; this.sc.tallShare = null; this.sc.widePitch = null; this.sc.frameBox = null;
   }
 }

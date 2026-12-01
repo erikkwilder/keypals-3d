@@ -2,12 +2,14 @@
 // group, and say which group has more.
 //
 // The story: Popcorn Puffling's prize booth at the fair has balls and blocks, all mixed up, and each winner gets
-// one prize, so Popcorn Puffling wants to know which there are more of. Shown once on three prizes: each ball
+// one ball and one block, so Popcorn Puffling wants to know which there are more of. Shown once on three prizes: each ball
 // goes in the row for balls and each block in the row for blocks, the rows are lined up one to one, each block
 // gets a ball as its partner (a line joins them), and the ball with no partner shows there are more balls. Then
 // seven prizes come mixed up and the child says which they think there are more of. Their hands find out: they
 // drag each prize into its row (a prize dropped in the wrong row shakes and goes back), then tap each ball and
-// each block to count it, hearing the count word at every tap. Their answer is tried on the rows: partners are
+// each block to count it, hearing the count word at every tap. The first time a hand goes wrong (a wrong drop, a
+// prize counted twice, a prize of the other row tapped in a count) a short line says why, heard and not shown;
+// after that only the shake. A shake always means "not that one": the prize with no partner hops, and never shakes. Their answer is tried on the rows: partners are
 // joined pair by pair, and what is left with no partner is ringed. Right or wrong, the working follows with
 // their own counts: 4 is more than 3, and that is why one ball has no partner.
 //
@@ -60,7 +62,7 @@ export interface SortWorld extends World {
   /** the narrator's sorting: every loose prize of this kind goes to its row, one after another */
   toRow(kind: Kind, over?: number): Promise<void>;
   /** the child's hands: each loose prize is dragged to its row (or tapped, then its row tapped). One dropped in
-   *  the wrong row shakes and goes back */
+   *  the wrong row shakes and goes back (the first time, a short line says why: SLIPS) */
   sortAll(): Promise<void>;
   /** the child's taps: each prize tapped in this row gets the next number on it, and its count word is heard */
   tapCount(kind: Kind): Promise<void>;
@@ -68,9 +70,9 @@ export interface SortWorld extends World {
   finish(): void;
   /** partners: a line joins each prize to the one across from it in the other row, pair by pair */
   match(over?: number): Promise<void>;
-  /** the child's answer tried on the rows: a flag on the sign of the row they chose, at once, and then the
-   *  partners are joined pair by pair, the last one `over` seconds from now */
-  tryMore(kind: Kind, over?: number): Promise<void>;
+  /** the child's answer tried on the rows: a flag on the sign of the row they chose, at once; then, `wait`
+   *  seconds later, the partners are joined pair by pair, the last one `over` seconds after the first */
+  tryMore(kind: Kind, over?: number, wait?: number): Promise<void>;
   /** a red ring on each prize that has no partner */
   showLeft(): Promise<void>;
   /** the count of a row: a prize in it with no number yet gets the next one, and the light goes to the last number */
@@ -93,52 +95,65 @@ export interface SortWorld extends World {
   clear(over?: number): Promise<void>;
 }
 
-// When each picture comes, in seconds into its line. NO CLIP EXISTS YET (the narrator's voice is being chosen):
-// every number here is an estimate at about 2.5 words a second, counted from the words in the comment.
-// TODO retime after recording: read each second off the clip's word times (docs/lesson-authoring.md, section 8).
-// A picture: the second its words begin. A movement: [the second it begins, how many seconds it takes].
+// When each picture comes, in seconds into its line, read off the recorded clip's word times (docs/lesson-authoring.md,
+// section 8): a picture comes as its words begin, and a movement begins while the words about it are said and
+// ends with them. A picture: the second its words begin. A movement: [the second it begins, how many seconds it takes].
 const AT = {
-  /** "This is Popcorn Puffling's prize booth": the rows, then the prizes; "balls"; "blocks"; "all mixed up" */
-  intro: { rows: 0.2, prizes: [1, 1.6], balls: 3.5, blocks: 4.3, off: 5.3 },
-  /** "the balls"; "or the blocks" */
-  need: { balls: 6.8, blocks: 7.8 },
+  /** "This is Popcorn Puffling's prize booth" (the rows); "The prizes" (they tumble down); "balls"; "blocks";
+   *  "they are all mixed up" (the lights go) */
+  intro: { rows: 0.2, prizes: [2.9, 0.9], balls: 3.8, blocks: 4.5, off: 5.3 },
+  /** each kind is lit as it is named: "one ball", "one block", "more balls", "than blocks", "some balls";
+   *  "So" (the lights go); "more balls", "or more blocks" */
+  need: [[1.3, 'ball'], [2.2, 'block'], [3.8, 'ball'], [4.5, 'block'], [5.7, 'ball'], [7.4, null], [10.5, 'ball'], [11.7, 'block']] as [number, Kind | null][],
   /** "Each ball goes in the row for balls"; "each block goes in the row for blocks" */
-  demoSort: { balls: [0.7, 2.2], blocks: [3.4, 1.8] },
+  demoSort: { balls: [1.7, 1.9], blocks: [4.9, 0.6] },
   /** "They are partners" (the one pair is joined); "The other ball has no partner" */
-  demoMatch: { partners: [4.8, 1], left: 6.6 },
-  /** "Here come more prizes" (the three from before leave as the new ones come) */
-  again: [1.8, 2.4],
-  /** "each ball in the row for balls"; "each block in the row for blocks" */
-  sortDo: { balls: 2.8, blocks: 5.4 },
+  demoMatch: { partners: [4.8, 0.5], left: 6.6 },
+  /** "Here come more prizes, all mixed up" (the three from before leave as the new ones come) */
+  again: [1.7, 2.3],
+  /** "the row for balls"; "the row for blocks" */
+  sortDo: { balls: 2.5, blocks: 4.9 },
   /** "count the balls", "count the blocks" */
-  count: 0.4,
-  /** "You said there are more balls": the flag at once, the last partners joined as the line ends */
-  you: [0.3, 6],
-  /** "one ball is left with no partner", in each line that says what the child's answer showed */
-  left: { 'right.ball': 4, 'right.block': 4, 'wrong.ball': 7.2, 'wrong.block': 5.2 } as Record<string, number>,
-  /** "four balls"; "three blocks"; "Four is more than three" (where the written form comes, on the child's own rows) */
-  why: { a: 0.8, b: 2, sum: 2.8 },
-  /** "Push the blocks apart" */
-  buddy: [1.9, 3],
+  count: { ball: 0.6, block: 0.5 },
+  /** "more balls" (the white circle on the row the child chose); then "by giving each prize a partner from the
+   *  other row": the partners begin `wait` seconds later and the last pair is joined, over `over`, as the line ends */
+  you: { ball: { flag: 0.8, wait: 2.3, over: 2.4 }, block: { flag: 0.8, wait: 2.2, over: 2.3 } },
+  /** "one ball is left with no partner", "one block has none": in each line that says what the child's answer showed */
+  left: { 'right.ball': 4.3, 'right.block': 4.2, 'wrong.ball': 5.6, 'wrong.block': 4.4 } as Record<string, number>,
+  /** each count as it is said ("four balls", "three blocks"), and where the written form comes: "Three is more
+   *  than two", "Four is more than three" (the first pile's line shows no written form) */
+  why: { 'why.m': { a: 0.7, b: 2.2, sum: 3.7 }, 'why.x': { a: 0.7, b: 2.1, sum: 5.8 }, 'why.c': { a: 0.7, b: 2.2, sum: 5.9 } },
+  /** "push the blocks apart, their row gets longer" */
+  buddy: [2.3, 2.5],
   /** "there are still three blocks", in the two lines that answer the buddy's question */
-  still: { right: 6.8, wrong: 7.2 },
-  /** "Push each block back to its partner" (back, then joined); "one ball still has no partner" */
-  back: { home: [0.2, 1.2], partners: 1.4, left: 3.2 },
-  /** "Here comes one more prize ... it goes with the blocks": dropped, then put in the row by "like them" */
-  pal: [0.2, 6],
-  /** "this one" (the ring) to "So it goes in the row for balls" (it has gone by the line's end) */
-  fix: { found: [0.2, 7.2], look: [0.3, 7.8] },
+  still: { right: 6.9, wrong: 6.2 },
+  /** "The blocks go back to their partners" (back, then joined); "one ball still has no partner" */
+  back: { home: [0.2, 0.9], partners: 1.1, left: 2.5 },
+  /** "Here comes one more prize" (it drops in front); "it goes with the blocks" (it is put in their row) */
+  pal: [0.2, 4.1],
+  /** "this one" (the ring) to "So it goes in the row for balls" (it hops over as those words are said) */
+  fix: { found: [0.2, 6.1], look: [0.3, 5.9] },
   /** "five balls"; "three blocks" */
-  so: { a: 4, b: 5.2 },
+  so: { a: 3.2, b: 4.4 },
   /** "Five is more than three" */
   sum: 2.5,
   /** "Here are a few new prizes" */
-  extra: [0.2, 2.4],
-  /** "Popcorn Puffling can open the booth" */
-  off: [3.6, 2.4],
-  /** "new prizes today, all mixed up" */
-  check: { rows: 0.2, prizes: [0.6, 2.6] },
+  extra: [0.3, 1.5],
+  /** "so Popcorn Puffling can open the booth" */
+  off: [3.9, 1.9],
+  /** "Popcorn Puffling" (the rows); "new prizes today, all mixed up" */
+  check: { rows: 0.2, prizes: [1.2, 2.2] },
 };
+
+/** What the kit says, once each, the first time a hand goes wrong in a sorting or counting step (heard, not
+ *  shown): a prize let go on the other row, a prize counted twice, a prize of the other row tapped in a count. */
+export const SLIPS = {
+  drop: { ball: 'ep.sort.slip.drop.ball', block: 'ep.sort.slip.drop.block' },
+  twice: 'ep.sort.slip.twice',
+  count: { ball: 'ep.sort.slip.count.ball', block: 'ep.sort.slip.count.block' },
+};
+/** those lines' ids */
+export const SLIP_LINES = [...Object.values(SLIPS.drop), SLIPS.twice, ...Object.values(SLIPS.count)];
 
 /** the words a run of the lesson can say, all of them */
 export const SORT_LINES = ['intro', 'need', 'demo.sort', 'demo.match', 'again', 'guess', 'sort.do', 'count.ball', 'count.block',
@@ -154,9 +169,9 @@ const BET: Record<Kind, string> = { ball: '● balls', block: '■ blocks' };
  *  is heard at each tap). Stops kept on purpose: each is a job for the child's hands. */
 async function sortAndCount(t: Teller, w: SortWorld) {
   await t.hands('Put each prize in its row', () => w.sortAll(), () => w.finish());
-  await t.sayWith('ep.sort.count.ball', [[AT.count, () => w.lightRow('ball')]]);
+  await t.sayWith('ep.sort.count.ball', [[AT.count.ball, () => w.lightRow('ball')]]);
   await t.hands('Tap each ball', () => w.tapCount('ball'), () => w.finish());
-  await t.sayWith('ep.sort.count.block', [[AT.count, () => w.lightRow('block')]]);
+  await t.sayWith('ep.sort.count.block', [[AT.count.block, () => w.lightRow('block')]]);
   await t.hands('Tap each block', () => w.tapCount('block'), () => w.finish());
 }
 
@@ -167,15 +182,16 @@ async function sortAndCount(t: Teller, w: SortWorld) {
 async function tryIt(t: Teller, w: SortWorld, said: Kind, things: Prize[], why: 'why.m' | 'why.x' | 'why.c', write: boolean): Promise<boolean> {
   const n = tally(things), truth = more(n)!, other: Kind = truth === 'ball' ? 'block' : 'ball';
   t.myBet(BET[said]);
-  await t.sayWith(`ep.sort.try.you.${said}`, [[AT.you[0], () => w.tryMore(said, AT.you[1])]]);
+  await t.sayWith(`ep.sort.try.you.${said}`, [[AT.you[said].flag, () => w.tryMore(said, AT.you[said].over, AT.you[said].wait)]]);
   const right = said === truth, result = `${right ? 'right' : 'wrong'}.${truth}`;
   if (right) { t.buddy('cheer'); t.pal('happy'); } else { t.buddy('think'); t.pal('act'); }
   // (what is left with no partner is ringed at the words that point to it, not before: the line is its picture's reason)
   await t.sayWith(`ep.sort.${result}`, [[AT.left[result], () => w.showLeft()]]);
   t.myBet(null);
   // (the working, for both children: the light goes to each row's last number as its count is said, rule 42)
-  const cues: Cue[] = [[AT.why.a, () => w.count('ball')], [AT.why.b, () => w.count('block')]];
-  if (write) cues.push([AT.why.sum, () => w.writeMore(n[truth], n[other])]);
+  const at = AT.why[why];
+  const cues: Cue[] = [[at.a, () => w.count('ball')], [at.b, () => w.count('block')]];
+  if (write) cues.push([at.sum, () => w.writeMore(n[truth], n[other])]);
   await t.sayWith(`ep.sort.${why}`, cues);
   await t.go('Next');
   return right;
@@ -188,7 +204,7 @@ async function play(t: Teller, w: SortWorld): Promise<Notes> {
   t.pal('hop');
   await t.sayWith('ep.sort.intro', [[AT.intro.rows, () => w.rowsIn()], [AT.intro.prizes[0], () => w.jumble(DEMO, AT.intro.prizes[1])],
     [AT.intro.balls, () => w.light('ball')], [AT.intro.blocks, () => w.light('block')], [AT.intro.off, () => w.light(null)]]);
-  await t.sayWith('ep.sort.need', [[AT.need.balls, () => w.light('ball')], [AT.need.blocks, () => w.light('block')]]);
+  await t.sayWith('ep.sort.need', AT.need.map(([at, kind]): Cue => [at, () => w.light(kind)]));
 
   // Shown once, on three prizes: sorted by what they are, lined up one to one, and the one with no partner.
   // (No question is open, so these pictures give nothing away, and no Next: the child's own turn follows at once.)
@@ -272,7 +288,7 @@ async function check(t: Teller, w: SortWorld) {
 export const SORT_LESSON: BeatLesson<SortWorld> = {
   id: 'data-sort', title: 'Sort and Count', blurb: 'Put each kind in its own row, one across from one, and count. The row with one left over has more.', set: 'fair', star: 'popcornpuff', color: '#e85d9a',
   art: 'learn/data/card-sort.webp', voice: 'sort', beats: 5, keys: false,
-  world: async (sc: EpisodeScene) => { const { SortKit } = await import('../../three/sortKit'); return new SortKit(sc); },
+  world: async (sc: EpisodeScene) => { const { SortKit } = await import('../../three/sortKit'); return new SortKit(sc, { slips: SLIPS }); },
   play, check,
   card: n => [n.first ? 'You said more balls, and your rows showed it: 5 balls and 3 blocks.' : n.alone === 1 ? 'You sorted new prizes by yourself and found more blocks: 3 blocks and 2 balls.' : 'You put every prize in its own row and counted each row.',
     'Sort by what a thing is, line the rows up one to one, and count: the row with one left over has more.'],

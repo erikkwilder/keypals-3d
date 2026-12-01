@@ -6120,7 +6120,7 @@
    "similarity_boost": 0.75
   },
   "seed": 1982385915,
-  "h": "f23533e44d"
+  "h": "4aac28882e"
  },
  "ep.sort.buddy.right": {
   "engine": "eleven",
@@ -6252,7 +6252,7 @@
    "similarity_boost": 0.75
   },
   "seed": 1952728780,
-  "h": "727798a2d6"
+  "h": "73b2ab96b1"
  },
  "ep.sort.off": {
   "engine": "eleven",
@@ -6263,7 +6263,7 @@
    "similarity_boost": 0.75
   },
   "seed": 3474935171,
-  "h": "c96d321d45"
+  "h": "040a822154"
  },
  "ep.sort.pal.ask": {
   "engine": "eleven",
@@ -6331,6 +6331,61 @@
   "seed": 617942004,
   "h": "003b777f36"
  },
+ "ep.sort.slip.count.ball": {
+  "engine": "eleven",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.6,
+   "similarity_boost": 0.75
+  },
+  "seed": 1123193655,
+  "h": "3fb844e27a"
+ },
+ "ep.sort.slip.count.block": {
+  "engine": "eleven",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.6,
+   "similarity_boost": 0.75
+  },
+  "seed": 708898550,
+  "h": "08e4b50617"
+ },
+ "ep.sort.slip.drop.ball": {
+  "engine": "eleven",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.6,
+   "similarity_boost": 0.75
+  },
+  "seed": 3838123899,
+  "h": "6056362d60"
+ },
+ "ep.sort.slip.drop.block": {
+  "engine": "eleven",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.6,
+   "similarity_boost": 0.75
+  },
+  "seed": 2642291726,
+  "h": "8aad488d63"
+ },
+ "ep.sort.slip.twice": {
+  "engine": "eleven",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "model": "eleven_v4",
+  "settings": {
+   "stability": 0.6,
+   "similarity_boost": 0.75
+  },
+  "seed": 3340460312,
+  "h": "3023634e98"
+ },
  "ep.sort.sort.do": {
   "engine": "eleven",
   "voice": "JBFqnCBsd6RMkjVDRZzb",
@@ -6362,7 +6417,7 @@
    "similarity_boost": 0.75
   },
   "seed": 1346918785,
-  "h": "a952ef64eb"
+  "h": "2304c9cde2"
  },
  "ep.sort.try.pal": {
   "engine": "eleven",
@@ -6406,7 +6461,7 @@
    "similarity_boost": 0.75
   },
   "seed": 84895661,
-  "h": "55b303f15d"
+  "h": "3943cf6b7f"
  },
  "ep.sort.why.m": {
   "engine": "eleven",
@@ -6428,7 +6483,7 @@
    "similarity_boost": 0.75
   },
   "seed": 690938196,
-  "h": "3caecdb46f"
+  "h": "41a49351c5"
  },
  "ep.sort.wrong.ball": {
   "engine": "eleven",

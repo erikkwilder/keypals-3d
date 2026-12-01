@@ -5,7 +5,9 @@
 import { describe, expect, it } from 'vitest';
 import { writeFileSync } from 'node:fs';
 import { tagsOf, wordsOf } from '../../../../scripts/voice/eleven.mjs';
-import { DEMO, EXTRA, LATE, MAIN, NEXT_DAY, SORT_LESSON, SORT_LINES, type SortWorld } from './sortLesson';
+import { DEMO, EXTRA, LATE, MAIN, NEXT_DAY, SLIPS, SLIP_LINES, SORT_LESSON, SORT_LINES, type SortWorld } from './sortLesson';
+import { OnceEach, slipIds } from '../../three/slips';
+import { readFileSync } from 'node:fs';
 import type { Teller } from './types';
 import { left, longer, more, reach, tally, tallyByHue, type Kind, type Prize } from './sort';
 import { BEAT_LINES, LEARN_LINES } from '../../content/voice';
@@ -25,11 +27,11 @@ function picture(key: string, a: unknown[]): string | null {
     case 'light': return a[0] ? `a yellow circle lights every ${a[0]}, wherever it lies` : 'the yellow circles go';
     case 'lightRow': return `a yellow circle lights the white ${a[0]} at the head of the row for ${a[0]}s`;
     case 'toRow': return `each loose ${a[0]} hops into the row for ${a[0]}s, one after another, each to the next place`;
-    case 'sortAll': return 'the child drags each prize to its row (or taps it, then taps its row); one dropped on the wrong row shakes and goes back to where it lay';
-    case 'tapCount': return `each ${a[0]} the child taps gets the next number on it, and the number is heard; one tapped twice, or one in the other row, shakes`;
+    case 'sortAll': return 'the child drags each prize to its row (or taps it, then taps its row); one dropped on the wrong row shakes and goes back to where it lay (the first time, the narrator says why: "That one is a ball, so it goes in the row for balls.")';
+    case 'tapCount': return `each ${a[0]} the child taps gets the next number on it, and the number is heard; one tapped twice, or one in the other row, shakes (the first time each happens, the narrator says why: "You already counted that one. Tap one with no number yet.")`;
     case 'match': return 'pair by pair, a yellow bar joins each prize to the one right across from it in the other row';
-    case 'tryMore': return `a white circle marks the sign of the row for ${a[0]}s, the row the child chose; then, pair by pair, a yellow bar joins each prize to the one right across from it in the other row`;
-    case 'showLeft': return 'a red circle comes round each prize that has no partner, and it shakes';
+    case 'tryMore': return `a white circle marks the sign of the row for ${a[0]}s, the row the child chose; then, as the words turn to partners, pair by pair, a yellow bar joins each prize to the one right across from it in the other row`;
+    case 'showLeft': return 'a red circle comes round each prize that has no partner, and it makes one small hop';
     case 'count': return `in the row for ${a[0]}s, any prize with no number gets the next one, and a ring lights that row's last number`;
     case 'spread': return `the bars and circles go, and the ${a[0]}s are pushed apart along their row until it reaches further than the other row; none is added, and each keeps its number`;
     case 'lineUp': return 'every prize slides back to its own place, one across from one';
@@ -350,8 +352,8 @@ describe('the words', () => {
   /** the spoken form as it is heard: without the feelings in square brackets, which the voice does not say */
   const heard = (id: string) => wordsOf(said(id)) as string;
   it('every line the lesson uses exists, and nothing else is written for it', () => {
-    expect(BEAT_LINES.filter(l => l.id.startsWith('ep.sort.')).map(l => l.id).sort()).toEqual([...SORT_LINES].sort());
-    for (const id of SORT_LINES) expect(LEARN_LINES.some(l => l.id === id), id).toBe(true);
+    expect(BEAT_LINES.filter(l => l.id.startsWith('ep.sort.')).map(l => l.id).sort()).toEqual([...SORT_LINES, ...SLIP_LINES].sort());
+    for (const id of [...SORT_LINES, ...SLIP_LINES]) expect(LEARN_LINES.some(l => l.id === id), id).toBe(true);
   });
   it('every line the script can say is said by some child (none is written and never reached)', async () => {
     const all = new Set<string>();
@@ -360,19 +362,56 @@ describe('the words', () => {
     expect(SORT_LINES.filter(id => !all.has(id))).toEqual([]);
   });
   it('a line explains in a sentence or three, and never runs on', () => {
-    for (const id of SORT_LINES) expect(heard(id).split(/\s+/).length, id).toBeLessThanOrEqual(40);
+    for (const id of [...SORT_LINES, ...SLIP_LINES]) expect(heard(id).split(/\s+/).length, id).toBeLessThanOrEqual(40);
   });
   it('no ending about learning, and the voice never reads a digit, a bracket or a blank it should say as a word', () => {
-    for (const id of SORT_LINES) { expect(heard(id), id).not.toMatch(/learn|explain|great job|well done|thank you/i); expect(heard(id), id).not.toMatch(/\d|\{|\[|\]/); }
+    for (const id of [...SORT_LINES, ...SLIP_LINES]) { expect(heard(id), id).not.toMatch(/learn|explain|great job|well done|thank you/i); expect(heard(id), id).not.toMatch(/\d|\{|\[|\]/); }
   });
   it('every spoken form says how to feel it, in lower-case words and commas, and is the shown words but for its numbers', () => {
     const NUM: Record<string, string> = { 2: 'two', 3: 'three', 4: 'four', 5: 'five' };
     const plain = (s: string) => s.toLowerCase().replace(/\d/g, d => NUM[d] ?? d).replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
-    for (const id of SORT_LINES) {
+    for (const id of [...SORT_LINES, ...SLIP_LINES]) {
       const tags = tagsOf(said(id)) as string[];
       expect(tags.length, id).toBeGreaterThan(0);
       for (const tag of tags) expect(tag, id).toMatch(/^[a-z]+(, [a-z]+)*$/);
       expect(plain(heard(id)), id).toBe(plain(text(id)));
     }
+  });
+});
+
+// A wrong move in a step for the child's own hands (a prize let go on the other row, a prize counted twice, a prize
+// of the other row tapped in a count) gets one short kind line with its reason the first time, and after that only
+// the shake. The kit says them, not the script: it is handed their ids and asks the player for one as it does for
+// a count word, so they are heard and not shown.
+describe('the lines for a wrong move', () => {
+  const kit = readFileSync(new URL('../../three/sortKit.ts', import.meta.url), 'utf8');
+  it('the script never says one: they are the kit\'s, handed to it by the lesson, and kept with the lesson\'s clips', async () => {
+    expect(SLIP_LINES).toHaveLength(5);
+    expect(slipIds(SLIPS).sort()).toEqual([...SLIP_LINES].sort());
+    expect(SORT_LINES.filter(id => SLIP_LINES.includes(id))).toEqual([]);
+    for (const kid of Object.values(kids)) expect((await play(kid)).said.filter(id => SLIP_LINES.includes(id))).toEqual([]);
+    for (const day of days) expect((await nextDay(day)).said.filter(id => SLIP_LINES.includes(id))).toEqual([]);
+    expect(readFileSync(new URL('./sortLesson.ts', import.meta.url), 'utf8')).toContain('new SortKit(sc, { slips: SLIPS })');
+    expect(kit).toContain('...slipIds(this.slips)];');
+    // (the kit is reusable: it names no lesson's lines)
+    expect(kit).not.toMatch(/ep\.sort\./);
+  });
+  it('each is asked for once at most, however often the hand goes wrong', () => {
+    const heard: string[] = [];
+    const once = new OnceEach(id => heard.push(id));
+    for (let i = 0; i < 3; i++) for (const id of [...SLIP_LINES, undefined]) once.say(id);
+    expect(heard).toEqual(SLIP_LINES);
+    // (and the kit has no other way to say one: a wrong drop and a wrong tap in a count each go through it, and
+    // the only word asked for directly is a count word)
+    expect(kit).toContain('private once = new OnceEach(id => this.onWord?.(id));');
+    expect(kit).toContain('this.once.say(this.slips.drop?.[t.kind]);');
+    expect(kit).toContain('this.once.say(t.row !== j.row ? this.slips.count?.[this.kinds[j.row]] : this.slips.twice);');
+    expect(kit.match(/this\.onWord\?\.\(/g)).toHaveLength(2);
+    expect(kit).toContain('this.onWord?.(countWord(n));');
+  });
+  it('the prize with no partner hops and never shakes: a shake is only for a wrong move', () => {
+    const showLeft = kit.slice(kit.indexOf('async showLeft()'), kit.indexOf('count(kind: string)'));
+    expect(showLeft).toContain('arc:');
+    expect(showLeft).not.toContain('shakeUntil');
   });
 });
