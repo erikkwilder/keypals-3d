@@ -3148,16 +3148,16 @@
   "id": "n.18",
   "voice": "coach",
   "text": "18",
-  "ms": 798,
-  "lufs": -19.7,
-  "tp": -4.3,
+  "ms": 813,
+  "lufs": -20.1,
+  "tp": -2.5,
   "fullScale": 0,
-  "headRms": -59.4,
-  "headPeak": -43.3,
-  "tailRms": -55.9,
-  "tailPeak": -42.2,
-  "heard": "A-Team",
-  "match": 0.143,
+  "headRms": -49.5,
+  "headPeak": -28.9,
+  "tailRms": -56.7,
+  "tailPeak": -43.6,
+  "heard": "18",
+  "match": 1,
   "blips": [],
   "warns": []
  },
@@ -15063,31 +15063,31 @@
   "id": "ep.counton.try.both",
   "voice": "coach",
   "text": "You said 8, and your buddy says 8 too. Let's get 8 cherries and put one on each bun, and see.",
-  "ms": 6815,
+  "ms": 6795,
   "lufs": -20.1,
   "tp": -2.1,
   "fullScale": 0,
-  "headRms": -63.8,
-  "headPeak": -43.8,
-  "tailRms": -62.8,
-  "tailPeak": -54,
+  "headRms": -64.5,
+  "headPeak": -46.5,
+  "tailRms": -60.2,
+  "tailPeak": -51.4,
   "blips": [],
   "warns": [
    {
-    "t": 1.427,
-    "kind": "creaky start",
-    "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 198 Hz)"
-   },
-   {
-    "t": 5.808,
+    "t": 0.699,
     "kind": "creaky start",
     "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 198 Hz)"
+    "why": "30 ms of creak in the first 80 ms of a word (down to 87 Hz; the clip's pitch 201 Hz)"
+   },
+   {
+    "t": 5.799,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 107 Hz; the clip's pitch 201 Hz)"
    }
   ],
-  "heard": "you said eight and your buddy says eight too let's get eight cherries and put one on each bum and see",
-  "match": 0.985
+  "heard": "You said eight, and your buddy says eight too. Let's get eight cherries and put one on each bun and see.",
+  "match": 1
  },
  "ep.counton.right": {
   "id": "ep.counton.right",
@@ -15694,31 +15694,25 @@
   "id": "ep.counton.alone.why",
   "voice": "coach",
   "text": "Your count was right: you started at 7 and said 8, 9, 10. The last number you said, 10, tells how many buns there are.",
-  "ms": 9194,
-  "lufs": -21.8,
-  "tp": -1.6,
+  "ms": 9249,
+  "lufs": -23.6,
+  "tp": -1.8,
   "fullScale": 0,
-  "headRms": -63.3,
-  "headPeak": -48.1,
-  "tailRms": -66.8,
-  "tailPeak": -54.9,
+  "headRms": -68.3,
+  "headPeak": -53.5,
+  "tailRms": -70.5,
+  "tailPeak": -59.1,
   "blips": [],
   "warns": [
    {
-    "t": 0.263,
+    "t": 0.286,
     "kind": "creaky start",
-    "size": 60,
-    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 140 Hz)"
-   },
-   {
-    "t": 2.791,
-    "kind": "lone burst",
-    "size": -43.146153347441825,
-    "why": "14 ms of sound (14 ms within 12 dB of its peak, -43 dBFS) alone between 22 ms and 15 ms of near silence"
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 151 Hz)"
    }
   ],
-  "heard": "Your count was right. You started at seven and said eight, nine, ten. The last number you said, ten, tells how many bums there are.",
-  "match": 0.99
+  "heard": "Your count was right. You started at seven and said eight, nine, ten. The last number you said, ten, tells how many buns there are.",
+  "match": 1
  },
  "ep.counton.sum.2": {
   "id": "ep.counton.sum.2",

@@ -93,7 +93,7 @@ const AT = {
   /** "get as many cherries as you said, and put one on each bun, and see" */
   you: [0.4, 4.4],
   /** "get eight cherries and put one on each bun, and see" */
-  both: [3.7, 3], // TODO retime after recording
+  both: [3.8, 2.9],
   /** the words that point at what is left over: "Look, not every bun", "Look, not every cherry", "Look, each of these buns" */
   left: { few: 2.6, over: 2.7, zero: 2.1 },
   /** each of the buddy's count words; "we already said six for the blue buns"; "the first pink bun"; "Seven" */
@@ -134,7 +134,7 @@ const AT = {
   /** "This last tray"; "seven blue buns"; "Start at seven" */
   extra: { tray: [0, 1.2], known: 2.8, start: 6.5 },
   /** "started at seven"; "eight, nine, ten"; "how many buns there are" */
-  why: { start: 1.6, count: [3.2, 3.8, 4.5], all: 7.8 }, // TODO retime after recording
+  why: { start: 1.7, count: [3.3, 3.9, 4.6], all: 7.9 },
   /** by the tray's blue buns, 2 or 7, a line each: "write"; the blue buns' number; the pink buns' number; the total; "the bigger number"; "count on" the smaller one */
   sum: {
     2: { write: 0.3, a: 3, b: 3.5, all: 4.4, bigger: 7.1, more: 9 },
