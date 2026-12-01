@@ -103,11 +103,11 @@ const AT = {
   /** "get as many chips as you said, and put one on each bun" */
   you: [0.4, 3.2],
   /** "your buddy thinks twelve"; "get twelve chips, and put one on each bun" */
-  both: { thinks: 2.0, top: [3.8, 2.6] },
+  both: { thinks: 2.0, top: [3.7, 2.6] },
   /** the words that point at what is left over: "Look, not every bun", "look, not every chip", "each bun needs a chip" */
-  left: { few: 2.8, over: 2.9, zero: 2.7 },
+  left: { few: 2.7, over: 2.5, zero: 2.4 },
   /** "The double, six and six"; "twelve"; "one more pink bun came"; "thirteen" */
-  bothWhy: { pairs: 0.3, double: 2.4, odd: 3.8, all: 8.9 },
+  bothWhy: { pairs: 0.3, double: 2.3, odd: 3.7, all: 8.6 },
   /** "Every blue bun has a pink partner"; "twelve" (or "eight"); "One pink bun has no partner"; "thirteen" (or "nine") */
   show: {
     p13: { pairs: 1.5, double: 6.2, odd: 7.3, all: 11.2 },
@@ -115,29 +115,29 @@ const AT = {
   } as Record<Shown, { pairs: number; double: number; odd: number; all: number }>,
   /** "Here are", at rest by "blue buns" ("seven" is said before the tray can stop); "eight pink"; "seven and seven
    *  make fourteen"; "Let's try your buddy's fourteen chips" */
-  buddy: { trays: [0, 0.9], a: 1.0, b: 1.9, idea: 4.0, top: [8.0, 2.1] },
+  buddy: { trays: [0, 0.9], a: 1.0, b: 1.8, idea: 3.7, top: [7.1, 1.9] },
   /** "one bun has none" */
-  bare: 1.9,
+  bare: 1.7,
   /** "Not that one" */
   hint: 0.3,
   /** "Seven and seven"; "fourteen"; "this bun is one more"; "Fifteen" */
   found: { double: 1.0, makes: 2.1, odd: 3.3, all: 5.2 },
   /** "This pink bun"; then as in `found` */
-  look: { odd: 1.4, double: 4.3, makes: 5.7, more: 6.9, all: 8.7 },
+  look: { odd: 1.2, double: 4.0, makes: 5.3, more: 6.5, all: 8.4 },
   /** "Here are", at rest by "blue buns"; "six pink"; "six and six make twelve, and one more"; "Let's try Sprout Bunny's thirteen chips" */
-  pal: { trays: [0, 0.9], a: 1.0, b: 2.0, idea: 4.4, top: [8.7, 2.5] },
+  pal: { trays: [0, 0.9], a: 1.0, b: 1.9, idea: 4.1, top: [8.1, 2.3] },
   /** "two chips are left over" */
-  palOver: 2.2,
+  palOver: 1.9,
   /** "only five blue buns"; "Five and five make"; "ten"; "one more"; "eleven" */
   small: { a: 2.5, double: 4.3, makes: 5.4, odd: 6.4, all: 7.1 },
   /** "there are only five"; "So the double here"; "ten"; "one more"; "eleven" */
-  big: { a: 4.6, double: 6.2, makes: 9.5, odd: 10.4, all: 11.2 },
+  big: { a: 4.4, double: 5.9, makes: 8.8, odd: 9.7, all: 10.6 },
   /** "Here are new trays", at rest by "Three blue buns"; "four pink" */
   alone: { trays: [0, 1.6], a: 2.7, b: 3.8 },
   /** "That pink bun" */
   aloneFound: 1.0,
   /** "This pink bun" */
-  aloneLook: 1.5,
+  aloneLook: 1.2,
   /** "The double, three and three"; "six"; "The pink bun with no partner"; "seven" */
   why: { pairs: 0.3, double: 2.2, odd: 3.3, all: 7.7 },
   /** each row written as it is said: "Five plus six"; "five plus five"; "and one more"; "Ten plus one"; "eleven"
@@ -154,6 +154,10 @@ const AT = {
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the two the kit asks for when a
  *  tap goes wrong while the child gives each blue bun a partner (TWIN_SLIPS) */
+/** the trays' size on a phone (the kit's two frames have 2.7): at 2.7 a place on the buddy's 7 and 8 and on the
+ *  3 and 4 measured 44 to 45 px at 390 wide, on the 44 px floor for a tap with no room above it */
+const TALL_ZOOM = 3.05;
+
 export const TWIN_LINES = ['intro', 'match', 'need', 'demo', 'demo.more', 'demo.chips', 'turn', 'turn.more', 'how', 'try.you', 'try.both', 'right', 'few', 'over', 'try.zero', 'zero',
   'both.why', 'p13.show', 'try.buddy', 'buddy.bare', 'buddy.ask', 'odd.hint', 'buddy.found', 'buddy.look', 'try.pal', 'pal.over', 'pal.ask', 'pal.small', 'pal.big',
   'alone', 'alone.found', 'alone.look', 'alone.how', 'alone.right', 'alone.why', 'sum.5', 'sum.3', 'off', 'check', 'p9.show', 'slip.place', 'slip.blue'].map(k => `ep.twin.${k}`);
@@ -358,7 +362,7 @@ export const TWIN_LESSON: BeatLesson<TwinWorld> = {
   id: 'doubles', title: 'Doubles', blurb: 'The same number two times, and one more.', set: 'kitchen', star: 'sproutbun', color: '#e58a3a',
   // (a stand-in: the kitchen's bun card, until this lesson has a painted card of its own)
   art: 'learn/ep/card-buns.webp', voice: 'twin', beats: 7,
-  world: async (sc: EpisodeScene) => { const { FrameKit } = await import('../../three/frameKit'); return new FrameKit(sc, { frames: 2, topper: 'chocolate chips', chip: true, slips: TWIN_SLIPS }); },
+  world: async (sc: EpisodeScene) => { const { FrameKit } = await import('../../three/frameKit'); return new FrameKit(sc, { frames: 2, topper: 'chocolate chips', chip: true, slips: TWIN_SLIPS, tallZoom: TALL_ZOOM }); },
   play, check,
   card: n => [`Your first answer: ${n.first ?? '?'} buns for ${FIRST[0]} blue and ${FIRST[1]} pink`, 'A double is the same number two times. A double and one more is one more than the double.'],
 };

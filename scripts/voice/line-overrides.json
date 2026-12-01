@@ -212,5 +212,65 @@
   "n.18": {
     "seed": 102,
     "why": "the first take was heard as another word by one of two listeners (Whisper large: \"A-Team\"; small: \"18\")"
+  },
+  "ep.twin.few": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.over": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.try.zero": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.zero": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.buddy.bare": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55; a full stop after 'ran out', rule 56"
+  },
+  "ep.twin.odd.hint": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.buddy.look": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.pal.over": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.pal.big": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.alone.look": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.both.why": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.try.both": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.try.buddy": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.buddy.ask": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.try.pal": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
   }
 }
