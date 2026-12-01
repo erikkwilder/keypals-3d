@@ -352,12 +352,13 @@ async function check(t: Teller, w: NineWorld) {
   await w.clear();
 }
 
-/** the trays' zoom on a phone: a little closer than Ten and Some More's 2.7, so a bun the child taps (in the
- *  find-it most of all, with a candle left over in front) is 48 px or more across */
-const TALL_ZOOM = 3.1;
+/** the trays' zoom on a phone: closer than Ten and Some More's 2.7, so a bun the child taps (in the find-it most
+ *  of all, with a candle left over in front) is 48 px or more across (at 3.1 it was 46 there, at 2.7 44) */
+const TALL_ZOOM = 3.6;
 
 export const NINE_LESSON: BeatLesson<NineWorld> = {
-  id: 'plus-ten-nine', title: 'Plus 10 and Plus 9', blurb: 'Move one over to fill the tray, then say ten and some more.', set: 'kitchen', star: 'sproutbun', color: '#e58a3a',
+  // ("Plus 9" never parts: the trick card's title wrapped with the 9 alone on its second line, at 390 and at 1440)
+  id: 'plus-ten-nine', title: 'Plus 10 and Plus\u00a09', blurb: 'Move one over to fill the tray, then say ten and some more.', set: 'kitchen', star: 'sproutbun', color: '#e58a3a',
   // (a stand-in: the kitchen's bun card, until this lesson has a painted card of its own)
   art: 'learn/ep/card-buns.webp', voice: 'nine', beats: 7,
   world: async (sc: EpisodeScene) => { const { FrameKit } = await import('../../three/frameKit'); return new FrameKit(sc, { frames: 2, topper: 'candles', candle: true, slips: NINE_SLIPS, tallZoom: TALL_ZOOM }); },
