@@ -5,9 +5,13 @@
 // an edge, the big count, the sum) gives way less than a light one (a thought, a word).
 export type Card = { x: number; y: number; w: number; h: number;
   /** 0: never moves. 1: an ordinary card. Between: gives way less */
-  give: number };
+  give: number;
+  /** the ring drawn round it, outside its box (px): the page's edge keeps the ring whole too */
+  ring?: number };
 
 const GAP = 6, ROUNDS = 10;
+/** how near the page's edge a card may come: 2 px, from the outside of its ring (a thought at 2 px lost its ring) */
+const edge = (c: Card) => 2 + (c.ring ?? 0);
 
 /** How far to move each card so that none overlap, staying on the page. */
 export function separate(cards: Card[], page: { w: number; h: number }): { dx: number; dy: number }[] {
@@ -25,13 +29,13 @@ export function separate(cards: Card[], page: { w: number; h: number }): { dx: n
       let sign = sideways ? Math.sign(a.x + a.w / 2 - (b.x + b.w / 2)) || 1 : Math.sign(a.y + a.h / 2 - (b.y + b.h / 2)) || 1;
       // (not into the page's edge: a card pushed up against the top came straight back and was pushed again,
       // over and over; it goes the other way, where there's room)
-      const off = (c: Card, d: number) => c.give > 0 && (sideways ? c.x + d < 2 || c.x + c.w + d > page.w - 2 : c.y + d < 2 || c.y + c.h + d > page.h - 2);
+      const off = (c: Card, d: number) => c.give > 0 && (sideways ? c.x + d < edge(c) || c.x + c.w + d > page.w - edge(c) : c.y + d < edge(c) || c.y + c.h + d > page.h - edge(c));
       const blocked = (sg: number) => off(a, (by * a.give) / total * sg) || off(b, -(by * b.give) / total * sg);
       if (blocked(sign) && !blocked(-sign)) sign = -sign;
       const ka = (by * a.give) / total * sign, kb = (by * b.give) / total * sign;
       if (sideways) { a.x += ka; b.x -= kb; } else { a.y += ka; b.y -= kb; }
     }
-    for (const c of at) if (c.give) { c.x = Math.max(2, Math.min(page.w - c.w - 2, c.x)); c.y = Math.max(2, Math.min(page.h - c.h - 2, c.y)); }
+    for (const c of at) if (c.give) { const e = edge(c); c.x = Math.max(e, Math.min(page.w - c.w - e, c.x)); c.y = Math.max(e, Math.min(page.h - c.h - e, c.y)); }
     if (!touching) break;
   }
   return at.map((c, i) => ({ dx: c.x - cards[i].x, dy: c.y - cards[i].y }));

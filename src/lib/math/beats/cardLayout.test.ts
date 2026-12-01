@@ -17,6 +17,17 @@ describe('word cards', () => {
     const o = separate([count, word], page);
     expect(Math.hypot(o[0].dx, o[0].dy)).toBeLessThan(Math.hypot(o[1].dx, o[1].dy));
   });
+  it("a card's ring stays on the page too: a friend's thought over a head at a phone's edge", () => {
+    // (Plus 10 and Plus 9 at 390: the buddy's "10 + 8 = 18" sat 2 px from the left edge, its 3 px ring cut off)
+    const phone = { w: 390, h: 844 };
+    const [left] = moved([{ x: -20, y: 300, w: 110, h: 40, give: 1, ring: 3 }], phone);
+    expect(left.x - 3).toBeGreaterThanOrEqual(2);
+    const [right] = moved([{ x: 330, y: 300, w: 80, h: 40, give: 1, ring: 3 }], phone);
+    expect(right.x + right.w + 3).toBeLessThanOrEqual(phone.w - 2);
+    // (one with no ring keeps the old 2 px)
+    const [plain] = moved([{ x: -20, y: 300, w: 110, h: 40, give: 1 }], phone);
+    expect(plain.x).toBe(2);
+  });
   it('cards never end up on each other, on a laptop or a phone, however they start', () => {
     let seed = 7;
     const r = (n: number) => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647) * n; };
