@@ -109,17 +109,22 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld {
     sc.extraWork = () => (this.tray ? [this.keepClear(this.tray), ...this.tray.spare.map(c => c.g), ...this.tray.loose] : []);
   }
   /** the box, not drawn, that the friends keep clear of in place of the tray: round the tray and its counters,
-   *  without the cherries on them. (A cherry is round and sits high: with cherries on, the tray was taller than
-   *  anything the scene sends the friends round, so they stepped in behind it, and on a phone the known number
-   *  stood on the buddy) */
+   *  without the cherries or chips on them. (A cherry is round and sits high: with cherries on, the tray was taller
+   *  than anything the scene sends the friends round, so they stepped in behind it, and on a phone the known number
+   *  stood on the buddy. A chip drops onto its bun from well above it and lifts away the same way, so while chips
+   *  came or went the friends stepped in behind the trays, and on a phone the camera moved in with them). It is
+   *  measured where the tray comes to rest, as the scene measures a tin still growing in: measured as it slid in
+   *  from the left, the tray pushed the buddy off the screen's edge each time new trays came */
   private keepClear(t: Tray) {
-    const box = new THREE.Box3(), b = new THREE.Box3();
+    const box = new THREE.Box3(), b = new THREE.Box3(), at = t.g.position.clone();
+    t.g.position.set(0, 0, 0);
     t.g.updateMatrixWorld(true);
     t.g.traverse(o => {
       const m = o as THREE.Mesh;
-      if (!m.isMesh || !m.castShadow || (this.cherry && m.geometry === this.geo.topper)) return;
+      if (!m.isMesh || !m.castShadow || ((this.cherry || this.chip) && m.geometry === this.geo.topper)) return;
       m.geometry.computeBoundingBox(); box.union(b.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld));
     });
+    t.g.position.copy(at); t.g.updateMatrixWorld(true);
     if (box.isEmpty()) return t.g;
     if (!this.trayBox) {
       this.geo.box = new THREE.BoxGeometry(1, 1, 1);
