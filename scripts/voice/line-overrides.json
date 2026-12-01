@@ -212,5 +212,113 @@
   "n.18": {
     "seed": 102,
     "why": "the first take was heard as another word by one of two listeners (Whisper large: \"A-Team\"; small: \"18\")"
+  },
+  "ep.counton.try.buddy": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.buddy.six": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.buddy.bare": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.buddy.ask": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.buddy.hint": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.buddy.look": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.buddy.found": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.buddy.so": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.both.why": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.pal.small": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.few": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.over": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.try.zero": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.zero": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.slip.twice": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.slip.blue": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.slip.pink": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.counton.off": {
+    "seed": 202,
+    "why": "Erik's words, so the weight falls on 'counted on from the bigger number', rule 56"
+  },
+  "ep.sort.sort.do": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.sort.wrong.ball": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.sort.wrong.block": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.sort.buddy.wrong": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55; a full stop after 'pushed them apart', rule 56"
+  },
+  "ep.sort.buddy.right": {
+    "seed": 202,
+    "why": "a full stop after 'pushed them apart', so 'apart' is not run into 'so', rule 56"
+  },
+  "ep.sort.demo.match": {
+    "seed": 203,
+    "why": "a full stop after 'lined up', so 'up' is not run into 'so', rule 56"
+  },
+  "ep.sort.slip.twice": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.sort.slip.count.ball": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.sort.slip.count.block": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
   }
 }
