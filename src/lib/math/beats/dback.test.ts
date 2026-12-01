@@ -1,6 +1,6 @@
 // Doubles Back's arithmetic: a double run backwards, the two wrong ideas, and what a number of candles means.
 import { describe, it, expect } from 'vitest';
-import { TRAYS, CLOTHED, TRAY, partner, total, gone, left, isDouble, pairs, odd, wholeForPart, sameAsGone, meaning, bare, written, type Trays } from './dback';
+import { TRAYS, CLOTHED, TRAY, partner, total, gone, left, isDouble, pairs, odd, wholeForPart, sameAsGone, meaning, bare, missedOn, written, type Trays } from './dback';
 
 const all = Object.entries(TRAYS) as [keyof typeof TRAYS, Trays][];
 const doubles = all.filter(([, t]) => isDouble(t));
@@ -76,19 +76,33 @@ describe('a number tried as candles', () => {
 });
 
 describe('the trays of the lesson', () => {
-  it('asks the child about different trays on the first day, and about the buddy\'s trays on the next', () => {
-    expect(new Set([TRAYS.demo, TRAYS.first, TRAYS.alone, TRAYS.more].map(t => total(t))).size).toBe(4);
-    expect(TRAYS.nextDay).toEqual(TRAYS.buddy);
+  it('starts every tray from a different number, so no answer is one heard on another tray', () => {
+    expect(new Set(all.map(([, t]) => total(t))).size).toBe(all.length);
+    expect(TRAYS.nextDay).toEqual([8, 8]);
+    expect(written(TRAYS.nextDay)).toEqual({ sum: [8, 8, 16], take: [16, 8, 8] });
   });
-  it('hides the buns that stay wherever the double must be needed, and shows them on the first trays', () => {
-    expect([...CLOTHED].sort()).toEqual(['alone', 'buddy', 'nextDay', 'pal']);
-    for (const k of ['demo', 'first', 'more'] as const) expect(CLOTHED, k).not.toContain(k);
+  it('hides the buns that stay on every tray but the demo and the one more', () => {
+    expect([...CLOTHED].sort()).toEqual(['alone', 'buddy', 'first', 'nextDay', 'pal']);
+    for (const k of ['demo', 'more'] as const) expect(CLOTHED, k).not.toContain(k);
   });
-  it('uses only doubles the lesson before put on the table, and trays that fit', () => {
+  it('uses on the first day only doubles the lesson before put on the table, the next day a new one, and trays that fit', () => {
     for (const [k, t] of all) {
       expect(pairs(t), k).toBeGreaterThanOrEqual(3);
-      expect(pairs(t), k).toBeLessThanOrEqual(7);
+      expect(pairs(t), k).toBeLessThanOrEqual(k === 'nextDay' ? 8 : 7);
       expect(Math.max(...t), k).toBeLessThanOrEqual(TRAY);
     }
+  });
+});
+
+describe('a wrong tap when the bun with no partner is asked for', () => {
+  it('tells a pink bun, the bun that had no candle, and another blue bun apart', () => {
+    const t = TRAYS.pal;
+    expect(bare(5, t, 'last')).toEqual([0]);
+    expect(missedOn(0, t, 5)).toBe('bare');
+    for (let p = 1; p < 5; p++) expect(missedOn(p, t, 5), String(p)).toBe('blue');
+    for (let p = TRAY; p < TRAY + 5; p++) expect(missedOn(p, t, 5), String(p)).toBe('pink');
+    // the bun asked for is never the one that had no candle
+    expect(odd(t)).toEqual([5]);
+    expect(missedOn(odd(t)[0], t, 5)).toBe('blue');
   });
 });

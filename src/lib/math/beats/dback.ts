@@ -59,10 +59,20 @@ export function bare(candles: number, t: Trays, from: 'first' | 'last' = 'first'
   return from === 'first' ? places.slice(buns - short) : places.slice(0, short);
 }
 
+/** What a wrong tap was on, when the child is asked for the blue bun with no partner on trays that do not
+ *  match, so the words can answer that tap: a bun on the tray that goes (it has a blue partner), the blue bun
+ *  that had no candle a moment before in a try of `candles` laid from the last place back (it has a partner:
+ *  no candle is not no partner), or another blue bun. */
+export function missedOn(place: number, t: Trays, candles: number): 'pink' | 'bare' | 'blue' {
+  if (place >= TRAY) return 'pink';
+  return bare(candles, t, 'last').includes(place) ? 'bare' : 'blue';
+}
+
 /** The written form, which comes last: the double as a sum, and the same three numbers as a take-away. */
 export const written = (t: Trays) => ({ sum: [left(t), gone(t), total(t)] as const, take: [total(t), gone(t), left(t)] as const });
 
-/** The lesson's trays. Every double here is one the lesson before this one (Doubles) put on the table. */
+/** The lesson's trays. Every double on the first day is one the lesson before this one (Doubles) put on the
+ *  table. The next day's, 8 and 8, is one no lesson has shown, so the child finds it rather than remembers it. */
 export const TRAYS = {
   /** shown once: 10 take away 5 */
   demo: [5, 5],
@@ -76,10 +86,10 @@ export const TRAYS = {
   alone: [4, 4],
   /** one more for the child who was wrong alone: 6 take away 3 */
   more: [3, 3],
-  /** the next day: 14 take away 7 again, asked of the child this time */
-  nextDay: [7, 7],
+  /** the next day: 16 take away 8 */
+  nextDay: [8, 8],
 } as const satisfies Record<string, Trays>;
 
 /** The trays whose blue buns are under a cloth when the question is asked: the buns that stay cannot be counted,
- *  so the double is needed. The demo, the first try and the one more tray stay in the open. */
-export const CLOTHED: readonly (keyof typeof TRAYS)[] = ['pal', 'buddy', 'alone', 'nextDay'];
+ *  so the double is needed. The demo (the one time the idea is shown) and the one more tray stay in the open. */
+export const CLOTHED: readonly (keyof typeof TRAYS)[] = ['first', 'pal', 'buddy', 'alone', 'nextDay'];
