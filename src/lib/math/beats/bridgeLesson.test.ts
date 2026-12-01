@@ -554,7 +554,7 @@ describe('the words', () => {
   const said = (line: string) => BEAT_LINES.find(l => l.id === line)?.said ?? BEAT_LINES.find(l => l.id === line)!.text;
   it('every line the lesson uses exists, and nothing else is written for it', () => {
     expect(BEAT_LINES.filter(l => l.id.startsWith('ep.bridge.')).map(l => l.id).sort()).toEqual([...BRIDGE_LINES].sort());
-    expect(BRIDGE_LINES).toHaveLength(41);
+    expect(BRIDGE_LINES).toHaveLength(40);
     for (const line of BRIDGE_LINES) expect(LEARN_LINES.some(l => l.id === line), line).toBe(true);
   });
   it('every line the script can say is said by some child; the two for a wrong tap are left to the trays', async () => {
