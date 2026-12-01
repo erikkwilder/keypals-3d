@@ -20,12 +20,13 @@
 /** a tray of buns and how many of them go: the buns that go are the pink ones */
 export type Tray = readonly [start: number, away: number];
 
-/** the lesson's trays; the blue buns of each are the ones that are left. `one` is only for the child whose
- *  number on `alone` was wrong: it takes away 1, and the written sum is then made from it. */
+/** the lesson's trays; the blue buns of each are the ones that are left. `first`, `alone` and `nextDay` are asked
+ *  with a cloth over their blue buns. `one` is only for the child whose number on `alone` was wrong: it takes away
+ *  1, and the written sum is then made from it. The buddy's wrong number on `buddy` is no tray's right number. */
 export const TRAYS = {
   demo: [7, 2],
   first: [9, 2],
-  buddy: [9, 3],
+  buddy: [6, 3],
   alone: [8, 2],
   one: [6, 1],
   nextDay: [10, 3],

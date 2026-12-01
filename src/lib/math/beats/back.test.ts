@@ -30,7 +30,8 @@ describe('Count Back in numbers', () => {
   it("the buddy's slip says the number you have first and ends one too many", () => {
     expect(slipCount(9, 3)).toEqual([9, 8, 7]);
     expect(slipCount(9, 2)).toEqual([9, 8]);
-    expect(slipIdea(TRAYS.buddy)).toBe(7);
+    expect(slipCount(...TRAYS.buddy)).toEqual([6, 5, 4]);
+    expect(slipIdea(TRAYS.buddy)).toBe(4);
     expect(slipIdea(TRAYS.first)).toBe(8);
     for (const t of all) {
       expect(slipCount(t[0], t[1])[0]).toBe(t[0]);
@@ -63,6 +64,13 @@ describe('Count Back in numbers', () => {
     }
     // (only the extra tray takes away 1)
     expect(all.filter(t => t[1] === 1)).toEqual([TRAYS.one]);
+  });
+
+  it("the buddy's wrong number is not the right number of the tray just before, nor of any tray", () => {
+    expect(slipIdea(TRAYS.buddy)).not.toBe(left(TRAYS.first));
+    for (const t of all) expect(slipIdea(TRAYS.buddy)).not.toBe(left(t));
+    // (and the buddy's tray's right number is no tray's slip)
+    for (const t of all) expect(left(TRAYS.buddy)).not.toBe(slipIdea(t));
   });
 
   it('no wrong idea gives the right number on any tray, and the two ideas never agree', () => {
