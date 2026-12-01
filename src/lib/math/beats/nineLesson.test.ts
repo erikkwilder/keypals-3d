@@ -461,7 +461,7 @@ describe('the lesson rules (docs/lesson-rules.md)', () => {
   });
   const spoken = (line: string) => wordsOf(BEAT_LINES.find(l => l.id === line)?.said ?? '').split(/\s+/).length;
   const talk = (lines: string[]) => { const n = lines.reduce((sum, line) => sum + spoken(line), 0); return { n, s: Math.round(lines.length * 0.3 + n / 2.6) }; };
-  it('the child who is right every time is through in 210 s by estimate, with 25 s for the waits (406 spoken words as built: the second read\'s purpose before the move added 7 to the first draft\'s 399)', async () => {
+  it('the child who is right every time is through in 210 s by estimate, with 25 s for the waits (406 spoken words as built)', async () => {
     const { said } = await play(again(kids['right every time']));
     const { n, s } = talk(said);
     console.log(`right every time: ${n} spoken words, about ${s} s of talking at 2.6 words a second`);
