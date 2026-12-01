@@ -1304,6 +1304,59 @@ export const BEAT_LINES: Line[] = [
   ep('ep.sort.slip.twice', 'You already counted that one. Tap one with no number yet.', '[gently] You already counted that one. Tap one with no number yet.'),
   ep('ep.sort.slip.count.ball', 'That one is a block. Now we are counting the balls.', '[gently] That one is a block. Now we are counting the balls.'),
   ep('ep.sort.slip.count.block', 'That one is a ball. Now we are counting the blocks.', '[gently] That one is a ball. Now we are counting the blocks.'),
+  // Build a Bar Graph (math/beats/barsLesson.ts): grade 1. Each child at Popcorn Puffling's tug of war gives a
+  // cube in their team's colour; the cubes go in rows from one white line and make bars, and how many more
+  // children one team has is the cubes that stick out past the other bar, which have no partner across from them.
+  // Each spoken form begins with how the new narrator (ElevenLabs v4) should feel it, in square brackets: for the
+  // voice alone, never in the words shown and never counted as words. Written for the new narrator's voice; not
+  // recorded yet. The old lesson's lines are ep.data-bars.*, so this one's voice key is "bars".
+  ep('ep.bars.intro', "This is Popcorn Puffling's fair, and today there is a tug of war. Each child picks a team, blue or pink, and hands in a cube of that colour.", "[calm, warm] This is Popcorn Puffling's fair, and today there is a tug of war. Each child picks a team, blue or pink, and hands in a cube of that colour."),
+  ep('ep.bars.demo', "Watch. Each cube goes in its team's row, starting at the white line, with no gaps. The cubes in a row make a bar.", "[slowly, clearly] Watch. Each cube goes in its team's row, starting at the white line, with no gaps. The cubes in a row make a bar."),
+  ep('ep.bars.demo.numbers', 'Under the bars are numbers. The blue bar ends at 3, so 3 children picked blue.', '[clearly] Under the bars are numbers. The blue bar ends at three, so three children picked blue.'),
+  ep('ep.bars.need', 'The game is only fair when both teams have the same number of children. Blue has more, so Popcorn Puffling needs to know how many more. That many new children must join pink.', '[curious] The game is only fair when both teams have the same number of children. Blue has more, so Popcorn Puffling needs to know how many more. That many new children must join pink.'),
+  ep('ep.bars.demo.more', 'The pink cube has a blue partner across from it. The other 2 blue cubes stick out past the pink bar, so blue has 2 more children.', '[slowly, clearly] The pink cube has a blue partner across from it. The other two blue cubes stick out past the pink bar, so blue has two more children.'),
+  ep('ep.bars.turn', 'Now it is your turn. Here are the cubes for another game.', '[warm] Now it is your turn. Here are the cubes for another game.'),
+  ep('ep.bars.build', 'Put each blue cube in the blue row, and each pink cube in the pink row.', '[gently, encouraging] Put each blue cube in the blue row, and each pink cube in the pink row.'),
+  ep('ep.bars.ask', 'How many more children does pink have than blue?', '[curious] How many more children does pink have than blue?'),
+  ep('ep.bars.try.you', "You said {n}. Let's light that many pink cubes at the end of the pink bar, and see if just those stick out.", "[curious] Let's light as many pink cubes as you said, at the end of the pink bar, and see if just those stick out."),
+  ep('ep.bars.right', 'Yes! Your {n} lit cubes are just the ones that stick out.', '[happy, proud] Yes! Your lit cubes are just the ones that stick out.'),
+  ep('ep.bars.few', 'Look, not every cube that sticks out is lit. So {n} is too few.', '[gently, encouraging] Look, not every cube that sticks out is lit. So your number is too few.'),
+  ep('ep.bars.over', 'Look, not every lit cube sticks out. A lit cube with a partner is not more, so {n} is too many.', '[gently, encouraging] Look, not every lit cube sticks out. A lit cube with a partner is not more, so your number is too many.'),
+  ep('ep.bars.whole', 'Your 5 lit cubes are the whole pink bar. But 2 of them have a blue partner, so they are not more, and 5 is too many.', '[gently, encouraging] Your five lit cubes are the whole pink bar. But two of them have a blue partner, so they are not more, and five is too many.'),
+  ep('ep.bars.from', 'One of your 4 lit cubes is at 2, across from the last blue cube. It has a partner, so it is not more, and 4 is too many.', '[gently, encouraging] One of your four lit cubes is at two, across from the last blue cube. It has a partner, so it is not more, and four is too many.'),
+  ep('ep.bars.beyond', 'Even the whole bar has only {m} cubes, so {n} is too many.', '[gently, encouraging] Even the whole bar has fewer cubes than that, so your number is too many.'),
+  ep('ep.bars.try.zero', 'You said 0. Zero more would mean both bars end at the same place.', '[curious] You said zero. Zero more would mean both bars end at the same place.'),
+  ep('ep.bars.zero', 'But look, one bar sticks out past the other. So the answer is more than 0.', '[gently, encouraging] But look, one bar sticks out past the other. So the answer is more than zero.'),
+  ep('ep.bars.work.right', 'Here is why. Each blue cube gets a pink partner. Tap each pink cube with no partner.', '[calm, warm] Here is why. Each blue cube gets a pink partner. Tap each pink cube with no partner.'),
+  ep('ep.bars.work.wrong', "Let's find it together. Each blue cube gets a pink partner. Tap each pink cube with no partner.", "[gently, encouraging] Let's find it together. Each blue cube gets a pink partner. Tap each pink cube with no partner."),
+  ep('ep.bars.so', '3 pink cubes stick out, with no partner. Pink has 3 more children than blue.', '[slowly, clearly] Three pink cubes stick out, with no partner. Pink has three more children than blue.'),
+  ep('ep.bars.try.buddy', "Your buddy says the pink bar ends at 5, so pink has 5 more. Let's light your buddy's 5 pink cubes.", "[lightly] Your buddy says the pink bar ends at five, so pink has five more. Let's light your buddy's five pink cubes."),
+  ep('ep.bars.buddy.ask', 'Tap a lit cube that has a blue partner.', '[curious] Tap a lit cube that has a blue partner.'),
+  ep('ep.bars.buddy.found', 'Yes, that cube has a blue partner, so it is not more. 5 is the whole pink bar, but only 3 cubes stick out.', '[happy, proud] Yes, that cube has a blue partner, so it is not more. [calm, warm] Five is the whole pink bar, but only three cubes stick out.'),
+  ep('ep.bars.buddy.look', 'Look at this one. It has a blue partner, so it is not more. 5 is the whole pink bar, but only 3 cubes stick out.', '[gently, encouraging] Look at this one. It has a blue partner, so it is not more. Five is the whole pink bar, but only three cubes stick out.'),
+  ep('ep.bars.try.pal', "Popcorn Puffling counts the numbers from where the blue bar ends: 2, 3, 4, 5. That makes 4. Let's light Popcorn Puffling's 4 pink cubes.", "[lightly] Popcorn Puffling counts the numbers from where the blue bar ends. Two. Three. Four. Five. That makes four. Let's light Popcorn Puffling's four pink cubes."),
+  ep('ep.bars.pal.ask', 'One lit pink cube has a blue partner. Tap it.', '[curious] One lit pink cube has a blue partner. Tap it.'),
+  ep('ep.bars.pal.found', 'Yes, that cube is at 2, across from the last blue cube. Popcorn Puffling counted it too. Only the 3 cubes after it stick out.', '[happy, proud] Yes, that cube is at two, across from the last blue cube. [calm, warm] Popcorn Puffling counted it too. Only the three cubes after it stick out.'),
+  ep('ep.bars.pal.look', 'Look at this one, at 2. It is across from the last blue cube, so it has a partner. Popcorn Puffling counted it too. Only the 3 cubes after it stick out.', '[gently, encouraging] Look at this one, at two. It is across from the last blue cube, so it has a partner. Popcorn Puffling counted it too. Only the three cubes after it stick out.'),
+  ep('ep.bars.alone', 'Here are the cubes for the next game, in their bars. This time you find how many more, all by yourself.', '[gently, encouraging] Here are the cubes for the next game, in their bars. This time you find how many more, all by yourself.'),
+  ep('ep.bars.alone.ask', 'How many more children does blue have than pink?', '[curious] How many more children does blue have than pink?'),
+  ep('ep.bars.try.solo', "You said {n}. Let's light that many blue cubes at the end of the blue bar.", "[curious] Let's light as many blue cubes as you said, at the end of the blue bar."),
+  ep('ep.bars.solo.tap', 'Each pink cube gets a blue partner. Now tap each blue cube that has no partner.', '[calm, warm] Each pink cube gets a blue partner. Now tap each blue cube that has no partner.'),
+  ep('ep.bars.solo.so', 'You found the 2 blue cubes that stick out, all by yourself. Blue has 2 more children than pink.', '[happy, proud] You found the two blue cubes that stick out, all by yourself. Blue has two more children than pink.'),
+  ep('ep.bars.solo.so.shown', '2 blue cubes have no partner, so they stick out. Blue has 2 more children than pink.', '[calm, warm] Two blue cubes have no partner, so they stick out. Blue has two more children than pink.'),
+  ep('ep.bars.sum.m', 'We can write it with numbers: 5 is 3 more than 2. Bars like these, one cube for each child, are a bar graph.', '[slowly, clearly] We can write it with numbers. Five is three more than two. Bars like these, one cube for each child, are a bar graph.'),
+  ep('ep.bars.sum.x', 'We can write it with numbers: 5 is 2 more than 3. Bars like these, one cube for each child, are a bar graph.', '[slowly, clearly] We can write it with numbers. Five is two more than three. Bars like these, one cube for each child, are a bar graph.'),
+  ep('ep.bars.off', 'You built the bars and found the cubes that stick out. So 3 new children join blue, and the tug of war can begin.', '[warm] You built the bars and found the cubes that stick out. So three new children join blue, and the tug of war can begin.'),
+  ep('ep.bars.off.x', 'You built the bars and found the cubes that stick out. So 2 new children join pink, and the tug of war can begin.', '[warm] You built the bars and found the cubes that stick out. So two new children join pink, and the tug of war can begin.'),
+  ep('ep.bars.check', "Popcorn Puffling has the cubes for today's tug of war, all mixed up. Put each cube in its team's row.", "[calm, warm] Popcorn Puffling has the cubes for today's tug of war, all mixed up. Put each cube in its team's row."),
+  ep('ep.bars.day.so', '4 blue cubes stick out, so 5 is 4 more than 1. That means 4 new children join pink, and today\'s game is fair.', "[calm, warm] Four blue cubes stick out, so five is four more than one. That means four new children join pink, and today's game is fair."),
+  // (said once each, the first time a child's hand goes wrong in building the bars, counting the cubes that stick
+  // out, or finding a friend's lit cube with a partner: heard, not shown)
+  ep('ep.bars.slip.drop.blue', 'That cube is blue, so it goes in the blue row.', '[gently] That cube is blue, so it goes in the blue row.'),
+  ep('ep.bars.slip.drop.pink', 'That cube is pink, so it goes in the pink row.', '[gently] That cube is pink, so it goes in the pink row.'),
+  ep('ep.bars.slip.partner', 'That cube has a partner across from it. Tap a cube with no partner.', '[gently] That cube has a partner across from it. Tap a cube with no partner.'),
+  ep('ep.bars.slip.twice', 'That cube has its number already. Tap a cube that has no number yet.', '[gently] That cube has its number already. Tap a cube that has no number yet.'),
+  ep('ep.bars.slip.find', 'That cube sticks out past the blue bar. Look for a lit cube with a blue cube across from it.', '[gently] That cube sticks out past the blue bar. Look for a lit cube with a blue cube across from it.'),
 ];
 
 /** The count words, one, two, three: heard as each thing is touched and counted (the counting lesson's cookies).
@@ -1318,7 +1371,7 @@ export const countWord = (n: number) => `n.${n}`;
  *  lines are not in the new voice yet hears the count words kept from the earlier voice (nb.1, nb.2 ...).
  *  A lesson's voice key goes in NEW_VOICE when its lines are recorded again. When every beat lesson is there,
  *  the nb.* clips, this set, OLD_COUNT_WORDS and countWordFor all go. */
-export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton']);
+export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton', 'bars']);
 export const OLD_COUNT_WORDS: Line[] = COUNT_WORDS.map((l): Line => ({ ...l, id: l.id.replace('n.', 'nb.') }));
 /** the count word a lesson hears when its world asks for one (`key`: the lesson's voice key) */
 export const countWordFor = (key: string, id: string) => (NEW_VOICE.has(key) ? id : id.replace(/^n\.(\d+)$/, 'nb.$1'));
