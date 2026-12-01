@@ -7433,5 +7433,105 @@
   "engine": "local",
   "voice": "coach-exclaim",
   "h": "75eff92e7b"
+ },
+ "nb.1": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "25946e24ca"
+ },
+ "nb.2": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "8fe06f53d4"
+ },
+ "nb.3": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "b61f4d7765"
+ },
+ "nb.4": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "596efffee2"
+ },
+ "nb.5": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "f7d9fc1556"
+ },
+ "nb.6": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "56cf920588"
+ },
+ "nb.7": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "a51d50cbdb"
+ },
+ "nb.8": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "f1008217f2"
+ },
+ "nb.9": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "1c5bccf90f"
+ },
+ "nb.10": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "7eb7ffb870"
+ },
+ "nb.11": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "307e5ed994"
+ },
+ "nb.12": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "65726130c7"
+ },
+ "nb.13": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "c62ca2f5e8"
+ },
+ "nb.14": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "dc13f0b620"
+ },
+ "nb.15": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "6f50f74673"
+ },
+ "nb.16": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "6a8a36b4e3"
+ },
+ "nb.17": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "4e13af623d"
+ },
+ "nb.18": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "633a61dcac"
+ },
+ "nb.19": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "2966604682"
+ },
+ "nb.20": {
+  "engine": "local",
+  "voice": "coach-exclaim",
+  "h": "0cfcb0c12b"
  }
 }
