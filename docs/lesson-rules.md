@@ -56,7 +56,7 @@ The root problem they guard against: a writer who already knows the idea writes 
 
 These came from playing the next three lessons (How Many Cookies?, Fair Shares, Mystery Bags) through as a child, not from a correction. Each is one of the rules above seen from a new side.
 
-25. The picture must be able to answer the question (rule 13). Nothing the child is asked about may be hidden behind something else, and anything named by its colour or its place must really have it. The buddy's bar lay behind the child's standing pieces while the child was asked about its pieces.
+25. The picture must be able to answer the question (rule 13). Nothing the child is asked about may be hidden behind something else, and anything named by its colour or its place must really have it. The buddy's bar lay behind the child's standing pieces while the child was asked about its pieces. One exception: a cover the narrator names (a cloth over a tray), when what is under it is known from a number shown in plain sight and hiding it is the point of the step, so that the child must work the answer out rather than count it (rule 47). Count Back and Doubles Back use one; it lies flat, so nothing can be counted through it.
 26. A reason belongs to every child, most of all the one who was wrong (rule 2). Check each wrong path for a reason that only the right path says.
 27. What a result showed is said with the child's own numbers (rule 8): "the smallest piece has 1 and the biggest has 4", not "the shortest has fewer than the longest". A line can carry two numbers, `{n}` and `{m}`.
 28. Watching someone else go wrong is still watching (rule 16). When a friend makes a mistake, the child finds it: a tap that can be wrong.
