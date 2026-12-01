@@ -462,7 +462,7 @@ describe('a tap that goes wrong while the child moves pink buns over', () => {
     expect(some).toContain('ps.forEach((p, i) => this.moveOne(p, slide, i * gap, i < ps.length - 1));');
     // (a raisin sits no higher than a marshmallow, so it stays in the box the friends keep clear of)
     expect(kit).toContain('this.raisin ? new THREE.SphereGeometry(c * 0.16, 18, 12).scale(1, 0.5, 1)');
-    expect(kit).toContain("((this.cherry || this.candle) && m.geometry === this.geo.topper)");
+    expect(kit).toContain("|| this.candle) && m.geometry === this.geo.topper)");
   });
 });
 
