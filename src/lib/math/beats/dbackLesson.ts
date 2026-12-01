@@ -93,85 +93,86 @@ export interface DbackWorld extends World {
   clear(over?: number): Promise<void>;
 }
 
-// When each picture comes, in seconds into its line. A picture: the second its words begin. A movement: [the
-// second it begins, how many seconds it takes], so that it ends with the line. Nothing is recorded yet: every
-// second is an estimate at 2.6 words a second after 0.3 s, to be read off the clip's word times once it is. A
-// known number stands at a fixed place by the trays, so it comes when they have come to rest.
+// When each picture comes, in seconds into its line, read off the clips' word times. A picture: the second its
+// words begin. A movement: [the second it begins, how many seconds it takes], so that it ends with its words. A
+// known number stands at a fixed place by the trays, so it comes when they have come to rest. A line recorded
+// again needs its seconds read again.
 const AT = {
   /** "Sprout Bunny baked", at rest by "five blue buns"; "five pink"; "Each blue bun" */
-  intro: { trays: [0.3, 1.2], a: 1.5, b: 3, pairs: 3.8 }, // TODO retime after recording
-  /** "The pink tray"; "Each bun that stays"; "gets a candle"; "Sprout Bunny must know" */
-  need: { pink: 0.3, stay: 3.4, candle: [4.9, 0.8], act: 6.5 }, // TODO retime after recording
+  intro: { trays: [0, 1.2], a: 1.2, b: 2.5, pairs: 3.8 },
+  /** "pink tray"; "Each bun that stays"; "gets a candle"; "so Sprout Bunny must know" */
+  need: { pink: 0.2, stay: 2.6, candle: [3.7, 0.8], act: 5 },
   /** "Counting back"; "from ten"; "Nine", "Eight", "Seven", "Six", "Five", each on its pink bun from the last;
    *  "The double is quicker" */
-  demo: { pink: 0.3, all: 1.5, count: [3.4, 3.8, 4.1, 4.5, 4.9], pairs: 5.3 }, // TODO retime after recording
+  demo: { pink: 0, all: 0.8, count: [2.8, 3.6, 4.5, 5.4, 6.4], pairs: 7.4 },
   /** "goes" (ten take away five is said first, with its numbers standing); "five are left" */
-  demoGo: { off: [3.4, 1.4], a: 6.5 }, // TODO retime after recording
+  demoGo: { off: [3.5, 1.4], a: 7.3 },
   /** "These two trays", at rest by "twelve buns" */
-  turn: { trays: [1.1, 1.2], all: 3.8 }, // TODO retime after recording
+  turn: { trays: [1.2, 1.2], all: 3.4 },
   /** how long every tray takes to slide (the demo's first going excepted), and the candles' one drop */
-  drop: { off: 1.2, top: 0.5 }, // TODO retime after recording
+  drop: { off: 1.2, top: 0.5 },
   /** a try's two cues: "goes", where the pink tray goes and the cloth lifts; "candles", where they land */
-  you: [1.5, 6.8], // TODO retime after recording
-  /** "You and your buddy"; "goes"; "candles" */
-  both: { thinks: 0.3, go: [4.2, 9.9] }, // TODO retime after recording
+  you: [0.7, 5.1],
+  /** "think twelve"; "goes"; "candles" */
+  both: { thinks: 1.2, go: [3.3, 7.8] },
   /** "goes"; "zero candles" */
-  zero: [2.6, 5.3], // TODO retime after recording
+  zero: [2.3, 4.4],
   /** the words that point at what is left over: "not every bun", "not every candle", "the blue buns" */
-  left: { few: 2.6, over: 2.6, zero: 0.7 }, // TODO retime after recording
+  left: { few: 2, over: 2.1, zero: 0.3 },
   /** "Six candles are on"; "The other six"; "the pink tray went" */
-  bothWhy: { a: 3.4, loose: 6.1, down: 9.9 }, // TODO retime after recording
+  bothWhy: { a: 3, loose: 5.5, down: 7.8 },
   /** first.show and alone.show: "Here are both trays"; "Six and six" (or four and four); "make" */
-  show: { again: [4.1, 1.2], pairs: 6.1, all: 7.2 }, // TODO retime after recording
+  show: { again: [3.1, 1.2], pairs: 4.8, all: 5.8 },
   /** first.again: the same without its first sentence */
-  showAgain: { again: [0.3, 1.2], pairs: 2.2, all: 3.4 }, // TODO retime after recording
+  showAgain: { again: [0, 1.2], pairs: 1.8, all: 2.8 },
   /** first.left and alone.left: "six are left" (or four) */
-  leftOn: 3, // TODO retime after recording
+  leftOn: 2.6,
   /** "Here are", at rest by "eleven buns"; "The pink tray will go" */
-  palIn: { trays: [0, 1.2], all: 1.4, pink: 4.5 }, // TODO retime after recording
-  /** "Sprout Bunny thinks"; "goes" (the cloth lifts at "Let's lift the cloth"); "candles" */
-  pal: { thinks: 0.3, go: [5.7, 9.5] }, // TODO retime after recording
+  palIn: { trays: [0, 1.2], all: 1.2, pink: 4.1 },
+  /** "thinks"; "goes" (the cloth lifts at "Let's lift the cloth"); "candles" */
+  pal: { thinks: 0.9, go: [4.4, 8] },
   /** "One bun has no candle" */
-  bare: 0.3, // TODO retime after recording
+  bare: 0,
   /** "Here is the pink tray again" */
-  palAsk: [0, 1.2], // TODO retime after recording
+  palAsk: [0, 1.2],
   /** each miss line: where the tapped bun and its partner light ("has a blue partner", "has a pink partner", "it
    *  has a pink partner"), and "For one blue bun", where that light goes */
-  miss: { 'odd.hint': [1.5, 8.4], 'odd.blue': [1.5, 6.8], 'odd.first': [2.6, 8.4] }, // TODO retime after recording
-  /** pal.found: "That bun has no partner"; "make ten"; "there are eleven"; "When five go"; "five and one more"; "Six" */
-  found: { odd: 0.7, pairs: 3.8, all: 4.9, off: [8.4, 1.2], a: 9.5, left: 11.8 }, // TODO retime after recording
+  miss: { 'odd.hint': [1, 7.1], 'odd.blue': [0.9, 5.2], 'odd.first': [2.2, 6.8] },
+  /** pal.found: "That bun has no partner"; "make ten"; "eleven"; "When five go"; "five and one more"; "Six" */
+  found: { odd: 1.2, pairs: 4.3, all: 5.8, off: [8.7, 1.2], a: 9.9, left: 11.9 },
   /** pal.look: "This blue bun"; then as in `found` */
-  look: { odd: 1.5, pairs: 5.3, all: 6.5, off: [9.9, 1.2], a: 11.1, left: 13.4 }, // TODO retime after recording
+  look: { odd: 1.2, pairs: 4.8, all: 6.6, off: [9.5, 1.2], a: 10.6, left: 12.8 },
   /** "Here are", at rest by "fourteen buns" */
-  buddyIn: { trays: [0, 1.2], all: 1.4 }, // TODO retime after recording
+  buddyIn: { trays: [0, 1.2], all: 1.2 },
   /** "seven and seven"; "goes" (the cloth lifts at "Let's lift the cloth"); "candles" */
-  buddy: { thinks: 1.5, go: [6.8, 10.7] }, // TODO retime after recording
+  buddy: { thinks: 1, go: [5.5, 8.8] },
   /** "Seven candles" */
-  buddyOver: 0.3, // TODO retime after recording
+  buddyOver: 0,
   /** "Here are both trays" */
-  buddyAgain: [2.2, 1.2], // TODO retime after recording
+  buddyAgain: [2, 1.2],
   /** buddy.both: "Fourteen is how many"; "Seven go"; "seven are left" */
-  buddyBoth: { all: 1.8, off: [4.9, 1.2], a: 6.1 }, // TODO retime after recording
+  buddyBoth: { all: 2.6, off: [5.5, 1.2], a: 6.6 },
   /** buddy.one: "One tray has"; "Fourteen is both"; "Seven go"; "seven are left" */
-  buddyOne: { a: 1.1, all: 3, off: [6.8, 1.2], left: 8 }, // TODO retime after recording
+  buddyOne: { a: 1.3, all: 3.3, off: [7.1, 1.2], left: 8.3 },
   /** "These two trays", at rest by "eight buns" */
-  alone: { trays: [0.3, 1.2], all: 3.8 }, // TODO retime after recording
+  alone: { trays: [0, 1.2], all: 2.8 },
   /** "One more pair", at rest by "six buns" */
-  more: { trays: [0.3, 1.2], all: 4.2 }, // TODO retime after recording
+  more: { trays: [0, 1.2], all: 3.1 },
   /** "Let's look once more" (the trays as they were); "Each blue bun" */
-  moreLook: { again: [0, 1.2], pairs: 1.8 }, // TODO retime after recording
+  moreLook: { again: [0, 1.2], pairs: 1.6 },
   /** sum.7, sum.4, sum.3: "Here is the double"; "Seven plus" (or four, or three) */
-  sum: { again: [2.6, 1.2], write: 4.5 }, // TODO retime after recording
-  /** take.7, take.4, take.3: "When one"; "the other"; "take away" */
-  take: { off: [0.3, 1.2], a: 1.8, write: 4.1 }, // TODO retime after recording
-  /** "Each bun gets" */
-  off: [6.1, 0.5], // TODO retime after recording
+  sum: { again: [2.5, 1.2], write: 4.3 },
+  /** take.7, take.4, take.3: "one seven goes" (or four, or three); "the other"; "Fourteen take away" (or eight, or
+   *  six) */
+  take: { off: [0.3, 1.2], a: 2, write: 4 },
+  /** "bun gets its candle" */
+  off: [4.3, 0.75],
   /** "These two trays", at rest by "sixteen buns" */
-  check: { trays: [3.4, 1.2], all: 4.9 }, // TODO retime after recording
-  /** next.show: the trays as they were; "Each blue bun"; "Eight and eight"; "make sixteen" */
-  nextShow: { again: [0, 1.2], pairs: 1.5, parts: 5.7, all: 6.8 }, // TODO retime after recording
+  check: { trays: [3.2, 1.2], all: 4.4 },
+  /** next.show: the trays as they were; "Each blue bun"; "Eight and eight"; "makes sixteen" */
+  nextShow: { again: [0, 1.2], pairs: 1.6, parts: 5.4, all: 6.3 },
   /** next.left: "The pink tray goes"; "eight are left" */
-  nextLeft: { off: [0.3, 1.2], a: 3 }, // TODO retime after recording
+  nextLeft: { off: [0, 1.2], a: 3.1 },
 };
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the one the kit asks for when a

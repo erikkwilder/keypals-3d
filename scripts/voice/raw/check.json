@@ -18735,5 +18735,1158 @@
   "warns": [],
   "heard": "The first tray is full. It holds 10.",
   "match": 1
+ },
+ "ep.dback.intro": {
+  "id": "ep.dback.intro",
+  "voice": "coach",
+  "text": "Sprout Bunny baked 5 blue buns and 5 pink. Each blue bun has a pink partner, so the trays match.",
+  "ms": 7274,
+  "lufs": -22.2,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -68,
+  "headPeak": -52,
+  "tailRms": -61.4,
+  "tailPeak": -46.5,
+  "blips": [],
+  "warns": [],
+  "heard": "sprout bunny baked five blue buns and five pink each blue bun has a pink partner so the trays match",
+  "match": 1
+ },
+ "ep.dback.need": {
+  "id": "ep.dback.need",
+  "voice": "coach",
+  "text": "The pink tray will go to the picnic. Each bun that stays gets a candle, so Sprout Bunny must know how many will be left.",
+  "ms": 7994,
+  "lufs": -21.2,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -67.2,
+  "headPeak": -54.8,
+  "tailRms": -66.1,
+  "tailPeak": -53.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.485,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 130 Hz)"
+   },
+   {
+    "t": 4.222,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 130 Hz)"
+   }
+  ],
+  "heard": "The pink tray will go to the picnic. Each bun that stays gets a candle, so Sprout Bunny must know how many will be left.",
+  "match": 1
+ },
+ "ep.dback.demo": {
+  "id": "ep.dback.demo",
+  "voice": "coach",
+  "text": "Counting back from 10 is the long way: 9, 8, 7, 6, 5. The double is quicker: 5 and 5 make 10.",
+  "ms": 10761,
+  "lufs": -21,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -59.8,
+  "headPeak": -46.2,
+  "tailRms": -62.3,
+  "tailPeak": -50.9,
+  "blips": [],
+  "warns": [],
+  "heard": "Counting back from ten is the long way. Nine, eight, seven, six, five. The double is quicker. Five and five make ten.",
+  "match": 1
+ },
+ "ep.dback.demo.go": {
+  "id": "ep.dback.demo.go",
+  "voice": "coach",
+  "text": "10 take away 5: the whole pink tray goes. The trays matched, so 5 went and 5 are left.",
+  "ms": 8346,
+  "lufs": -20.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -43.7,
+  "headPeak": -24.5,
+  "tailRms": -65.8,
+  "tailPeak": -56.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Ten take away five. The whole pink tray goes. The trays matched, so five went and five are left.",
+  "match": 1
+ },
+ "ep.dback.turn": {
+  "id": "ep.dback.turn",
+  "voice": "coach",
+  "text": "Your turn. These two trays match, and they have 12 buns. A cloth keeps the blue ones warm.",
+  "ms": 7074,
+  "lufs": -20.9,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -64.3,
+  "headPeak": -47,
+  "tailRms": -63.9,
+  "tailPeak": -55.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.965,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 172 Hz)"
+   },
+   {
+    "t": 5.055,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 172 Hz)"
+   }
+  ],
+  "heard": "Your turn. These two trays match and they have 12 buns. A cloth keeps the blue ones warm.",
+  "match": 1
+ },
+ "ep.dback.how": {
+  "id": "ep.dback.how",
+  "voice": "coach",
+  "text": "When the pink tray goes, how many buns will be left?",
+  "ms": 3557,
+  "lufs": -20,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -47.2,
+  "headPeak": -29,
+  "tailRms": -63.6,
+  "tailPeak": -52.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.427,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 192 Hz)"
+   }
+  ],
+  "heard": "When the pink tray goes, how many buns will be left?",
+  "match": 1
+ },
+ "ep.dback.try.you": {
+  "id": "ep.dback.try.you",
+  "voice": "coach",
+  "text": "You said {n}. The pink tray goes, the cloth comes off, and each bun that stays gets one of your {n} candles.",
+  "ms": 5892,
+  "lufs": -21,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -49.1,
+  "headPeak": -34.9,
+  "tailRms": -62,
+  "tailPeak": -44.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.255,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 194 Hz)"
+   },
+   {
+    "t": 1.76,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 194 Hz)"
+   },
+   {
+    "t": 2.076,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 194 Hz)"
+   },
+   {
+    "t": 4.792,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 104 Hz; the clip's pitch 194 Hz)"
+   }
+  ],
+  "heard": "The pink tray goes, the cloth comes off, and each bun that stays gets one of your candles.",
+  "match": 1
+ },
+ "ep.dback.try.both": {
+  "id": "ep.dback.try.both",
+  "voice": "coach",
+  "text": "You and your buddy both think 12. The pink tray goes, the cloth comes off, and each bun that stays gets one of the 12 candles.",
+  "ms": 8626,
+  "lufs": -23.2,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -61.9,
+  "headPeak": -46.6,
+  "tailRms": -69.6,
+  "tailPeak": -62.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.251,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 178 Hz)"
+   }
+  ],
+  "heard": "You and your buddy both think twelve. The pink tray goes, the cloth comes off, and each bun that stays gets one of the twelve candles.",
+  "match": 1
+ },
+ "ep.dback.right": {
+  "id": "ep.dback.right",
+  "voice": "coach",
+  "text": "Each bun has its candle, and every candle is on a bun. So {n} is right.",
+  "ms": 5134,
+  "lufs": -20.7,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -62.4,
+  "headPeak": -43.6,
+  "tailRms": -62.5,
+  "tailPeak": -47.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.079,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 207 Hz)"
+   }
+  ],
+  "heard": "Each bun has its candle, and every candle is on a bun. So you are right.",
+  "match": 1
+ },
+ "ep.dback.few": {
+  "id": "ep.dback.few",
+  "voice": "coach",
+  "text": "Your {n} candles are used up, but not every bun has one. So more than {n} buns are left.",
+  "ms": 5972,
+  "lufs": -22.2,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -68.4,
+  "headPeak": -57.9,
+  "tailRms": -66.4,
+  "tailPeak": -56.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.07,
+    "kind": "lone burst",
+    "size": -42.61124668794528,
+    "why": "11 ms of sound (10 ms within 12 dB of its peak, -43 dBFS) alone between 32 ms and 10 ms of near silence"
+   }
+  ],
+  "heard": "Your candles are used up, but not every bun has one. So more buns are left than you said.",
+  "match": 1
+ },
+ "ep.dback.over": {
+  "id": "ep.dback.over",
+  "voice": "coach",
+  "text": "Each bun has its candle, but not every candle has a bun to stand on. So fewer than {n} buns are left.",
+  "ms": 7219,
+  "lufs": -20.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -54.3,
+  "headPeak": -40.6,
+  "tailRms": -62.4,
+  "tailPeak": -51.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.149,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 150 Hz)"
+   }
+  ],
+  "heard": "Each bun has its candle, but not every candle has a bun to stand on, so fewer buns are left than you said.",
+  "match": 1
+ },
+ "ep.dback.try.zero": {
+  "id": "ep.dback.try.zero",
+  "voice": "coach",
+  "text": "You said 0. The pink tray goes, the cloth comes off, and 0 candles means that no bun gets one.",
+  "ms": 7289,
+  "lufs": -22.9,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63,
+  "headPeak": -46.5,
+  "tailRms": -66.4,
+  "tailPeak": -53.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.115,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 182 Hz)"
+   },
+   {
+    "t": 6.945,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 95 Hz; the clip's pitch 182 Hz)"
+   }
+  ],
+  "heard": "You said zero. The pink tray goes, the cloth comes off, and zero candles means that no bun gets one.",
+  "match": 1
+ },
+ "ep.dback.zero": {
+  "id": "ep.dback.zero",
+  "voice": "coach",
+  "text": "But the blue buns are still here, and each of them needs a candle. So more than 0 buns are left.",
+  "ms": 5907,
+  "lufs": -20.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -61.6,
+  "headPeak": -44.9,
+  "tailRms": -63.9,
+  "tailPeak": -50.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.973,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 137 Hz)"
+   }
+  ],
+  "heard": "But the blue buns are still here, and each of them needs a candle, so more than zero buns are left.",
+  "match": 1
+ },
+ "ep.dback.both.why": {
+  "id": "ep.dback.both.why",
+  "voice": "coach",
+  "text": "12 is how many buns both trays had. 6 candles are on the blue buns. The other 6 would be for the pink buns, but the pink tray went.",
+  "ms": 9020,
+  "lufs": -22.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -61.9,
+  "headPeak": -52.8,
+  "tailRms": -70,
+  "tailPeak": -56.6,
+  "blips": [],
+  "warns": [],
+  "heard": "Twelve is how many buns both trays had. Six candles are on the blue buns. The other six would be for the pink buns, but the pink tray went.",
+  "match": 1
+ },
+ "ep.dback.first.show": {
+  "id": "ep.dback.first.show",
+  "voice": "coach",
+  "text": "Let's see how the double tells how many are left. Here are both trays again: 6 and 6 make 12.",
+  "ms": 6820,
+  "lufs": -20.6,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -57.6,
+  "headPeak": -38.3,
+  "tailRms": -61.6,
+  "tailPeak": -43.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's see how the double tells how many are left. Here are both trays again. Six and six make twelve.",
+  "match": 1
+ },
+ "ep.dback.first.again": {
+  "id": "ep.dback.first.again",
+  "voice": "coach",
+  "text": "Here are both trays again: 6 and 6 make 12.",
+  "ms": 3926,
+  "lufs": -20.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -59.6,
+  "headPeak": -38.7,
+  "tailRms": -62.2,
+  "tailPeak": -47.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Here are both trays again. Six and six make twelve.",
+  "match": 1
+ },
+ "ep.dback.tap.off": {
+  "id": "ep.dback.tap.off",
+  "voice": "coach",
+  "text": "Tap the pink tray to send it off.",
+  "ms": 2235,
+  "lufs": -20,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -53.6,
+  "headPeak": -33.9,
+  "tailRms": -63.3,
+  "tailPeak": -49.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Tap the pink tray to send it off.",
+  "match": 1
+ },
+ "ep.dback.first.left": {
+  "id": "ep.dback.first.left",
+  "voice": "coach",
+  "text": "The trays matched, so 6 went and 6 are left. 12 take away 6 is 6.",
+  "ms": 6490,
+  "lufs": -21.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -42.4,
+  "headPeak": -28.6,
+  "tailRms": -63.5,
+  "tailPeak": -48.9,
+  "blips": [],
+  "warns": [],
+  "heard": "The trays matched, so six went and six are left. Twelve take away six is six.",
+  "match": 1
+ },
+ "ep.dback.pal.in": {
+  "id": "ep.dback.pal.in",
+  "voice": "coach",
+  "text": "Here are 11 buns, with the cloth on the blue ones. The pink tray will go.",
+  "ms": 5308,
+  "lufs": -20.2,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -65,
+  "headPeak": -53.8,
+  "tailRms": -65.7,
+  "tailPeak": -57.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.448,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 143 Hz)"
+   }
+  ],
+  "heard": "Here are 11 buns with the cloth on the blue ones. The pink tray will go.",
+  "match": 1
+ },
+ "ep.dback.try.pal": {
+  "id": "ep.dback.try.pal",
+  "voice": "coach",
+  "text": "Sprout Bunny thinks the trays match, so 5 are left when the pink tray goes. Let's lift the cloth and try Sprout Bunny's 5 candles.",
+  "ms": 8830,
+  "lufs": -22.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -61.2,
+  "headPeak": -43.9,
+  "tailRms": -66.7,
+  "tailPeak": -55.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Sprout Bunny thinks the trays match, so five are left when the pink tray goes. Let's lift the cloth and try Sprout Bunny's five candles.",
+  "match": 1
+ },
+ "ep.dback.pal.bare": {
+  "id": "ep.dback.pal.bare",
+  "voice": "coach",
+  "text": "One bun has no candle, so more than 5 buns are left.",
+  "ms": 4036,
+  "lufs": -20.2,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -43.2,
+  "headPeak": -23.7,
+  "tailRms": -61.8,
+  "tailPeak": -46.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.238,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 146 Hz)"
+   }
+  ],
+  "heard": "One bun has no candle, so more than five buns are left.",
+  "match": 1
+ },
+ "ep.dback.pal.ask": {
+  "id": "ep.dback.pal.ask",
+  "voice": "coach",
+  "text": "Here is the pink tray again. Tap the blue bun that has no pink partner.",
+  "ms": 4844,
+  "lufs": -23.5,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -57.6,
+  "headPeak": -40.1,
+  "tailRms": -65.4,
+  "tailPeak": -50.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.207,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 176 Hz)"
+   }
+  ],
+  "heard": "Here is the pink tray again. Tap the blue bun that has no pink partner.",
+  "match": 1
+ },
+ "ep.dback.odd.hint": {
+  "id": "ep.dback.odd.hint",
+  "voice": "coach",
+  "text": "That pink bun has a blue partner. Look at each blue bun, then at the same place on the pink tray. For one blue bun, that place is empty.",
+  "ms": 9524,
+  "lufs": -22.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -61.9,
+  "headPeak": -50.5,
+  "tailRms": -69.6,
+  "tailPeak": -61.6,
+  "blips": [],
+  "warns": [],
+  "heard": "That pink bun has a blue partner. Look at each blue bun, then at the same place on the pink tray. For one blue bun, that place is empty.",
+  "match": 1
+ },
+ "ep.dback.odd.blue": {
+  "id": "ep.dback.odd.blue",
+  "voice": "coach",
+  "text": "That blue bun has a pink partner: the same place on the pink tray has a bun. For one blue bun, that place is empty.",
+  "ms": 7688,
+  "lufs": -20.4,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -53.5,
+  "headPeak": -31.9,
+  "tailRms": -66.6,
+  "tailPeak": -56.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.439,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 149 Hz)"
+   }
+  ],
+  "heard": "That blue bun has a pink partner. The same place on the pink tray has a bun. For one blue bun, that place is empty.",
+  "match": 1
+ },
+ "ep.dback.odd.first": {
+  "id": "ep.dback.odd.first",
+  "voice": "coach",
+  "text": "That bun had no candle, but it has a pink partner: the same place on the pink tray has a bun. For one blue bun, that place is empty.",
+  "ms": 9504,
+  "lufs": -23.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -63.1,
+  "headPeak": -48.7,
+  "tailRms": -66.4,
+  "tailPeak": -57.3,
+  "blips": [],
+  "warns": [],
+  "heard": "That bun had no candle, but it has a pink partner. The same place on the pink tray has a bun. For one blue bun, that place is empty.",
+  "match": 1
+ },
+ "ep.dback.pal.found": {
+  "id": "ep.dback.pal.found",
+  "voice": "coach",
+  "text": "Yes. That bun has no partner. 5 and 5 make 10, but there are 11, so these trays do not match. When 5 go, 5 and one more are left: 6.",
+  "ms": 12542,
+  "lufs": -20.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -55.7,
+  "headPeak": -40.1,
+  "tailRms": -67,
+  "tailPeak": -58.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 9.309,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 87 Hz; the clip's pitch 176 Hz)"
+   }
+  ],
+  "heard": "Yes! That bun has no partner. Five and five make ten, but there are eleven, so these trays do not match. When five go, five and one more are left, six.",
+  "match": 1
+ },
+ "ep.dback.pal.look": {
+  "id": "ep.dback.pal.look",
+  "voice": "coach",
+  "text": "Here it is. This blue bun has no pink partner. 5 and 5 make 10, but there are 11, so these trays do not match. When 5 go, 5 and one more are left: 6.",
+  "ms": 13440,
+  "lufs": -21.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -67.4,
+  "headPeak": -53.2,
+  "tailRms": -67.1,
+  "tailPeak": -58.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.183,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 146 Hz)"
+   }
+  ],
+  "heard": "Here it is. This blue bun has no pink partner. Five and five make ten, but there are eleven, so these trays do not match. When five go, five and one more are left, six.",
+  "match": 1
+ },
+ "ep.dback.buddy.in": {
+  "id": "ep.dback.buddy.in",
+  "voice": "coach",
+  "text": "Here are 14 buns, with the cloth on the blue ones.",
+  "ms": 3592,
+  "lufs": -20,
+  "tp": -3.1,
+  "fullScale": 0,
+  "headRms": -64.3,
+  "headPeak": -48.2,
+  "tailRms": -63.2,
+  "tailPeak": -50.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Here are 14 buns with the cloth on the blue ones.",
+  "match": 1
+ },
+ "ep.dback.try.buddy": {
+  "id": "ep.dback.try.buddy",
+  "voice": "coach",
+  "text": "Your buddy knows 7 and 7 make 14, and thinks 14 are left when the pink tray goes. Let's lift the cloth and try your buddy's 14 candles.",
+  "ms": 9643,
+  "lufs": -22.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -58.5,
+  "headPeak": -41.3,
+  "tailRms": -67,
+  "tailPeak": -53.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 7.027,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 151 Hz)"
+   }
+  ],
+  "heard": "Your buddy knows seven and seven make fourteen and thinks fourteen are left when the pink tray goes. Let's lift the cloth and try your buddy's fourteen candles.",
+  "match": 1
+ },
+ "ep.dback.buddy.over": {
+  "id": "ep.dback.buddy.over",
+  "voice": "coach",
+  "text": "7 candles have no bun, so fewer than 14 buns are left.",
+  "ms": 4640,
+  "lufs": -20.1,
+  "tp": -3.7,
+  "fullScale": 0,
+  "headRms": -62.6,
+  "headPeak": -46.5,
+  "tailRms": -65.3,
+  "tailPeak": -52.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Seven candles have no bun, so fewer than 14 buns are left.",
+  "match": 1
+ },
+ "ep.dback.buddy.again": {
+  "id": "ep.dback.buddy.again",
+  "voice": "coach",
+  "text": "Your buddy's double is right. Here are both trays again.",
+  "ms": 3407,
+  "lufs": -20.1,
+  "tp": -2.7,
+  "fullScale": 0,
+  "headRms": -62.4,
+  "headPeak": -47.8,
+  "tailRms": -62.1,
+  "tailPeak": -47.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Your buddy's double is right. Here are both trays again.",
+  "match": 1
+ },
+ "ep.dback.buddy.ask": {
+  "id": "ep.dback.buddy.ask",
+  "voice": "coach",
+  "text": "Which has 14 buns: one tray, or both trays together?",
+  "ms": 4600,
+  "lufs": -21.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -53.1,
+  "headPeak": -37.5,
+  "tailRms": -66.4,
+  "tailPeak": -53.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Which has 14 buns? One tray or both trays together?",
+  "match": 1
+ },
+ "ep.dback.buddy.both": {
+  "id": "ep.dback.buddy.both",
+  "voice": "coach",
+  "text": "Yes, both trays together. 14 is how many buns we start with. 7 go, and 7 are left.",
+  "ms": 7778,
+  "lufs": -20,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -60.2,
+  "headPeak": -39.6,
+  "tailRms": -65,
+  "tailPeak": -52.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.926,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 174 Hz)"
+   }
+  ],
+  "heard": "Yes, both trays together. Fourteen is how many buns we start with. Seven go and seven are left.",
+  "match": 1
+ },
+ "ep.dback.buddy.one": {
+  "id": "ep.dback.buddy.one",
+  "voice": "coach",
+  "text": "Look again. One tray has 7 buns. 14 is both trays together, the buns we start with. 7 go, and 7 are left.",
+  "ms": 9415,
+  "lufs": -21.7,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -67.9,
+  "headPeak": -51.8,
+  "tailRms": -65.3,
+  "tailPeak": -58.4,
+  "blips": [],
+  "warns": [],
+  "heard": "look again one tray has seven buns 14 is both trays together the buns we start with seven go and seven are left",
+  "match": 1
+ },
+ "ep.dback.alone": {
+  "id": "ep.dback.alone",
+  "voice": "coach",
+  "text": "These two trays are just for you. They have 8 buns, with the cloth on the blue ones.",
+  "ms": 5253,
+  "lufs": -20.4,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -60.1,
+  "headPeak": -41.9,
+  "tailRms": -60.6,
+  "tailPeak": -43.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.02,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 138 Hz)"
+   }
+  ],
+  "heard": "These two trays are just for you. They have eight buns with the cloth on the blue ones.",
+  "match": 1
+ },
+ "ep.dback.alone.right": {
+  "id": "ep.dback.alone.right",
+  "voice": "coach",
+  "text": "Each bun has its candle, and every candle is on a bun. You found {n} all by yourself.",
+  "ms": 5897,
+  "lufs": -20.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -53.8,
+  "headPeak": -34.3,
+  "tailRms": -62.9,
+  "tailPeak": -46.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.079,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 221 Hz)"
+   },
+   {
+    "t": 1.763,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 108 Hz; the clip's pitch 221 Hz)"
+   },
+   {
+    "t": 2.03,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 111 Hz; the clip's pitch 221 Hz)"
+   }
+  ],
+  "heard": "Each bun has its candle, and every candle is on a bun. You found that all by yourself.",
+  "match": 1
+ },
+ "ep.dback.alone.show": {
+  "id": "ep.dback.alone.show",
+  "voice": "coach",
+  "text": "Let's see how the double tells how many are left. Here are both trays again: 4 and 4 make 8.",
+  "ms": 6775,
+  "lufs": -21.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -55.7,
+  "headPeak": -35.9,
+  "tailRms": -65.3,
+  "tailPeak": -53.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's see how the double tells how many are left. Here are both trays again. Four and four make eight.",
+  "match": 1
+ },
+ "ep.dback.alone.left": {
+  "id": "ep.dback.alone.left",
+  "voice": "coach",
+  "text": "The trays matched, so 4 went and 4 are left. 8 take away 4 is 4.",
+  "ms": 6191,
+  "lufs": -21.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -64.5,
+  "headPeak": -52.3,
+  "tailRms": -62.4,
+  "tailPeak": -50.2,
+  "blips": [],
+  "warns": [],
+  "heard": "The trays matched, so four went and four are left. Eight take away four is four.",
+  "match": 1
+ },
+ "ep.dback.more": {
+  "id": "ep.dback.more",
+  "voice": "coach",
+  "text": "One more pair of trays. They match, and they have 6 buns. A cloth keeps the blue ones warm.",
+  "ms": 6461,
+  "lufs": -22.9,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -67,
+  "headPeak": -52.5,
+  "tailRms": -65,
+  "tailPeak": -53.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.607,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 176 Hz)"
+   }
+  ],
+  "heard": "one more pair of trays they match and they have six buns a cloth keeps the blue ones warm",
+  "match": 1
+ },
+ "ep.dback.more.look": {
+  "id": "ep.dback.more.look",
+  "voice": "coach",
+  "text": "Let's look once more. Each blue bun has a pink partner, so the trays match.",
+  "ms": 5109,
+  "lufs": -21.8,
+  "tp": -2.8,
+  "fullScale": 0,
+  "headRms": -65.7,
+  "headPeak": -47.4,
+  "tailRms": -65.1,
+  "tailPeak": -51.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.902,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 154 Hz)"
+   }
+  ],
+  "heard": "Let's look once more. Each blue bun has a pink partner, so the trays match.",
+  "match": 1
+ },
+ "ep.dback.sum.7": {
+  "id": "ep.dback.sum.7",
+  "voice": "coach",
+  "text": "We can write that with numbers. Here is the double again: 7 + 7 = 14.",
+  "ms": 7019,
+  "lufs": -22.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -48.8,
+  "headPeak": -33.1,
+  "tailRms": -68.1,
+  "tailPeak": -61,
+  "blips": [],
+  "warns": [],
+  "heard": "We can write that with numbers. Here is the double again. 7 plus 7 makes 14.",
+  "match": 1
+ },
+ "ep.dback.take.7": {
+  "id": "ep.dback.take.7",
+  "voice": "coach",
+  "text": "When one 7 goes, the other 7 is left: 14 − 7 = 7.",
+  "ms": 7094,
+  "lufs": -20,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -56.9,
+  "headPeak": -38.7,
+  "tailRms": -64.6,
+  "tailPeak": -53.8,
+  "blips": [],
+  "warns": [],
+  "heard": "When one seven goes, the other seven is left. Fourteen take away seven is seven.",
+  "match": 1
+ },
+ "ep.dback.sum.4": {
+  "id": "ep.dback.sum.4",
+  "voice": "coach",
+  "text": "We can write that with numbers. Here is the double again: 4 + 4 = 8.",
+  "ms": 6660,
+  "lufs": -20.2,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -60,
+  "headPeak": -44.6,
+  "tailRms": -61.9,
+  "tailPeak": -45.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.304,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 145 Hz)"
+   }
+  ],
+  "heard": "we can write that with numbers here is the double again four plus four makes eight",
+  "match": 1
+ },
+ "ep.dback.take.4": {
+  "id": "ep.dback.take.4",
+  "voice": "coach",
+  "text": "When one 4 goes, the other 4 is left: 8 − 4 = 4.",
+  "ms": 6555,
+  "lufs": -21.2,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -53.4,
+  "headPeak": -39.6,
+  "tailRms": -65,
+  "tailPeak": -50,
+  "blips": [],
+  "warns": [],
+  "heard": "When one four goes, the other four is left. Eight take away four is four.",
+  "match": 1
+ },
+ "ep.dback.sum.3": {
+  "id": "ep.dback.sum.3",
+  "voice": "coach",
+  "text": "We can write that with numbers. Here is the double again: 3 + 3 = 6.",
+  "ms": 6635,
+  "lufs": -20.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -41.5,
+  "headPeak": -26.8,
+  "tailRms": -64.9,
+  "tailPeak": -57.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.643,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 137 Hz)"
+   }
+  ],
+  "heard": "We can write that with numbers. Here is the double again. 3 plus 3 makes 6.",
+  "match": 1
+ },
+ "ep.dback.take.3": {
+  "id": "ep.dback.take.3",
+  "voice": "coach",
+  "text": "When one 3 goes, the other 3 is left: 6 − 3 = 3.",
+  "ms": 6835,
+  "lufs": -20.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -62.1,
+  "headPeak": -54.8,
+  "tailRms": -64.3,
+  "tailPeak": -51,
+  "blips": [],
+  "warns": [],
+  "heard": "when one three goes the other three is left six takeaway three is three",
+  "match": 1
+ },
+ "ep.dback.off": {
+  "id": "ep.dback.off",
+  "voice": "coach",
+  "text": "You sent the pink tray off, and the double told you how many were left. Each bun gets its candle.",
+  "ms": 5847,
+  "lufs": -20.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -65.6,
+  "headPeak": -48.9,
+  "tailRms": -61.9,
+  "tailPeak": -48.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.731,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 188 Hz)"
+   },
+   {
+    "t": 5.278,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 188 Hz)"
+   }
+  ],
+  "heard": "You sent the pink tray off and the double told you how many were left. Each bun gets its candle.",
+  "match": 1
+ },
+ "ep.dback.off.we": {
+  "id": "ep.dback.off.we",
+  "voice": "coach",
+  "text": "We sent the pink tray off, and the double told us how many were left. Each bun gets its candle.",
+  "ms": 5727,
+  "lufs": -23.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -65.9,
+  "headPeak": -48.6,
+  "tailRms": -67.6,
+  "tailPeak": -54.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 5.179,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 137 Hz)"
+   }
+  ],
+  "heard": "We sent the pink tray off, and the double told us how many were left. Each bun gets its candle.",
+  "match": 1
+ },
+ "ep.dback.check": {
+  "id": "ep.dback.check",
+  "voice": "coach",
+  "text": "Sprout Bunny has baked again for the picnic. These two trays have 16 buns, and a cloth keeps the blue ones warm.",
+  "ms": 7812,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -57.4,
+  "headPeak": -43,
+  "tailRms": -65.7,
+  "tailPeak": -54.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.491,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 148 Hz)"
+   },
+   {
+    "t": 5.95,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 148 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny has baked again for the picnic. These two trays have sixteen buns, and a cloth keeps the blue ones warm.",
+  "match": 1
+ },
+ "ep.dback.next.show": {
+  "id": "ep.dback.next.show",
+  "voice": "coach",
+  "text": "Let's look together. Each blue bun has a pink partner, so the trays match. 8 and 8 make 16.",
+  "ms": 7543,
+  "lufs": -23,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -63.5,
+  "headPeak": -41,
+  "tailRms": -69,
+  "tailPeak": -60.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.547,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 94 Hz; the clip's pitch 193 Hz)"
+   }
+  ],
+  "heard": "Let's look together. Each blue bun has a pink partner, so the trays match. Eight and eight make sixteen.",
+  "match": 1
+ },
+ "ep.dback.next.left": {
+  "id": "ep.dback.next.left",
+  "voice": "coach",
+  "text": "The pink tray goes: 8 go, and 8 are left. 16 take away 8 is 8.",
+  "ms": 7044,
+  "lufs": -21.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -60.7,
+  "headPeak": -47.1,
+  "tailRms": -59.6,
+  "tailPeak": -43.7,
+  "blips": [],
+  "warns": [],
+  "heard": "The pink tray goes. Eight go and eight are left. Sixteen take away eight is eight.",
+  "match": 1
+ },
+ "ep.dback.slip.blue": {
+  "id": "ep.dback.slip.blue",
+  "voice": "coach",
+  "text": "The blue tray stays here. It is the pink tray that goes to the picnic.",
+  "ms": 4261,
+  "lufs": -20.1,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -48.3,
+  "headPeak": -27.8,
+  "tailRms": -64.9,
+  "tailPeak": -52.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.942,
+    "kind": "lone burst",
+    "size": -44.79943005350638,
+    "why": "12 ms of sound (12 ms within 12 dB of its peak, -45 dBFS) alone between 70 ms and 12 ms of near silence"
+   },
+   {
+    "t": 2.467,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 154 Hz)"
+   }
+  ],
+  "heard": "The blue tray stays here. It is the pink tray that goes to the picnic.",
+  "match": 1
  }
 }

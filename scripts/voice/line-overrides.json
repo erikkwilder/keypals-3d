@@ -288,5 +288,9 @@
   "ep.bridge.slip.full": {
     "seed": 203,
     "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.dback.over": {
+    "seed": 301,
+    "why": "the first take's 'Each bun' was heard as 'Each bum'; the same words in ep.dback.right and ep.dback.alone.right are heard as written"
   }
 }
