@@ -6,12 +6,11 @@
 // Where the two ideas come from:
 // - The slip (the buddy's): the number you start from is said again for the first new thing, so 6 and 3 more
 //   are counted "6, 7, 8" and the answer is one too small. It is the old Count On lesson's own teaching line:
-//   moving from counting all to counting on takes steps of its own (Secada, Fuson and Hall, 1983), and keeping
-//   the first group's last number apart from the first new one is where this slip happens.
+//   the first group's last number and the first new one have to be kept apart.
 // - The long way (the Glimmer's): counting on from the first number whichever it is, so 2 and 6 more take six
-//   count words where starting from 6 takes two. It is not wrong, only slow: Carpenter and Moser (1984)
-//   found children count on from the first number before they learn to count on from the larger, and Groen
-//   and Parkman (1972) call counting on from the larger the "min" way, because the smaller number is counted.
+//   count words where starting from 6 takes two. It is not wrong, only slow. Counting on from the larger
+//   number is the "min" way of Groen and Parkman (A Chronometric Analysis of Simple Addition, 1972): only the
+//   smaller number is counted.
 
 /** two groups of buns on a tray: the blue ones that were there, and the pink ones that came */
 export type Tray = readonly [blue: number, pink: number];
