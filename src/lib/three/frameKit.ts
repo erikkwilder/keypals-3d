@@ -46,7 +46,8 @@ const SPARE_ROW = 0.8;
 const MOST_SPARE = 10;
 /** the two colours: the sum's first and second numbers are written in the same ones (BeatEpisode .t-a, .t-b) */
 const INK = { a: 0x1f6fd1, b: 0xd63c7c };
-/** the camera's knobs when there are two frames (Ten and Some More): a phone stands one under the other */
+/** the camera's knobs when there are two frames (Ten and Some More): a phone stands one under the other. A lesson
+ *  may ask for its own zoom on a phone (`tallZoom`): Plus 10 and Plus 9's buns are tapped one by one there */
 const TWO = { tallZoom: 2.7, tallShare: 0.64, wideZoom: 1.3 };
 /** two frames on a phone: the gap between the one and the one under it (a count's numbers stand in it) */
 const STACK_GAP = 30;
@@ -54,8 +55,8 @@ const STACK_GAP = 30;
 const LOOSE = 0.5;
 /** how long a counter takes to move over to the first tray, in seconds (it may take longer, up to MOVE_MOST, never less) */
 const MOVE_S = 0.8;
-/** the longest a move over may take: one shown slowly while its line says it */
-const MOVE_MOST = 3;
+/** the longest a move over may take: one shown slowly while its line says it (the demo's runs 3.9 s, from "So") */
+const MOVE_MOST = 4;
 const smooth = (k: number) => k * k * (3 - 2 * k);
 const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
 
@@ -111,12 +112,12 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   private geo: Record<string, THREE.BufferGeometry> = {};
   private mat: Record<string, THREE.Material> = {};
 
-  constructor(private sc: EpisodeScene, o: { frames?: 1 | 2; topper?: string; cherry?: boolean; chip?: boolean; candle?: boolean; slips?: Slips } = {}) {
+  constructor(private sc: EpisodeScene, o: { frames?: 1 | 2; topper?: string; cherry?: boolean; chip?: boolean; candle?: boolean; slips?: Slips; tallZoom?: number } = {}) {
     this.frames = o.frames ?? 1; this.topper = o.topper ?? 'toppers'; this.cherry = !!o.cherry; this.chip = !o.cherry && !!o.chip; this.slips = o.slips ?? {};
     this.candle = !o.cherry && !o.chip && !!o.candle;
     this.words = [...COUNT_WORDS.slice(0, 10 * this.frames).map(l => l.id), ...slipIds(this.slips)];
     sc.root.add(this.root);
-    if (this.frames === 2) { if (this.tall) { sc.workZoom = TWO.tallZoom; sc.tallShare = TWO.tallShare; } else { sc.closeUp(); sc.workZoom = TWO.wideZoom; } }
+    if (this.frames === 2) { if (this.tall) { sc.workZoom = o.tallZoom ?? TWO.tallZoom; sc.tallShare = TWO.tallShare; } else { sc.closeUp(); sc.workZoom = TWO.wideZoom; } }
     else if (this.tall) { sc.workZoom = 2.4; sc.tallShare = 0.5; } else { sc.closeUp(); sc.workZoom = 1.6; }
     sc.extraWork = () => (this.tray ? [this.keepClear(this.tray), ...this.tray.spare.map(c => c.g), ...this.tray.loose] : []);
   }

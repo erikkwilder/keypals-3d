@@ -212,5 +212,73 @@
   "n.18": {
     "seed": 102,
     "why": "the first take was heard as another word by one of two listeners (Whisper large: \"A-Team\"; small: \"18\")"
+  },
+  "ep.nine.try.zero": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.zero": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.few": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.ten.why": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.over": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.both.why": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.palboth.why": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.try.buddy": {
+    "seed": 201,
+    "why": "lighter read after a friend's mistake, rule 55; a full stop after 'moves one over', rule 56"
+  },
+  "ep.nine.buddy.over": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.twice.hint": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.buddy.found": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.buddy.look": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.try.pal": {
+    "seed": 201,
+    "why": "lighter read after a friend's mistake, rule 55; a full stop after 'moves one over', rule 56"
+  },
+  "ep.nine.pal.bare": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.pal.ten": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55; 'the pink bun that moved filled', not 'moved in filled', rule 56"
+  },
+  "ep.nine.pal.nine": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.nine.slip.place": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
   }
 }

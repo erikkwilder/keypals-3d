@@ -177,8 +177,9 @@ describe('the lesson, played by every kind of child', () => {
     expect(after(log, 'demo')).toEqual(['show topOff()', 'show known("a",9)', 'show known("b",7)', 'show light("gap")', 'show moveOver()']);
     // (rule 54: "A full tray is 10, and adding more to 10 is easy" comes before "moves one pink bun over")
     expect(text('demo').indexOf('adding more to 10 is easy')).toBeLessThan(text('demo').indexOf('moves one pink bun over'));
-    // (rule 45: the move takes about 3 s, so it ends with "to fill the first tray")
-    expect(film.find(l => l.includes('lifts and crosses'))).toMatch(/taking 3 s/);
+    // (rule 45: the move starts at "So Sprout Bunny moves one pink bun over" and takes about 4 s, so it ends with
+    // "to fill the first tray")
+    expect(film.find(l => l.includes('lifts and crosses'))).toMatch(/taking 3\.9 s/);
     expect(after(log, 'demo.full')).toEqual(['show light("first")', 'show known("a",10)', 'show light("second")', `show known("b",${rest(DEMO)})`, 'show light("ab")']);
   });
   it("the child is told only to make the buns easy to add, with no ring and no hand, makes the move with a tap, and the question opens with nothing lit and no number on the table", async () => {

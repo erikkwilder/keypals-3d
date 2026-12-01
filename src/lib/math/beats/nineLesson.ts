@@ -85,9 +85,9 @@ export interface NineWorld extends World {
 const AT = {
   /** "is baking", the two trays; "one candle"; "buns are on the two trays" */
   intro: { trays: [0.8, 1.4], candle: [3.8, 0.8], both: 6.3 },
-  /** "nine blue buns"; "seven pink"; "A full tray" (the empty place it needs); "moves one pink bun over", slowly,
-   *  to end with the line */
-  demo: { a: 1.8, b: 3.1, gap: 4.4, move: [9.1, 3] },
+  /** "nine blue buns"; "seven pink"; "A full tray" (the empty place it needs); from "So Sprout Bunny moves one pink
+   *  bun over", slowly, to end with the line (rule 45: not 4.7 s still with only the ring before it) */
+  demo: { a: 1.8, b: 3.1, gap: 4.4, move: [8.1, 3.9] },
   /** "first tray is full"; "so it has ten"; "The other tray"; "Ten and six" */
   demoFull: { first: 0.2, ten: 1.9, second: 3.4, both: 5.3 },
   /** "Your turn", at rest by "nine blue buns"; "five pink" */
@@ -98,35 +98,35 @@ const AT = {
   both: { thinks: 1.6, top: [3.7, 3] },
   palboth: { thinks: 1.7, top: [4, 3.5] },
   /** the words that point at what is left over: "look", "look at all the buns", ten.why's "the buns on the other tray" */
-  left: { few: 2.6, over: 2.5, zero: 0.3, ten: 3.8 },
+  left: { few: 2.3, over: 2.3, zero: 0.4, ten: 3.6 },
   /** "one bun was added"; "in the full tray now"; "not on the other tray" */
-  bothWhy: { moved: 2.6, first: 6.8, second: 8.9 },
+  bothWhy: { moved: 2.4, first: 6.2, second: 8.2 },
   /** "one bun was left out"; "in the first tray now" */
-  palbothWhy: { moved: 2.7, first: 7.7 },
+  palbothWhy: { moved: 2.5, first: 7.3 },
   /** p14.show: "full tray is ten"; "the pink bun that moved"; "The other tray"; "Ten and four" */
   p14: { ten: 0.2, moved: 1.9, second: 3.8, both: 5.7 },
   /** p15.show: "One pink bun moves over and fills the first tray"; "so it has ten"; "The other tray"; "Ten and five" */
   p15: { move: [2.1, 2.9], ten: 5.3, second: 6.8, both: 9 },
   /** "Here are", at rest by "blue buns"; "eight pink"; "moves one over"; "thinks"; "Let's try your buddy's eighteen
    *  candles", to end with the line */
-  buddy: { trays: [0, 0.9], a: 1, b: 1.8, move: [3.4, 1.2], idea: 4.6, top: [9.2, 1.9] },
+  buddy: { trays: [0, 0.9], a: 1, b: 1.7, move: [3.3, 1.2], idea: 5.3, top: [9.8, 1.9] },
   /** buddy.over: "look" */
-  over: 2.2,
+  over: 1.9,
   /** "on the full tray" */
-  hint: 7.9,
+  hint: 7.3,
   /** "with the full tray"; "again with the pink buns"; "The other tray has only"; "Ten and seven" */
-  found: { first: 2.6, b: 3.9, second: 5.7, both: 7.4 },
+  found: { first: 2.9, b: 4.3, second: 6, both: 7.8 },
   /** "is this pink bun"; then as in `found` */
-  look: { moved: 0.3, first: 3, b: 4.5, second: 6.3, both: 8.2 },
+  look: { moved: 0.2, first: 2.8, b: 4.1, second: 5.8, both: 7.7 },
   /** "Here are", at rest by "blue buns"; "three pink"; "moves one over"; "thinks nine on the first tray"; "two on
    *  the other"; "Let's try Sprout Bunny's eleven candles", to end with the line */
-  pal: { trays: [0, 0.9], a: 1, b: 1.9, move: [4, 1.2], idea: 5.4, second: 7.5, top: [9.8, 2.2] },
+  pal: { trays: [0, 0.9], a: 1, b: 1.8, move: [3.8, 1.2], idea: 6.3, second: 8.6, top: [10.8, 2.1] },
   /** pal.bare: "look" */
-  bare: 3.3,
+  bare: 2.9,
   /** "The pink bun that moved in"; "filled the tray"; "Ten and two" */
-  palTen: { moved: 1.7, first: 3.2, second: 6.3 },
+  palTen: { moved: 1.9, first: 3.3, second: 6.3 },
   /** "were nine"; "a pink bun moved in"; "it has ten now"; "Ten and two" */
-  palNine: { a: 0.3, moved: 2.2, first: 5.2, second: 8.9 },
+  palNine: { a: 0.3, moved: 2, first: 4.5, second: 8 },
   /** "This one is all yours", at rest by "nine blue buns"; "four pink" */
   alone: { trays: [0.3, 1.4], a: 2.4, b: 3.8 },
   /** alone.why, as p14.show: "full tray is ten"; "the pink bun that moved"; "the other tray"; "Ten and three" */
@@ -352,11 +352,15 @@ async function check(t: Teller, w: NineWorld) {
   await w.clear();
 }
 
+/** the trays' zoom on a phone: a little closer than Ten and Some More's 2.7, so a bun the child taps (in the
+ *  find-it most of all, with a candle left over in front) is 48 px or more across */
+const TALL_ZOOM = 3.1;
+
 export const NINE_LESSON: BeatLesson<NineWorld> = {
   id: 'plus-ten-nine', title: 'Plus 10 and Plus 9', blurb: 'Move one over to fill the tray, then say ten and some more.', set: 'kitchen', star: 'sproutbun', color: '#e58a3a',
   // (a stand-in: the kitchen's bun card, until this lesson has a painted card of its own)
   art: 'learn/ep/card-buns.webp', voice: 'nine', beats: 7,
-  world: async (sc: EpisodeScene) => { const { FrameKit } = await import('../../three/frameKit'); return new FrameKit(sc, { frames: 2, topper: 'candles', candle: true, slips: NINE_SLIPS }); },
+  world: async (sc: EpisodeScene) => { const { FrameKit } = await import('../../three/frameKit'); return new FrameKit(sc, { frames: 2, topper: 'candles', candle: true, slips: NINE_SLIPS, tallZoom: TALL_ZOOM }); },
   play, check,
   card: n => [`Your first answer: ${n.first ?? '?'} buns for ${FIRST[0]} blue and ${FIRST[1]} pink`, 'Move one over to fill the tray. A full tray and some more needs no counting.'],
 };

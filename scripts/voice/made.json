@@ -5639,8 +5639,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 1525469273,
-  "h": "b3ea63eb4e"
+  "seed": 202,
+  "h": "76534e3e56"
  },
  "ep.nine.buddy.ask": {
   "engine": "eleven",
@@ -5661,8 +5661,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 3135428002,
-  "h": "abddee8cab"
+  "seed": 203,
+  "h": "543aac72d2"
  },
  "ep.nine.buddy.look": {
   "engine": "eleven",
@@ -5672,8 +5672,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 198149537,
-  "h": "1c54e8f3db"
+  "seed": 203,
+  "h": "b99e666355"
  },
  "ep.nine.buddy.over": {
   "engine": "eleven",
@@ -5683,8 +5683,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 3599128909,
-  "h": "4a9122e14d"
+  "seed": 201,
+  "h": "60bc82ae6c"
  },
  "ep.nine.check": {
   "engine": "eleven",
@@ -5738,8 +5738,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 2163773459,
-  "h": "b9b10b0ee7"
+  "seed": 201,
+  "h": "2d7e7c0cab"
  },
  "ep.nine.how": {
   "engine": "eleven",
@@ -5793,8 +5793,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 2435577292,
-  "h": "5902dfe37f"
+  "seed": 201,
+  "h": "35e98f89f2"
  },
  "ep.nine.p14.show": {
   "engine": "eleven",
@@ -5837,8 +5837,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 2288775979,
-  "h": "f196af1945"
+  "seed": 202,
+  "h": "05a45ace3b"
  },
  "ep.nine.pal.nine": {
   "engine": "eleven",
@@ -5848,8 +5848,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 728715088,
-  "h": "556d85a4ed"
+  "seed": 202,
+  "h": "8aa6c65001"
  },
  "ep.nine.pal.ten": {
   "engine": "eleven",
@@ -5859,8 +5859,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 3305720585,
-  "h": "aa3c0cabf7"
+  "seed": 201,
+  "h": "78f322741d"
  },
  "ep.nine.palboth.why": {
   "engine": "eleven",
@@ -5870,8 +5870,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 2790341092,
-  "h": "4324c58b1a"
+  "seed": 201,
+  "h": "d2ac80d803"
  },
  "ep.nine.right": {
   "engine": "eleven",
@@ -5903,8 +5903,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 2612541556,
-  "h": "c400d117c4"
+  "seed": 203,
+  "h": "fd73a9fa65"
  },
  "ep.nine.sum.4": {
   "engine": "eleven",
@@ -5936,8 +5936,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 2669119711,
-  "h": "3a00275496"
+  "seed": 203,
+  "h": "e8f69fc66d"
  },
  "ep.nine.try.both": {
   "engine": "eleven",
@@ -5958,8 +5958,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 2108714850,
-  "h": "d7e6e99d7a"
+  "seed": 201,
+  "h": "d2a23edb0c"
  },
  "ep.nine.try.pal": {
   "engine": "eleven",
@@ -5969,8 +5969,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 3767352077,
-  "h": "2caf3ac70d"
+  "seed": 201,
+  "h": "6de69ba90d"
  },
  "ep.nine.try.palboth": {
   "engine": "eleven",
@@ -6002,8 +6002,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 3424747944,
-  "h": "58e2ad632f"
+  "seed": 203,
+  "h": "02d439698d"
  },
  "ep.nine.turn": {
   "engine": "eleven",
@@ -6024,8 +6024,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 762645903,
-  "h": "1f7bb1657f"
+  "seed": 203,
+  "h": "7d7b4b99bc"
  },
  "ep.nine.zero": {
   "engine": "eleven",
@@ -6035,8 +6035,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 1330363464,
-  "h": "0ea30ee155"
+  "seed": 201,
+  "h": "3dbf74a613"
  },
  "ep.pv-add-regroup.card": {
   "engine": "local",
