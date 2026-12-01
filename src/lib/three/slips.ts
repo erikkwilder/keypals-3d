@@ -10,10 +10,11 @@
  *  `move`: while one thing was to be moved over to the first tray, `blue`: a thing of the first colour was
  *  tapped, `place`: the first tray's empty place was tapped, `full`: a thing was tapped to move over when the first
  *  tray was full. `back`: while things went from a tray one at a time, `stay`: a thing that stays was tapped,
- *  `gone`: a thing that has gone already was tapped. `off`: while a whole tray was to be sent off with one tap,
- *  `blue`: the tray that stays was tapped. */
+ *  `gone`: a thing that has gone already was tapped; while the thing where a count back first went wrong was
+ *  looked for among the things that went, `find`: a thing still on the tray was tapped. `off`: while a whole tray
+ *  was to be sent off with one tap, `blue`: the tray that stays was tapped. */
 export type Slips = { drop?: Record<string, string>; twice?: string; count?: Record<string, string>; match?: { first?: string; place?: string }; move?: { blue?: string; place?: string; full?: string };
-  back?: { stay?: string; gone?: string }; off?: { blue?: string } };
+  back?: { stay?: string; gone?: string; find?: string }; off?: { blue?: string } };
 
 /** every id in it, for the kit's `words` (the player keeps them on this computer with the lesson's lines) */
 export const slipIds = (s: Slips): string[] => [...Object.values(s.drop ?? {}), ...(s.twice ? [s.twice] : []), ...Object.values(s.count ?? {}),
