@@ -293,6 +293,7 @@ export const TRIMS: Record<string, { base: string; steps: number; title?: string
   'pv-make-ten~old': { base: 'pv-make-ten', steps: 99 },
   'data-sort~old': { base: 'data-sort', steps: 99 },
   'count-on~old': { base: 'count-on', steps: 99 },
+  'doubles~old': { base: 'doubles', steps: 99 },
 };
 /** The episode whose words a (trimmed) episode speaks. */
 export const voiceBase = (id: string) => TRIMS[id]?.base ?? id;

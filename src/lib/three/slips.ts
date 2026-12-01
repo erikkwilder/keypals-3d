@@ -5,11 +5,13 @@
 
 /** The lines for a wrong move, by their voice ids. `drop[kind]`: a thing of that kind was let go on another
  *  kind's row. `twice`: a thing counted already was tapped again. `count[kind]`: while that kind was being
- *  counted, a thing in another row was tapped. */
-export type Slips = { drop?: Record<string, string>; twice?: string; count?: Record<string, string> };
+ *  counted, a thing in another row was tapped. `match`: while each thing on one tray was given a partner on the
+ *  other, `first`: the first tray was tapped, `place`: an empty place with nothing across from it was tapped. */
+export type Slips = { drop?: Record<string, string>; twice?: string; count?: Record<string, string>; match?: { first?: string; place?: string } };
 
 /** every id in it, for the kit's `words` (the player keeps them on this computer with the lesson's lines) */
-export const slipIds = (s: Slips): string[] => [...Object.values(s.drop ?? {}), ...(s.twice ? [s.twice] : []), ...Object.values(s.count ?? {})];
+export const slipIds = (s: Slips): string[] => [...Object.values(s.drop ?? {}), ...(s.twice ? [s.twice] : []), ...Object.values(s.count ?? {}),
+  ...Object.values(s.match ?? {}).filter((id): id is string => !!id)];
 
 /** Hands each id on the first time it is asked for, and never again. */
 export class OnceEach {
