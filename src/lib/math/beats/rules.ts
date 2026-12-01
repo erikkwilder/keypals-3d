@@ -2,6 +2,7 @@
 // A lesson's test plays its script with a pretend child and passes the record here. A script that breaks a
 // rule fails with the rule's number, so the same mistakes can't come back in the next lesson.
 import type { Line } from '../../content/voice';
+import { wordsOf } from '../../../../scripts/voice/eleven.mjs';
 
 /** What happened in a run, in order: a spoken line, something acted out, an answer shown, a wait for the child;
  *  and 'show': a picture that goes with a line, acted out while it is said (Teller.sayWith). A line said with its
@@ -50,6 +51,10 @@ export function lineProblems(lines: Line[]): string[] {
     if (CLOSERS.some(c => c.test(l.text))) bad.push(`rule 18: "${l.text}" is a stock closing line (${l.id})`);
     // the words on screen and the words said are the same line
     if (l.said && /\{[nmk]\}/.test(l.said)) bad.push(`rule 7: the voice can't say {n}, {m} or {k} (${l.id})`);
+    // how the voice should feel a line is written in its spoken form in square brackets ("[warmly] This is the
+    // booth."), for the voice alone: it is never in the words shown (wordsOf, scripts/voice/eleven.mjs, takes
+    // the brackets out, so a text it changes has one)
+    if (wordsOf(l.text) !== l.text) bad.push(`rule 19: a voice direction in square brackets is in the words shown (${l.id})`);
   }
   return bad;
 }

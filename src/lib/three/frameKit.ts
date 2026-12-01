@@ -19,6 +19,8 @@ import type { EpisodeScene } from './episodeScene';
 import type { Pin } from '../math/beats/types';
 import type { FrameWorld, Lit } from '../math/beats/tenLesson';
 import type { TeenWorld } from '../math/beats/teenLesson';
+import type { OnWorld, Same } from '../math/beats/countonLesson';
+import { OnceEach, slipIds, type Slips } from './slips';
 import { bSfx } from '../math/beats/sounds';
 import { COUNT_WORDS, countWord } from '../content/voice';
 
@@ -53,7 +55,7 @@ type Tray = {
   loose: THREE.Object3D[]; topped: boolean;
 };
 
-export class FrameKit implements FrameWorld, TeenWorld {
+export class FrameKit implements FrameWorld, TeenWorld, OnWorld {
   readonly root = new THREE.Group();
   /** the count words it says as a place is filled or a counter counted by the child (a young child hears the count: rule 31) */
   readonly words: string[];
@@ -71,9 +73,14 @@ export class FrameKit implements FrameWorld, TeenWorld {
   private marks: THREE.Mesh[] = [];
   private moves = new Map<THREE.Object3D, Move>();
   /** what the child's taps do now (null: nothing). The play-through driver reads this name */
-  private job: { kind: 'fill' | 'find' | 'bare' | 'count'; from?: number; done: () => void } | null = null;
+  private job: { kind: 'fill' | 'find' | 'bare' | 'count' | 'same'; from?: number; /** the colour being counted */ c?: 'a' | 'b'; done: (how?: Same) => void } | null = null;
   /** what the small things put on top of counters are called, for a number too big to show */
   private topper: string;
+  /** the small things are cherries (dark red and round) and not marshmallows */
+  private cherry: boolean;
+  /** the lesson's lines for a wrong tap while counting (three/slips.ts), each said once at most */
+  private slips: Slips;
+  private once = new OnceEach(id => this.onWord?.(id));
   private auto = 0;
   /** the written sum, which stays when the tray has gone (the end card shows it) */
   private sum: Pin | null = null;
@@ -82,9 +89,9 @@ export class FrameKit implements FrameWorld, TeenWorld {
   private geo: Record<string, THREE.BufferGeometry> = {};
   private mat: Record<string, THREE.Material> = {};
 
-  constructor(private sc: EpisodeScene, o: { frames?: 1 | 2; topper?: string } = {}) {
-    this.frames = o.frames ?? 1; this.topper = o.topper ?? 'toppers';
-    this.words = COUNT_WORDS.slice(0, 10 * this.frames).map(l => l.id);
+  constructor(private sc: EpisodeScene, o: { frames?: 1 | 2; topper?: string; cherry?: boolean; slips?: Slips } = {}) {
+    this.frames = o.frames ?? 1; this.topper = o.topper ?? 'toppers'; this.cherry = !!o.cherry; this.slips = o.slips ?? {};
+    this.words = [...COUNT_WORDS.slice(0, 10 * this.frames).map(l => l.id), ...slipIds(this.slips)];
     sc.root.add(this.root);
     if (this.frames === 2) { if (this.tall) { sc.workZoom = TWO.tallZoom; sc.tallShare = TWO.tallShare; } else { sc.closeUp(); sc.workZoom = TWO.wideZoom; } }
     else if (this.tall) { sc.workZoom = 2.4; sc.tallShare = 0.5; } else { sc.closeUp(); sc.workZoom = 1.6; }
@@ -99,7 +106,7 @@ export class FrameKit implements FrameWorld, TeenWorld {
     this.mat.b = new THREE.MeshStandardMaterial({ color: INK.b, roughness: 0.45 });
     this.mat.mark = new THREE.MeshBasicMaterial({ color: 0xffc93d, transparent: true, opacity: 0.95, depthWrite: false });
     this.mat.bad = new THREE.MeshBasicMaterial({ color: 0xe0413a, transparent: true, opacity: 0.95, depthWrite: false });
-    this.mat.topper = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 });
+    this.mat.topper = this.cherry ? new THREE.MeshStandardMaterial({ color: 0xa3122a, roughness: 0.22 }) : new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 });
   }
   /** the part of the board the camera frames: the tray, and the two rows in front of it for counters with no place */
   bounds() {
@@ -120,7 +127,7 @@ export class FrameKit implements FrameWorld, TeenWorld {
     this.geo.bun = new THREE.SphereGeometry(c * 0.36, 24, 14);
     this.geo.top = new THREE.SphereGeometry(c * 0.3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2);
     this.geo.mark = new THREE.TorusGeometry(c * 0.43, c * 0.045, 6, 36);
-    this.geo.topper = new THREE.CylinderGeometry(c * 0.16, c * 0.16, c * 0.17, 18);
+    this.geo.topper = this.cherry ? new THREE.SphereGeometry(c * 0.15, 18, 12) : new THREE.CylinderGeometry(c * 0.16, c * 0.16, c * 0.17, 18);
   }
 
   // ---------- the small tools every kit has ----------
@@ -302,8 +309,9 @@ export class FrameKit implements FrameWorld, TeenWorld {
       const k = bare[j], m = new THREE.Mesh(this.geo.topper, this.mat.topper);
       let to: THREE.Vector3;
       m.castShadow = true;
-      if (k) { k.top = m; k.g.add(m); to = new THREE.Vector3(0, c * 0.53, 0); }
-      else { const [x, y] = this.looseXY(t.loose.length); to = this.P(x, y); to.y = TY + c * 0.09; this.root.add(m); t.loose.push(m); }
+      // (a cherry is round, so it rests a little higher than a marshmallow, on a counter and on the table)
+      if (k) { k.top = m; k.g.add(m); to = new THREE.Vector3(0, c * (this.cherry ? 0.59 : 0.53), 0); }
+      else { const [x, y] = this.looseXY(t.loose.length); to = this.P(x, y); to.y = TY + c * (this.cherry ? 0.15 : 0.09); this.root.add(m); t.loose.push(m); }
       m.position.copy(to).add(new THREE.Vector3(0, 0.45, 0)); m.visible = false;
       this.later(j * gap * 1000, () => { m.visible = true; });
       this.go(m, to, 0.4, { delay: j * gap, done: () => bSfx.clack() });
@@ -328,7 +336,9 @@ export class FrameKit implements FrameWorld, TeenWorld {
   }
   /** the places whose counter has nothing on top, and the second colour's counters the child has not counted yet */
   private bares() { const t = this.tray; return t ? t.at.map((k, p) => (k && !k.top ? p : -1)).filter(p => p >= 0) : []; }
-  private uncounted() { const t = this.tray; return t ? t.at.map((k, p) => (k && k.c === 'b' && !k.n ? p : -1)).filter(p => p >= 0) : []; }
+  private uncounted(c: 'a' | 'b' = 'b') { const t = this.tray; return t ? t.at.map((k, p) => (k && k.c === c && !k.n ? p : -1)).filter(p => p >= 0) : []; }
+  /** the places of one colour's counters, in order */
+  private own(c: 'a' | 'b') { const t = this.tray; return t ? t.at.map((k, p) => (k?.c === c ? p : -1)).filter(p => p >= 0) : []; }
   light(what: Lit | 'ab') {
     this.unmark();
     const t = this.tray; if (!t || !what) return;
@@ -353,6 +363,32 @@ export class FrameKit implements FrameWorld, TeenWorld {
     this.pin({ id: 'e-ten', text: '10', kind: 'tick', big: true, at: () => at });
     bSfx.tink();
   }
+  /** a colour's known number stands over the tray's far edge, behind that colour's counters and in their
+   *  colour. It stays while the other counters are counted on from it, and goes with the tray or when the sum
+   *  is written */
+  known(c: 'a' | 'b', n: number) {
+    const own = this.own(c), far = own.filter(p => p % 10 < ROW), ps = far.length ? far : own;
+    if (!ps.length) return;
+    const x = ps.reduce((sum, p) => sum + this.placeXY(p)[0], 0) / ps.length;
+    const at = this.over(this.P(x, this.placeXY(0)[1] - C * 0.5 - 16));
+    this.pin({ id: `k-${c}`, text: String(n), kind: 'tick', big: true, c, at: () => at });
+    bSfx.tink();
+  }
+  /** the light goes to the `k`th counter of a colour, in the order of the places, and the number `n` stands
+   *  on it (for a count said in a line that goes over counters already on the tray: rule 42) */
+  count(k: number, n: number, c: 'a' | 'b' = 'b') {
+    const p = this.own(c)[k - 1];
+    if (p == null) return;
+    this.unmark(); this.ringPlaces([p]);
+    this.pin({ id: `e${p}`, text: String(n), kind: 'tick', big: true, at: () => this.numAt(p) });
+    bSfx.tick(Math.min(8, k));
+  }
+  /** a count's numbers and its light go, and no counter is counted any more (a known number stays) */
+  uncount() {
+    const t = this.tray; if (!t) return;
+    this.unmark(); this.unpin(p => /^e\d/.test(p.id));
+    t.counted = 0; for (const k of t.at) if (k) k.n = undefined;
+  }
   async showLeft() {
     const t = this.tray; if (!t) return;
     this.unmark();
@@ -372,7 +408,7 @@ export class FrameKit implements FrameWorld, TeenWorld {
     const at = this.over(this.P(MID_X, TOP - 30)).add(new THREE.Vector3(0, 0.1, 0));
     // (the count numbers on the places go: on a phone a number's card nearly covers the bun under it, and the
     // sum's line names the buns by their colours)
-    this.unpin(p => p.id.startsWith('e'));
+    this.unpin(p => p.id.startsWith('e') || p.id.startsWith('k-'));
     this.sum = { id: 'sum', text: `${a} + ${b} = ${a + b}`, kind: 'sum', parts: [{ t: String(a), c: 'a' }, { t: '+' }, { t: String(b), c: 'b' }, { t: '=' }, { t: String(a + b) }], at: () => at };
     this.pin(this.sum);
   }
@@ -427,14 +463,26 @@ export class FrameKit implements FrameWorld, TeenWorld {
       this.changed();
     });
   }
-  /** the child's taps count the second colour's counters on from `from`: each one tapped gets the next number
-   *  and its count word; a counter of the first colour, or one already counted, shakes. A moment after the last
-   *  one the numbers go, because a question about them follows (rule 13a) */
-  tapCount(from = 0) {
+  /** the child's taps count one colour's counters (`c`: the second colour's unless said) on from `from`: each
+   *  one tapped gets the next number and its count word; a counter of the other colour, or one already counted,
+   *  shakes. A moment after the last one the numbers go, because a question about them follows (rule 13a);
+   *  with `keep` they stay, for a line that speaks of them */
+  tapCount(from = 0, c: 'a' | 'b' = 'b', keep = false) {
     return new Promise<void>(res => {
       this.unmark();
       if (this.tray) { this.tray.counted = 0; for (const k of this.tray.at) if (k) k.n = undefined; }
-      this.job = { kind: 'count', from, done: () => { this.job = null; this.changed(); this.later(1300, () => { this.unmark(); this.unpin(p => /^e\d/.test(p.id)); res(); }); } };
+      this.job = { kind: 'count', from, c, done: () => { this.job = null; this.changed(); this.later(keep ? 450 : 1300, () => { if (!keep) { this.unmark(); this.unpin(p => /^e\d/.test(p.id)); } res(); }); } };
+      this.changed();
+    });
+  }
+  /** the child's one tap to find the second colour's first counter (the one a count that began on the known
+   *  number gave that same number). It ends on the first tap on a counter: 'found' when it is that one, which
+   *  gets a yellow ring; 'missed' when it is any other, which shakes. "Show me" ends it as 'shown', and the
+   *  lesson's next line points the counter out */
+  tapSame() {
+    return new Promise<Same>(res => {
+      this.unmark();
+      this.job = { kind: 'same', done: how => { this.job = null; this.changed(); this.later(450, () => res(how ?? 'shown')); } };
       this.changed();
     });
   }
@@ -448,12 +496,16 @@ export class FrameKit implements FrameWorld, TeenWorld {
     bSfx.tick(Math.min(8, t.counted));
     this.onWord?.(countWord(n));
   }
-  private found(p: number) { this.unmark(); this.ringPlaces([p]); bSfx.bell(); this.job?.done(); }
+  private found(p: number, how?: Same) { this.unmark(); this.ringPlaces([p]); bSfx.bell(); this.job?.done(how); }
   /** the places a tap is wanted on now, the first of them where the hint hand shows */
-  private wanted() { const j = this.job; return !j ? [] : j.kind === 'bare' ? this.bares() : j.kind === 'count' ? this.uncounted() : this.empties(); }
+  private wanted() {
+    const j = this.job;
+    return !j ? [] : j.kind === 'bare' ? this.bares() : j.kind === 'count' ? this.uncounted(j.c) : j.kind === 'same' ? this.own('b').slice(0, 1) : this.empties();
+  }
   finish() {
     const j = this.job;
     if (!j) return;
+    if (j.kind === 'same') { j.done('shown'); return; }
     if (j.kind === 'find' || j.kind === 'bare') { const p = this.wanted()[0]; if (p != null) this.found(p); else j.done(); return; }
     // (one place, then the next, until the tray is full or every counter is counted; `auto` changes when the
     // job ends or "Show me" is asked again, which stops an older run)
@@ -473,9 +525,22 @@ export class FrameKit implements FrameWorld, TeenWorld {
     for (let p = 0; p < t.at.length; p++) { const s = this.screenOf(this.placeAt(p)), d = Math.hypot(s.x - x, s.y - y); if (d < bestD) { best = p; bestD = d; } }
     if (best < 0) return false;
     const k = t.at[best], j = this.job;
+    if (j.kind === 'same') {
+      // (one tap on a counter ends it either way; a place with no counter is not an answer)
+      if (!k) { bSfx.tick(0); return true; }
+      if (this.wanted().includes(best)) this.found(best, 'found');
+      else { k.shakeUntil = this.now + 0.5; bSfx.tick(0); j.done('missed'); }
+      return true;
+    }
     if (j.kind === 'bare' || j.kind === 'count') {
       // (a touch that goes wrong does something: a counter that has its topper, or is not to be counted, shakes)
-      if (!this.wanted().includes(best)) { if (k) k.shakeUntil = this.now + 0.5; bSfx.tick(0); return true; }
+      if (!this.wanted().includes(best)) {
+        if (k) k.shakeUntil = this.now + 0.5;
+        bSfx.tick(0);
+        // (the first time in a count, a short line says why, if the lesson has one: the other colour's counter, or one counted already)
+        if (j.kind === 'count' && k) this.once.say(k.c !== (j.c ?? 'b') ? this.slips.count?.[j.c ?? 'b'] : this.slips.twice);
+        return true;
+      }
       if (j.kind === 'bare') { this.found(best); return true; }
       this.auto++;
       this.countOne(best, j.from ?? 0);
@@ -493,7 +558,11 @@ export class FrameKit implements FrameWorld, TeenWorld {
     return true;
   }
   /** where the hint hand shows (it bobs), and where a first touch should land: the first empty place */
-  handPoint() { const p = this.tryPoint(); return p ? p.add(new THREE.Vector3(0, 0.03 + Math.sin(this.now * 5) * 0.012, 0)) : null; }
+  handPoint() {
+    // (the one counter to be found is the answer to a question: no hand points at it)
+    if (this.job?.kind === 'same') return null;
+    const p = this.tryPoint(); return p ? p.add(new THREE.Vector3(0, 0.03 + Math.sin(this.now * 5) * 0.012, 0)) : null;
+  }
   tryPoint() { const p = this.wanted()[0]; return p == null ? null : this.placeAt(p).add(new THREE.Vector3(0, C * this.s * 0.15, 0)); }
   dragPath() { return null; }
 

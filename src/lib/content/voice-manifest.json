@@ -2131,6 +2131,178 @@
     "voice": "coach",
     "ms": 5478
   },
+  "ep.counton.intro": {
+    "voice": "coach",
+    "ms": 7423
+  },
+  "ep.counton.need": {
+    "voice": "coach",
+    "ms": 8645
+  },
+  "ep.counton.demo": {
+    "voice": "coach",
+    "ms": 6840
+  },
+  "ep.counton.demo.count": {
+    "voice": "coach",
+    "ms": 8122
+  },
+  "ep.counton.demo.full": {
+    "voice": "coach",
+    "ms": 8192
+  },
+  "ep.counton.turn": {
+    "voice": "coach",
+    "ms": 6226
+  },
+  "ep.counton.how": {
+    "voice": "coach",
+    "ms": 1931
+  },
+  "ep.counton.try.you": {
+    "voice": "coach",
+    "ms": 4924
+  },
+  "ep.counton.try.both": {
+    "voice": "coach",
+    "ms": 6795
+  },
+  "ep.counton.right": {
+    "voice": "coach",
+    "ms": 6755
+  },
+  "ep.counton.few": {
+    "voice": "coach",
+    "ms": 7264
+  },
+  "ep.counton.over": {
+    "voice": "coach",
+    "ms": 7912
+  },
+  "ep.counton.try.zero": {
+    "voice": "coach",
+    "ms": 5183
+  },
+  "ep.counton.zero": {
+    "voice": "coach",
+    "ms": 7184
+  },
+  "ep.counton.both.why": {
+    "voice": "coach",
+    "ms": 15151
+  },
+  "ep.counton.p9.show": {
+    "voice": "coach",
+    "ms": 12402
+  },
+  "ep.counton.p8.show": {
+    "voice": "coach",
+    "ms": 13205
+  },
+  "ep.counton.buddy.in": {
+    "voice": "coach",
+    "ms": 4322
+  },
+  "ep.counton.try.buddy": {
+    "voice": "coach",
+    "ms": 7259
+  },
+  "ep.counton.buddy.six": {
+    "voice": "coach",
+    "ms": 6221
+  },
+  "ep.counton.buddy.bare": {
+    "voice": "coach",
+    "ms": 5937
+  },
+  "ep.counton.buddy.ask": {
+    "voice": "coach",
+    "ms": 5029
+  },
+  "ep.counton.buddy.hint": {
+    "voice": "coach",
+    "ms": 5059
+  },
+  "ep.counton.buddy.found": {
+    "voice": "coach",
+    "ms": 8895
+  },
+  "ep.counton.buddy.look": {
+    "voice": "coach",
+    "ms": 9349
+  },
+  "ep.counton.buddy.so": {
+    "voice": "coach",
+    "ms": 7827
+  },
+  "ep.counton.pal.in": {
+    "voice": "coach",
+    "ms": 6181
+  },
+  "ep.counton.try.pal": {
+    "voice": "coach",
+    "ms": 11704
+  },
+  "ep.counton.pal.ask": {
+    "voice": "coach",
+    "ms": 11186
+  },
+  "ep.counton.pal.big": {
+    "voice": "coach",
+    "ms": 7109
+  },
+  "ep.counton.pal.small": {
+    "voice": "coach",
+    "ms": 8660
+  },
+  "ep.counton.pal.tap": {
+    "voice": "coach",
+    "ms": 4970
+  },
+  "ep.counton.pal.done": {
+    "voice": "coach",
+    "ms": 8945
+  },
+  "ep.counton.extra": {
+    "voice": "coach",
+    "ms": 10007
+  },
+  "ep.counton.alone.how": {
+    "voice": "coach",
+    "ms": 2794
+  },
+  "ep.counton.alone.why": {
+    "voice": "coach",
+    "ms": 9249
+  },
+  "ep.counton.sum.2": {
+    "voice": "coach",
+    "ms": 10456
+  },
+  "ep.counton.sum.7": {
+    "voice": "coach",
+    "ms": 10686
+  },
+  "ep.counton.off": {
+    "voice": "coach",
+    "ms": 7363
+  },
+  "ep.counton.check": {
+    "voice": "coach",
+    "ms": 8275
+  },
+  "ep.counton.slip.twice": {
+    "voice": "coach",
+    "ms": 4525
+  },
+  "ep.counton.slip.blue": {
+    "voice": "coach",
+    "ms": 3782
+  },
+  "ep.counton.slip.pink": {
+    "voice": "coach",
+    "ms": 3717
+  },
   "ep.eq.intro": {
     "voice": "coach",
     "ms": 8596
@@ -5869,83 +6041,83 @@
   },
   "n.1": {
     "voice": "coach",
-    "ms": 469
+    "ms": 584
   },
   "n.2": {
     "voice": "coach",
-    "ms": 489
+    "ms": 564
   },
   "n.3": {
     "voice": "coach",
-    "ms": 749
+    "ms": 639
   },
   "n.4": {
     "voice": "coach",
-    "ms": 534
+    "ms": 639
   },
   "n.5": {
     "voice": "coach",
-    "ms": 564
+    "ms": 694
   },
   "n.6": {
     "voice": "coach",
-    "ms": 569
+    "ms": 729
   },
   "n.7": {
     "voice": "coach",
-    "ms": 634
+    "ms": 669
   },
   "n.8": {
     "voice": "coach",
-    "ms": 386
+    "ms": 534
   },
   "n.9": {
     "voice": "coach",
-    "ms": 584
+    "ms": 669
   },
   "n.10": {
     "voice": "coach",
-    "ms": 484
+    "ms": 594
   },
   "n.11": {
     "voice": "coach",
-    "ms": 609
+    "ms": 719
   },
   "n.12": {
     "voice": "coach",
-    "ms": 614
+    "ms": 729
   },
   "n.13": {
     "voice": "coach",
-    "ms": 624
+    "ms": 833
   },
   "n.14": {
     "voice": "coach",
-    "ms": 650
+    "ms": 659
   },
   "n.15": {
     "voice": "coach",
-    "ms": 584
+    "ms": 838
   },
   "n.16": {
     "voice": "coach",
-    "ms": 808
+    "ms": 758
   },
   "n.17": {
     "voice": "coach",
-    "ms": 808
+    "ms": 818
   },
   "n.18": {
     "voice": "coach",
-    "ms": 589
+    "ms": 813
   },
   "n.19": {
     "voice": "coach",
-    "ms": 763
+    "ms": 729
   },
   "n.20": {
     "voice": "coach",
-    "ms": 564
+    "ms": 669
   },
   "nb.1": {
     "voice": "coach",
@@ -6026,5 +6198,157 @@
   "nb.20": {
     "voice": "coach",
     "ms": 564
+  },
+  "ep.sort.intro": {
+    "voice": "coach",
+    "ms": 6710
+  },
+  "ep.sort.need": {
+    "voice": "coach",
+    "ms": 12402
+  },
+  "ep.sort.demo.sort": {
+    "voice": "coach",
+    "ms": 7004
+  },
+  "ep.sort.demo.match": {
+    "voice": "coach",
+    "ms": 9868
+  },
+  "ep.sort.again": {
+    "voice": "coach",
+    "ms": 4365
+  },
+  "ep.sort.guess": {
+    "voice": "coach",
+    "ms": 3802
+  },
+  "ep.sort.sort.do": {
+    "voice": "coach",
+    "ms": 6098
+  },
+  "ep.sort.count.ball": {
+    "voice": "coach",
+    "ms": 3732
+  },
+  "ep.sort.count.block": {
+    "voice": "coach",
+    "ms": 3502
+  },
+  "ep.sort.try.you.ball": {
+    "voice": "coach",
+    "ms": 5892
+  },
+  "ep.sort.try.you.block": {
+    "voice": "coach",
+    "ms": 5717
+  },
+  "ep.sort.right.ball": {
+    "voice": "coach",
+    "ms": 6391
+  },
+  "ep.sort.wrong.ball": {
+    "voice": "coach",
+    "ms": 8920
+  },
+  "ep.sort.right.block": {
+    "voice": "coach",
+    "ms": 6242
+  },
+  "ep.sort.wrong.block": {
+    "voice": "coach",
+    "ms": 7703
+  },
+  "ep.sort.why.m": {
+    "voice": "coach",
+    "ms": 9035
+  },
+  "ep.sort.why.x": {
+    "voice": "coach",
+    "ms": 10461
+  },
+  "ep.sort.why.c": {
+    "voice": "coach",
+    "ms": 10476
+  },
+  "ep.sort.try.buddy": {
+    "voice": "coach",
+    "ms": 9095
+  },
+  "ep.sort.buddy.ask": {
+    "voice": "coach",
+    "ms": 4994
+  },
+  "ep.sort.buddy.right": {
+    "voice": "coach",
+    "ms": 8047
+  },
+  "ep.sort.buddy.wrong": {
+    "voice": "coach",
+    "ms": 7388
+  },
+  "ep.sort.buddy.back": {
+    "voice": "coach",
+    "ms": 6401
+  },
+  "ep.sort.try.pal": {
+    "voice": "coach",
+    "ms": 8581
+  },
+  "ep.sort.pal.ask": {
+    "voice": "coach",
+    "ms": 4455
+  },
+  "ep.sort.pal.found": {
+    "voice": "coach",
+    "ms": 8138
+  },
+  "ep.sort.pal.look": {
+    "voice": "coach",
+    "ms": 8037
+  },
+  "ep.sort.pal.so": {
+    "voice": "coach",
+    "ms": 5383
+  },
+  "ep.sort.sum.m": {
+    "voice": "coach",
+    "ms": 6890
+  },
+  "ep.sort.extra": {
+    "voice": "coach",
+    "ms": 4545
+  },
+  "ep.sort.more.ask": {
+    "voice": "coach",
+    "ms": 5388
+  },
+  "ep.sort.off": {
+    "voice": "coach",
+    "ms": 6091
+  },
+  "ep.sort.check": {
+    "voice": "coach",
+    "ms": 6086
+  },
+  "ep.sort.slip.drop.ball": {
+    "voice": "coach",
+    "ms": 4006
+  },
+  "ep.sort.slip.drop.block": {
+    "voice": "coach",
+    "ms": 3832
+  },
+  "ep.sort.slip.twice": {
+    "voice": "coach",
+    "ms": 4016
+  },
+  "ep.sort.slip.count.ball": {
+    "voice": "coach",
+    "ms": 3966
+  },
+  "ep.sort.slip.count.block": {
+    "voice": "coach",
+    "ms": 4156
   }
 }
