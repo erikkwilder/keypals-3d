@@ -69,8 +69,3 @@ export function stillStretches(steps: Step[], words: (id: string) => number, lim
   end();
   return bad;
 }
-
-/** A line's spoken form as the voice says it: the feeling tags in square brackets ("[warmly]", "[gently,
- *  encouraging]") steer how it is said and are not said themselves, so every rule that reads or counts the
- *  spoken words reads them without the tags. */
-export const spoken = (said: string) => said.replace(/\[[a-z][a-z, ]*\]\s*/g, '').trim();

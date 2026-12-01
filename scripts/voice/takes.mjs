@@ -10,6 +10,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { wordsOf } from './eleven.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -37,7 +38,8 @@ const lines = ids.map((id) => {
   if (!VOICES[l.voice]?.local) throw new Error(`${id}: voice "${l.voice}" has no local voice`);
   return l;
 });
-const spoken = (l) => (OV[l.id] || {}).text || l.said || l.text;
+// the local model says [tags], so it gets the words without them (as in generate.mjs)
+const spoken = (l) => wordsOf((OV[l.id] || {}).text || l.said || l.text);
 // generate.mjs's recipe hash for the local engine with this seed, so `--process-only` finds the raw take
 const hashFor = (l, seed) => {
   const o = { ...(OV[l.id] || {}), seed };

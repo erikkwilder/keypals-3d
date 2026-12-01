@@ -8,7 +8,12 @@
 //   node scripts/voice/generate.mjs --voice kid-a   limit to one voice
 //   node scripts/voice/generate.mjs --match '^ep\.frac'   limit to ids matching a pattern
 //   node scripts/voice/generate.mjs --force         remake everything selected
-//   node scripts/voice/generate.mjs --engine elevenlabs   use ElevenLabs instead (costs credits; off by default)
+//   node scripts/voice/generate.mjs --engine elevenlabs   use the older ElevenLabs model instead (costs credits; off by default)
+//   node scripts/voice/generate.mjs --engine eleven       use Eleven v4 for every selected line whose voice has an `eleven` block
+//   node scripts/voice/generate.mjs --engine eleven --eleven-voice <id> --only <id> --out <dir>
+//                                                   try another Eleven voice on a line: clips go to <dir>, nothing
+//                                                   in the repo changes (no made.json, no manifest); add
+//                                                   --say '[warmly] the words' to try other words or tags
 //   node scripts/voice/generate.mjs --process-only  redo the trim/fade/level pass from scripts/voice/raw/
 //   node scripts/voice/generate.mjs --dry-run       show what would be made
 //
@@ -31,6 +36,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { homedir } from 'node:os';
 import { createHash } from 'node:crypto';
+import { wordsOf, elevenRequest, elevenCost, elevenSpeak } from './eleven.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -75,7 +81,16 @@ const opt = (name) => {
   return i >= 0 ? args[i + 1] : undefined;
 };
 const FORCE = flag('--force');
-const ENGINE = opt('--engine') || 'local';
+// The engine: --engine for every line, else each voice's own (`engine` in voices.json; "eleven" is Eleven v4), else local.
+const ENGINE_ARG = opt('--engine');
+if (ENGINE_ARG && !['local', 'elevenlabs', 'eleven'].includes(ENGINE_ARG)) throw new Error(`--engine: local, elevenlabs or eleven, not "${ENGINE_ARG}"`);
+const ELEVEN_VOICE = opt('--eleven-voice'); // try another Eleven voice id (with --out)
+const ELEVEN_MODEL_ARG = opt('--model'); // eleven_v4 (default) or eleven_v4_turbo
+const SCRATCH = opt('--out'); // write clips and raw takes here and leave the repo alone
+// a run that would spend more than this stops before it starts (switching a voice to Eleven makes every one
+// of its lines stale at once): --max-credits <n> to allow more
+const MAX_CREDITS = Number(opt('--max-credits') ?? 2000);
+const SAY = SCRATCH ? opt('--say') : undefined; // with --out and one --only line: other words to try it with (tags too)
 const LEARN = flag('--learn');
 const DRY = flag('--dry-run');
 const PROCESS_ONLY = flag('--process-only');
@@ -108,6 +123,13 @@ const LOCAL_RAW = join(RAW, 'local');
 const PYTHON = existsSync('/opt/homebrew/bin/python3') ? '/opt/homebrew/bin/python3' : 'python3';
 /** the Learn episode lines: the coach's (ep.*) and the buddies' (bv.*) */
 const isLearn = (id) => id.startsWith('ep.') || id.startsWith('bv.');
+const engineOf = (line) => ENGINE_ARG || VOICES[line.voice]?.engine || 'local';
+/** the Eleven v4 settings for a line: its voice's `eleven` block, a per-line `settings` fix, the command line */
+function elevenCfg(line) {
+  const o = OVERRIDES[line.id] || {};
+  return { ...(VOICES[line.voice]?.eleven || {}), ...(o.settings || {}),
+    ...(ELEVEN_VOICE ? { voice_id: ELEVEN_VOICE } : {}), ...(ELEVEN_MODEL_ARG ? { model: ELEVEN_MODEL_ARG } : {}) };
+}
 
 function apiKey() {
   if (process.env.ELEVENLABS_API_KEY) return process.env.ELEVENLABS_API_KEY.trim();
@@ -120,14 +142,23 @@ function apiKey() {
 const seedFor = (id) => createHash('sha1').update(id).digest().readUInt32BE(0) % 4000000000;
 
 /** The words the voice reads: a fix from line-overrides.json, else the line's spoken form, else its text. */
-const spoken = (line) => (OVERRIDES[line.id] || {}).text || line.said || line.text;
+const spoken = (line) => (SAY && ONLY?.has(line.id) ? SAY : (OVERRIDES[line.id] || {}).text || line.said || line.text);
+/** What this line's engine is sent: Eleven v4 reads [tags] as directions; every other voice would say them. */
+const sayFor = (line) => (engineOf(line) === 'eleven' ? spoken(line) : wordsOf(spoken(line)));
 /** What a clip is made from; a clip made from something else is remade. */
 function recipe(line) {
   const v = VOICES[line.voice] || {};
   const o = OVERRIDES[line.id] || {};
-  const who = ENGINE === 'local' ? v.local : v.voice_id;
-  const h = createHash('sha1').update([ENGINE, who, spoken(line), o.seed ?? '', JSON.stringify(o.settings || {})].join('|') + (o.speed != null ? `|${o.speed}` : '')).digest('hex').slice(0, 10);
-  return { engine: ENGINE, voice: who, h };
+  const engine = engineOf(line);
+  if (engine === 'eleven') {
+    const { url, body } = elevenRequest(elevenCfg(line), spoken(line), o.seed ?? seedFor(line.id));
+    const voice = url.split('/text-to-speech/')[1].split('?')[0];
+    const h = createHash('sha1').update(JSON.stringify(['eleven', voice, body])).digest('hex').slice(0, 10);
+    return { engine, voice, model: body.model_id, settings: body.voice_settings, seed: body.seed, h };
+  }
+  const who = engine === 'local' ? v.local : v.voice_id;
+  const h = createHash('sha1').update([engine, who, sayFor(line), o.seed ?? '', JSON.stringify(o.settings || {})].join('|') + (o.speed != null ? `|${o.speed}` : '')).digest('hex').slice(0, 10);
+  return { engine, voice: who, h };
 }
 
 function requestFor(line) {
@@ -137,7 +168,7 @@ function requestFor(line) {
   return {
     voiceId: v.voice_id,
     body: {
-      text: spoken(line),
+      text: sayFor(line),
       model_id: MODEL,
       voice_settings: { ...v.settings, ...(o.settings || {}) },
       seed: o.seed ?? seedFor(line.id),
@@ -163,6 +194,11 @@ async function remainingCredits() {
 }
 
 async function tts(line) {
+  if (engineOf(line) === 'eleven') {
+    const r = recipe(line);
+    const out = await elevenSpeak(apiKey(), elevenRequest(elevenCfg(line), spoken(line), r.seed));
+    return { ...out, chars: elevenCost(elevenCfg(line), spoken(line)).chars };
+  }
   const { voiceId, body } = requestFor(line);
   for (let attempt = 1; ; attempt++) {
     const res = await api(`/v1/text-to-speech/${voiceId}?output_format=${FORMAT}`, {
@@ -173,7 +209,7 @@ async function tts(line) {
     if (res.ok) {
       const buf = Buffer.from(await res.arrayBuffer());
       const cost = Number(res.headers.get('character-cost') || 0);
-      return { buf, cost };
+      return { buf, cost, chars: body.text.length };
     }
     const text = await res.text();
     if ((res.status === 429 || res.status >= 500) && attempt < 5) {
@@ -193,7 +229,7 @@ function localTakes(lines) {
     const v = VOICES[l.voice];
     if (!v?.local) throw new Error(`voices.json: voice "${l.voice}" has no local voice`);
     const o = OVERRIDES[l.id] || {};
-    return { id: `${l.id}__${recipe(l).h}`, text: spoken(l), voice: v.local, ...(o.seed != null ? { seed: o.seed } : {}), ...(o.speed != null ? { speed: o.speed } : {}) };
+    return { id: `${l.id}__${recipe(l).h}`, text: wordsOf(spoken(l)), voice: v.local, ...(o.seed != null ? { seed: o.seed } : {}), ...(o.speed != null ? { speed: o.speed } : {}) };
   });
   const jobsPath = join(LOCAL_RAW, 'jobs.json');
   writeFileSync(jobsPath, JSON.stringify(jobs, null, 1));
@@ -214,7 +250,10 @@ function decode(path) {
 }
 
 // The local model speaks at 24 kHz: its clips are kept at 24 kHz, 48 kbps (half the size, nothing lost).
-const OUT_RATE = ENGINE === 'local' ? ['-ar', '24000', '-b:a', '48k'] : ['-b:a', '128k'];
+// Eleven v4 clips are kept the same way, so they sound and measure like the clips beside them; the older
+// ElevenLabs clips keep their 128 kbps.
+const outRate = (engine) => (engine === 'elevenlabs' ? ['-b:a', '128k'] : ['-ar', '24000', '-b:a', '48k']);
+let OUT_RATE = outRate('local');
 function encode(samples, path) {
   const input = Buffer.from(samples.buffer, samples.byteOffset, samples.byteLength);
   const r = spawnSync(
@@ -294,7 +333,8 @@ function islands(fdb) {
 
 const raisedCos = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
 
-function processClip(id, rawPath, outPath, oneWord = false) {
+function processClip(id, rawPath, outPath, oneWord = false, engine = 'local') {
+  OUT_RATE = outRate(engine); // (processClip runs start to end without yielding, so this cannot leak between lines)
   const x = decode(rawPath);
   // Judge levels as they will sound after leveling: raw takes arrive anywhere from about -30 to
   // -42 LUFS, so the -62 dB "silence" line is applied on the leveled scale, not the raw one.
@@ -528,33 +568,44 @@ async function pool(items, n, fn) {
 }
 
 async function main() {
+  const OUT_DIR = SCRATCH || OUT;
+  const ELEVEN_RAW = SCRATCH ? join(SCRATCH, 'raw') : join(RAW, 'eleven');
   mkdirSync(RAW, { recursive: true });
-  mkdirSync(OUT, { recursive: true });
+  mkdirSync(OUT_DIR, { recursive: true });
+  mkdirSync(ELEVEN_RAW, { recursive: true });
   const lines = await loadLines();
   const ids = new Set(lines.map((l) => l.id));
   if (ONLY) for (const id of ONLY) if (!ids.has(id)) throw new Error(`--only: unknown line id "${id}"`);
 
   // (a voice with no voice for this engine is left alone: the Keypals' own ElevenLabs lines, which the game no longer plays)
-  const canMake = (l) => !!(ENGINE === 'local' ? VOICES[l.voice]?.local : VOICES[l.voice]?.voice_id);
+  const canMake = (l) => { const e = engineOf(l); return !!(e === 'local' ? VOICES[l.voice]?.local : e === 'eleven' ? elevenCfg(l).voice_id : VOICES[l.voice]?.voice_id); };
   const selected = lines.filter((l) => (!ONLY || ONLY.has(l.id)) && (!ONLY_VOICE || l.voice === ONLY_VOICE) && (!MATCH || MATCH.test(l.id)) && canMake(l));
   // stale: made before from other words or another voice (or, with --learn, a Learn line not made here yet)
   const stale = (l) => (MADE[l.id] ? MADE[l.id].h !== recipe(l).h : LEARN && isLearn(l.id));
-  const rawOf = (l) => (ENGINE === 'local' ? localRaw(l) : join(RAW, `${l.id}.mp3`));
+  const rawOf = (l) => { const e = engineOf(l); return e === 'local' ? localRaw(l) : e === 'eleven' ? join(ELEVEN_RAW, `${l.id}__${recipe(l).h}.mp3`) : join(RAW, `${l.id}.mp3`); };
   const todo = PROCESS_ONLY
     ? selected.filter((l) => existsSync(rawOf(l)))
-    : selected.filter((l) => FORCE || ONLY || !existsSync(join(OUT, `${l.id}.mp3`)) || stale(l));
+    : selected.filter((l) => FORCE || ONLY || SCRATCH || !existsSync(join(OUT_DIR, `${l.id}.mp3`)) || stale(l));
 
-  const chars = todo.reduce((a, l) => a + spoken(l).length, 0);
-  console.log(`${lines.length} lines; ${todo.length} to ${PROCESS_ONLY ? 'reprocess' : 'make'} with ${ENGINE}` +
-    (PROCESS_ONLY || ENGINE === 'local' ? '' : ` (${chars} characters, about ${Math.round(chars * CREDITS_PER_CHAR)} credits)`));
+  const paid = todo.filter((l) => engineOf(l) !== 'local');
+  const local = todo.filter((l) => engineOf(l) === 'local');
+  const chars = paid.reduce((a, l) => a + sayFor(l).length, 0);
+  const credits = paid.reduce((a, l) => a + (engineOf(l) === 'eleven' ? elevenCost(elevenCfg(l), spoken(l)).credits : sayFor(l).length * CREDITS_PER_CHAR), 0);
+  console.log(`${lines.length} lines; ${todo.length} to ${PROCESS_ONLY ? 'reprocess' : 'make'}: ${local.length} local, ${paid.length} ElevenLabs` +
+    (PROCESS_ONLY || !paid.length ? '' : ` (${chars} characters, about ${Math.round(credits)} credits)`));
   if (DRY) {
-    for (const l of todo) console.log(`  ${l.id}  [${l.voice}]  ${spoken(l)}`);
+    for (const l of todo) console.log(`  ${l.id}  [${l.voice}, ${engineOf(l)}]  ${sayFor(l)}`);
     return;
   }
-  if (ENGINE === 'local' && todo.length && !PROCESS_ONLY) localTakes(todo);
+  if (paid.length && !PROCESS_ONLY && credits > MAX_CREDITS) {
+    console.error(`Stopping: this run would spend about ${Math.round(credits)} credits, over --max-credits ${MAX_CREDITS}. Check it with --dry-run, narrow it with --match, or raise --max-credits.`);
+    process.exit(2);
+  }
+  if (local.length && !PROCESS_ONLY) localTakes(local);
 
   let spent = 0;
-  if (ENGINE !== 'local' && todo.length && !PROCESS_ONLY) {
+  let sent = 0;
+  if (paid.length && !PROCESS_ONLY) {
     const before = await remainingCredits();
     console.log(`credits remaining before: ${before.remaining} of ${before.limit}`);
     if (before.remaining < MIN_CREDITS) {
@@ -565,25 +616,34 @@ async function main() {
 
   const results = [];
   let done = 0;
-  await pool(todo, PROCESS_ONLY || ENGINE === 'local' ? 1 : CONCURRENCY, async (line) => {
+  await pool(todo, PROCESS_ONLY || !paid.length ? 1 : CONCURRENCY, async (line) => {
     const rawPath = rawOf(line);
-    if (!PROCESS_ONLY && ENGINE !== 'local') {
-      const { buf, cost } = await tts(line);
+    if (!PROCESS_ONLY && engineOf(line) !== 'local') {
+      const { buf, cost, chars: c } = await tts(line);
       writeFileSync(rawPath, buf);
       spent += cost;
-      appendFileSync(join(RAW, 'costs.log'), `${new Date().toISOString()}\t${line.id}\t${cost}\n`);
+      sent += c;
+      appendFileSync(join(SCRATCH || RAW, 'costs.log'), `${new Date().toISOString()}\t${line.id}\t${engineOf(line)}\t${c} chars\t${cost}\n`);
     }
-    const r = processClip(line.id, rawPath, join(OUT, `${line.id}.mp3`), !/\s/.test(spoken(line).trim()));
+    const r = processClip(line.id, rawPath, join(OUT_DIR, `${line.id}.mp3`), !/\s/.test(wordsOf(spoken(line)).trim()), engineOf(line));
     r.voice = line.voice;
     results.push(r);
-    MADE[line.id] = recipe(line);
-    if (done % 20 === 19) writeFileSync(MADE_PATH, JSON.stringify(MADE, null, 1) + '\n');
+    if (!SCRATCH) MADE[line.id] = recipe(line);
+    if (!SCRATCH && done % 20 === 19) writeFileSync(MADE_PATH, JSON.stringify(MADE, null, 1) + '\n');
     done++;
     console.log(`[${done}/${todo.length}] ${line.id.padEnd(22)} ${String(r.ms).padStart(5)}ms ` +
       `${r.lufs} LUFS  TP ${r.tp}  head ${r.head50Rms}dB tail ${r.tail50Rms}dB` +
       (r.notes.length ? `  (${r.notes.join('; ')})` : ''));
   });
 
+  if (SCRATCH) {
+    if (paid.length && !PROCESS_ONLY) {
+      const after = await remainingCredits();
+      console.log(`characters sent this run: ${sent}; credits spent (character-cost headers): ${spent}; remaining: ${after.remaining} of ${after.limit}`);
+    }
+    console.log(`clips in ${OUT_DIR}; the repo is unchanged`);
+    return;
+  }
   // Report for this run (merged into the running report in raw/).
   const reportPath = join(RAW, 'report.json');
   const report = readJson(reportPath, {});
@@ -616,9 +676,9 @@ async function main() {
       `loudest tail ${worst('tail50Rms').tail50Rms} dB (${worst('tail50Rms').id})` +
       (tpLimited.length ? `, held below ${TARGET_LUFS} LUFS by the peak ceiling: ${tpLimited.map((r) => `${r.id} ${r.lufs}`).join(', ')}` : ''));
   }
-  if (spent) {
+  if (paid.length && !PROCESS_ONLY) {
     const after = await remainingCredits();
-    console.log(`credits spent this run (character-cost headers): ${spent}; remaining after: ${after.remaining}`);
+    console.log(`characters sent this run: ${sent}; credits spent (character-cost headers): ${spent}; remaining: ${after.remaining} of ${after.limit}`);
   }
 }
 

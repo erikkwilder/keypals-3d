@@ -3,7 +3,7 @@
 // and the counting fell silent. The counting kit now lists them, and the lesson player keeps them too.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { COUNT_WORDS } from '../content/voice';
+import { COUNT_WORDS, NEW_VOICE, OLD_COUNT_WORDS, countWordFor } from '../content/voice';
 
 const src = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8');
 
@@ -14,8 +14,24 @@ describe("a lesson's count words are kept with it", () => {
   });
   it("the lesson player keeps its world's words once the world is made, and lets them go at the end", () => {
     const ep = src('../math/beats/BeatEpisode.svelte');
-    expect(ep).toMatch(/const wd = await L\.world\(s\);\n\s*\/\/[^\n]*\n\s*letGoWords = keepWords\(wd\.words \?\? \[\]\);/);
+    expect(ep).toMatch(/const wd = await L\.world\(s\);\n\s*\/\/[^\n]*\n\s*letGoWords = keepWords\(\(wd\.words \?\? \[\]\)\.map\(heard\)\);/);
     expect(ep).toContain('letGo(); letGoWords();');
+  });
+  it('a lesson not yet told in the new voice hears, and keeps, the earlier voice\'s count words', () => {
+    // (the narrator is recorded again a lesson at a time, and a child must never hear one narrator tell a lesson
+    // and another count in it)
+    const ep = src('../math/beats/BeatEpisode.svelte');
+    expect(ep).toContain('const heard = (id: string) => countWordFor(L.voice ?? L.id, id);');
+    expect(ep).toContain('void say(heard(id), { caption: false });');
+    for (const key of ['count', 'ten', 'teen', 'crate']) {
+      expect(countWordFor(key, 'n.7')).toBe('nb.7');
+      expect(countWordFor(key, 'n.20')).toBe('nb.20');
+    }
+    for (const key of NEW_VOICE) expect(countWordFor(key, 'n.7')).toBe('n.7');
+    // only count words change: a short line a world says by its own id is left alone
+    expect(countWordFor('count', 'ep.sort.slip.twice')).toBe('ep.sort.slip.twice');
+    expect(OLD_COUNT_WORDS.map(l => l.id)).toEqual(Array.from({ length: 20 }, (_, i) => `nb.${i + 1}`));
+    expect(OLD_COUNT_WORDS.map(l => l.said)).toEqual(COUNT_WORDS.map(l => l.said));
   });
   it('nothing is fetched with the voice off, or with no words', () => {
     const v = src('./voice.svelte.ts');
