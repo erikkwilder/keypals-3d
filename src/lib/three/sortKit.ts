@@ -41,7 +41,10 @@
 // neighbours), the partner bar is white, and yellow is kept for a number being tried. Further marks there:
 // - a yellow light on a cube's top: a number being tried (`tryMany`), all the lit cubes at once;
 // - an amber light on a cube's top: a cube found to stick out past the other bar (no partner);
-// - a red frame round a cube: a lit cube that has a partner, so it is not more (a mistake);
+// - a red frame round a cube: a lit cube that has a partner, so it does not stick out (a mistake); a lit cube the
+//   child's tap found gets a white frame instead (found, not a mistake);
+// - a white outline on an empty place: where a new cube will go (it goes as the cube comes in);
+// - a rope across the heads of the two bars, from one tile to the other: the tug of war (`tug`);
 // - the numbers 1 to `cols` under the near row (`numbers`), shown only while nothing lies loose in front, where
 //   the loose cubes lie; a ring on a number is the one talked about.
 import * as THREE from 'three';
@@ -100,6 +103,8 @@ type Tap = 'found' | 'missed' | 'shown';
  *  'find' a lit thing that has a partner (`slip`: the line for the first wrong tap; `misses`: wrong taps so far) */
 type Job = { kind: 'sort' | 'count' | 'odd' | 'stick' | 'find'; row: number; done: (how?: Tap) => void; slip?: string; misses?: number };
 type Tone = 'try' | 'found';
+/** a frame's kind: white round what is talked about, red round a lit cube with a partner, white on an empty place */
+type Frame = 'talk' | 'bad' | 'gap';
 const range = (from: number, to: number) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
 
 export class SortKit implements SortWorld, BarsWorld {
@@ -143,8 +148,8 @@ export class SortKit implements SortWorld, BarsWorld {
   /** (waits on the scene's clock, as the movements are: never setTimeout, rule 34) */
   private waits = new SceneWaits();
   private ray = new THREE.Raycaster();
-  private geo: { sphere?: THREE.BufferGeometry; box?: THREE.BufferGeometry; cone?: THREE.BufferGeometry; ring?: THREE.BufferGeometry; flag?: THREE.BufferGeometry; runner?: THREE.BufferGeometry; mat?: THREE.BufferGeometry; line?: THREE.BufferGeometry; unit?: THREE.BufferGeometry; top?: THREE.BufferGeometry } = {};
-  private mat: { felt?: THREE.Material; pad?: THREE.Material; white?: THREE.Material; mark?: THREE.MeshBasicMaterial; bad?: THREE.MeshBasicMaterial; flag?: THREE.MeshBasicMaterial; line?: THREE.MeshBasicMaterial; try?: THREE.MeshBasicMaterial; found?: THREE.MeshBasicMaterial } = {};
+  private geo: { sphere?: THREE.BufferGeometry; box?: THREE.BufferGeometry; cone?: THREE.BufferGeometry; ring?: THREE.BufferGeometry; flag?: THREE.BufferGeometry; runner?: THREE.BufferGeometry; mat?: THREE.BufferGeometry; line?: THREE.BufferGeometry; unit?: THREE.BufferGeometry; top?: THREE.BufferGeometry; rope?: THREE.BufferGeometry } = {};
+  private mat: { felt?: THREE.Material; pad?: THREE.Material; white?: THREE.Material; mark?: THREE.MeshBasicMaterial; bad?: THREE.MeshBasicMaterial; flag?: THREE.MeshBasicMaterial; line?: THREE.MeshBasicMaterial; try?: THREE.MeshBasicMaterial; found?: THREE.MeshBasicMaterial; rope?: THREE.Material; knot?: THREE.Material } = {};
   private paint = new Map<string, THREE.Material>();
   /** the lines for a wrong move, each said once at most */
   private slips: Slips;
@@ -162,8 +167,11 @@ export class SortKit implements SortWorld, BarsWorld {
   /** the numbers under the near row are wanted, and which of them are lit */
   private numOn = false;
   private numHot = new Set<number>();
-  /** frames drawn over the table: white round what is talked about, red round a lit cube with a partner */
-  private frames: { g: THREE.Group; key: 'talk' | 'bad' }[] = [];
+  /** frames drawn over the table: white round what is talked about, red round a lit cube with a partner, and a
+   *  white outline on an empty place where a new cube will go (`at`: its row and place) */
+  private frames: { g: THREE.Group; key: Frame; at?: string }[] = [];
+  /** the tug of war's rope (`tug`): its cord grows from the middle from `t0` to `len` metres */
+  private rope: { g: THREE.Group; cord: THREE.Mesh; t0: number; len: number } | null = null;
   /** the light on a cube's top: yellow for a number being tried, amber for a cube found to stick out */
   private tones = new Map<Thing, { m: THREE.Mesh; tone: Tone; t0: number }>();
   /** the last number tried on a bar (tryMany), for markTry */
@@ -394,6 +402,7 @@ export class SortKit implements SortWorld, BarsWorld {
     this.unline(); this.unmark(); this.setFlag(null); this.unpin(() => true);
     // (the lights on cubes leave with their cubes)
     this.unframe(); this.tones.clear(); this.tried = null; this.picked = 0; this.lineLit = 0;
+    this.rope?.g.removeFromParent(); this.rope = null;
     for (const t of gone) {
       // (one that had not dropped yet never shows)
       if (!t.g.visible) { this.moves.delete(t.g); t.g.removeFromParent(); continue; }
@@ -450,7 +459,8 @@ export class SortKit implements SortWorld, BarsWorld {
   async toRow(kind: string, over?: number) {
     const r = this.kinds.indexOf(kind), list = this.loose.filter(t => t.kind === kind);
     if (r < 0 || !this.rows[r] || !list.length) return;
-    const gap = Math.max(0.3, Math.min(0.9, ((over ?? 0) - 0.55) / Math.max(1, list.length - 1)));
+    // (as bars, the cubes may go in as slowly as the words about them: the last one lands as they end)
+    const gap = Math.max(0.3, Math.min(this.bars ? 3 : 0.9, ((over ?? 0) - 0.55) / Math.max(1, list.length - 1)));
     list.forEach((t, i) => this.place(t, r, 0.5, { delay: i * gap, arc: 0.04 }));
     await this.wait((list.length - 1) * gap * 1000 + 560);
   }
@@ -628,23 +638,25 @@ export class SortKit implements SortWorld, BarsWorld {
   }
   /** a flat frame round the cubes at places `from` to `to` of row `r`, over their tops and drawn over everything
    *  (seen where a near cube stands in front): white for what is talked about, red for a lit cube with a partner,
-   *  just inside the cube so two red ones side by side stay two */
-  private frameOn(r: number, from: number, to: number, key: 'talk' | 'bad') {
+   *  just inside the cube so two red ones side by side stay two; on an empty place ('gap'), a thin white outline
+   *  of a cube lying on the felt */
+  private frameOn(r: number, from: number, to: number, key: Frame) {
     const row = this.rows[r];
     if (!row) return;
     const a = this.slotAt(r, from - 1), b = this.slotAt(r, to - 1), c = this.C * this.s;
-    const half = this.cubeW() / 2 + (key === 'talk' ? c * 0.06 : -c * 0.03), th = c * (key === 'talk' ? 0.06 : 0.09);
+    const half = this.cubeW() / 2 + (key === 'talk' ? c * 0.06 : key === 'bad' ? -c * 0.03 : 0), th = c * (key === 'bad' ? 0.09 : key === 'talk' ? 0.06 : 0.045);
     const h = Math.max(0, ...row.things.slice(from - 1, to).map(t => t.h)) + 0.008, w = Math.abs(b.x - a.x) + 2 * half;
     const g = new THREE.Group();
     g.position.copy(a).lerp(b, 0.5).add(up(h));
     for (const [x, z, sx, sz] of [[0, -half, w + th, th], [0, half, w + th, th], [-w / 2, 0, th, 2 * half], [w / 2, 0, th, 2 * half]]) {
-      const m = new THREE.Mesh(this.geo.unit, key === 'talk' ? this.mat.flag : this.mat.bad);
+      const m = new THREE.Mesh(this.geo.unit, key === 'bad' ? this.mat.bad : this.mat.flag);
       m.position.set(x, 0, z); m.scale.set(sx, 0.002, sz); m.renderOrder = 7; g.add(m);
     }
-    this.root.add(g); this.frames.push({ g, key });
+    this.root.add(g); this.frames.push({ g, key, at: key === 'gap' ? `${r}:${from}` : undefined });
   }
-  private unframe(key?: 'talk' | 'bad') {
-    this.frames = this.frames.filter(f => { if (key && f.key !== key) return true; f.g.removeFromParent(); return false; });
+  /** frames go: all, or those of one kind, or (`at`) the outline on one place */
+  private unframe(key?: Frame, at?: string) {
+    this.frames = this.frames.filter(f => { if ((key && f.key !== key) || (at && f.at !== at)) return true; f.g.removeFromParent(); return false; });
   }
   /** a light on a cube's top (it grows in over 0.3 s) */
   private toneOn(t: Thing, tone: Tone) {
@@ -693,10 +705,15 @@ export class SortKit implements SortWorld, BarsWorld {
     const row = this.rows[this.kinds.indexOf(kind)];
     for (const p of places) { const t = row?.things[p - 1]; if (t) this.toneOff(t); }
   }
-  /** a red frame round these cubes of a bar (none given: the one the child's tap found) */
-  ringCubes(kind: string, places?: number[]) {
+  /** a red frame round these cubes of a bar: lit cubes with a partner */
+  ringCubes(kind: string, places: number[]) {
     const r = this.kinds.indexOf(kind);
-    for (const p of places ?? (this.picked ? [this.picked] : [])) this.frameOn(r, p, p, 'bad');
+    for (const p of places) this.frameOn(r, p, p, 'bad');
+  }
+  /** a white frame round the cube the child's tap found (tapFind): found, so never red */
+  lightFound(kind: string) {
+    this.talk();
+    if (this.picked) this.frameOn(this.kinds.indexOf(kind), this.picked, this.picked, 'talk');
   }
   /** every mark goes: lights, frames, partner bars, numbers on cubes, word pins; rows, line and numbers stay */
   unmarkAll() {
@@ -771,17 +788,54 @@ export class SortKit implements SortWorld, BarsWorld {
     this.changed();
     await this.wait(Math.max(0, list.length - 1) * gap * 1000 + 460);
   }
-  /** `n` new cubes slide in along a bar from past its far end, each to the bar's next place */
+  /** a white outline on each of a bar's next `n` empty places (each goes as a cube comes into it: addCubes) */
+  outlineEmpty(kind: string, n: number) {
+    const r = this.kinds.indexOf(kind), row = this.rows[r];
+    if (!row) return;
+    for (let p = row.things.length + 1; p <= Math.min(this.cols, row.things.length + n); p++) { this.unframe('gap', `${r}:${p}`); this.frameOn(r, p, p, 'gap'); }
+    this.changed();
+  }
+  /** `n` new cubes slide in along a bar from past its far end, each to the bar's next place (its outline, if it
+   *  has one, goes as the cube lands) */
   async addCubes(kind: string, n: number, over?: number) {
     const r = this.kinds.indexOf(kind), row = this.rows[r];
     if (!row) return;
     const k = Math.max(0, Math.min(n, this.cols - row.things.length)), gap = Math.max(0.25, Math.min(0.8, ((over ?? 0) - 0.6) / Math.max(1, k - 1)));
+    const gen = this.gen;
     for (let i = 0; i < k; i++) {
       const t = this.make(kind, kind);
       t.g.position.copy(this.slotAt(r, this.cols + 3)); t.g.visible = false;
       this.place(t, r, 0.6, { delay: i * gap });
+      const at = `${r}:${row.things.length}`;
+      this.later((i * gap + 0.6) * 1000, () => { if (gen === this.gen) this.unframe('gap', at); });
     }
     await this.wait(Math.max(0, k - 1) * gap * 1000 + 660);
+  }
+  /** (bars) the tug of war: a rope lies across the heads of the bars, from the far tile to the near one and a
+   *  little past each, with a knot at its middle; it grows out from the knot, then both teams give it one pull:
+   *  it slides toward the far row, then the near one, and comes back to the middle, as a fair game does */
+  async tug() {
+    if (this.rows.length < 2) return;
+    this.rope?.g.removeFromParent();
+    const c = this.C * this.s, head = (r: number) => this.rows[r].g.position.clone().add(this.rows[r].sign.position);
+    const a = head(0), b = head(this.rows.length - 1), len = a.distanceTo(b) + c * 0.9;
+    this.geo.rope ??= new THREE.CylinderGeometry(1, 1, 1, 10).rotateX(Math.PI / 2);
+    this.mat.rope ??= new THREE.MeshStandardMaterial({ color: 0xd8b98a, roughness: 0.9 });
+    this.mat.knot ??= new THREE.MeshStandardMaterial({ color: 0x8a6438, roughness: 0.9 });
+    const g = new THREE.Group(), cord = new THREE.Mesh(this.geo.rope, this.mat.rope), knot = new THREE.Mesh(this.geo.sphere, this.mat.knot);
+    cord.scale.set(c * 0.05, c * 0.05, 0.001); cord.castShadow = true;
+    knot.scale.setScalar(0.24); knot.castShadow = true;
+    g.add(cord, knot);
+    g.position.copy(a).lerp(b, 0.5).add(up(c * 0.07)); g.lookAt(b.clone().add(up(c * 0.07)));
+    this.root.add(g);
+    this.rope = { g, cord, t0: this.now, len };
+    bSfx.tink();
+    await this.wait(450);
+    // (one pull: toward the far row, then the near one, and back to the middle)
+    const mid = g.position.clone(), dir = b.clone().sub(a).normalize().multiplyScalar(c * 0.22), gen = this.gen;
+    this.go(g, mid.clone().sub(dir), 0.3, { done: () => { if (gen === this.gen) this.go(g, mid.clone().add(dir), 0.4, { done: () => { if (gen === this.gen) this.go(g, mid, 0.3); } }); } });
+    bSfx.clack();
+    await this.wait(1050);
   }
   /** every cube in the rows makes one small hop, all together */
   async hop() {
@@ -913,6 +967,7 @@ export class SortKit implements SortWorld, BarsWorld {
     if (this.startLine) this.startLine.scale.x = this.startLine.userData.w * (this.lineLit > t ? 1.7 + Math.sin(t * 8) * 0.5 : 1);
     const tw = this.cubeW() * 0.74;
     for (const g of this.tones.values()) { const k = Math.max(0.001, smooth(clamp01((t - g.t0) / 0.3))); g.m.scale.set(tw * k, 1, tw * k); }
+    if (this.rope) this.rope.cord.scale.z = Math.max(0.001, smooth(clamp01((t - this.rope.t0) / 0.4)) * this.rope.len);
     for (const [o, m] of this.moves) {
       if (t < m.t0) continue;
       o.visible = true;

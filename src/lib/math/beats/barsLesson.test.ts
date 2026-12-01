@@ -33,16 +33,19 @@ function picture(key: string, a: unknown[]): string | null {
     case 'match': return 'pair by pair, a white bar joins each pink cube to the blue cube right across from it';
     case 'lightCubes': return `an amber light on the ${a[0]} cubes at ${places(a[1])}; the rest of that bar unlit`;
     case 'unlight': return `the light goes from the ${a[0]} cube at ${places(a[1])}`;
-    case 'sortAll': return 'the child drags each cube to its row (or taps it, then taps its row); it lands in the next place from the line; one dropped in the other row shakes and goes back (the first time, the narrator says why: "That cube is blue, so it goes in the blue row.")';
+    case 'sortAll': return 'the child drags each cube to its row (or taps it, then taps its row); it lands in the next place from the line; one dropped in the other row shakes and goes back (the first time for each colour, the narrator says why, naming the colour of the cube dropped: "That cube is blue, so it goes in the blue row." or "That cube is pink, so it goes in the pink row.")';
     case 'tryMany': return `${a[1]} ${a[0]} cubes at the end of the ${a[0]} bar light yellow, all at once${(a[1] as number) > 5 ? ' (the whole bar: it has only 5)' : ''}`;
     case 'markTry': return 'after the line, a red frame comes round each lit cube that has a partner across from it, and if the number was more than the bar, the words "only 5" at the bar\'s head; it all stands a moment';
     case 'unmarkAll': return 'the lights, frames, partner bars and numbers on cubes go; the bars, the line and the numbers under them stay';
-    case 'tapStick': return `the child taps each ${a[0]} cube with no partner: it gets the next number, 1, 2, 3, the number is heard, and it turns amber; a cube with a partner, or one already counted, shakes (the first time each happens, the narrator says why: "That cube has a partner across from it. Tap a cube with no partner.")`;
+    case 'tapStick': return `the child taps each ${a[0]} cube with no partner: it gets the next number, 1, 2, 3, the number is heard, and it turns amber; a cube with a partner, or one already counted, shakes (the first time each happens, the narrator says why: "${text(SLIPS.partner)}" or "${text(SLIPS.twice)}")`;
     case 'tapFind': return `the child taps a lit ${a[0]} cube: one with a partner is the answer; one that sticks out shakes (the first time the narrator says: "${BEAT_LINES.find(l => l.id === a[1])?.text}"), and a second wrong tap ends it`;
-    case 'ringCubes': return a[1] ? `a red frame round the ${a[0]} cube at ${places(a[1])}` : `a red frame round the ${a[0]} cube the child tapped`;
+    case 'ringCubes': return `a red frame round the ${a[0]} cube at ${places(a[1])}`;
+    case 'lightFound': return `a white frame round the ${a[0]} cube the child tapped`;
     case 'finish': return 'the child taps "Show me": the rest is done for them';
     case 'barsIn': return `any cubes from before slide away, and new cubes drop straight into their places: ${(a[0] as Graph).blue} blue, then ${(a[0] as Graph).pink} pink`;
-    case 'addCubes': return `${a[1]} new ${a[0]} cubes slide in along the ${a[0]} row to its empty places`;
+    case 'outlineEmpty': return `a thin white outline on each of the next ${a[1]} empty places of the ${a[0]} row, across from the cubes that stick out of the other bar`;
+    case 'addCubes': return `${a[1]} new ${a[0]} cubes slide in along the ${a[0]} row into its empty places, each outline going as its cube lands`;
+    case 'tug': return 'a rope comes across the heads of the two bars, from the blue tile to the pink tile, with a knot at its middle, and both teams give it one pull: it slides toward blue, then toward pink, and comes back to the middle';
     case 'hop': return 'every cube makes one small hop, all together: both bars end at the same place';
     case 'writeMoreBy': return `a card in front of the bars: ${a[0]} is ${a[1]} more than ${a[2]} (the ${a[0]} in ${a[3]}, the ${a[1]} in amber, the ${a[2]} in ${a[4]})`;
     case 'unwrite': return 'the card goes';
@@ -220,14 +223,15 @@ describe('the lesson, played by every kind of child', () => {
       expect(ask).toBeGreaterThan(log.indexOf('tryMany("pink",5)'));
       const end = find === 'found' ? 'buddy.found' : 'buddy.look';
       expect(said).toContain(id(end));
-      expect(picsOf(log, end)).toEqual([find === 'found' ? 'ringCubes("pink")' : 'ringCubes("pink",[1])', 'light("pink")', `lightCubes("pink",${JSON.stringify(stickOut(MAIN))},"found")`]);
+      // (a cube the child found gets a white frame, never red: red is only for a lit cube with a partner shown to them)
+      expect(picsOf(log, end)).toEqual([find === 'found' ? 'lightFound("pink")' : 'ringCubes("pink",[1])', 'light("pink")', `lightCubes("pink",${JSON.stringify(stickOut(MAIN))},"found")`]);
       expect(notes.buddy).toBe(find === 'found' ? 1 : 0);
     }
     const five = await play(kids['thinking like the buddy']);
     expect(five.said).toContain(id('whole'));
     expect(five.said.filter(i => /buddy/.test(i))).toEqual([]);
     expect(five.notes.buddy).toBe(-1);
-    expect(text(id('whole'))).toMatch(/whole pink bar.*partner.*not more/);
+    expect(text(id('whole'))).toMatch(/whole pink bar.*partner.*do not stick out/);
   });
   it("Popcorn Puffling's count starts on the 2 and is lit number by number; the child finds the one lit cube with a partner", async () => {
     for (const find of ['found', 'missed', 'shown'] as Tap[]) {
@@ -237,6 +241,9 @@ describe('the lesson, played by every kind of child', () => {
       expect(pics[0].call).toBe('unmarkAll()');
       // (rule 42: the four count words light the numbers 2, 3, 4, 5 one after another, each a cue of its own, after
       // the ring that showed where it starts has gone, and the lit cubes come after the count)
+      // (where the blue bar ends, the whole blue bar is framed, never its cube at 2: that is the answer asked for next)
+      expect(pics.map(x => x.call)).toContain('light("blue")');
+      expect(pics.filter(x => /^light\("blue",/.test(x.call))).toEqual([]);
       const counts = pics.filter(x => /^lightNum\(\d,true\)$/.test(x.call));
       expect(counts.map(x => x.call)).toEqual(countedFrom(MAIN).map(k => `lightNum(${k},true)`));
       const clear = pics.findIndex(x => x.call === 'lightNum(null)'), lit = pics.findIndex(x => x.call === 'tryMany("pink",4)');
@@ -244,12 +251,13 @@ describe('the lesson, played by every kind of child', () => {
       expect(pics.indexOf(counts[0])).toBeGreaterThan(clear);
       expect(lit).toBeGreaterThan(pics.indexOf(counts[3]));
       for (let i = 1; i < 4; i++) expect(counts[i].at).toBeGreaterThan(counts[i - 1].at);
-      // the number and the blue light go as the question opens
-      expect(picsOf(log, 'pal.ask')).toEqual(['lightNum(null)', 'light(null)']);
+      // the rings and the frame go as the cubes light, before the question
+      expect(pics.slice(pics.findIndex(x => x.call === 'tryMany("pink",4)') - 2).map(x => x.call)).toEqual(['lightNum(null)', 'light(null)', 'tryMany("pink",4)']);
+      expect(picsOf(log, 'pal.ask')).toEqual([]);
       expect(log).toContain('tapFind("pink","ep.bars.slip.find.one")');
       const end = find === 'found' ? 'pal.found' : 'pal.look';
       expect(said).toContain(id(end));
-      expect(picsOf(log, end)).toEqual([find === 'found' ? 'ringCubes("pink")' : 'ringCubes("pink",[2])', 'lightNum(2)', 'unlight("pink",[2])', `lightCubes("pink",${JSON.stringify(stickOut(MAIN))},"found")`]);
+      expect(picsOf(log, end)).toEqual([find === 'found' ? 'lightFound("pink")' : 'ringCubes("pink",[2])', 'lightNum(2)', 'unlight("pink",[2])', `lightCubes("pink",${JSON.stringify(stickOut(MAIN))},"found")`]);
       expect(notes.pal).toBe(find === 'found' ? 1 : 0);
     }
     const four = await play(kids['thinking like the Glimmer']);
@@ -290,7 +298,9 @@ describe('the lesson, played by every kind of child', () => {
       const { log, notes } = await play(kid);
       const x = notes.alone >= 0, cards = log.filter(l => l.startsWith('show writeMoreBy('));
       expect(cards, who).toEqual([x ? 'show writeMoreBy(5,2,3,"blue","pink")' : 'show writeMoreBy(5,3,2,"pink","blue")']);
-      expect(picsOf(log, x ? 'off.x' : 'off'), who).toEqual(x ? ['lightRow("pink")', 'addCubes("pink",2)', 'hop()'] : ['lightRow("blue")', 'addCubes("blue",3)', 'hop()']);
+      // (the empty places across from the cubes that stick out are outlined, the new cubes slide into them, and the
+      // tug of war begins)
+      expect(picsOf(log, x ? 'off.x' : 'off'), who).toEqual(x ? ['lightRow("pink")', 'outlineEmpty("pink",2)', 'addCubes("pink",2)', 'tug()'] : ['lightRow("blue")', 'outlineEmpty("blue",3)', 'addCubes("blue",3)', 'tug()']);
       expect(fewer(x ? SOLO : MAIN), who).toBe(x ? 'pink' : 'blue');
     }
   });
@@ -302,8 +312,10 @@ describe('the lesson, played by every kind of child', () => {
       expect([...order].sort((a, b) => a - b)).toEqual(order);
       expect(p.said).toContain(id('day.ask'));
       expect(p.said).not.toContain(id('alone.ask'));
-      if (n) expect(p.log).toContain(`tryMany("blue",${n})`);
-      expect(picsOf(p.log, 'day.so')).toEqual([`lightCubes("blue",${JSON.stringify(stickOut(NEXT_DAY))},"found")`, 'lightRow("pink")', 'writeMoreBy(5,4,1,"blue","pink")', 'addCubes("pink",4)', 'hop()']);
+      // (the try says pink is missing one cube for each blue cube that sticks out, with pink's tile lit, and then lights)
+      if (n) expect(p.timed.filter(x => x.line === id('try.day')).map(x => x.call)).toEqual(['lightRow("pink")', `tryMany("blue",${n})`]);
+      else expect(p.said).not.toContain(id('try.day'));
+      expect(picsOf(p.log, 'day.so')).toEqual([`lightCubes("blue",${JSON.stringify(stickOut(NEXT_DAY))},"found")`, 'lightRow("pink")', 'outlineEmpty("pink",4)', 'writeMoreBy(5,4,1,"blue","pink")', 'addCubes("pink",4)', 'hop()']);
     }
     expect(BARS_LESSON.card({ first: 1, said: 3, buddy: 1, pal: 1, alone: -1, shown: 0 })[0]).toContain('5 is 3 more than 2');
     expect(BARS_LESSON.card({ first: 0, said: 1, buddy: 0, pal: 0, alone: 1, shown: 0 })[0]).toContain('5 is 2 more than 3');
@@ -325,12 +337,12 @@ describe('the lesson rules (docs/lesson-rules.md)', () => {
   });
   it('rule 45: a movement begins inside the line that names it, and the only one left on its own is the try\'s result, marked after its line', async () => {
     // (inside a line every picture is logged as shown, but for a try: a try is in the line it follows)
-    const move = /^(show )?(rowsIn|jumble|toRow|match|tryMany|markTry|barsIn|addCubes|hop)\(/;
+    const move = /^(show )?(rowsIn|jumble|toRow|match|tryMany|markTry|barsIn|addCubes|hop|tug)\(/;
     const lineOf = (log: string[], i: number) => { let j = i - 1; while (j >= 0 && (log[j].startsWith('show ') || TRY.test(log[j]))) j--; return log[j]?.startsWith('say ') && log[j - 1] === 'with pictures' ? log[j].slice(4) : null; };
     const alone = (log: string[]) => log.flatMap((l, i) => (move.test(l) && (TRY.test(l) ? lineOf(log, i) == null : !l.startsWith('show ')) ? [`${l} after ${log.slice(0, i).reverse().find(x => x.startsWith('say '))}`] : []));
-    const tries = (nums: number[], own: boolean[]) => nums.flatMap((n, i) => (n ? [`markTry() after say ${id(own[i] ? 'try.you' : 'try.solo')}`] : []));
-    for (const [who, kid] of Object.entries(kids)) expect(alone((await play(kid)).log), who).toEqual(tries(kid.nums, [true, false]));
-    for (const day of days) expect(alone((await nextDay(day)).log)).toEqual(tries(day.nums, [false]));
+    const tries = (nums: number[], lines: string[]) => nums.flatMap((n, i) => (n ? [`markTry() after say ${id(lines[i])}`] : []));
+    for (const [who, kid] of Object.entries(kids)) expect(alone((await play(kid)).log), who).toEqual(tries(kid.nums, ['try.you', 'try.solo']));
+    for (const day of days) expect(alone((await nextDay(day)).log)).toEqual(tries(day.nums, ['try.day']));
     // each try is made inside the line that says whose it is, and is one light, all at once
     const right = await play(kids['right every time']);
     for (const [k, call] of [['try.you', 'tryMany("pink",3)'], ['try.buddy', 'tryMany("pink",5)'], ['try.pal', 'tryMany("pink",4)']]) {
@@ -375,6 +387,29 @@ describe('the lesson rules (docs/lesson-rules.md)', () => {
       for (const k of ['try.buddy', 'try.pal']) if (log.includes(`say ${id(k)}`)) expect(picsOf(log, k)[0], `${who} ${k}`).toBe('unmarkAll()');
     }
   });
+  it('rule 52: every frame, circle and ring is down before each find and before "How many more?"; only the lit cubes stay', async () => {
+    const marks = /^(show )?(light|lightRow|lightNum|lightFound|ringCubes|unmarkAll)\(/;
+    /** the marks still up at log line `at`: since the last unmarkAll, each kind's last call unless it took them down */
+    const up = (log: string[], at: number) => {
+      const since = log.slice(0, at).filter(l => marks.test(l)).map(l => l.replace(/^show /, ''));
+      const from = since.lastIndexOf('unmarkAll()') + 1, last = new Map<string, string>();
+      for (const l of since.slice(from)) last.set(/^light(Row)?\(/.test(l) ? 'light' : l.slice(0, l.indexOf('(')), l);
+      return [...last.values()].filter(l => l !== 'light(null)' && l !== 'lightNum(null)');
+    };
+    for (const [who, kid] of Object.entries(kids)) {
+      const { log } = await play(kid);
+      expect(up(log, nth(log, l => l.startsWith('num '))), `${who}: the question`).toEqual([]);
+      log.forEach((l, i) => { if (l.startsWith('tapFind(')) expect(up(log, i), `${who}: ${l}`).toEqual([]); });
+    }
+    for (const day of days) { const { log } = await nextDay(day); expect(up(log, nth(log, l => l.startsWith('num ')))).toEqual([]); }
+  });
+  it('too few: the other bar is framed as the line says the cubes that stick out, so the unlit ones past its end are seen', async () => {
+    for (const n of [1, 2]) expect(picsOf((await play({ nums: [n, 2] })).log, 'few'), String(n)).toEqual(['light("blue")']);
+    expect(picsOf((await play({ nums: [3] })).log, 'few')).toEqual([]);
+    const solo = await play({ nums: [1, 1] });
+    expect(picsOf(solo.log, 'few', solo.log.indexOf(`say ${id('try.solo')}`))).toEqual(['light("pink")']);
+    expect(picsOf((await nextDay({ nums: [2] })).log, 'few')).toEqual(['light("pink")']);
+  });
   it('"fewer" is said where the new children join and asked once, on the next day, with the team that has fewer', () => {
     const all = BEAT_LINES.filter(l => l.id.startsWith('ep.bars.'));
     expect(all.filter(l => /fewer/i.test(l.text)).map(l => l.id).sort()).toEqual(['off', 'off.x', 'day.ask', 'day.so'].map(id).sort());
@@ -410,7 +445,7 @@ describe('the lesson rules (docs/lesson-rules.md)', () => {
 describe('the words', () => {
   it('every line the lesson uses exists, and nothing else is written for it', () => {
     expect(BEAT_LINES.filter(l => l.id.startsWith('ep.bars.')).map(l => l.id).sort()).toEqual([...BARS_LINES, ...SLIP_LINES].sort());
-    expect(BARS_LINES.length + SLIP_LINES.length).toBe(49);
+    expect(BARS_LINES.length + SLIP_LINES.length).toBe(50);
     for (const i of [...BARS_LINES, ...SLIP_LINES]) expect(LEARN_LINES.some(l => l.id === i), i).toBe(true);
   });
   it('every line the script can say is said by some child (none is written and never reached)', async () => {

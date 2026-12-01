@@ -9,7 +9,8 @@
 // gets its blue partner, and the 2 blue cubes past the pink bar stick out, so blue has 2 more. Then seven cubes
 // come mixed up; the child's hands build the bars (a cube dropped in the other row shakes and goes back), and
 // the child types how many more children pink has. That many pink cubes light at once at the end of the pink
-// bar: a lit cube with a partner is not more (a red frame), and a cube that sticks out left unlit means too few.
+// bar: a lit cube with a partner does not stick out (a red frame), and a cube that sticks out left unlit means too
+// few (a white frame round the other bar shows where it ends).
 // Right or wrong, the partners are joined and the child taps each pink cube with no partner, hearing 1, 2, 3.
 //
 // The two wrong ideas (where they come from: bars.ts):
@@ -21,8 +22,9 @@
 //
 // A child whose first answer was wrong is given new bars (5 blue, 3 pink), says how many more alone, and then
 // counts the cubes that stick out (rule 47: asked first, the working after). The written form comes last: "5 is
-// 3 more than 2", and the name "bar graph". It ends with the shorter team's new children sliding in, so both bars
-// end at the same place. The next day: six cubes, built by hand, and the question turned round: how many fewer.
+// 3 more than 2", and the name "bar graph". It ends with the shorter team's new children sliding into outlined
+// places, so both bars end at the same place, and a rope across the bars' heads for the tug of war, pulled once.
+// The next day: six cubes, built by hand, and the question turned round: how many fewer.
 import type { BeatLesson, Cue, Notes, Teller, World } from './types';
 import type { EpisodeScene } from '../../three/episodeScene';
 import { DEMO, MAIN, NEXT_DAY, SOLO, fewer, fromEnd, howMany, meaning, more, other, shownWhole, stickOut, wholeBar, type Graph, type Team } from './bars';
@@ -80,14 +82,21 @@ export interface BarsWorld extends World {
   /** the child's tap on a lit cube of this bar with a partner ('found'); the first wrong tap shakes and `slip` is
    *  said, the second ends it ('missed'); "Show me" ('shown') */
   tapFind(kind: Team, slip: string): Promise<'found' | 'missed' | 'shown'>;
-  /** a red frame round these cubes of a bar (none given: the one the child's tap found) */
-  ringCubes(kind: Team, places?: number[]): void;
+  /** a red frame round these cubes of a bar: lit cubes with a partner */
+  ringCubes(kind: Team, places: number[]): void;
+  /** a white frame round the cube the child's tap found (tapFind): found, not a mistake */
+  lightFound(kind: Team): void;
   /** do the rest of the hand's job ("Show me") */
   finish(): void;
   /** new bars: the cubes come straight into their places, blue then pink (the old ones go first) */
   barsIn(g: Graph, over?: number): Promise<void>;
+  /** a white outline on each of a bar's next `n` empty places, across from the cubes that stick out of the other
+   *  bar (each goes as a cube comes into it) */
+  outlineEmpty(kind: Team, n: number): void;
   /** `n` new cubes slide in along a bar to its next places */
   addCubes(kind: Team, n: number, over?: number): Promise<void>;
+  /** the tug of war: a rope across the two bars' heads, from one tile to the other, and one pull */
+  tug(): Promise<void>;
   /** every cube makes one small hop, together */
   hop(): Promise<void>;
   /** the written form in front of the bars: "5 is 3 more than 2", each team's number in its colour */
@@ -103,8 +112,9 @@ export interface BarsWorld extends World {
 const AT = {
   /** "blue"; "pink"; "hands in a cube" (the demo's cubes tumble) */
   intro: { blue: 7.3, pink: 8.1, cubes: [8.9, 2.3] }, // TODO retime after recording
-  /** "Each cube goes in its team's row ... with no gaps" (blue, then pink); "the white line"; "make a bar" */
-  demo: { sort: 0.4, blue: 3.5, pink: 1, line: 4.2, bars: 10.4 }, // TODO retime after recording
+  /** "Each cube goes in its team's row ... so the two rows line up" (blue, then pink: the last cube lands near "line
+   *  up"); "the white line"; "make a bar" */
+  demo: { sort: 0.4, blue: 6.8, pink: 1, line: 4.2, bars: 10.4 }, // TODO retime after recording
   /** "numbers"; "The blue bar ends at 3" */
   numbers: { on: 0.8, ends: 3.1 }, // TODO retime after recording
   /** "both teams"; "Blue has more"; "join pink" */
@@ -115,8 +125,12 @@ const AT = {
   turn: [1.9, 2.3], // TODO retime after recording
   /** "blue cube", "blue row", "pink cube", "pink row" */
   build: { blue: 0.8, blueRow: 2.3, pink: 3.8, pinkRow: 5.4 }, // TODO retime after recording
-  /** "Let's light" (that many cubes at once); in try.solo, "Pink is short" */
-  you: 0.3, short: 6.2, // TODO retime after recording
+  /** "light" (that many cubes at once) in try.you and try.solo */
+  you: 0.4, // TODO retime after recording
+  /** in try.day: "Pink is missing" (its tile); "light" */
+  day: { tile: 0, light: 5.4 }, // TODO retime after recording
+  /** in few: "sticks out" (a frame round the other bar, past whose end the unlit cubes are) */
+  few: 2.3, // TODO retime after recording
   /** "one bar sticks out" */
   zero: 0.8, // TODO retime after recording
   /** "two of them have a blue partner" */
@@ -127,28 +141,30 @@ const AT = {
   work: { 'work.right': [1.2, 1.5], 'work.wrong': [1.5, 1.5], 'solo.tap': [0.3, 2] } as Record<string, number[]>, // TODO retime after recording
   /** "Three pink cubes" */
   so: 0.3, // TODO retime after recording
-  /** "ends at five"; "Let's light" */
-  buddy: { num: 1.5, light: 5.0 }, // TODO retime after recording
+  /** "ends at five"; "light" (the ring goes as the cubes light) */
+  buddy: { num: 2.3, light: 5.8 }, // TODO retime after recording
   /** "five is the whole pink bar"; "only three cubes stick out" */
-  buddyEnd: { found: { whole: 4.6, stick: 7.7 }, look: { whole: 5.4, stick: 8.5 } }, // TODO retime after recording
-  /** "the 2" (the number and the blue cube above it); "counts the numbers" (the number's ring goes, so the count
-   *  is seen starting on it); "One. Two. Three. Four." on 2, 3, 4, 5; "Let's light" */
-  pal: { two: 1.9, counts: 5.0, count: [6.3, 7.0, 7.7, 8.4], light: 9.2 }, // TODO retime after recording
-  /** "at 2"; "counted it too" (that cube goes dark); "Only the 3 cubes after it" */
-  palEnd: { found: { num: 2, dark: 4.2, stick: 6.5 }, look: { num: 1.5, dark: 8.1, stick: 9.2 } }, // TODO retime after recording
-  /** "in their bars" */
-  alone: [3.1, 2.5], // TODO retime after recording
+  buddyEnd: { found: { whole: 5.0, stick: 8.1 }, look: { whole: 5.8, stick: 8.8 } }, // TODO retime after recording
+  /** "the 2" (its number); "where the blue bar ends" (a frame round the blue bar); "counts the numbers" (the
+   *  number's ring goes, so the count is seen starting on it); "One. Two. Three. Four." on 2, 3, 4, 5; "light" (the
+   *  frame and the rings go as the cubes light, so nothing points at the cube the question asks for) */
+  pal: { two: 1.9, bar: 2.3, counts: 5.0, count: [6.3, 7.0, 7.7, 8.4], light: 9.5 }, // TODO retime after recording
+  /** "at 2"; "counted this one" (that cube goes dark); "Only the 3 cubes after it" */
+  palEnd: { found: { num: 2, dark: 5.4, stick: 6.5 }, look: { num: 1.5, dark: 8.1, stick: 9.2 } }, // TODO retime after recording
+  /** "Here are the cubes ... in their bars" (the old bars go and the new ones come) */
+  alone: [0.3, 3.5], // TODO retime after recording
   /** "the 2 blue cubes" (solo.so); "2 blue cubes" (solo.so.wrong) */
   soloSo: { right: 2.7, wrong: 0.2 }, // TODO retime after recording
   /** "5 is 3 more than 2" (the card); "three more"; "Bars like these" */
   sum: { card: 0.2, stick: 0.8, bars: 2.3 }, // TODO retime after recording
-  /** "Blue has three fewer"; "three new children join blue"; "can begin" */
-  off: { tile: 0.4, join: [2.3, 2], level: 5.4 }, // TODO retime after recording
+  /** "Blue has" (its tile); "three fewer" (the empty places across from the cubes that stick out, outlined);
+   *  "three new children join blue" (into the outlines); "begin" (the rope, and one pull) */
+  off: { tile: 0, empty: 0.8, join: [2.3, 2], begin: 6.2 }, // TODO retime after recording
   /** "cubes for today's tug of war"; "its team's row" */
   check: { cubes: [1.4, 2.2], rows: 6.5 }, // TODO retime after recording
-  /** "Four blue cubes stick out"; "pink has four fewer"; "five is four more than one"; "four new children join
-   *  pink"; "today's game is fair" */
-  daySo: { stick: 0.3, tile: 2.7, card: 4.2, join: [7.3, 2], level: 10 }, // TODO retime after recording
+  /** "Four blue cubes stick out"; "pink has" (its tile); "four fewer" (the empty places outlined); "five is four
+   *  more than one"; "four new children join pink" (into the outlines); "today's game is fair" */
+  daySo: { stick: 0.3, tile: 2.3, empty: 3.1, card: 4.2, join: [7.3, 2], level: 10 }, // TODO retime after recording
 };
 
 /** What the kit says, once each, the first time a hand goes wrong (heard, not shown): a cube let go on the other
@@ -167,16 +183,18 @@ export const SLIP_LINES = [...Object.values(SLIPS.drop), SLIPS.twice, SLIPS.part
 export const BARS_LINES = ['intro', 'demo', 'demo.numbers', 'need', 'demo.more', 'turn', 'build', 'ask', 'try.you', 'right', 'few', 'over',
   'whole', 'from', 'beyond', 'try.zero', 'zero', 'work.right', 'work.wrong', 'so', 'try.buddy', 'buddy.ask', 'buddy.found', 'buddy.look',
   'try.pal', 'pal.ask', 'pal.found', 'pal.look', 'alone', 'alone.ask', 'try.solo', 'solo.tap', 'solo.so', 'solo.so.wrong', 'sum.m', 'sum.x',
-  'end', 'end.shown', 'off', 'off.x', 'check', 'day.ask', 'day.so'].map(k => `ep.bars.${k}`);
+  'end', 'end.shown', 'off', 'off.x', 'check', 'day.ask', 'try.day', 'day.so'].map(k => `ep.bars.${k}`);
 
 const id = (k: string) => `ep.bars.${k}`;
 
 /** The child's number tried on these bars: say whose it is and light that many cubes at the end of the longer bar
- *  inside the line (one light, all at once), mark what it showed after the line and let it stand (a stop kept:
- *  the child's own try), then say what it showed with their number. `own`: the child's own bars, where the two
- *  friends' numbers have their own lines. Zero is not lit: it gets its own words. True when it was right. */
-async function tryIt(t: Teller, w: BarsWorld, g: Graph, n: number, own: boolean): Promise<boolean> {
-  const long = more(g)!, m = meaning(n, g), right = m.kind === 'right';
+ *  inside the line (one light, all at once, on "light"), mark what it showed after the line and let it stand (a
+ *  stop kept: the child's own try), then say what it showed with their number. The line: `try.you` on the child's
+ *  own bars, where the two friends' numbers have their own result lines; `try.solo` on new bars; `try.day` the
+ *  next day, which says the shorter team is missing one cube for each cube that sticks out (its tile lit). Zero
+ *  is not lit: it gets its own words. True when it was right. */
+async function tryIt(t: Teller, w: BarsWorld, g: Graph, n: number, line: 'try.you' | 'try.solo' | 'try.day'): Promise<boolean> {
+  const long = more(g)!, short = other(long), m = meaning(n, g), right = m.kind === 'right', own = line === 'try.you';
   t.myBet(String(n));
   if (m.kind === 'zero') {
     await t.say(id('try.zero'));
@@ -184,15 +202,15 @@ async function tryIt(t: Teller, w: BarsWorld, g: Graph, n: number, own: boolean)
     await t.sayWith(id('zero'), [[AT.zero, () => w.light(long)]]);
     return false;
   }
-  const cues: Cue[] = [[AT.you, () => w.tryMany(long, n)]];
-  if (!own) cues.push([AT.short, () => w.lightRow(other(long))]);
-  await t.sayWith(id(own ? 'try.you' : 'try.solo'), cues, n);
+  const cues: Cue[] = line === 'try.day' ? [[AT.day.tile, () => w.lightRow(short)], [AT.day.light, () => w.tryMany(long, n)]] : [[AT.you, () => w.tryMany(long, n)]];
+  await t.sayWith(id(line), cues, n);
   await w.markTry();
   if (right) { t.buddy('cheer'); t.pal('happy'); } else { t.buddy('think'); t.pal('act'); }
   if (right) await t.say(id('right'), n);
   else if (own && n === wholeBar(g)) await t.sayWith(id('whole'), [[AT.whole, () => w.match()]]);
   else if (own && n === fromEnd(g)) await t.sayWith(id('from'), [[AT.from.at, () => w.lightNum(2)], [AT.from.partner, () => w.match()]]);
-  else if (m.kind === 'few') await t.say(id('few'), n);
+  // (too few: the other bar framed, so the unlit cubes past its end are seen)
+  else if (m.kind === 'few') await t.sayWith(id('few'), [[AT.few, () => w.light(short)]], n);
   else if (m.kind === 'beyond') await t.say(id('beyond'), n, Math.max(g.blue, g.pink));
   else await t.say(id('over'), n);
   return right;
@@ -235,8 +253,10 @@ async function play(t: Teller, w: BarsWorld): Promise<Notes> {
   await t.sayWith(id('build'), [[AT.build.blue, () => w.light('blue')], [AT.build.blueRow, () => w.lightRow('blue')],
     [AT.build.pink, () => w.light('pink')], [AT.build.pinkRow, () => w.lightRow('pink')]]);
   await t.hands('Put each cube in its row', () => w.sortAll(), () => w.finish());
+  // (every frame and circle is down before the question: nothing lit points at a bar)
+  w.light(null);
   const n = await t.num('How many more children does pink have than blue?', id('ask'));
-  const first = await tryIt(t, w, MAIN, n, true);
+  const first = await tryIt(t, w, MAIN, n, 'try.you');
 
   // The working, right or wrong: partners joined, and the child's own taps count the cubes that stick out.
   t.beat(3);
@@ -245,19 +265,22 @@ async function play(t: Teller, w: BarsWorld): Promise<Notes> {
   await t.go('Next');
 
   // The friends' wrong ideas, each tried on the same bars and found with a tap that can be wrong (rule 28). The
-  // try's marks go before each find (the buddy's lit cubes stay: they are its claim).
+  // try's marks go before each friend's try, and every frame and ring is down before its find: only the friend's
+  // lit cubes stay, as they are its claim.
   t.beat(4);
   let buddy = -1, pal = -1;
   if (n !== wholeBar(MAIN)) {
     t.thought('buddy', String(wholeBar(MAIN))); t.buddy('point');
-    await t.sayWith(id('try.buddy'), [[0, () => w.unmarkAll()], [AT.buddy.num, () => w.lightNum(MAIN.pink)], [AT.buddy.light, () => w.tryMany('pink', wholeBar(MAIN))]]);
-    await t.sayWith(id('buddy.ask'), [[0, () => w.lightNum(null)]]);
+    await t.sayWith(id('try.buddy'), [[0, () => w.unmarkAll()], [AT.buddy.num, () => w.lightNum(MAIN.pink)],
+      [AT.buddy.light, () => { w.lightNum(null); return w.tryMany('pink', wholeBar(MAIN)); }]]);
+    await t.say(id('buddy.ask'));
     let tap: 'found' | 'missed' | 'shown' = 'shown';
     await t.hands('Tap a lit cube with a blue partner', async () => { tap = await w.tapFind('pink', SLIPS.find.buddy); }, () => w.finish());
     const found = (tap as string) === 'found', at = AT.buddyEnd[found ? 'found' : 'look'];
     if (found) { t.buddy('nod'); t.pal('happy'); } else t.buddy('shrug');
-    // (a cube the child did not find is shown at place 1, never at 2: 2 is the answer to the Glimmer's question next)
-    await t.sayWith(id(found ? 'buddy.found' : 'buddy.look'), [[0, () => w.ringCubes('pink', found ? undefined : [shownWhole(MAIN)])],
+    // (the cube the child found gets a white frame; one the child did not find is shown with a red one at place 1,
+    // never at 2: 2 is the answer to the Glimmer's question next)
+    await t.sayWith(id(found ? 'buddy.found' : 'buddy.look'), [[0, () => (found ? w.lightFound('pink') : w.ringCubes('pink', [shownWhole(MAIN)]))],
       [at.whole, () => w.light('pink')], [at.stick, () => w.lightCubes('pink', stickOut(MAIN), 'found')]]);
     t.thought('buddy', null);
     buddy = found ? 1 : 0;
@@ -266,15 +289,17 @@ async function play(t: Teller, w: BarsWorld): Promise<Notes> {
     // (the count is heard and seen: each number under the bars is lit on its count word, rule 42)
     const short = MAIN.blue, counted = [short, short + 1, short + 2, short + 3];
     t.thought('pal', String(fromEnd(MAIN))); t.pal('act');
-    await t.sayWith(id('try.pal'), [[0, () => w.unmarkAll()], [AT.pal.two, () => { w.lightNum(short); w.light('blue', short); }], [AT.pal.counts, () => w.lightNum(null)],
-      ...AT.pal.count.map((at, i): Cue => [at, () => w.lightNum(counted[i], true)]), [AT.pal.light, () => w.tryMany('pink', fromEnd(MAIN))]]);
-    // (the number and the blue cube above it go as the question opens: the 2 would point at the answer)
-    await t.sayWith(id('pal.ask'), [[0, () => { w.lightNum(null); w.light(null); }]]);
+    // (the frame is round the whole blue bar, never its cube at 2, and it goes with the rings as the cubes light:
+    // the 2 would point at the answer to the question next)
+    await t.sayWith(id('try.pal'), [[0, () => w.unmarkAll()], [AT.pal.two, () => w.lightNum(short)], [AT.pal.bar, () => w.light('blue')], [AT.pal.counts, () => w.lightNum(null)],
+      ...AT.pal.count.map((at, i): Cue => [at, () => w.lightNum(counted[i], true)]),
+      [AT.pal.light, () => { w.lightNum(null); w.light(null); return w.tryMany('pink', fromEnd(MAIN)); }]]);
+    await t.say(id('pal.ask'));
     let tap: 'found' | 'missed' | 'shown' = 'shown';
     await t.hands('Tap the lit cube with a blue partner', async () => { tap = await w.tapFind('pink', SLIPS.find.pal); }, () => w.finish());
     const found = (tap as string) === 'found', at = AT.palEnd[found ? 'found' : 'look'];
     if (found) { t.buddy('clap'); t.pal('happy'); } else t.pal('sad');
-    await t.sayWith(id(found ? 'pal.found' : 'pal.look'), [[0, () => w.ringCubes('pink', found ? undefined : [short])], [at.num, () => w.lightNum(short)],
+    await t.sayWith(id(found ? 'pal.found' : 'pal.look'), [[0, () => (found ? w.lightFound('pink') : w.ringCubes('pink', [short]))], [at.num, () => w.lightNum(short)],
       [at.dark, () => w.unlight('pink', [short])], [at.stick, () => w.lightCubes('pink', stickOut(MAIN), 'found')]]);
     t.thought('pal', null);
     pal = found ? 1 : 0;
@@ -287,7 +312,7 @@ async function play(t: Teller, w: BarsWorld): Promise<Notes> {
     t.beat(5);
     await t.sayWith(id('alone'), [[0, () => w.unmarkAll()], [AT.alone[0], () => w.barsIn(SOLO, AT.alone[1])]]);
     const s = await t.num('How many more children does blue have than pink?', id('alone.ask'));
-    const ok = await tryIt(t, w, SOLO, s, false);
+    const ok = await tryIt(t, w, SOLO, s, 'try.solo');
     shown = (await working(t, w, SOLO, 'solo.tap')) || shown;
     // ("all by yourself" praises the number said before any working was shown, so it stays true after "Show me")
     await t.sayWith(id(ok ? 'solo.so' : 'solo.so.wrong'), [[AT.soloSo[ok ? 'right' : 'wrong'], () => w.lightCubes('blue', stickOut(SOLO), 'found')]]);
@@ -295,15 +320,16 @@ async function play(t: Teller, w: BarsWorld): Promise<Notes> {
   }
 
   // The written form comes last, from the cubes that stick out, and the name for bars like these. Then the
-  // closing says what this child did (rule 48), and the shorter team's new children join.
+  // closing says what this child did (rule 48), the shorter team's new children join in the places outlined
+  // across from the cubes that stick out, and the tug of war begins.
   t.beat(6);
   const g = alone >= 0 ? SOLO : MAIN, big = more(g)!, small = other(big), few = fewer(g)!;
   await t.sayWith(id(alone >= 0 ? 'sum.x' : 'sum.m'), [[0, () => w.unmarkAll()], [AT.sum.card, () => w.writeMoreBy(g[big], howMany(g), g[small], big, small)],
     [AT.sum.stick, () => w.lightCubes(big, stickOut(g), 'found')], [AT.sum.bars, () => w.light('both')]]);
   await t.sayWith(id(shown ? 'end.shown' : 'end'), [[0, () => { w.unwrite(); w.light(null); }]]);
   t.pal('happy'); t.buddy('jump');
-  await t.sayWith(id(alone >= 0 ? 'off.x' : 'off'), [[AT.off.tile, () => w.lightRow(few)], [AT.off.join[0], () => w.addCubes(few, howMany(g), AT.off.join[1])],
-    [AT.off.level, () => w.hop()]]);
+  await t.sayWith(id(alone >= 0 ? 'off.x' : 'off'), [[AT.off.tile, () => w.lightRow(few)], [AT.off.empty, () => w.outlineEmpty(few, howMany(g))],
+    [AT.off.join[0], () => w.addCubes(few, howMany(g), AT.off.join[1])], [AT.off.begin, () => w.tug()]]);
   await t.wait(400);
   return { first: first ? 1 : 0, said: n, buddy, pal, alone, shown: shown ? 1 : 0 };
 }
@@ -313,11 +339,13 @@ async function play(t: Teller, w: BarsWorld): Promise<Notes> {
 async function check(t: Teller, w: BarsWorld) {
   await t.sayWith(id('check'), [[0, () => w.rowsIn()], [AT.check.cubes[0], () => w.jumble(NEXT_PILE, AT.check.cubes[1])], [AT.check.rows, () => w.lightRow('both')]]);
   await t.hands('Put each cube in its row', () => w.sortAll(), () => w.finish());
+  w.light(null);
   const n = await t.num('Pink has fewer children. How many fewer?', id('day.ask'));
-  await tryIt(t, w, NEXT_DAY, n, false);
+  await tryIt(t, w, NEXT_DAY, n, 'try.day');
   await working(t, w, NEXT_DAY, 'solo.tap');
   const long = more(NEXT_DAY)!, few = fewer(NEXT_DAY)!;
   await t.sayWith(id('day.so'), [[AT.daySo.stick, () => w.lightCubes(long, stickOut(NEXT_DAY), 'found')], [AT.daySo.tile, () => w.lightRow(few)],
+    [AT.daySo.empty, () => w.outlineEmpty(few, howMany(NEXT_DAY))],
     [AT.daySo.card, () => w.writeMoreBy(NEXT_DAY[long], howMany(NEXT_DAY), NEXT_DAY[few], long, few)],
     [AT.daySo.join[0], () => w.addCubes(few, howMany(NEXT_DAY), AT.daySo.join[1])], [AT.daySo.level, () => w.hop()]]);
 }
