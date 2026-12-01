@@ -19,8 +19,16 @@
 //
 // A right drop lands in the row's next place with a clack. A wrong drop shakes where it was dropped, thuds, and
 // goes back to where it lay. A thing can be dragged, or tapped and then its row tapped. A place is 62 board
-// units wide (56 on a phone) and a ball fills 0.84 of it, a block 0.74: over 44 px at 390 wide is the aim, to
-// be measured when it is played. A row is never wrapped on a phone: that would break the lining up.
+// units wide (56 on a phone) and a ball fills 0.84 of it, a block 0.74. A row is never wrapped on a phone: that
+// would break the lining up.
+//
+// Sizes on a phone (390 wide), where a thing must be at least 44 px across. Played in the old Chrome 128 with the
+// first layout (a full place for the sign, the whole table framed all the time), a place was 48 px, a ball 41
+// to 45 and a block 38: too small. Framing only the rows gave a place of 54 px, and looking down more or less
+// steeply changed nothing (the picture is as wide as the screen lets it be). So on a phone the sign has half a
+// place, the edges are narrower, a thing is a tenth bigger, and the camera comes in on the rows whenever nothing
+// lies loose in front of them (on a wide screen too: a place 93 px where it was 76). By the arithmetic that is a
+// block of about 45 px while the loose things are there and 49 px when they are not: NOT YET SEEN, measure it.
 import * as THREE from 'three';
 import { stage } from './stage';
 import { SceneWaits } from './sceneWaits';
@@ -52,9 +60,11 @@ const ROW_GAP = 6;
 const LIFT = 0.035;
 // A place's width in board units, and how much bigger than usual things are on the table. The camera frames
 // `bounds()`, which wraps the rows and the loose things closely.
-type Layout = { c: number; zoom: number };
-const WIDE: Layout = { c: 62, zoom: 1.6 };
-const TALL: Layout = { c: 56, zoom: 2.4 };
+// `sign`: the share of a place the row's sign has at its head; `big`: how much bigger than HIGH a thing is;
+// `edge`: the bare felt past each end of a row, in board units.
+type Layout = { c: number; zoom: number; sign: number; big: number; edge: number };
+const WIDE: Layout = { c: 62, zoom: 1.6, sign: 1, big: 1, edge: 10 };
+const TALL: Layout = { c: 56, zoom: 2.4, sign: 0.5, big: 1.1, edge: 4 };
 /** How steeply a wide screen looks down at the rows. At the usual 0.32 a block in the near row hid half of
  *  the ball behind it; from 0.7 the far row stands clear. (A phone already looks down more steeply than this.) */
 const WIDE_PITCH = 0.7;
@@ -104,6 +114,8 @@ export class SortKit implements SortWorld {
   private drag: { t: Thing; x: number; y: number; moved: boolean } | null = null;
   /** a thing that was tapped and waits, lifted, for a tap on a row */
   private held: Thing | null = null;
+  /** a thing that came late and lies in front of the rows until it is put in one (the camera keeps it in) */
+  private inFront: Thing | null = null;
   private auto = 0;
   /** goes up each time the table is cleared, so a move that was waiting its turn knows its things have gone */
   private gen = 0;
@@ -141,13 +153,18 @@ export class SortKit implements SortWorld {
   }
   private get C() { return this.L.c; }
   /** the rows' left edge, in board units: the sign's place, then `cols` places */
-  private get x0() { return MID_X - ((this.cols + 1) * this.C) / 2; }
+  private get x0() { return MID_X - ((this.cols + this.L.sign) * this.C) / 2; }
   private rowY(r: number) { return ROW_Y + r * (this.C + ROW_GAP); }
   /** the middle of the first loose line, in front of the near row */
   private get pileY() { return this.rowY(this.kinds.length - 1) + this.C * 1.2; }
   bounds() {
-    const C = this.C;
-    return { x: this.x0 - 10, y: ROW_Y - C / 2 - 15, w: (this.cols + 1) * C + 20, h: (this.kinds.length - 1) * (C + ROW_GAP) + 3.3 * C + 30 };
+    const C = this.C, e = this.L.edge;
+    return { x: this.x0 - e, y: ROW_Y - C / 2 - 15, w: (this.cols + this.L.sign) * C + 2 * e, h: (this.kinds.length - 1) * (C + ROW_GAP) + 3.3 * C + 30 };
+  }
+  /** the rows alone, without the room in front where loose things lie: what the camera frames when nothing is loose */
+  private rowsBox() {
+    const b = this.bounds();
+    return { x: b.x, y: b.y, w: b.w, h: (this.kinds.length - 1) * (this.C + ROW_GAP) + this.C + 30 };
   }
   refit() {
     const a = this.sc.boardPoint(0, 0), b = this.sc.boardPoint(100, 0); this.s = (b.x - a.x) / 100;
@@ -159,7 +176,7 @@ export class SortKit implements SortWorld {
     this.geo.cone = new THREE.ConeGeometry(c * 0.4, c * 0.84, 28);
     this.geo.ring = new THREE.TorusGeometry(c * 0.62, c * 0.05, 8, 44);
     this.geo.flag = new THREE.TorusGeometry(c * 0.8, c * 0.06, 8, 48);
-    this.geo.runner = new THREE.BoxGeometry((this.cols + 1) * c, 0.004, c * 0.96);
+    this.geo.runner = new THREE.BoxGeometry((this.cols + this.L.sign) * c, 0.004, c * 0.96);
     this.geo.mat = new THREE.BoxGeometry(c * 0.9, 0.003, c * 0.9);
     this.geo.line = new THREE.BoxGeometry(c * 0.1, c * 0.02, 1);
   }
@@ -210,7 +227,7 @@ export class SortKit implements SortWorld {
    *  between two others (a row pushed apart); -1 is the sign's place. The play-through driver reads this name. */
   slotAt(row: number | string, col: number) {
     const r = typeof row === 'number' ? row : this.kinds.indexOf(row);
-    return this.P(this.x0 + this.C * (col + 1.5), this.rowY(r));
+    return this.P(col < 0 ? this.x0 + (this.L.sign * this.C) / 2 : this.x0 + this.C * (this.L.sign + col + 0.5), this.rowY(r));
   }
   /** where the `i`th of `n` loose things lies: two loose lines in front of the rows, never quite straight */
   private pilePlace(i: number, n: number): [number, number] {
@@ -222,6 +239,8 @@ export class SortKit implements SortWorld {
 
   // ---------- making things ----------
   private shapeOf(kind: string): Shape { return SHAPES[kind] ?? 'box'; }
+  /** how big a row's sign and the circle on it are, against one that has a whole place */
+  private get signSize() { return Math.min(1, this.L.sign * 1.25); }
   private paintOf(hue: string) {
     let m = this.paint.get(hue);
     if (!m) { m = new THREE.MeshStandardMaterial({ color: HUES[hue] ?? 0x9aa3ad, roughness: 0.45 }); this.paint.set(hue, m); }
@@ -234,7 +253,7 @@ export class SortKit implements SortWorld {
     return { mesh, h };
   }
   private make(kind: string, hue: string): Thing {
-    const g = new THREE.Group(), { mesh, h } = this.model(kind, this.paintOf(hue));
+    const g = new THREE.Group(), { mesh, h } = this.model(kind, this.paintOf(hue), this.L.big);
     g.add(mesh); g.userData.h = h;
     this.root.add(g);
     return { id: ++this.ids, g, kind, hue, h, row: -1, num: 0, home: new THREE.Vector3(), shakeUntil: 0 };
@@ -243,8 +262,9 @@ export class SortKit implements SortWorld {
   private makeRow(kind: string, r: number): Row {
     const g = new THREE.Group(), sign = new THREE.Group(), c = this.C * this.s;
     const felt = new THREE.Mesh(this.geo.runner, this.mat.felt); felt.position.y = 0.002; felt.receiveShadow = true;
-    const pad = new THREE.Mesh(this.geo.mat, this.mat.pad); pad.position.y = 0.0045;
-    const { mesh, h } = this.model(kind, this.mat.white!, 0.85);
+    // (a sign with less than a whole place is smaller, and its mat narrower)
+    const pad = new THREE.Mesh(this.geo.mat, this.mat.pad); pad.position.y = 0.0045; pad.scale.x = this.L.sign;
+    const { mesh, h } = this.model(kind, this.mat.white!, 0.85 * this.signSize);
     sign.add(pad, mesh); sign.position.x = (-this.cols * c) / 2; sign.userData.h = h;
     g.add(felt, sign);
     g.position.copy(this.P(MID_X, this.rowY(r)));
@@ -265,7 +285,7 @@ export class SortKit implements SortWorld {
     this.flag?.removeFromParent(); this.flag = null;
     if (!on) return;
     this.flag = new THREE.Mesh(this.geo.flag, this.mat.flag);
-    this.flag.position.y = (on.userData.h ?? 0) / 2; this.flag.renderOrder = 6; on.add(this.flag);
+    this.flag.position.y = (on.userData.h ?? 0) / 2; this.flag.renderOrder = 6; this.flag.scale.setScalar(this.signSize); on.add(this.flag);
   }
   private unline() { for (const l of this.lines) l.m.removeFromParent(); this.lines = []; }
   /** a yellow bar from one thing's place to its partner's, growing out from its middle, `delay` seconds from now */
@@ -303,7 +323,7 @@ export class SortKit implements SortWorld {
   private letGo(over: number) {
     const gone = this.all();
     this.loose = []; for (const r of this.rows) r.things = [];
-    this.odd = null; this.drag = null; this.held = null; this.gen++; this.auto++;
+    this.odd = null; this.drag = null; this.held = null; this.inFront = null; this.gen++; this.auto++;
     this.unline(); this.unmark(); this.setFlag(null); this.unpin(() => true);
     for (const t of gone) {
       // (one that had not dropped yet never shows)
@@ -463,9 +483,11 @@ export class SortKit implements SortWorld {
     // (it is in the row at once, so what follows finds it there even when every picture comes together)
     t.row = r; row.things.push(t);
     if (row.kind !== t.kind) this.odd = t;
+    this.inFront = t;
     this.changed();
     await this.wait((total - slide) * 1000);
     if (gen !== this.gen) return;
+    this.inFront = null;
     this.go(t.g, this.slotAt(r, row.things.indexOf(t)), slide, { arc: 0.04, done: () => bSfx.clack() });
     await this.wait(slide * 1000 + 60);
   }
@@ -491,8 +513,10 @@ export class SortKit implements SortWorld {
     await this.wait(slide * 1000 + 60);
   }
   writeMore(big: number, small: number) {
-    // (over the far row's far edge. No colours on its parts: colour is what the rows are not for)
-    const at = this.P(MID_X, ROW_Y - this.C * 0.8).add(up(0.12));
+    // (over the far row's far edge. No colours on its parts: colour is what the rows are not for. On a phone the
+    // friends stand right behind that edge and the card covered Popcorn Puffling: there it lies in front of the
+    // near row, where the loose things were and nothing is now)
+    const at = this.L === TALL ? this.P(MID_X, this.rowY(this.kinds.length - 1) + this.C * 1.05).add(up(0.04)) : this.P(MID_X, ROW_Y - this.C * 0.8).add(up(0.12));
     this.pin({ id: 'sum', text: `${big} is more than ${small}`, kind: 'sum', parts: [{ t: String(big) }, { t: 'is more than' }, { t: String(small) }], at: () => at });
   }
   async clear(over = 0.7) {
@@ -597,6 +621,9 @@ export class SortKit implements SortWorld {
   update(_dt: number, t: number) {
     this.now = t;
     this.waits.tick(t);
+    // (the camera comes in on the rows when nothing lies loose in front of them, and takes in the whole table again
+    // when something does: things are a tenth bigger on a phone and a fifth bigger on a wide screen for a count)
+    this.sc.frameBox = this.rows.length && !this.loose.length && !this.inFront ? this.rowsBox() : null;
     for (const [o, m] of this.moves) {
       if (t < m.t0) continue;
       o.visible = true;
@@ -620,6 +647,6 @@ export class SortKit implements SortWorld {
     for (const g of Object.values(this.geo)) g?.dispose();
     for (const m of [...Object.values(this.mat), ...this.paint.values()]) m?.dispose();
     this.sc.extraWork = () => [];
-    this.sc.workZoom = 1; this.sc.tallShare = null; this.sc.widePitch = null;
+    this.sc.workZoom = 1; this.sc.tallShare = null; this.sc.widePitch = null; this.sc.frameBox = null;
   }
 }
