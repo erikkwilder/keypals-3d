@@ -70,13 +70,17 @@ describe('a number of chips tried on the buns', () => {
 });
 
 describe("the lesson's trays", () => {
-  it('each is a near double that fits its trays, with the one more among the pink buns, and no two are the same', () => {
+  it('each is a near double that fits its trays, with the one more among the pink buns, and no two of the first day are the same', () => {
     for (const [name, [a, b]] of ALL) {
       expect(isNear([a, b]), name).toBe(true);
       expect(b, name).toBe(a + 1);
       expect(b, name).toBeLessThanOrEqual(TRAY);
     }
-    expect(new Set(ALL.map(([, t]) => total(t))).size).toBe(ALL.length);
+    // (the next day's trays are the demo's own, on purpose: what was shown once is now the child's to work out,
+    // with a double in reach)
+    const day1 = ALL.filter(([name]) => name !== 'nextDay');
+    expect(new Set(day1.map(([, t]) => total(t))).size).toBe(day1.length);
+    expect(TRAYS.nextDay).toEqual(TRAYS.demo);
   });
   it("Sprout Bunny's double on its own tray is one the child has already seen: the first trays' 6 and 6", () => {
     expect(bigDouble(TRAYS.pal) - 1).toBe(double(TRAYS.first));

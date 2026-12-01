@@ -66,13 +66,14 @@ export function chipped(chips: number, [a, b]: Trays): { bare: number[]; left: n
 }
 
 // ---------- the lesson's trays ----------
-/** Each is a near double with the one more among the pink buns. `demo`, `first` and `nextDay` come to the
- *  table as their double, and the one more pink bun comes after. */
+/** Each is a near double with the one more among the pink buns. `demo` and `first` come to the
+ *  table as their double, and the one more pink bun comes after; the others come whole. The next day's trays
+ *  are the demo's own: what was shown once is now the child's to work out. */
 export const TRAYS = {
   demo: [4, 5],
   first: [6, 7],
   buddy: [7, 8],
   pal: [5, 6],
   extra: [3, 4],
-  nextDay: [8, 9],
+  nextDay: [4, 5],
 } as const satisfies Record<string, Trays>;
