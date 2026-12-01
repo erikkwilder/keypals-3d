@@ -7,8 +7,7 @@
 // Reinvent Arithmetic; Ross 1989 on what children think each digit stands for; it is also the old lesson's own
 // wrong idea). The Glimmer's: English says the ones first in a teen number ("six-teen"), so a child who writes
 // what is heard in the order it is heard writes 61 (Fuson and Kwon on English number words; the old lesson's
-// decoy was 51). Both are written here from memory of that work, not from the vault's research notes, which
-// the builder did not read: the lead should check them against the notes.
+// decoy was 51).
 
 /** a full tray's buns */
 export const TEN = 10;
