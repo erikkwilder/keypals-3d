@@ -15117,27 +15117,27 @@
   "id": "ep.counton.few",
   "voice": "coach",
   "text": "The cherries ran out before the buns did. Look, not every bun has one. So there are more than {n} buns.",
-  "ms": 7264,
-  "lufs": -20.1,
+  "ms": 6795,
+  "lufs": -20.2,
   "tp": -1.6,
   "fullScale": 0,
-  "headRms": -61.7,
-  "headPeak": -46.9,
-  "tailRms": -67.3,
-  "tailPeak": -59.3,
+  "headRms": -60,
+  "headPeak": -49,
+  "tailRms": -66.1,
+  "tailPeak": -54.8,
   "blips": [],
   "warns": [
    {
-    "t": 2.029,
+    "t": 1.637,
     "kind": "creaky start",
     "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 155 Hz)"
+    "why": "40 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 169 Hz)"
    },
    {
-    "t": 3.665,
+    "t": 1.992,
     "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 155 Hz)"
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 84 Hz; the clip's pitch 169 Hz)"
    }
   ],
   "heard": "The cherries ran out before the buns did. Look, not every bun has one. So there are more buns than you said.",
@@ -15147,38 +15147,50 @@
   "id": "ep.counton.over",
   "voice": "coach",
   "text": "The buns ran out before the cherries did. Look, not every cherry found a bun. So there are fewer than {n} buns.",
-  "ms": 7912,
-  "lufs": -20,
-  "tp": -2.2,
+  "ms": 7344,
+  "lufs": -20.1,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -62.8,
-  "headPeak": -51.2,
-  "tailRms": -64.1,
-  "tailPeak": -55.2,
+  "headRms": -60.6,
+  "headPeak": -44.6,
+  "tailRms": -61.3,
+  "tailPeak": -45.9,
   "blips": [],
   "warns": [
    {
-    "t": 3.862,
+    "t": 0.384,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 77 Hz; the clip's pitch 160 Hz)"
+   },
+   {
+    "t": 2.079,
     "kind": "creaky start",
     "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 150 Hz)"
+    "why": "30 ms of creak in the first 80 ms of a word (down to 81 Hz; the clip's pitch 160 Hz)"
+   },
+   {
+    "t": 3.008,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 160 Hz)"
    }
   ],
-  "heard": "The buns ran out before the cherries did. Look, not every cherry found a bun. So there are fewer buns than you said.",
+  "heard": "The buns ran out before the cherries did. Look, not every cherry found a bun, so there are fewer buns than you said.",
   "match": 1
  },
  "ep.counton.try.zero": {
   "id": "ep.counton.try.zero",
   "voice": "coach",
   "text": "You said 0. With zero, Sprout Bunny gets no cherries at all.",
-  "ms": 5183,
+  "ms": 5094,
   "lufs": -20.1,
-  "tp": -2.8,
+  "tp": -4.5,
   "fullScale": 0,
-  "headRms": -55.3,
-  "headPeak": -36.1,
-  "tailRms": -60.4,
-  "tailPeak": -48,
+  "headRms": -66.2,
+  "headPeak": -50.8,
+  "tailRms": -67.1,
+  "tailPeak": -55.4,
   "blips": [],
   "warns": [],
   "heard": "You said zero. With zero, Sprout Bunny gets no cherries at all.",
@@ -15188,16 +15200,29 @@
   "id": "ep.counton.zero",
   "voice": "coach",
   "text": "The tray is not empty, though. Look, each of these buns needs a cherry, so there are more than 0 buns.",
-  "ms": 7184,
+  "ms": 6665,
   "lufs": -20,
-  "tp": -2.3,
+  "tp": -3.9,
   "fullScale": 0,
-  "headRms": -52.5,
-  "headPeak": -33.7,
-  "tailRms": -62,
-  "tailPeak": -45.8,
+  "headRms": -64.7,
+  "headPeak": -53.7,
+  "tailRms": -65.9,
+  "tailPeak": -52.2,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 1.932,
+    "kind": "lone burst",
+    "size": -42.41362811168068,
+    "why": "7 ms of sound (7 ms within 12 dB of its peak, -42 dBFS) alone between 215 ms and 16 ms of near silence"
+   },
+   {
+    "t": 3.196,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 113 Hz; the clip's pitch 206 Hz)"
+   }
+  ],
   "heard": "The tray is not empty though. Look, each of these buns needs a cherry, so there are more than zero buns.",
   "match": 1
  },
@@ -15205,42 +15230,30 @@
   "id": "ep.counton.both.why",
   "voice": "coach",
   "text": "Your buddy started at 6 and counted the pink buns like this: 6, 7, 8. But we already said 6 for the blue buns, so the first pink bun cannot be 6 too. It is one more: 7.",
-  "ms": 15151,
-  "lufs": -22.9,
-  "tp": -3.2,
+  "ms": 14582,
+  "lufs": -21.8,
+  "tp": -1.9,
   "fullScale": 0,
-  "headRms": -62.4,
-  "headPeak": -52.5,
-  "tailRms": -66.1,
-  "tailPeak": -49.5,
+  "headRms": -52.2,
+  "headPeak": -33.6,
+  "tailRms": -63.7,
+  "tailPeak": -52.4,
   "blips": [],
   "warns": [
    {
-    "t": 2.272,
+    "t": 1.95,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 161 Hz)"
+   },
+   {
+    "t": 10.912,
     "kind": "creaky start",
     "size": 60,
-    "why": "60 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 158 Hz)"
-   },
-   {
-    "t": 2.787,
-    "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 158 Hz)"
-   },
-   {
-    "t": 11.115,
-    "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 158 Hz)"
-   },
-   {
-    "t": 11.425,
-    "kind": "creaky start",
-    "size": 60,
-    "why": "60 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 158 Hz)"
+    "why": "60 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 161 Hz)"
    }
   ],
-  "heard": "Your buddy started at 6 and counted the pink buns like this. 6, 7, 8. But we already said 6 for the blue buns, so the first pink bun cannot be 6 too. It is one more. 7.",
+  "heard": "Your buddy started at six and counted the pink buns like this. Six, seven, eight. But we already said six for the blue buns, so the first pink bun cannot be six, too. It is one more. Seven.",
   "match": 1
  },
  "ep.counton.p9.show": {
@@ -15319,29 +15332,16 @@
   "id": "ep.counton.try.buddy",
   "voice": "coach",
   "text": "Your buddy wants to count on from 4. Let's try your buddy's count: 4, 5, 6.",
-  "ms": 7259,
-  "lufs": -20.9,
-  "tp": -1.6,
+  "ms": 6835,
+  "lufs": -20.5,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -55.1,
-  "headPeak": -40.6,
-  "tailRms": -66,
-  "tailPeak": -53.7,
+  "headRms": -43.9,
+  "headPeak": -25.7,
+  "tailRms": -64.6,
+  "tailPeak": -49,
   "blips": [],
-  "warns": [
-   {
-    "t": 1.107,
-    "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 188 Hz)"
-   },
-   {
-    "t": 3.816,
-    "kind": "creaky start",
-    "size": 50,
-    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 188 Hz)"
-   }
-  ],
+  "warns": [],
   "heard": "Your buddy wants to count on from four. Let's try your buddy's count. Four, five, six.",
   "match": 1
  },
@@ -15349,16 +15349,23 @@
   "id": "ep.counton.buddy.six",
   "voice": "coach",
   "text": "Your buddy says there are 6 buns. Let's get 6 cherries and put one on each bun, and see.",
-  "ms": 6221,
-  "lufs": -20,
-  "tp": -1.8,
+  "ms": 5762,
+  "lufs": -22.2,
+  "tp": -2,
   "fullScale": 0,
-  "headRms": -46,
-  "headPeak": -30.7,
-  "tailRms": -64,
-  "tailPeak": -51.1,
+  "headRms": -58.2,
+  "headPeak": -43.4,
+  "tailRms": -67,
+  "tailPeak": -53.7,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 0.979,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 86 Hz; the clip's pitch 168 Hz)"
+   }
+  ],
   "heard": "Your buddy says there are six buns. Let's get six cherries and put one on each bun and see.",
   "match": 1
  },
@@ -15366,14 +15373,14 @@
   "id": "ep.counton.buddy.bare",
   "voice": "coach",
   "text": "The cherries ran out, and one bun has none. So there are more than 6 buns.",
-  "ms": 5937,
-  "lufs": -20,
-  "tp": -2.9,
+  "ms": 5647,
+  "lufs": -20.1,
+  "tp": -1.8,
   "fullScale": 0,
-  "headRms": -65.3,
-  "headPeak": -53.6,
-  "tailRms": -65.3,
-  "tailPeak": -52.3,
+  "headRms": -60.8,
+  "headPeak": -47.8,
+  "tailRms": -61.8,
+  "tailPeak": -47.6,
   "blips": [],
   "warns": [],
   "heard": "The cherries ran out, and one bun has none. So there are more than six buns.",
@@ -15383,21 +15390,21 @@
   "id": "ep.counton.buddy.ask",
   "voice": "coach",
   "text": "The count went wrong on one pink bun. Tap the pink bun where it went wrong.",
-  "ms": 5029,
-  "lufs": -21.3,
-  "tp": -1.6,
+  "ms": 5109,
+  "lufs": -23.4,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -60.2,
-  "headPeak": -43.5,
-  "tailRms": -65.5,
-  "tailPeak": -54.1,
+  "headRms": -62.5,
+  "headPeak": -46.7,
+  "tailRms": -64.9,
+  "tailPeak": -55.1,
   "blips": [],
   "warns": [
    {
-    "t": 0.212,
+    "t": 0.206,
     "kind": "creaky start",
-    "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 155 Hz)"
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 177 Hz)"
    }
   ],
   "heard": "The count went wrong on one pink bun. Tap the pink bun where it went wrong.",
@@ -15407,21 +15414,27 @@
   "id": "ep.counton.buddy.hint",
   "voice": "coach",
   "text": "Not that one. Look for the pink bun that has the same number as the blue buns.",
-  "ms": 5059,
+  "ms": 5104,
   "lufs": -20.1,
-  "tp": -3.5,
+  "tp": -2.4,
   "fullScale": 0,
-  "headRms": -65.3,
-  "headPeak": -50.6,
-  "tailRms": -64.1,
-  "tailPeak": -50.3,
+  "headRms": -66.5,
+  "headPeak": -49.1,
+  "tailRms": -61.8,
+  "tailPeak": -53.6,
   "blips": [],
   "warns": [
    {
-    "t": 2.073,
+    "t": 2.087,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 182 Hz)"
+   },
+   {
+    "t": 2.451,
     "kind": "creaky start",
     "size": 50,
-    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 125 Hz)"
+    "why": "50 ms of creak in the first 80 ms of a word (down to 85 Hz; the clip's pitch 182 Hz)"
    }
   ],
   "heard": "Not that one. Look for the pink bun that has the same number as the blue buns.",
@@ -15431,27 +15444,27 @@
   "id": "ep.counton.buddy.found",
   "voice": "coach",
   "text": "You found it. We already said 4 for the blue buns, so the first pink bun cannot be 4 too. It is one more: 5.",
-  "ms": 8895,
-  "lufs": -21.2,
+  "ms": 8950,
+  "lufs": -20.1,
   "tp": -1.5,
   "fullScale": 0,
-  "headRms": -56.9,
-  "headPeak": -38,
-  "tailRms": -66,
-  "tailPeak": -54.7,
+  "headRms": -64.2,
+  "headPeak": -44,
+  "tailRms": -63.2,
+  "tailPeak": -47.5,
   "blips": [],
   "warns": [
    {
-    "t": 1.58,
+    "t": 4.994,
     "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 115 Hz; the clip's pitch 206 Hz)"
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 98 Hz; the clip's pitch 187 Hz)"
    },
    {
-    "t": 5.045,
+    "t": 5.283,
     "kind": "creaky start",
-    "size": 60,
-    "why": "60 ms of creak in the first 80 ms of a word (down to 106 Hz; the clip's pitch 206 Hz)"
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 187 Hz)"
    }
   ],
   "heard": "You found it! We already said four for the blue buns, so the first pink bun cannot be four too. It is one more. Five.",
@@ -15461,33 +15474,47 @@
   "id": "ep.counton.buddy.look",
   "voice": "coach",
   "text": "Look at this one. We already said 4 for the blue buns, so the first pink bun cannot be 4 too. It is one more: 5.",
-  "ms": 9349,
-  "lufs": -23.7,
-  "tp": -1.8,
+  "ms": 8925,
+  "lufs": -20.2,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -71.3,
-  "headPeak": -61.7,
-  "tailRms": -66.6,
-  "tailPeak": -53.2,
+  "headRms": -66.6,
+  "headPeak": -50.8,
+  "tailRms": -67.8,
+  "tailPeak": -52.3,
   "blips": [],
-  "warns": [],
-  "heard": "Look at this one. We already said four for the blue buns, so the first pink bun cannot be four too. It is one more. Five.",
-  "match": 1
+  "warns": [
+   {
+    "t": 5.342,
+    "kind": "creaky start",
+    "size": 80,
+    "why": "80 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 162 Hz)"
+   }
+  ],
+  "heard": "Look at this one. We already said four for the blue buns, so the first pink bun cannot be four two. It is one more. Five.",
+  "match": 0.989
  },
  "ep.counton.buddy.so": {
   "id": "ep.counton.buddy.so",
   "voice": "coach",
   "text": "So we count on from 4 like this: 5, 6, 7. There are 7 buns, and not 6.",
-  "ms": 7827,
-  "lufs": -20,
-  "tp": -2,
+  "ms": 7867,
+  "lufs": -22.1,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -64.2,
-  "headPeak": -48,
-  "tailRms": -61.3,
-  "tailPeak": -44.9,
+  "headRms": -65.7,
+  "headPeak": -47.2,
+  "tailRms": -66.6,
+  "tailPeak": -49.9,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 0.626,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 174 Hz)"
+   }
+  ],
   "heard": "So we count on from four like this. Five, six, seven. There are seven buns and not six.",
   "match": 1
  },
@@ -15583,16 +15610,23 @@
   "id": "ep.counton.pal.small",
   "voice": "coach",
   "text": "Look again. Starting at 2 left 6 buns to count. If we start at 6, only the 2 blue buns are left to count.",
-  "ms": 8660,
-  "lufs": -21.9,
-  "tp": -1.7,
+  "ms": 8276,
+  "lufs": -20.1,
+  "tp": -1.9,
   "fullScale": 0,
-  "headRms": -47.3,
-  "headPeak": -30.9,
-  "tailRms": -62.6,
-  "tailPeak": -54.8,
+  "headRms": -52.5,
+  "headPeak": -31.5,
+  "tailRms": -62,
+  "tailPeak": -53.8,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 3.086,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 97 Hz; the clip's pitch 195 Hz)"
+   }
+  ],
   "heard": "Look again. Starting at 2 left 6 buns to count. If we start at 6, only the 2 blue buns are left to count.",
   "match": 1
  },
@@ -15758,31 +15792,37 @@
  "ep.counton.off": {
   "id": "ep.counton.off",
   "voice": "coach",
-  "text": "You counted on, so Sprout Bunny knows how many cherries to bring. Each bun gets one, and off to the party they go.",
-  "ms": 7363,
-  "lufs": -20.1,
-  "tp": -2.9,
+  "text": "You counted on from the bigger number. Now Sprout Bunny knows how many cherries to bring. Each bun gets one, and off to the party they go.",
+  "ms": 8571,
+  "lufs": -20,
+  "tp": -3.1,
   "fullScale": 0,
-  "headRms": -61.7,
-  "headPeak": -44.6,
-  "tailRms": -63.2,
-  "tailPeak": -49.9,
+  "headRms": -60.3,
+  "headPeak": -37.8,
+  "tailRms": -66.4,
+  "tailPeak": -52.2,
   "blips": [],
   "warns": [
    {
-    "t": 0.308,
+    "t": 0.372,
     "kind": "creaky start",
-    "size": 60,
-    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 193 Hz)"
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 187 Hz)"
    },
    {
-    "t": 4.258,
+    "t": 2.48,
     "kind": "creaky start",
     "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (down to 90 Hz; the clip's pitch 193 Hz)"
+    "why": "40 ms of creak in the first 80 ms of a word (down to 96 Hz; the clip's pitch 187 Hz)"
+   },
+   {
+    "t": 2.949,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 187 Hz)"
    }
   ],
-  "heard": "You counted on, so Sprout Bunny knows how many cherries to bring. Each bun gets one, and off to the party they go.",
+  "heard": "You counted on from the bigger number. Now Sprout Bunny knows how many cherries to bring. Each bun gets one, and off to the party they go.",
   "match": 1
  },
  "ep.counton.check": {
@@ -15813,23 +15853,16 @@
   "id": "ep.counton.slip.twice",
   "voice": "coach",
   "text": "That bun has its number already. Tap one with no number yet.",
-  "ms": 4525,
-  "lufs": -21.1,
+  "ms": 4290,
+  "lufs": -21.8,
   "tp": -1.7,
   "fullScale": 0,
-  "headRms": -64,
-  "headPeak": -52.8,
-  "tailRms": -62.3,
-  "tailPeak": -48.3,
+  "headRms": -62.8,
+  "headPeak": -50.2,
+  "tailRms": -66.5,
+  "tailPeak": -54.4,
   "blips": [],
-  "warns": [
-   {
-    "t": 2.789,
-    "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 113 Hz)"
-   }
-  ],
+  "warns": [],
   "heard": "That bun has its number already. Tap one with no number yet.",
   "match": 1
  },
@@ -15837,33 +15870,27 @@
   "id": "ep.counton.slip.blue",
   "voice": "coach",
   "text": "The blue buns are counted already. Tap a pink bun.",
-  "ms": 3782,
-  "lufs": -21.1,
-  "tp": -1.9,
+  "ms": 3407,
+  "lufs": -24,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -69,
-  "headPeak": -57.5,
-  "tailRms": -64,
-  "tailPeak": -51.7,
+  "headRms": -67,
+  "headPeak": -49.9,
+  "tailRms": -65.6,
+  "tailPeak": -53.4,
   "blips": [],
   "warns": [
    {
-    "t": 1.134,
+    "t": 0.986,
     "kind": "creaky start",
-    "size": 70,
-    "why": "70 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 119 Hz)"
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 163 Hz)"
    },
    {
-    "t": 2.687,
+    "t": 3.025,
     "kind": "creaky start",
     "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 119 Hz)"
-   },
-   {
-    "t": 3.071,
-    "kind": "creaky start",
-    "size": 50,
-    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 119 Hz)"
+    "why": "40 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 163 Hz)"
    }
   ],
   "heard": "The blue buns are counted already. Tap a pink bun.",
@@ -15873,33 +15900,27 @@
   "id": "ep.counton.slip.pink",
   "voice": "coach",
   "text": "The pink buns are counted already. Tap a blue bun.",
-  "ms": 3717,
-  "lufs": -20.2,
-  "tp": -3.4,
+  "ms": 3467,
+  "lufs": -20.6,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -64.2,
-  "headPeak": -53.4,
-  "tailRms": -64.6,
-  "tailPeak": -52.4,
+  "headRms": -62.5,
+  "headPeak": -42,
+  "tailRms": -65.5,
+  "tailPeak": -52.8,
   "blips": [],
   "warns": [
    {
-    "t": 0.351,
+    "t": 0.294,
     "kind": "creaky start",
-    "size": 60,
-    "why": "60 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 124 Hz)"
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 169 Hz)"
    },
    {
-    "t": 2.675,
+    "t": 0.647,
     "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 124 Hz)"
-   },
-   {
-    "t": 3.334,
-    "kind": "creaky start",
-    "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 124 Hz)"
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 169 Hz)"
    }
   ],
   "heard": "The pink buns are counted already. Tap a blue bun.",
@@ -15973,22 +15994,22 @@
  "ep.sort.demo.match": {
   "id": "ep.sort.demo.match",
   "voice": "coach",
-  "text": "The rows are lined up, so the block stands next to a ball. They are partners. The other ball has no partner, so there are more balls.",
-  "ms": 9868,
-  "lufs": -20.6,
-  "tp": -1.6,
+  "text": "The rows are lined up. So the block stands next to a ball. They are partners. The other ball has no partner, so there are more balls.",
+  "ms": 10272,
+  "lufs": -20,
+  "tp": -2.2,
   "fullScale": 0,
-  "headRms": -64.7,
-  "headPeak": -50.9,
-  "tailRms": -62.5,
-  "tailPeak": -46.4,
+  "headRms": -67.4,
+  "headPeak": -58.2,
+  "tailRms": -60.1,
+  "tailPeak": -43.2,
   "blips": [],
   "warns": [
    {
-    "t": 5.161,
+    "t": 5.557,
     "kind": "creaky start",
     "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 136 Hz)"
+    "why": "40 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 137 Hz)"
    }
   ],
   "heard": "The rows are lined up, so the block stands next to a ball. They are partners. The other ball has no partner, so there are more balls.",
@@ -16045,30 +16066,30 @@
   "id": "ep.sort.sort.do",
   "voice": "coach",
   "text": "Let's find out. Put each ball in the row for balls, and each block in the row for blocks.",
-  "ms": 6098,
-  "lufs": -20,
+  "ms": 5792,
+  "lufs": -20.8,
   "tp": -1.7,
   "fullScale": 0,
-  "headRms": -47.3,
-  "headPeak": -26.4,
-  "tailRms": -68.5,
-  "tailPeak": -60.5,
+  "headRms": -63.2,
+  "headPeak": -47.9,
+  "tailRms": -64.5,
+  "tailPeak": -52.9,
   "blips": [],
   "warns": [
    {
-    "t": 1.564,
+    "t": 0.109,
     "kind": "creaky start",
     "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 166 Hz)"
+    "why": "30 ms of creak in the first 80 ms of a word (down to 79 Hz; the clip's pitch 193 Hz)"
    },
    {
-    "t": 3.861,
+    "t": 3.737,
     "kind": "creaky start",
-    "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (down to 72 Hz; the clip's pitch 166 Hz)"
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 98 Hz; the clip's pitch 193 Hz)"
    }
   ],
-  "heard": "let's find out put each ball in the row for balls and each block in the row for blocks",
+  "heard": "Let's find out. Put each ball in the row for balls and each block in the row for blocks.",
   "match": 1
  },
  "ep.sort.count.ball": {
@@ -16181,27 +16202,27 @@
   "id": "ep.sort.wrong.ball",
   "voice": "coach",
   "text": "It was hard to tell while they were mixed up. Now look: every block has a partner, and one ball has none. So there are more balls.",
-  "ms": 8920,
-  "lufs": -22.5,
-  "tp": -1.7,
+  "ms": 8541,
+  "lufs": -21.2,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -61.3,
-  "headPeak": -42.6,
-  "tailRms": -65.4,
-  "tailPeak": -56.2,
+  "headRms": -55.4,
+  "headPeak": -33.4,
+  "tailRms": -66.6,
+  "tailPeak": -50.7,
   "blips": [],
   "warns": [
    {
-    "t": 4.396,
+    "t": 3.61,
     "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 139 Hz)"
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 166 Hz)"
    },
    {
-    "t": 4.743,
+    "t": 4.24,
     "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 139 Hz)"
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 85 Hz; the clip's pitch 166 Hz)"
    }
   ],
   "heard": "It was hard to tell while they were mixed up. Now look, every block has a partner and one ball has none, so there are more balls.",
@@ -16235,24 +16256,24 @@
   "id": "ep.sort.wrong.block",
   "voice": "coach",
   "text": "Let's look along the rows together. Every ball has a partner, and one block has none. So there are more blocks.",
-  "ms": 7703,
-  "lufs": -23.4,
-  "tp": -2.1,
+  "ms": 7264,
+  "lufs": -22.3,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -67.5,
-  "headPeak": -51.4,
-  "tailRms": -67,
-  "tailPeak": -57.3,
+  "headRms": -64.6,
+  "headPeak": -49.3,
+  "tailRms": -63.8,
+  "tailPeak": -49.2,
   "blips": [],
   "warns": [
    {
-    "t": 4.273,
+    "t": 2.197,
     "kind": "creaky start",
-    "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 163 Hz)"
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 89 Hz; the clip's pitch 171 Hz)"
    }
   ],
-  "heard": "Let's look along the rows together. Every ball has a partner and one block has none, so there are more blocks.",
+  "heard": "Let's look along the rows together. Every ball has a partner and one block has none. So there are more blocks.",
   "match": 1
  },
  "ep.sort.why.m": {
@@ -16382,41 +16403,41 @@
  "ep.sort.buddy.right": {
   "id": "ep.sort.buddy.right",
   "voice": "coach",
-  "text": "Yes, still more balls. No block was added. Your buddy only pushed them apart, so there are still 3 blocks.",
-  "ms": 8047,
+  "text": "Yes, still more balls. No block was added. Your buddy only pushed them apart. So there are still 3 blocks.",
+  "ms": 8511,
   "lufs": -20,
-  "tp": -2.7,
+  "tp": -2,
   "fullScale": 0,
-  "headRms": -52.3,
-  "headPeak": -35.8,
-  "tailRms": -62.8,
-  "tailPeak": -45.9,
+  "headRms": -62.8,
+  "headPeak": -44.9,
+  "tailRms": -61.1,
+  "tailPeak": -44.8,
   "blips": [],
-  "warns": [
-   {
-    "t": 1.009,
-    "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 79 Hz; the clip's pitch 171 Hz)"
-   }
-  ],
-  "heard": "Yes, still more balls! No block was added. Your buddy only pushed them apart, so there are still three blocks.",
+  "warns": [],
+  "heard": "Yes, still more balls. No block was added. Your buddy only pushed them apart. So there are still three blocks.",
   "match": 1
  },
  "ep.sort.buddy.wrong": {
   "id": "ep.sort.buddy.wrong",
   "voice": "coach",
-  "text": "The row got longer, but no block was added. Your buddy only pushed them apart, so there are still 3 blocks.",
-  "ms": 7388,
-  "lufs": -21.4,
-  "tp": -1.5,
+  "text": "The row got longer, but no block was added. Your buddy only pushed them apart. So there are still 3 blocks.",
+  "ms": 7528,
+  "lufs": -19.9,
+  "tp": -2.4,
   "fullScale": 0,
-  "headRms": -67,
-  "headPeak": -54.9,
-  "tailRms": -62.3,
-  "tailPeak": -47.6,
+  "headRms": -65.9,
+  "headPeak": -51.4,
+  "tailRms": -65.8,
+  "tailPeak": -57.4,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 2.328,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 65 Hz; the clip's pitch 150 Hz)"
+   }
+  ],
   "heard": "The row got longer, but no block was added. Your buddy only pushed them apart, so there are still three blocks.",
   "match": 1
  },
@@ -16737,23 +16758,16 @@
   "id": "ep.sort.slip.twice",
   "voice": "coach",
   "text": "You already counted that one. Tap one with no number yet.",
-  "ms": 4016,
-  "lufs": -21.9,
-  "tp": -1.7,
+  "ms": 3767,
+  "lufs": -21.3,
+  "tp": -2.5,
   "fullScale": 0,
-  "headRms": -65,
-  "headPeak": -46.1,
-  "tailRms": -66.5,
-  "tailPeak": -51.8,
+  "headRms": -68.9,
+  "headPeak": -52.8,
+  "tailRms": -64.7,
+  "tailPeak": -50.5,
   "blips": [],
-  "warns": [
-   {
-    "t": 2.207,
-    "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 121 Hz)"
-   }
-  ],
+  "warns": [],
   "heard": "You already counted that one. Tap one with no number yet.",
   "match": 1
  },
@@ -16761,14 +16775,14 @@
   "id": "ep.sort.slip.count.ball",
   "voice": "coach",
   "text": "That one is a block. Now we are counting the balls.",
-  "ms": 3966,
-  "lufs": -22.8,
+  "ms": 3587,
+  "lufs": -23,
   "tp": -1.6,
   "fullScale": 0,
-  "headRms": -69.8,
-  "headPeak": -61.3,
-  "tailRms": -67.7,
-  "tailPeak": -54.1,
+  "headRms": -68.4,
+  "headPeak": -52.1,
+  "tailRms": -62.3,
+  "tailPeak": -45.3,
   "blips": [],
   "warns": [],
   "heard": "That one is a block. Now we are counting the balls.",
@@ -16778,16 +16792,23 @@
   "id": "ep.sort.slip.count.block",
   "voice": "coach",
   "text": "That one is a ball. Now we are counting the blocks.",
-  "ms": 4156,
-  "lufs": -20.1,
-  "tp": -1.5,
+  "ms": 3582,
+  "lufs": -20.8,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -63.8,
-  "headPeak": -48.1,
-  "tailRms": -64.2,
-  "tailPeak": -55.8,
+  "headRms": -54.4,
+  "headPeak": -35.8,
+  "tailRms": -63.7,
+  "tailPeak": -46.6,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 2.438,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 149 Hz)"
+   }
+  ],
   "heard": "That one is a ball. Now we are counting the blocks.",
   "match": 1
  }
