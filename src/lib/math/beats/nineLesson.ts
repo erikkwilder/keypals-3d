@@ -78,67 +78,68 @@ export interface NineWorld extends World {
   clear(over?: number): Promise<void>;
 }
 
-// When each picture comes, in seconds into its line. A picture: the second its words begin. A movement: [the
-// second it begins, how many seconds it takes], so that it ends with the line. Nothing is recorded yet: every
-// second is an estimate at 2.6 words a second after 0.3 s, to be read off the clip's word times once it is. A
-// known number stands at a fixed place by its tray, so it comes when its tray has come to rest.
+// When each picture comes, in seconds into its line, read off the clips' word times. A picture: the second its
+// words begin. A movement: [the second it begins, how many seconds it takes], so that it ends with the words about
+// it, or with the line. A known number stands at a fixed place by its tray, so it comes when its tray has come to
+// rest; a light rides in with its tray.
 const AT = {
-  /** "is baking", the two trays; "one candle"; "on the two trays" */
-  intro: { trays: [1.1, 1.4], candle: [3.8, 0.8], both: 7.6 }, // TODO retime after recording
+  /** "is baking", the two trays; "one candle"; "buns are on the two trays" */
+  intro: { trays: [0.8, 1.4], candle: [3.8, 0.8], both: 6.3 },
   /** "nine blue buns"; "seven pink"; "A full tray" (the empty place it needs); "moves one pink bun over", slowly,
    *  to end with the line */
-  demo: { a: 1.8, b: 3.4, gap: 4.1, move: [9.9, 3] }, // TODO retime after recording
-  /** "The first tray is full"; "so it has ten"; "The other tray"; "Ten and six" */
-  demoFull: { first: 0.3, ten: 2.6, second: 4.1, both: 6.1 }, // TODO retime after recording
+  demo: { a: 1.8, b: 3.1, gap: 4.4, move: [9.1, 3] },
+  /** "first tray is full"; "so it has ten"; "The other tray"; "Ten and six" */
+  demoFull: { first: 0.2, ten: 1.9, second: 3.4, both: 5.3 },
   /** "Your turn", at rest by "nine blue buns"; "five pink" */
-  turn: { trays: [0.3, 1.4], a: 1.8, b: 3.4 }, // TODO retime after recording
-  /** "Let's bring as many candles as you said, and stand one on each bun" */
-  you: [0.3, 5.4], // TODO retime after recording
-  /** "your buddy thinks" or "Sprout Bunny thinks"; "Let's bring fifteen (thirteen) candles" */
-  both: { thinks: 1.8, top: [3.8, 3.8] }, // TODO retime after recording
-  palboth: { thinks: 1.8, top: [3.8, 3.8] }, // TODO retime after recording
-  /** the words that point at what is left over: "look", "look at all the buns", ten.why's "the other tray" */
-  left: { few: 3, over: 3, zero: 0.7, ten: 5.7 }, // TODO retime after recording
-  /** "one bun was counted"; "in the full tray now"; "not on the other tray" */
-  bothWhy: { moved: 2.6, first: 7.2, second: 10.3 }, // TODO retime after recording
+  turn: { trays: [0.1, 1.3], a: 1.5, b: 2.9 },
+  /** "bring as many candles as you said, and stand one on each bun", to end with the line */
+  you: [0.4, 3.6],
+  /** "your buddy thinks" or "Sprout Bunny thinks"; "Let's bring fifteen (thirteen) candles", to end with the line */
+  both: { thinks: 1.6, top: [3.7, 3] },
+  palboth: { thinks: 1.7, top: [4, 3.5] },
+  /** the words that point at what is left over: "look", "look at all the buns", ten.why's "the buns on the other tray" */
+  left: { few: 2.6, over: 2.5, zero: 0.3, ten: 3.8 },
+  /** "one bun was added"; "in the full tray now"; "not on the other tray" */
+  bothWhy: { moved: 2.6, first: 6.8, second: 8.9 },
   /** "one bun was left out"; "in the first tray now" */
-  palbothWhy: { moved: 2.6, first: 8.8 }, // TODO retime after recording
-  /** p14.show: "The full tray is ten"; "the pink bun that moved"; "The other tray"; "Ten and four" */
-  p14: { ten: 0.3, moved: 2.6, second: 4.5, both: 6.8 }, // TODO retime after recording
-  /** p15.show: "One pink bun moves over"; "so it has ten"; "The other tray"; "Ten and five" */
-  p15: { move: [2.2, 1.2], ten: 6.1, second: 7.6, both: 9.9 }, // TODO retime after recording
-  /** "Here are", at rest by "nine blue buns"; "eight pink"; "moves one over"; "thinks"; "Let's try your buddy's eighteen candles" */
-  buddy: { trays: [0.2, 0.9], a: 1.1, b: 2.6, move: [4.1, 1.2], idea: 5.7, top: [10.3, 2.3] }, // TODO retime after recording
+  palbothWhy: { moved: 2.7, first: 7.7 },
+  /** p14.show: "full tray is ten"; "the pink bun that moved"; "The other tray"; "Ten and four" */
+  p14: { ten: 0.2, moved: 1.9, second: 3.8, both: 5.7 },
+  /** p15.show: "One pink bun moves over and fills the first tray"; "so it has ten"; "The other tray"; "Ten and five" */
+  p15: { move: [2.1, 2.9], ten: 5.3, second: 6.8, both: 9 },
+  /** "Here are", at rest by "blue buns"; "eight pink"; "moves one over"; "thinks"; "Let's try your buddy's eighteen
+   *  candles", to end with the line */
+  buddy: { trays: [0, 0.9], a: 1, b: 1.8, move: [3.4, 1.2], idea: 4.6, top: [9.2, 1.9] },
   /** buddy.over: "look" */
-  over: 2.6, // TODO retime after recording
+  over: 2.2,
   /** "on the full tray" */
-  hint: 8.8, // TODO retime after recording
+  hint: 7.9,
   /** "with the full tray"; "again with the pink buns"; "The other tray has only"; "Ten and seven" */
-  found: { first: 3, b: 4.9, second: 6.8, both: 9.1 }, // TODO retime after recording
-  /** "It is this pink bun"; then as in `found` */
-  look: { moved: 0.3, first: 3.8, b: 5.7, second: 7.6, both: 9.9 }, // TODO retime after recording
-  /** "Here are", at rest by "nine blue buns"; "three pink"; "moves one over"; "thinks nine on the first tray";
-   *  "two on the other"; "Let's try Sprout Bunny's eleven candles" */
-  pal: { trays: [0.2, 0.9], a: 1.1, b: 2.6, move: [4.1, 1.2], idea: 5.7, second: 8.4, top: [10.7, 2.3] }, // TODO retime after recording
+  found: { first: 2.6, b: 3.9, second: 5.7, both: 7.4 },
+  /** "is this pink bun"; then as in `found` */
+  look: { moved: 0.3, first: 3, b: 4.5, second: 6.3, both: 8.2 },
+  /** "Here are", at rest by "blue buns"; "three pink"; "moves one over"; "thinks nine on the first tray"; "two on
+   *  the other"; "Let's try Sprout Bunny's eleven candles", to end with the line */
+  pal: { trays: [0, 0.9], a: 1, b: 1.9, move: [4, 1.2], idea: 5.4, second: 7.5, top: [9.8, 2.2] },
   /** pal.bare: "look" */
-  bare: 3.4, // TODO retime after recording
+  bare: 3.3,
   /** "The pink bun that moved in"; "filled the tray"; "Ten and two" */
-  palTen: { moved: 1.1, first: 3.4, second: 6.8 }, // TODO retime after recording
-  /** "There were nine"; "a pink bun moved in"; "it has ten now"; "Ten and two" */
-  palNine: { a: 0.3, moved: 2.2, first: 6.1, second: 9.9 }, // TODO retime after recording
+  palTen: { moved: 1.7, first: 3.2, second: 6.3 },
+  /** "were nine"; "a pink bun moved in"; "it has ten now"; "Ten and two" */
+  palNine: { a: 0.3, moved: 2.2, first: 5.2, second: 8.9 },
   /** "This one is all yours", at rest by "nine blue buns"; "four pink" */
-  alone: { trays: [0.3, 1.4], a: 3, b: 4.5 }, // TODO retime after recording
-  /** alone.why, as p14.show: "The full tray is ten"; "the pink bun that moved"; "the other tray"; "Ten and three" */
-  why: { ten: 0.3, moved: 2.6, second: 4.9, both: 7.2 }, // TODO retime after recording
+  alone: { trays: [0.3, 1.4], a: 2.4, b: 3.8 },
+  /** alone.why, as p14.show: "full tray is ten"; "the pink bun that moved"; "the other tray"; "Ten and three" */
+  why: { ten: 0.1, moved: 1.9, second: 3.6, both: 5.7 },
   /** sum.4, each row written as it is said: "Nine plus four"; "ten plus three"; "one bun moved"; "That makes" */
-  sum: { ab: 2.6, ten: 5.3, moved: 6.8, all: 8 }, // TODO retime after recording
-  /** sum.5: "Here are your", at rest by "nine and five"; "nine"; "five"; then as in sum.4: "Nine plus five";
-   *  "ten plus four"; "one bun moved"; "That makes" */
-  sum5: { trays: [0.3, 1.2], a: 1.5, b: 2.2, ab: 4.1, ten: 6.8, moved: 8.4, all: 9.5 }, // TODO retime after recording
-  /** off and off.shown: "Now each one gets its birthday candle" */
-  off: { mine: [6.5, 2.6], shown: [6.8, 2.6] }, // TODO retime after recording
-  /** "Sprout Bunny is baking", at rest by "nine blue buns"; "six pink" */
-  check: { trays: [0.3, 1.6], a: 3.8, b: 5.3 }, // TODO retime after recording
+  sum: { ab: 1.8, ten: 3.9, moved: 5.4, all: 6.9 },
+  /** sum.5: "Here are your" (the trays); "nine", its ring riding in with the trays; "five"; then as in sum.4:
+   *  "Nine plus five"; "ten plus four"; "one bun moved"; "That makes" */
+  sum5: { trays: [0, 0.9], a: 0.5, b: 1, ab: 3.7, ten: 5.6, moved: 7.2, all: 8.8 },
+  /** off and off.shown: "Now each one gets its birthday candle", to end with the line */
+  off: { mine: [4.7, 2.2], shown: [5.1, 2.2] },
+  /** "is baking", at rest by "nine blue buns"; "six pink" */
+  check: { trays: [0.9, 1.6], a: 3.6, b: 5 },
 };
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the two the kit asks for when a
