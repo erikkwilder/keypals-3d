@@ -6698,5 +6698,169 @@
   "nb.20": {
     "voice": "coach",
     "ms": 564
+  },
+  "ep.nine.intro": {
+    "voice": "coach",
+    "ms": 8162
+  },
+  "ep.nine.demo": {
+    "voice": "coach",
+    "ms": 12267
+  },
+  "ep.nine.demo.full": {
+    "voice": "coach",
+    "ms": 11235
+  },
+  "ep.nine.turn": {
+    "voice": "coach",
+    "ms": 7874
+  },
+  "ep.nine.how": {
+    "voice": "coach",
+    "ms": 3906
+  },
+  "ep.nine.try.you": {
+    "voice": "coach",
+    "ms": 4202
+  },
+  "ep.nine.try.both": {
+    "voice": "coach",
+    "ms": 6934
+  },
+  "ep.nine.try.palboth": {
+    "voice": "coach",
+    "ms": 7763
+  },
+  "ep.nine.try.zero": {
+    "voice": "coach",
+    "ms": 5069
+  },
+  "ep.nine.zero": {
+    "voice": "coach",
+    "ms": 6979
+  },
+  "ep.nine.right": {
+    "voice": "coach",
+    "ms": 3482
+  },
+  "ep.nine.few": {
+    "voice": "coach",
+    "ms": 7812
+  },
+  "ep.nine.ten.why": {
+    "voice": "coach",
+    "ms": 6416
+  },
+  "ep.nine.over": {
+    "voice": "coach",
+    "ms": 8735
+  },
+  "ep.nine.both.why": {
+    "voice": "coach",
+    "ms": 10940
+  },
+  "ep.nine.palboth.why": {
+    "voice": "coach",
+    "ms": 10726
+  },
+  "ep.nine.p14.show": {
+    "voice": "coach",
+    "ms": 8018
+  },
+  "ep.nine.try.buddy": {
+    "voice": "coach",
+    "ms": 11524
+  },
+  "ep.nine.buddy.over": {
+    "voice": "coach",
+    "ms": 8117
+  },
+  "ep.nine.buddy.ask": {
+    "voice": "coach",
+    "ms": 4874
+  },
+  "ep.nine.twice.hint": {
+    "voice": "coach",
+    "ms": 9129
+  },
+  "ep.nine.buddy.found": {
+    "voice": "coach",
+    "ms": 9568
+  },
+  "ep.nine.buddy.look": {
+    "voice": "coach",
+    "ms": 10511
+  },
+  "ep.nine.try.pal": {
+    "voice": "coach",
+    "ms": 12507
+  },
+  "ep.nine.pal.bare": {
+    "voice": "coach",
+    "ms": 7997
+  },
+  "ep.nine.pal.ask": {
+    "voice": "coach",
+    "ms": 4829
+  },
+  "ep.nine.pal.ten": {
+    "voice": "coach",
+    "ms": 8202
+  },
+  "ep.nine.pal.nine": {
+    "voice": "coach",
+    "ms": 10905
+  },
+  "ep.nine.alone": {
+    "voice": "coach",
+    "ms": 6815
+  },
+  "ep.nine.alone.how": {
+    "voice": "coach",
+    "ms": 2524
+  },
+  "ep.nine.alone.right": {
+    "voice": "coach",
+    "ms": 6655
+  },
+  "ep.nine.alone.why": {
+    "voice": "coach",
+    "ms": 7792
+  },
+  "ep.nine.sum.5": {
+    "voice": "coach",
+    "ms": 10027
+  },
+  "ep.nine.sum.4": {
+    "voice": "coach",
+    "ms": 8291
+  },
+  "ep.nine.off": {
+    "voice": "coach",
+    "ms": 7144
+  },
+  "ep.nine.off.shown": {
+    "voice": "coach",
+    "ms": 7568
+  },
+  "ep.nine.check": {
+    "voice": "coach",
+    "ms": 5972
+  },
+  "ep.nine.check.how": {
+    "voice": "coach",
+    "ms": 2306
+  },
+  "ep.nine.p15.show": {
+    "voice": "coach",
+    "ms": 11225
+  },
+  "ep.nine.slip.blue": {
+    "voice": "coach",
+    "ms": 5832
+  },
+  "ep.nine.slip.place": {
+    "voice": "coach",
+    "ms": 4889
   }
 }

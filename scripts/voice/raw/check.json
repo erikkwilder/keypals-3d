@@ -16790,5 +16790,943 @@
   "warns": [],
   "heard": "That one is a ball. Now we are counting the blocks.",
   "match": 1
+ },
+ "ep.nine.intro": {
+  "id": "ep.nine.intro",
+  "voice": "coach",
+  "text": "Sprout Bunny is baking birthday buns. Each bun gets one candle, so we must know how many buns are on the two trays.",
+  "ms": 8162,
+  "lufs": -20.9,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -65.2,
+  "headPeak": -53.2,
+  "tailRms": -61.2,
+  "tailPeak": -48.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.465,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 149 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny is baking birthday buns. Each bun gets one candle, so we must know how many buns are on the two trays.",
+  "match": 1
+ },
+ "ep.nine.demo": {
+  "id": "ep.nine.demo",
+  "voice": "coach",
+  "text": "Watch first. Here are 9 blue buns and 7 pink. A full tray is 10, and adding more to 10 is easy. So Sprout Bunny moves one pink bun over to fill the first tray.",
+  "ms": 12267,
+  "lufs": -22.1,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -68.2,
+  "headPeak": -54.9,
+  "tailRms": -63.2,
+  "tailPeak": -54.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.414,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 163 Hz)"
+   }
+  ],
+  "heard": "Watch first. Here are nine blue buns and seven pink. A full tray is ten and adding more to ten is easy. So Sprout Bunny moves one pink bun over to fill the first tray.",
+  "match": 1
+ },
+ "ep.nine.demo.full": {
+  "id": "ep.nine.demo.full",
+  "voice": "coach",
+  "text": "The first tray is full now, so it has 10. The other tray has 6. 10 and 6 make 16, with no counting. You can hear the six in sixteen.",
+  "ms": 11235,
+  "lufs": -20,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -52.4,
+  "headPeak": -31.6,
+  "tailRms": -62.3,
+  "tailPeak": -53.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.569,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 70 Hz; the clip's pitch 163 Hz)"
+   },
+   {
+    "t": 5.417,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 163 Hz)"
+   }
+  ],
+  "heard": "The first tray is full now, so it has 10. The other tray has 6. 10 and 6 make 16 with no counting. You can hear the 6 in 16.",
+  "match": 1
+ },
+ "ep.nine.turn": {
+  "id": "ep.nine.turn",
+  "voice": "coach",
+  "text": "Your turn. Here are 9 blue buns and 5 pink. Make them easy to add, then tell me how many buns there are.",
+  "ms": 7874,
+  "lufs": -20.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -64.2,
+  "headPeak": -46,
+  "tailRms": -66.3,
+  "tailPeak": -58,
+  "blips": [],
+  "warns": [],
+  "heard": "Your turn. Here are nine blue buns and five pink. Make them easy to add, then tell me how many buns there are.",
+  "match": 1
+ },
+ "ep.nine.how": {
+  "id": "ep.nine.how",
+  "voice": "coach",
+  "text": "The first tray is full. How many buns are on the two trays?",
+  "ms": 3906,
+  "lufs": -20.2,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -50.8,
+  "headPeak": -36.1,
+  "tailRms": -66.4,
+  "tailPeak": -51.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.872,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 185 Hz)"
+   }
+  ],
+  "heard": "The first tray is full. How many buns are on the two trays?",
+  "match": 1
+ },
+ "ep.nine.try.you": {
+  "id": "ep.nine.try.you",
+  "voice": "coach",
+  "text": "You said {n}. Let's bring {n} candles and stand one on each bun.",
+  "ms": 4202,
+  "lufs": -19.9,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -59.4,
+  "headPeak": -42.8,
+  "tailRms": -64,
+  "tailPeak": -50.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.109,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 149 Hz)"
+   }
+  ],
+  "heard": "Let's bring as many candles as you said and stand one on each bun.",
+  "match": 1
+ },
+ "ep.nine.try.both": {
+  "id": "ep.nine.try.both",
+  "voice": "coach",
+  "text": "You said 15, and your buddy thinks 15 too. Let's bring 15 candles and stand one on each bun.",
+  "ms": 6934,
+  "lufs": -20.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -66.1,
+  "headPeak": -48.5,
+  "tailRms": -64.7,
+  "tailPeak": -54.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.464,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 166 Hz)"
+   }
+  ],
+  "heard": "You said 15, and your buddy thinks 15 too. Let's bring 15 candles and stand one on each bun.",
+  "match": 1
+ },
+ "ep.nine.try.palboth": {
+  "id": "ep.nine.try.palboth",
+  "voice": "coach",
+  "text": "You said 13, and Sprout Bunny thinks 13 too. Let's bring 13 candles and stand one on each bun.",
+  "ms": 7763,
+  "lufs": -20,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -65.3,
+  "headPeak": -47.5,
+  "tailRms": -66.5,
+  "tailPeak": -54.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.591,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 174 Hz)"
+   }
+  ],
+  "heard": "You said 13, and Sprout Bunny thinks 13 too. Let's bring 13 candles and stand one on each bun.",
+  "match": 1
+ },
+ "ep.nine.try.zero": {
+  "id": "ep.nine.try.zero",
+  "voice": "coach",
+  "text": "You said 0. Zero is none at all, so no candles are brought.",
+  "ms": 5069,
+  "lufs": -20.1,
+  "tp": -4.6,
+  "fullScale": 0,
+  "headRms": -49.7,
+  "headPeak": -35.5,
+  "tailRms": -62.1,
+  "tailPeak": -48,
+  "blips": [],
+  "warns": [],
+  "heard": "You said zero. Zero is none at all, so no candles are brought.",
+  "match": 1
+ },
+ "ep.nine.zero": {
+  "id": "ep.nine.zero",
+  "voice": "coach",
+  "text": "Now look at all the buns with no candle. There are plenty of buns here, so the number is more than 0.",
+  "ms": 6979,
+  "lufs": -20.8,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -57.9,
+  "headPeak": -42.2,
+  "tailRms": -66,
+  "tailPeak": -58,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.44,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 132 Hz)"
+   }
+  ],
+  "heard": "Now look at all the buns with no candle. There are plenty of buns here, so the number is more than zero.",
+  "match": 1
+ },
+ "ep.nine.right": {
+  "id": "ep.nine.right",
+  "voice": "coach",
+  "text": "Your {n} candles are just enough, one for each bun.",
+  "ms": 3482,
+  "lufs": -21.1,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -50.5,
+  "headPeak": -34.4,
+  "tailRms": -63.4,
+  "tailPeak": -51,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.347,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 223 Hz)"
+   },
+   {
+    "t": 2.284,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 109 Hz; the clip's pitch 223 Hz)"
+   }
+  ],
+  "heard": "Your candles are just enough. One for each bun.",
+  "match": 1
+ },
+ "ep.nine.few": {
+  "id": "ep.nine.few",
+  "voice": "coach",
+  "text": "Your {n} candles all found a bun, but look, not every bun has a candle. So there are more than {n} buns.",
+  "ms": 7812,
+  "lufs": -20.1,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -57.9,
+  "headPeak": -48.9,
+  "tailRms": -57.4,
+  "tailPeak": -44.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Your candles all found a bun. But look, not every bun has a candle. So there are more buns than you said.",
+  "match": 1
+ },
+ "ep.nine.ten.why": {
+  "id": "ep.nine.ten.why",
+  "voice": "coach",
+  "text": "10 is the full tray, and you counted it right. But the buns on the other tray need candles too.",
+  "ms": 6416,
+  "lufs": -20.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -62.2,
+  "headPeak": -46.1,
+  "tailRms": -67.3,
+  "tailPeak": -59.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.009,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 166 Hz)"
+   },
+   {
+    "t": 3.752,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 166 Hz)"
+   },
+   {
+    "t": 5.43,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 166 Hz)"
+   }
+  ],
+  "heard": "Ten is the full tray, and you counted it right. But the buns on the other tray need candles too.",
+  "match": 1
+ },
+ "ep.nine.over": {
+  "id": "ep.nine.over",
+  "voice": "coach",
+  "text": "You brought enough for every bun, but look, not all of your {n} candles have a bun to stand on. So there are fewer than {n} buns.",
+  "ms": 8735,
+  "lufs": -20,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -69.1,
+  "headPeak": -58.6,
+  "tailRms": -61.6,
+  "tailPeak": -50.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.183,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 136 Hz)"
+   }
+  ],
+  "heard": "You brought enough for every bun. But look, not all of your candles have a bun to stand on. So there are fewer buns than you said.",
+  "match": 1
+ },
+ "ep.nine.both.why": {
+  "id": "ep.nine.both.why",
+  "voice": "coach",
+  "text": "15 is one too many, because one bun was added two times. The pink bun that moved is in the full tray now, so it is not on the other tray any more.",
+  "ms": 10940,
+  "lufs": -20.1,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -65.6,
+  "headPeak": -56.2,
+  "tailRms": -65.1,
+  "tailPeak": -56.9,
+  "blips": [],
+  "warns": [],
+  "heard": "Fifteen is one too many, because one bun was added two times. The pink bun that moved is in the full tray now, so it is not on the other tray anymore.",
+  "match": 1
+ },
+ "ep.nine.palboth.why": {
+  "id": "ep.nine.palboth.why",
+  "voice": "coach",
+  "text": "13 is one too few, because one bun was left out. The pink bun that moved is still a bun. It is in the first tray now, and it makes that tray full.",
+  "ms": 10726,
+  "lufs": -22.5,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -70.1,
+  "headPeak": -59.7,
+  "tailRms": -65.7,
+  "tailPeak": -56.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 8.38,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 131 Hz)"
+   },
+   {
+    "t": 9.181,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 131 Hz)"
+   },
+   {
+    "t": 9.861,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 131 Hz)"
+   }
+  ],
+  "heard": "Thirteen is one too few because one bun was left out. The pink bun that moved is still a bun. It is in the first tray now and it makes that tray full.",
+  "match": 1
+ },
+ "ep.nine.p14.show": {
+  "id": "ep.nine.p14.show",
+  "voice": "coach",
+  "text": "The full tray is 10, with the pink bun that moved. The other tray now has 4. 10 and 4 make 14.",
+  "ms": 8018,
+  "lufs": -22.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -62.5,
+  "headPeak": -46,
+  "tailRms": -66.4,
+  "tailPeak": -58.4,
+  "blips": [],
+  "warns": [],
+  "heard": "The full tray is 10, with the pink bun that moved. The other tray now has 4. 10 and 4 make 14.",
+  "match": 1
+ },
+ "ep.nine.try.buddy": {
+  "id": "ep.nine.try.buddy",
+  "voice": "coach",
+  "text": "Here are 9 blue buns and 8 pink. Your buddy moves one over, and thinks: 10 on the full tray, and 8 pink buns, make 18. Let's try your buddy's 18 candles.",
+  "ms": 11524,
+  "lufs": -21,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -65.2,
+  "headPeak": -50.6,
+  "tailRms": -65.4,
+  "tailPeak": -50.9,
+  "blips": [],
+  "warns": [],
+  "heard": "Here are nine blue buns and eight pink. Your buddy moves one over and thinks ten on the full tray, and eight pink buns make eighteen. Let's try your buddy's eighteen candles.",
+  "match": 1
+ },
+ "ep.nine.buddy.over": {
+  "id": "ep.nine.buddy.over",
+  "voice": "coach",
+  "text": "Every bun has a candle, but look, one candle has no bun. So your buddy's 18 is one too many.",
+  "ms": 8117,
+  "lufs": -20.9,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -53.4,
+  "headPeak": -35.7,
+  "tailRms": -67.3,
+  "tailPeak": -54.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Every bun has a candle. But look, one candle has no bun. So your buddy's 18 is one too many.",
+  "match": 1
+ },
+ "ep.nine.buddy.ask": {
+  "id": "ep.nine.buddy.ask",
+  "voice": "coach",
+  "text": "Your buddy added one bun two times. Which bun was it? Tap it.",
+  "ms": 4874,
+  "lufs": -20.8,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -46.9,
+  "headPeak": -28.4,
+  "tailRms": -66.6,
+  "tailPeak": -52.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.574,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 98 Hz; the clip's pitch 193 Hz)"
+   }
+  ],
+  "heard": "Your buddy added one bun two times. Which bun was it? Tap it.",
+  "match": 1
+ },
+ "ep.nine.twice.hint": {
+  "id": "ep.nine.twice.hint",
+  "voice": "coach",
+  "text": "That bun was added one time. Your buddy added 8 pink buns, but one of them moved. Look for a pink bun on the full tray.",
+  "ms": 9129,
+  "lufs": -21.5,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -64,
+  "headPeak": -50,
+  "tailRms": -62.8,
+  "tailPeak": -49.7,
+  "blips": [],
+  "warns": [],
+  "heard": "That bun was added one time. Your buddy added eight pink buns, but one of them moved. Look for a pink bun on the full tray.",
+  "match": 1
+ },
+ "ep.nine.buddy.found": {
+  "id": "ep.nine.buddy.found",
+  "voice": "coach",
+  "text": "Yes, that one. Your buddy added it with the full tray, and again with the pink buns. The other tray has only 7. 10 and 7 make 17.",
+  "ms": 9568,
+  "lufs": -20.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -50.2,
+  "headPeak": -32.6,
+  "tailRms": -62.9,
+  "tailPeak": -54.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.824,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 161 Hz)"
+   },
+   {
+    "t": 7.518,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 161 Hz)"
+   }
+  ],
+  "heard": "Yes, that one! Your buddy added it with the full tray and again with the pink buns. The other tray has only seven. Ten and seven make seventeen.",
+  "match": 1
+ },
+ "ep.nine.buddy.look": {
+  "id": "ep.nine.buddy.look",
+  "voice": "coach",
+  "text": "It is this pink bun. Your buddy added it with the full tray, and again with the pink buns. The other tray has only 7. 10 and 7 make 17.",
+  "ms": 10511,
+  "lufs": -23.7,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -70.2,
+  "headPeak": -60.2,
+  "tailRms": -66.7,
+  "tailPeak": -56.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.147,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 130 Hz)"
+   },
+   {
+    "t": 0.851,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 130 Hz)"
+   },
+   {
+    "t": 3.59,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 130 Hz)"
+   },
+   {
+    "t": 4.343,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 130 Hz)"
+   }
+  ],
+  "heard": "It is this pink bun. Your buddy added it with the full tray, and again with the pink buns. The other tray has only seven. Ten and seven make seventeen.",
+  "match": 1
+ },
+ "ep.nine.try.pal": {
+  "id": "ep.nine.try.pal",
+  "voice": "coach",
+  "text": "Here are 9 blue buns and 3 pink. Sprout Bunny moves one over, and thinks: 9 on the first tray, and 2 on the other, make 11. Let's try Sprout Bunny's 11 candles.",
+  "ms": 12507,
+  "lufs": -21.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -58.3,
+  "headPeak": -41.8,
+  "tailRms": -67.7,
+  "tailPeak": -59.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Here are nine blue buns and three pink. Sprout Bunny moves one over and thinks nine on the first tray and two on the other make eleven. Let's try Sprout Bunny's eleven candles.",
+  "match": 1
+ },
+ "ep.nine.pal.bare": {
+  "id": "ep.nine.pal.bare",
+  "voice": "coach",
+  "text": "Sprout Bunny's 11 candles are used up, but look, one bun has none. So 11 is one too few.",
+  "ms": 7997,
+  "lufs": -20,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -54,
+  "headPeak": -43.2,
+  "tailRms": -60.1,
+  "tailPeak": -44.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.267,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 140 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny's eleven candles are used up. But look, one bun has none, so eleven is one too few.",
+  "match": 1
+ },
+ "ep.nine.pal.ask": {
+  "id": "ep.nine.pal.ask",
+  "voice": "coach",
+  "text": "Sprout Bunny thought the first tray had 9. How many buns are on it now?",
+  "ms": 4829,
+  "lufs": -22.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -57.9,
+  "headPeak": -39.4,
+  "tailRms": -66.3,
+  "tailPeak": -55,
+  "blips": [],
+  "warns": [],
+  "heard": "Sprout Bunny thought the first tray had nine. How many buns are on it now?",
+  "match": 1
+ },
+ "ep.nine.pal.ten": {
+  "id": "ep.nine.pal.ten",
+  "voice": "coach",
+  "text": "Yes, 10. The pink bun that moved in filled the tray, and Sprout Bunny left it out. 10 and 2 make 12.",
+  "ms": 8202,
+  "lufs": -21.7,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -60,
+  "headPeak": -41.8,
+  "tailRms": -65.2,
+  "tailPeak": -52.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.988,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 181 Hz)"
+   }
+  ],
+  "heard": "Yes, ten! The pink bun that moved in filled the tray and Sprout Bunny left it out. Ten and two make twelve.",
+  "match": 1
+ },
+ "ep.nine.pal.nine": {
+  "id": "ep.nine.pal.nine",
+  "voice": "coach",
+  "text": "There were 9 before. Then a pink bun moved in and filled the tray, so it has 10 now. Sprout Bunny left that bun out. 10 and 2 make 12.",
+  "ms": 10905,
+  "lufs": -22.4,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -65.8,
+  "headPeak": -56.2,
+  "tailRms": -66.1,
+  "tailPeak": -57.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 9.018,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 130 Hz)"
+   }
+  ],
+  "heard": "there were nine before then a pink bun moved in and filled the tray so it has ten now sprout bunny left that bun out ten and two make twelve",
+  "match": 1
+ },
+ "ep.nine.alone": {
+  "id": "ep.nine.alone",
+  "voice": "coach",
+  "text": "This one is all yours. Here are 9 blue buns and 4 pink. First make them easy to add.",
+  "ms": 6815,
+  "lufs": -21.1,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -63,
+  "headPeak": -46.8,
+  "tailRms": -68,
+  "tailPeak": -60.3,
+  "blips": [],
+  "warns": [],
+  "heard": "This one is all yours. Here are nine blue buns and four pink. First, make them easy to add.",
+  "match": 1
+ },
+ "ep.nine.alone.how": {
+  "id": "ep.nine.alone.how",
+  "voice": "coach",
+  "text": "How many buns are on the two trays now?",
+  "ms": 2524,
+  "lufs": -20,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -46.9,
+  "headPeak": -28.3,
+  "tailRms": -63.1,
+  "tailPeak": -49.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.623,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 94 Hz; the clip's pitch 186 Hz)"
+   }
+  ],
+  "heard": "How many buns are on the two trays now?",
+  "match": 1
+ },
+ "ep.nine.alone.right": {
+  "id": "ep.nine.alone.right",
+  "voice": "coach",
+  "text": "Your {n} candles are just enough, one for each bun. You filled the tray and found the number all by yourself.",
+  "ms": 6655,
+  "lufs": -19.9,
+  "tp": -2.9,
+  "fullScale": 0,
+  "headRms": -57.8,
+  "headPeak": -37.5,
+  "tailRms": -59.2,
+  "tailPeak": -44.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.018,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 113 Hz; the clip's pitch 222 Hz)"
+   }
+  ],
+  "heard": "Your candles are just enough, one for each bun. You filled the tray and found the number all by yourself.",
+  "match": 1
+ },
+ "ep.nine.alone.why": {
+  "id": "ep.nine.alone.why",
+  "voice": "coach",
+  "text": "The full tray is 10, with the pink bun that moved, so the other tray now has 3. 10 and 3 make 13.",
+  "ms": 7792,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -42.4,
+  "headPeak": -30.1,
+  "tailRms": -60.8,
+  "tailPeak": -49.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.383,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 65 Hz; the clip's pitch 149 Hz)"
+   }
+  ],
+  "heard": "The full tray is 10, with the pink bun that moved, so the other tray now has 3. 10 and 3 make 13.",
+  "match": 1
+ },
+ "ep.nine.sum.5": {
+  "id": "ep.nine.sum.5",
+  "voice": "coach",
+  "text": "Here are your 9 and 5 again, written with numbers. 9 + 5 is the same as 10 + 4, because one bun moved. That makes 14.",
+  "ms": 10027,
+  "lufs": -21.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -61.4,
+  "headPeak": -45.6,
+  "tailRms": -62.3,
+  "tailPeak": -50.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Here are your 9 and 5 again, written with numbers. 9 plus 5 is the same as 10 plus 4, because one bun moved. That makes 14.",
+  "match": 1
+ },
+ "ep.nine.sum.4": {
+  "id": "ep.nine.sum.4",
+  "voice": "coach",
+  "text": "We can write that with numbers. 9 + 4 is the same as 10 + 3, because one bun moved. That makes 13.",
+  "ms": 8291,
+  "lufs": -20.6,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -61.1,
+  "headPeak": -44.9,
+  "tailRms": -64.9,
+  "tailPeak": -55.3,
+  "blips": [],
+  "warns": [],
+  "heard": "We can write that with numbers. 9 plus 4 is the same as 10 plus 3, because one bun moved. That makes 13.",
+  "match": 1
+ },
+ "ep.nine.off": {
+  "id": "ep.nine.off",
+  "voice": "coach",
+  "text": "You moved one bun to fill a tray, so we never had to count every bun. Now each one gets its birthday candle.",
+  "ms": 7144,
+  "lufs": -20,
+  "tp": -3.3,
+  "fullScale": 0,
+  "headRms": -53.3,
+  "headPeak": -33.6,
+  "tailRms": -62.7,
+  "tailPeak": -52.8,
+  "blips": [],
+  "warns": [],
+  "heard": "You moved one bun to fill a tray, so we never had to count every bun. Now each one gets its birthday candle.",
+  "match": 1
+ },
+ "ep.nine.off.shown": {
+  "id": "ep.nine.off.shown",
+  "voice": "coach",
+  "text": "A pink bun moved over to fill the tray, so we never had to count every bun. Now each one gets its birthday candle.",
+  "ms": 7568,
+  "lufs": -22.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -72.2,
+  "headPeak": -51.3,
+  "tailRms": -64.4,
+  "tailPeak": -52.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.237,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 134 Hz)"
+   }
+  ],
+  "heard": "A pink bun moved over to fill the tray, so we never had to count every bun. Now each one gets its birthday candle.",
+  "match": 1
+ },
+ "ep.nine.check": {
+  "id": "ep.nine.check",
+  "voice": "coach",
+  "text": "Sprout Bunny is baking birthday buns again. Here are 9 blue buns and 6 pink.",
+  "ms": 5972,
+  "lufs": -21.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -69.8,
+  "headPeak": -61.2,
+  "tailRms": -66.3,
+  "tailPeak": -53.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.72,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 70 Hz; the clip's pitch 163 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny is baking birthday buns again. Here are nine blue buns and six pink.",
+  "match": 1
+ },
+ "ep.nine.check.how": {
+  "id": "ep.nine.check.how",
+  "voice": "coach",
+  "text": "How many buns are on the two trays?",
+  "ms": 2306,
+  "lufs": -20.1,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -46.8,
+  "headPeak": -27.2,
+  "tailRms": -62.8,
+  "tailPeak": -46.7,
+  "blips": [],
+  "warns": [],
+  "heard": "How many buns are on the two trays?",
+  "match": 1
+ },
+ "ep.nine.p15.show": {
+  "id": "ep.nine.p15.show",
+  "voice": "coach",
+  "text": "Let's look at both trays. One pink bun moves over and fills the first tray, so it has 10. The other tray now has 5. 10 and 5 make 15.",
+  "ms": 11225,
+  "lufs": -22.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -62.4,
+  "headPeak": -41.6,
+  "tailRms": -65.6,
+  "tailPeak": -52.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.75,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 161 Hz)"
+   }
+  ],
+  "heard": "Let's look at both trays. One pink bun moves over and fills the first tray, so it has ten. The other tray now has five. Ten and five make fifteen.",
+  "match": 1
+ },
+ "ep.nine.slip.blue": {
+  "id": "ep.nine.slip.blue",
+  "voice": "coach",
+  "text": "The blue buns are on the first tray already. Tap a pink bun, and it will move over to fill it.",
+  "ms": 5832,
+  "lufs": -23.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -69.2,
+  "headPeak": -60.6,
+  "tailRms": -67,
+  "tailPeak": -53.7,
+  "blips": [],
+  "warns": [],
+  "heard": "The blue buns are on the first tray already. Tap a pink bun and it will move over to fill it.",
+  "match": 1
+ },
+ "ep.nine.slip.place": {
+  "id": "ep.nine.slip.place",
+  "voice": "coach",
+  "text": "That is the empty place. Tap a pink bun, and it will move there.",
+  "ms": 4889,
+  "lufs": -20.1,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -68.3,
+  "headPeak": -59.5,
+  "tailRms": -65.2,
+  "tailPeak": -53.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.532,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 138 Hz)"
+   },
+   {
+    "t": 2.917,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 65 Hz; the clip's pitch 138 Hz)"
+   }
+  ],
+  "heard": "That is the empty place. Tap a pink bun and it will move there.",
+  "match": 1
  }
 }
