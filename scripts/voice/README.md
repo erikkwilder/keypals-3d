@@ -14,6 +14,21 @@
 
 **ElevenLabs** is still there, off by default: `node scripts/voice/generate.mjs --engine elevenlabs --only <id>` (key in `~/.keys/elevenlabs.key`; it stops if the account has under 20,000 credits left; `voice_id` and `settings` in `voices.json`).
 
+**Eleven v4** (added 2026-11-30, off until a voice is picked): a voice is made with Eleven v4 when its entry in `voices.json` has an `eleven` block and `"engine": "eleven"`. For the coach that is two keys added beside the ones there (the old `voice_id` and `settings` are the older ElevenLabs model's and stay as they are):
+
+```json
+"coach": {
+  "local": "coach-exclaim",
+  "engine": "eleven",
+  "eleven": { "voice_id": "<the picked voice id>", "model": "eleven_v4", "stability": 0.5, "similarity_boost": 0.75 },
+  ...
+}
+```
+
+v4 takes stability and similarity only (no speed, no style, no SSML breaks); `eleven_v4_turbo` costs half. A line's `said` may carry v4 emotion tags in square brackets before the words they colour (`[warmly] Look at the crate.`, `[gently, encouraging] You can do it.`): v4 reads them as directions; the local model and the older ElevenLabs model are sent the words without them (`wordsOf` in `scripts/voice/eleven.mjs`), and check.mjs, the voice tests and cap_check compare and count the words only. `text` (on screen) never has tags. Each take keeps its seed (made.json records engine, voice, model, settings and seed; ElevenLabs calls the seed best-effort), raw takes go to `scripts/voice/raw/eleven/`, and the clips are trimmed, levelled and encoded exactly as the local ones (24 kHz, 48 kbps). Every run prints the characters sent, the credits spent and the credits left; a run that would spend over 2,000 credits stops unless given `--max-credits <n>`, and none starts under 20,000 left. Switching a voice makes every one of its lines stale at once, so always start with `--dry-run` and a `--match`.
+
+**Trying a voice** without touching the repo: `node scripts/voice/generate.mjs --engine eleven --eleven-voice <id> --only <line id> --out <folder>` (add `--say '[warmly] other words'` to try tags or other words), then `node scripts/voice/check.mjs --dir <folder> --only <line id>` to hear it through Whisper.
+
 **Checking:** `node scripts/voice/check.mjs` (or `--match '^(ep|bv)\.'` for the Learn lines) measures levels and transcribes each clip with the local Whisper (mlx_whisper) to compare it with the words it should say. Besides the 90% letter match it compares the first and last word heard, which catches a short word lost at a cut edge or a word heard as another ("won" as "want"); two words that simply sound alike in this voice ("shore" and "sure") show up there too, and can stay when the caption shows the word.
 
 **Inside a clip (rule 46):** every recorded line is checked for blips inside it (a short dropout or a click), not only at its edges; a clip that has one is re-recorded or repaired. `check.mjs` runs `scripts/voice/blips.mjs` on every clip it checks and fails when one has a dropout, a click or a hard splice; `node scripts/voice/blips.mjs` (or `--match <pattern>`, or clip paths) runs it alone. How it tells a fault from a word's own stop (p, t, k: the voice fades out over 10 ms or more and comes back as a burst of noise) is at the top of the file; `src/lib/content/voiceBlips.test.ts` holds it. It also warns, without failing, of a word that starts in creak (30 ms or more of its first 80 ms pitched 10 semitones or more under the clip's own pitch, near an octave, or hardly periodic) and of a stop let go on its own between two hushes ("touch-t-every"): the model's voice, not a broken file, but what Erik heard as a blip at "every cookie". `node scripts/voice/blips.mjs --survey` counts them over every clip.
