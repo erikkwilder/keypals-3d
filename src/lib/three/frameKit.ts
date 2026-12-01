@@ -54,7 +54,10 @@ const SPARE_ROW = 0.8;
 const MOST_SPARE = 10;
 /** the two colours: the sum's first and second numbers are written in the same ones (BeatEpisode .t-a, .t-b) */
 const INK = { a: 0x1f6fd1, b: 0xd63c7c };
-/** the camera's knobs when there are two frames (Ten and Some More): a phone stands one under the other */
+/** the camera's knobs when there are two frames (Ten and Some More): a phone stands one under the other. A lesson
+ *  whose child taps a bun on the trays may ask for a bigger `tallZoom` (Doubles, Plus 10 and Plus 9, Make Ten First):
+ *  on a phone the friends stand at the same spots whatever the trays' size, so the trays and their places come bigger
+ *  on the screen */
 const TWO = { tallZoom: 2.7, tallShare: 0.64, wideZoom: 1.3 };
 /** two frames on a phone: the gap between the one and the one under it (a count's numbers stand in it) */
 const STACK_GAP = 30;
@@ -64,8 +67,8 @@ const LOOSE = 0.5;
 const HOP = 0.45;
 /** how long a counter takes to move over to the first tray, in seconds (it may take longer, up to MOVE_MOST, never less) */
 const MOVE_S = 0.8;
-/** the longest a move over may take: one shown slowly while its line says it */
-const MOVE_MOST = 3;
+/** the longest a move over may take: one shown slowly while its line says it (the demo's runs 3.9 s, from "So") */
+const MOVE_MOST = 4;
 const smooth = (k: number) => k * k * (3 - 2 * k);
 const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
 
@@ -148,7 +151,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   private geo: Record<string, THREE.BufferGeometry> = {};
   private mat: Record<string, THREE.Material> = {};
 
-  constructor(private sc: EpisodeScene, o: { frames?: 1 | 2; topper?: string; cherry?: boolean; chip?: boolean; candle?: boolean; raisin?: boolean; berry?: boolean; aside?: boolean; together?: boolean; trayGoes?: boolean; slips?: Slips } = {}) {
+  constructor(private sc: EpisodeScene, o: { frames?: 1 | 2; topper?: string; cherry?: boolean; chip?: boolean; candle?: boolean; raisin?: boolean; berry?: boolean; aside?: boolean; together?: boolean; trayGoes?: boolean; slips?: Slips; tallZoom?: number } = {}) {
     this.frames = o.frames ?? 1; this.topper = o.topper ?? 'toppers'; this.cherry = !!o.cherry; this.chip = !o.cherry && !!o.chip; this.slips = o.slips ?? {};
     this.candle = !o.cherry && !o.chip && !!o.candle;
     this.raisin = !o.cherry && !o.chip && !o.candle && !!o.raisin;
@@ -156,24 +159,29 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     this.asideRoom = !!o.aside; this.together = !!o.together; this.trayGoes = this.frames === 2 && !!o.trayGoes;
     this.words = [...COUNT_WORDS.slice(0, 10 * this.frames).map(l => l.id), ...slipIds(this.slips)];
     sc.root.add(this.root);
-    if (this.frames === 2) { if (this.tall) { sc.workZoom = TWO.tallZoom; sc.tallShare = TWO.tallShare; } else { sc.closeUp(); sc.workZoom = TWO.wideZoom; } }
+    if (this.frames === 2) { if (this.tall) { sc.workZoom = o.tallZoom ?? TWO.tallZoom; sc.tallShare = TWO.tallShare; } else { sc.closeUp(); sc.workZoom = TWO.wideZoom; } }
     else if (this.tall) { sc.workZoom = 2.4; sc.tallShare = 0.5; } else { sc.closeUp(); sc.workZoom = 1.6; }
     sc.extraWork = () => (this.tray ? [this.keepClear(this.tray), ...this.tray.spare.map(c => c.g), ...this.tray.loose] : []);
   }
   /** the box, not drawn, that the friends keep clear of in place of the tray: round the tray and its counters,
-   *  without the cherries on them. (A cherry is round and sits high: with cherries on, the tray was taller than
-   *  anything the scene sends the friends round, so they stepped in behind it, and on a phone the known number
-   *  stood on the buddy. A candle is tall for the same reason, so candles are left out too; a flame casts no
-   *  shadow and is left out with the meshes that cast none. A strawberry sits as high as a cherry and is left out
-   *  too, its green cap with the meshes that cast no shadow) */
+   *  without the cherries, chips, candles or strawberries on them. (A cherry is round and sits high: with cherries on,
+   *  the tray was taller than anything the scene sends the friends round, so they stepped in behind it, and on a phone
+   *  the known number stood on the buddy. A candle is tall for the same reason; a flame casts no shadow and is left
+   *  out with the meshes that cast none. A strawberry sits as high as a cherry, its green cap with the meshes that
+   *  cast no shadow. A chip drops onto its bun from well above it and lifts away the same way, so while chips came
+   *  or went the friends stepped in behind the trays, and on a phone the camera moved in with them). It is measured
+   *  where the tray comes to rest, as the scene measures a tin still growing in: measured as it slid in from the
+   *  left, the tray pushed the buddy off the screen's edge each time new trays came */
   private keepClear(t: Tray) {
-    const box = new THREE.Box3(), b = new THREE.Box3();
+    const box = new THREE.Box3(), b = new THREE.Box3(), at = t.g.position.clone();
+    t.g.position.set(0, 0, 0);
     t.g.updateMatrixWorld(true);
     t.g.traverse(o => {
       const m = o as THREE.Mesh;
-      if (!m.isMesh || !m.castShadow || ((this.cherry || this.candle) && m.geometry === this.geo.topper) || (this.berry && m.geometry === this.geo.topper)) return;
+      if (!m.isMesh || !m.castShadow || ((this.cherry || this.chip || this.candle) && m.geometry === this.geo.topper) || (this.berry && m.geometry === this.geo.topper)) return;
       m.geometry.computeBoundingBox(); box.union(b.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld));
     });
+    t.g.position.copy(at); t.g.updateMatrixWorld(true);
     if (box.isEmpty()) return t.g;
     if (!this.trayBox) {
       this.geo.box = new THREE.BoxGeometry(1, 1, 1);

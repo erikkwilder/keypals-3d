@@ -228,6 +228,12 @@
   // (on a phone the words above can run long, so the child's guess moves down out of their way)
   const fixedCards = () => narrow ? '.dock, .bottom > *' : '.dock, .mybet, .bottom > *';
   const freeCards = () => narrow ? '.pin > *:not(.hand), .mybet' : '.pin > *:not(.hand)';
+  /** the ring round a card (its first shadow, when that has no offset and no blur), read once: the page's edge
+   *  keeps it whole (at 390 a friend's thought sat 2 px from the edge, its 3 px ring cut off) */
+  const ringOf = (el: HTMLElement) => {
+    if (el.dataset.ring === undefined) el.dataset.ring = /^(?:rgba?\([^)]*\)\s*)?0px 0px 0px (\d+(?:\.\d+)?)px/.exec(getComputedStyle(el).boxShadow)?.[1] ?? '0';
+    return parseFloat(el.dataset.ring);
+  };
   /** how much each kind of card gives way: a number on an edge or the sum stays nearest its place */
   const giveOf = (el: Element) => el.classList.contains('edge') || el.classList.contains('sum') ? 0.15 : el.classList.contains('count') ? 0.3 : 1;
   /** The arrow along a drag: from where to press to where to let go, stopping short of the head. */
@@ -262,7 +268,7 @@
     // spaced by that it overlapped its neighbours until it had grown)
     const box = (el: Element, give: number, n = { x: 0, y: 0 }): Card => {
       const r = el.getBoundingClientRect(), h = el as HTMLElement, w = Math.max(r.width, h.offsetWidth || 0), t = Math.max(r.height, h.offsetHeight || 0);
-      return { x: r.x + r.width / 2 - w / 2 - n.x, y: r.y + r.height / 2 - t / 2 - n.y, w, h: t, give };
+      return { x: r.x + r.width / 2 - w / 2 - n.x, y: r.y + r.height / 2 - t / 2 - n.y, w, h: t, give, ring: ringOf(h) };
     };
     // (each starts from where it was and is pushed apart from there, so it settles and stays still: cardLayout.ts)
     const homes: Free[] = free.map((el, i) => ({ ...box(el, giveOf(el), shownAt[i]), ...(el.dataset.nx === undefined ? {} : { nx: parseFloat(el.dataset.nx), ny: parseFloat(el.dataset.ny ?? '0') }) }));

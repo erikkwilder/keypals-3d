@@ -86,84 +86,85 @@ export interface BackWorld extends World {
   clear(over?: number): Promise<void>;
 }
 
-// When each picture comes, in seconds into its line. A picture: the second its words begin. A movement: [the
-// second it begins, how many seconds it takes], so that it ends with the line. The tray's number stands at a fixed
-// place over the tray, so it comes when its tray has come to rest.
-// TODO retime after recording: every second here is an estimate from the words, at 2.6 words a second.
+// When each picture comes, in seconds into its line, read off the clips' word times. A picture: the second its words
+// begin. A movement: [the second it begins, how many seconds it takes], so that it ends with the line. The tray's
+// number stands at a fixed place over the tray, so it comes when its tray has come to rest. A bun that hops off
+// takes 0.45 s to land and its number comes as it lands, so a count said as the buns hop is cued 0.4 s before each
+// number word; a number put on a bun already in front comes on its word.
 const AT = {
   /** the tray, at rest by "seven"; "The two pink ones" */
-  intro: { tray: [0.2, 1.2], known: 1.4, pink: 2.6 },
-  /** "gets a strawberry"; Sprout Bunny acts it */
-  need: { top: [2.6, 0.8], act: 5 },
+  intro: { tray: [0.1, 1.1], known: 1.2, pink: 2.8 },
+  /** "gets a strawberry"; Sprout Bunny acts it at "Sprout Bunny needs to know" */
+  need: { top: [1.8, 1], act: 3.5 },
   /** "Seven is all the buns" */
-  demo: 1.2,
+  demo: 1.8,
   /** "One bun goes" (the hop) and "six" (its number); "One more goes" and "five"; "That is counting back" */
-  demoCount: { count: [[0.2, 1.4], [3.1, 1.4]], gone: 6 },
-  /** "The last number"; "Sprout Bunny picks" */
-  demoLeft: { last: 0.4, pick: [2, 2] },
+  demoCount: { count: [[0.6, 1.2], [4.1, 1.2]], gone: 7 },
+  /** "The last number"; "so Sprout Bunny picks" */
+  demoLeft: { last: 0.2, pick: [2, 1.6] },
   /** the tray, at rest by "nine buns"; "The two pink ones"; the light off at the line's end */
-  turn: { tray: [0.6, 1.2], known: 2.7, pink: 3.4, dark: 7.8 },
+  turn: { tray: [1.1, 1.2], known: 2.3, pink: 3.9, dark: 7.2 },
   /** "The pink buns go" (the pink buns go, then the cloth lifts); "here come ... strawberries", to the line's end */
-  you: { go: 1.2, top: [2.2, 4.3] },
+  you: { go: 0.7, top: [1.9, 3.3] },
   /** "The pink buns go"; "here come eight strawberries" */
-  both: { go: 4.5, top: [5.5, 2.6] },
+  both: { go: 3.6, top: [4.4, 2.5] },
   /** "The pink buns go" (zero) */
-  zero: 2.6,
+  zero: 2.3,
   /** the words that point at what is left over: "not every bun", "not every strawberry", zero's "buns are still on the tray" */
-  left: { few: 2.8, over: 2.6, zero: 0.4 },
-  /** "Nine"; "Eight"; "Counting back" */
-  bothCount: { count: [2.9, 3.7], gone: 4.6 },
+  left: { few: 2.4, over: 2.2, zero: 0.3 },
+  /** "Nine"; "Eight" (hops); "Counting back" */
+  bothCount: { count: [1.8, 2.8], gone: 4.1 },
   /** "said nine for the first bun"; "nine is all the buns"; "When the first bun goes" (the hop) and "eight are left" */
-  bothWhy: { one: 0.8, all: 3, first: [7.6, 1.6] },
+  bothWhy: { one: 1.1, all: 2.8, first: [6.1, 1.2] },
   /** "the other pink bun" */
-  bothTap: 1.4,
-  /** "your seven" or "Here are all nine buns"; "Tap each pink bun" */
-  yours: { again: 0.4, pink: 3.8 },
-  show: { again: 1.9, pink: 5.8 },
+  bothTap: 0.8,
+  /** "Now let's see" or "Here are all nine buns"; "Tap each pink bun" */
+  yours: { again: 0.3, pink: 3.9 },
+  show: { again: 2, pink: 5.6 },
   /** "Each number"; "the last number"; "seven buns are left" */
-  firstLeft: { gone: 0.3, last: 3.6, a: 5.6 },
-  /** "Here are the nine buns again"; "The two pink buns"; "Sprout Bunny counts"; "Ten"; "Eleven" */
-  palIn: { again: 0.3, pink: 2.6, dark: 4.2, count: [6.4, 7.3] },
+  firstLeft: { gone: 0.1, last: 2.8, a: 5.2 },
+  /** "Here are the nine buns again"; "The two pink buns"; "Sprout Bunny counts"; "Ten"; "Eleven" (hops) */
+  palIn: { again: 0.1, pink: 2.2, dark: 4, count: [5.9, 6.9] },
   /** "Let's try", after "Sprout Bunny says eleven are left" or "You and Sprout Bunny counted on to eleven" */
-  tryPal: { back: [2.3, 3], on: [3.3, 3] },
+  tryPal: { back: [2.5, 1.3], on: [3, 1.2] },
   /** "Four strawberries found no bun" */
-  palOver: 0.3,
-  /** "When buns go"; "Eight"; "Seven"; "Seven" over; "Still seven" */
-  palBack: { again: 1.9, count: [6.4, 7.2], a: 8, still: 10.4 },
-  palOn: { again: 4.6, count: [9.8, 10.6], a: 11.2, still: 13.6 },
-  /** the tray, at rest by "six"; "three pink buns"; "Your buddy counts back"; "Six"; "Five"; "Four" */
-  buddyIn: { tray: [0.2, 1.2], known: 1.8, pink: 3, dark: 5.2, count: [7.2, 8, 8.8] },
+  palOver: 0.2,
+  /** "When buns go"; "Eight"; "Seven" (hops); "Seven" over; "Still seven" */
+  palBack: { again: 2.4, count: [6.2, 6.9], a: 7.9, still: 10.9 },
+  palOn: { again: 3.8, count: [8.2, 8.9], a: 9.9, still: 13.1 },
+  /** the tray, at rest by "six"; "three pink buns"; "Your buddy counts back"; "Six"; "Five"; "Four" (hops) */
+  buddyIn: { tray: [0.1, 1.1], known: 1.2, pink: 2.4, dark: 4.4, count: [6, 7, 7.9] },
   /** "Let's try" */
-  tryBuddy: [2.4, 3],
+  tryBuddy: [2.5, 0.8],
   /** "One strawberry found no bun" */
-  buddyOver: 0.3,
+  buddyOver: 0.2,
   /** "You found it" or "Look at this one"; "Six is all the buns"; "When the first bun goes" (the hop) and "five are left" */
-  found: { one: 0.2, all: 1.6, first: [5.4, 1.6] },
-  look: { one: 0.4, all: 2, first: [5.8, 1.6] },
+  found: { one: 0.2, all: 1.6, first: [5.3, 1.2] },
+  look: { one: 0.3, all: 1.5, first: [4.8, 1.2] },
   /** "the other pink buns" */
-  buddyTap: 1.4,
+  buddyTap: 0.8,
   /** "five"; "Four"; "Three"; "Three buns are left" */
-  so: { count: [1.9, 2.7, 3.5], a: 4.3 },
+  so: { count: [1, 2.3, 3.3], a: 4.3 },
   /** the tray, at rest by "eight buns"; "The two pink ones"; the light off at the line's end */
-  alone: { tray: [0.2, 1.2], known: 3.4, pink: 4.2, dark: 8.4 },
+  alone: { tray: [0.1, 1.2], known: 2.5, pink: 3.9, dark: 6.8 },
   /** "Here are all eight buns"; "Tap each pink bun" */
-  aloneShow: { again: 1.9, pink: 5.8 },
+  aloneShow: { again: 2, pink: 5.8 },
   /** "Each number"; "Seven"; "Six"; "So six buns are left" */
-  aloneLeft: { gone: 2.2, count: [4.6, 5.4], a: 7 },
-  aloneSeen: { count: [4.4, 5.2], a: 6.8 },
+  aloneLeft: { gone: 2.1, count: [4.7, 5.5], a: 7 },
+  aloneSeen: { count: [4.8, 5.6], a: 6.9 },
   /** the tray, at rest by "six buns"; "The pink bun"; the light off at the line's end */
-  one: { tray: [0.6, 1.2], known: 2.2, pink: 3.4, dark: 7.3 },
-  /** "Here are all six buns"; "Only the pink bun goes"; "we count back one number" (the hop) and "Five"; "Five buns are left" */
-  oneLeft: { again: 0.2, pink: 4, first: [6, 1.2], a: 8.8 },
-  /** the sum written piece by piece as it is read, each with its light: the first number (every bun); "take away"
-   *  (the sign); the second number (the buns that went); "is" and what is left */
-  sum: { every: 3, sign: 3.4, gone: 4, a: 4.7 },
+  one: { tray: [0.2, 1.2], known: 1.7, pink: 3.1, dark: 5.8 },
+  /** "Here are all six buns"; "Only the pink bun goes"; "one number" (the hop) and "Five"; "Five buns are left" */
+  oneLeft: { again: 0.1, pink: 3.5, first: [5.8, 1.3], a: 7.9 },
+  /** the sum written piece by piece as it is read, each with its light, for each tray's line: the first number
+   *  (every bun); "take away" (the sign); the second number (the buns that went); "is" and what is left */
+  sum: { buddy: { every: 2.8, sign: 3.7, gone: 4.1, a: 4.5 }, alone: { every: 2.9, sign: 3.4, gone: 4.1, a: 4.5 }, one: { every: 2.9, sign: 3.5, gone: 4.1, a: 4.5 } },
   /** "one number for each bun that went" (the buns that went); the tray goes at the line's end */
-  off: { gone: 1.4, go: [2.9, 1.2] },
+  off: { gone: 1, go: [2.6, 1] },
   /** the tray, at rest by "ten buns"; "The three pink ones"; the light off at the line's end */
-  check: { tray: [1.8, 1.2], known: 3.4, pink: 4.2, dark: 9.6 },
-  /** "Here are all ten buns"; "When the first bun goes" (the hop) and "nine are left"; "Then eight"; "Then seven"; "seven buns are left" */
-  next: { again: 2.3, first: [6.4, 1.6], count: [10, 10.9], a: 14.6 },
+  check: { tray: [1.6, 1.2], known: 2.8, pink: 4.2, dark: 8 },
+  /** "Here are all ten buns"; "When the first bun goes" (the hop) and "nine are left"; "Then eight"; "Then seven" (hops); "seven buns are left" */
+  next: { again: 2, first: [5.5, 1.3], count: [8, 9.2], a: 12.6 },
 };
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the two the kit asks for when a tap
@@ -321,7 +322,7 @@ async function play(t: Teller, w: BackWorld): Promise<Notes> {
   // The child alone (rules 12a, 47): a child who was not right at first gets a tray under the cloth, asked cold, and
   // sends its pink buns off with their own taps. If that number was wrong too, one more tray under the cloth, with
   // one pink bun. A child who was right goes on.
-  let last: Tray = BUDDY, sum = 'buddy';
+  let last: Tray = BUDDY, sum: keyof typeof AT.sum = 'buddy';
   if (first !== left(FIRST)) {
     t.beat(5);
     await t.sayWith('ep.back.alone', [[AT.alone.tray[0], () => w.trayIn(left(ALONE), AT.alone.tray[1], ALONE[1], true)], [AT.alone.known, () => w.known('ab', ALONE[0])], [AT.alone.pink, () => w.light('b')], [AT.alone.dark, () => w.light(null)]]);
@@ -353,7 +354,7 @@ async function play(t: Teller, w: BackWorld): Promise<Notes> {
   // lit on its buns, and the minus sign, alone lit, at "take away". It stays until the child moves on.
   t.beat(6);
   const write = (upto: number, lit: BackLit) => () => { w.writeTake(...last, upto); w.light(lit); };
-  await t.sayWith(`ep.back.sum.${sum}`, [[AT.sum.every, write(1, 'every')], [AT.sum.sign, write(2, 'sign')], [AT.sum.gone, write(3, 'gone')], [AT.sum.a, write(5, 'a')]]);
+  await t.sayWith(`ep.back.sum.${sum}`, [[AT.sum[sum].every, write(1, 'every')], [AT.sum[sum].sign, write(2, 'sign')], [AT.sum[sum].gone, write(3, 'gone')], [AT.sum[sum].a, write(5, 'a')]]);
   await t.go('Next');
 
   // This story's own ending, the same words for every child (each one counted back, by taps or by watching "Show

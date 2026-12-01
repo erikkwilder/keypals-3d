@@ -108,25 +108,25 @@ const AT = {
   /** "Each ball goes in the row for balls"; "each block goes in the row for blocks" */
   demoSort: { balls: [1.7, 1.9], blocks: [4.9, 0.6] },
   /** "They are partners" (the one pair is joined); "The other ball has no partner" */
-  demoMatch: { partners: [4.8, 0.5], left: 6.6 },
+  demoMatch: { partners: [5.2, 0.5], left: 7 },
   /** "Here come more prizes, all mixed up" (the three from before leave as the new ones come) */
   again: [1.7, 2.3],
   /** "the row for balls"; "the row for blocks" */
-  sortDo: { balls: 2.5, blocks: 4.9 },
+  sortDo: { balls: 2.4, blocks: 4.7 },
   /** "count the balls", "count the blocks" */
   count: { ball: 0.6, block: 0.5 },
   /** "more balls" (the white circle on the row the child chose); then "by giving each prize a partner from the
    *  other row": the partners begin `wait` seconds later and the last pair is joined, over `over`, as the line ends */
   you: { ball: { flag: 0.8, wait: 2.3, over: 2.4 }, block: { flag: 0.8, wait: 2.2, over: 2.3 } },
   /** "one ball is left with no partner", "one block has none": in each line that says what the child's answer showed */
-  left: { 'right.ball': 4.3, 'right.block': 4.2, 'wrong.ball': 5.6, 'wrong.block': 4.4 } as Record<string, number>,
+  left: { 'right.ball': 4.3, 'right.block': 4.2, 'wrong.ball': 5.5, 'wrong.block': 4 } as Record<string, number>,
   /** each count as it is said ("four balls", "three blocks"), and where the written form comes: "Three is more
    *  than two", "Four is more than three" (the first pile's line shows no written form) */
   why: { 'why.m': { a: 0.7, b: 2.2, sum: 3.7 }, 'why.x': { a: 0.7, b: 2.1, sum: 5.8 }, 'why.c': { a: 0.7, b: 2.2, sum: 5.9 } },
   /** "push the blocks apart, their row gets longer" */
   buddy: [2.3, 2.5],
   /** "there are still three blocks", in the two lines that answer the buddy's question */
-  still: { right: 6.9, wrong: 6.2 },
+  still: { right: 7.3, wrong: 6.3 },
   /** "The blocks go back to their partners" (back, then joined); "one ball still has no partner" */
   back: { home: [0.2, 0.9], partners: 1.1, left: 2.5 },
   /** "Here comes one more prize" (it drops in front); "it goes with the blocks" (it is put in their row) */
