@@ -314,6 +314,14 @@ The full text, with Erik's words and why each exists, is `docs/lesson-rules.md`.
 **I. Erik on How Many Cookies? with its pictures**
 - 45. Movement begins while the line about it is being said, and the two finish together; a stop is kept only where it teaches better.
 - 46. Every recorded line is checked for blips inside it, not only at its edges.
+- 47. The child does the lesson's own step alone at least once, nothing handed over: on the solo tray and the next day, ask first and show the working after.
+- 48. The closing line says what this child really did.
+- 49. A new word comes after the thing it names, and means one thing.
+- 50. The narrator gives a command only when the child's hands are asked for.
+- 51. A wrong move gets words the first time, with its reason, and is shown kindly after the second.
+- 52. What marks a mistake never marks the answer, and the answer is never marked just before it is asked for.
+- 53. A line that fits any number says "not every", never "a" or "one".
+- 54. The step is given its purpose before it is done.
 
 ## 15. Traps others fell into
 
@@ -342,3 +350,26 @@ The full text, with Erik's words and why each exists, is `docs/lesson-rules.md`.
 - **A driver patch for a new kind of hands** (a tap on a place, a tap on a thing): copy `~/Documents/keypals-lessons-2026-11/fresh/lessons/make-ten/drive-patch.py` and change its selectors.
 - **The run output's "narrator clips" line can read 0** when clips play from the copies kept for a dropped connection. Count from "clips started" and "played" instead.
 - **The first fix pass is part of the lesson.** The lead's cold read found two lines to change and the last look found a card hiding the pink buns on a phone; plan for one more short round after the first full play.
+
+### Found on the second reads of Sort and Count and Count On (30 Nov 2026): write these in from the start
+
+Each script is read once more by someone who did not write it, before it is recorded. These are what those reads found; a retake costs credits, so get them right in the first draft.
+
+- **The need says its reason in the question's own words.** "Each winner gets one prize. So which are there more of?" does not follow. Say what happens ("If there are more balls than blocks, some balls will be left over") and ask with the same word.
+- **A friend's answer is tried on the thing too** (rule 15), never called wrong on the narrator's word: the buddy's 6 is put on the tray as 6 cherries, a bun stays bare, and only then is the child asked where the count went wrong.
+- **Clear the try before a find-it tap.** A ring left on the bare bun is what the child taps. Take the try's marks away in the asking line.
+- **A child who has the friend's wrong idea themselves skips the friend's part**, so their own path must carry the whole reason, as the friend's does.
+- **No command without a hands step.** "Push each block back" sounds like a job for the child while the picture does it. Tell it: "The blocks go back to their partners."
+- **A question's idea must have been given.** "Which number is quicker to start from?" leaned on never having been told you may start from either: "We know both numbers, 2 and 6. Which one is quicker to start from?"
+- **The first wrong move in a hands step gets one short kind line with its reason**, heard and not shown; after that, only the shake. The kit asks for it through `onWord` and lists it in `words`; `src/lib/three/slips.ts` keeps each to once a lesson, and the lesson hands the ids to the kit. A find-it tap gives a hint after the first wrong tap and is shown kindly after the second.
+- **What matters most must not look like a mistake.** The prize with no partner had a red ring and a shake, and a shake is what a wrong drop gets. It hops.
+- **The written form is led in by words on every path**: the child who was wrong must also hear "We can write that with numbers" before the card comes.
+- **The ending credits the child** for what their hands did: "You put every prize in its own row and counted them all, so…".
+- **Nothing is said to have happened that the child did not see** ("Sprout Bunny counted them when they went on the tray"). Say "We know there are 5 blue buns" and show the number.
+- **Words that can be heard another way.** "Counts on every pink bun" is heard as counting on top of the buns: "counts on, one number for every pink bun". A question asked again on another day must not lean on "now".
+- **The narrator's feeling tags.** The narrator is recorded with ElevenLabs v4 (the lead records; a builder never does). Each spoken form starts with one gentle direction in square brackets, and may carry a second where the feeling turns: `[calm, warm]`, `[warm]`, `[curious]`, `[gently]`, `[gently, encouraging]`, `[clearly]`, `[slowly, clearly]`, `[lightly]`, `[happy, proud]`. Nothing bigger (no "excited"). The words shown never carry a tag. Count and check words with `wordsOf()` from `scripts/voice/eleven.mjs`.
+- **Count words belong to the narrator's voice.** A lesson recorded in the new voice has its voice key in `NEW_VOICE` (`src/lib/content/voice.ts`); the others hear the earlier voice's count words.
+- **Sources.** Name a study in the code only when you are sure of what it says; put the rest, and every working note, in your hand-off note. Code comments are public.
+- **Send the script for its second read when the lines are written**, before the lesson's code is: notes then cost nothing.
+- **The child chooses the lesson's step at least once** (rule 47). A script that says "tap a pink bun to move it over" on every tray, or gives every double before asking, only ever checks the last small sum. On the solo tray and the next day, ask cold and let the working make the move after.
+- **Purpose before the step** (rule 54): "A full tray is 10, and 10 is easy to add to. So Sprout Bunny moves one pink bun over."

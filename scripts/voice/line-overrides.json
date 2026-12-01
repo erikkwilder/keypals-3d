@@ -75,7 +75,8 @@
   },
   "n.19": {
     "seed": 101,
-    "why": "voice B, 2026-11-24: the first take ran out in the middle of the word"
+    "text": "[quickly] nineteen",
+    "why": "George says the teens slowly (about 900 to 960 ms on five seeds); a count word has to end within 850 ms, so this one is asked for quickly"
   },
   "ep.eq.b.ask": {
     "seed": 202,
@@ -188,5 +189,28 @@
   "ep.counton.alone.why": {
     "seed": 101,
     "why": "first take heard as 'how many bums' for 'how many buns'"
+  },
+  "n.13": {
+    "seed": 102,
+    "why": "George's first takes ran 853 and 863 ms; a count word has to end within 850 ms"
+  },
+  "n.14": {
+    "seed": 101,
+    "text": "[quickly] fourteen",
+    "why": "George says the teens slowly (about 900 to 960 ms on five seeds); a count word has to end within 850 ms, so this one is asked for quickly"
+  },
+  "n.16": {
+    "seed": 101,
+    "text": "[quickly] sixteen",
+    "why": "George says the teens slowly (about 900 to 960 ms on five seeds); a count word has to end within 850 ms, so this one is asked for quickly"
+  },
+  "n.17": {
+    "seed": 101,
+    "text": "[quickly] seventeen",
+    "why": "George says the teens slowly (about 900 to 960 ms on five seeds); a count word has to end within 850 ms, so this one is asked for quickly"
+  },
+  "n.18": {
+    "seed": 102,
+    "why": "the first take was heard as another word by one of two listeners (Whisper large: \"A-Team\"; small: \"18\")"
   }
 }
