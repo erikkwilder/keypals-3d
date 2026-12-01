@@ -18735,5 +18735,1293 @@
   "warns": [],
   "heard": "The first tray is full. It holds 10.",
   "match": 1
+ },
+ "ep.back.intro": {
+  "id": "ep.back.intro",
+  "voice": "coach",
+  "text": "Sprout Bunny baked 7 buns. The 2 pink ones are a present for the neighbours, so they will go.",
+  "ms": 6181,
+  "lufs": -20.9,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -63.6,
+  "headPeak": -52.8,
+  "tailRms": -63.7,
+  "tailPeak": -48.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.199,
+    "kind": "lone burst",
+    "size": -31.122805011810808,
+    "why": "22 ms of sound (7 ms within 12 dB of its peak, -31 dBFS) alone between 12 ms and 22 ms of near silence"
+   },
+   {
+    "t": 3.952,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 83 Hz; the clip's pitch 158 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny baked seven buns. The two pink ones are a present for the neighbours, so they will go.",
+  "match": 1
+ },
+ "ep.back.need": {
+  "id": "ep.back.need",
+  "voice": "coach",
+  "text": "Each bun that stays on the tray gets a strawberry. So Sprout Bunny needs to know how many will be left.",
+  "ms": 6311,
+  "lufs": -21.9,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -67.1,
+  "headPeak": -49.9,
+  "tailRms": -65.6,
+  "tailPeak": -55.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Each bun that stays on the tray gets a strawberry, so Sprout Bunny needs to know how many will be left.",
+  "match": 1
+ },
+ "ep.back.demo": {
+  "id": "ep.back.demo",
+  "voice": "coach",
+  "text": "Watch first. 7 is all the buns, with none gone yet.",
+  "ms": 5368,
+  "lufs": -21.4,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -54,
+  "headPeak": -40.2,
+  "tailRms": -63.1,
+  "tailPeak": -49.9,
+  "blips": [],
+  "warns": [],
+  "heard": "Watch first. Seven is all the buns, with none gone yet.",
+  "match": 1
+ },
+ "ep.back.demo.count": {
+  "id": "ep.back.demo.count",
+  "voice": "coach",
+  "text": "One bun goes, and 6 are left. One more goes, and 5 are left. That is counting back from 7.",
+  "ms": 9090,
+  "lufs": -21.2,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63.3,
+  "headPeak": -49.1,
+  "tailRms": -63.1,
+  "tailPeak": -49.6,
+  "blips": [],
+  "warns": [],
+  "heard": "One bun goes and six are left. One more goes and five are left. That is counting back from seven.",
+  "match": 1
+ },
+ "ep.back.demo.left": {
+  "id": "ep.back.demo.left",
+  "voice": "coach",
+  "text": "The last number is 5, so Sprout Bunny picks 5 strawberries.",
+  "ms": 4510,
+  "lufs": -20.7,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -51.1,
+  "headPeak": -37.6,
+  "tailRms": -61,
+  "tailPeak": -45.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.729,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 156 Hz)"
+   }
+  ],
+  "heard": "The last number is five, so Sprout Bunny picks five strawberries.",
+  "match": 1
+ },
+ "ep.back.turn": {
+  "id": "ep.back.turn",
+  "voice": "coach",
+  "text": "Your turn now. This tray has 9 buns. The 2 pink ones will go, and a cloth keeps the others warm.",
+  "ms": 7578,
+  "lufs": -21.7,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.2,
+  "headPeak": -50.1,
+  "tailRms": -67,
+  "tailPeak": -58.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 5.783,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 160 Hz)"
+   }
+  ],
+  "heard": "your turn now this tray has nine buns the two pink ones will go and a cloth keeps the others warm",
+  "match": 1
+ },
+ "ep.back.how": {
+  "id": "ep.back.how",
+  "voice": "coach",
+  "text": "How many buns will be left on the tray?",
+  "ms": 2460,
+  "lufs": -20,
+  "tp": -4.6,
+  "fullScale": 0,
+  "headRms": -43.8,
+  "headPeak": -22.4,
+  "tailRms": -64.8,
+  "tailPeak": -50.5,
+  "blips": [],
+  "warns": [],
+  "heard": "How many buns will be left on the tray?",
+  "match": 1
+ },
+ "ep.back.try.you": {
+  "id": "ep.back.try.you",
+  "voice": "coach",
+  "text": "You said {n}. The pink buns go, and here come {n} strawberries, one to a bun.",
+  "ms": 5403,
+  "lufs": -20.1,
+  "tp": -2.6,
+  "fullScale": 0,
+  "headRms": -60.8,
+  "headPeak": -44.3,
+  "tailRms": -61.1,
+  "tailPeak": -47.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.299,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 162 Hz)"
+   }
+  ],
+  "heard": "The pink buns go, and here come as many strawberries as you said. One to a bun.",
+  "match": 1
+ },
+ "ep.back.try.you.one": {
+  "id": "ep.back.try.you.one",
+  "voice": "coach",
+  "text": "You said {n}. The pink bun goes, and here come {n} strawberries, one to a bun.",
+  "ms": 5588,
+  "lufs": -20.2,
+  "tp": -3,
+  "fullScale": 0,
+  "headRms": -65.1,
+  "headPeak": -51.3,
+  "tailRms": -62.8,
+  "tailPeak": -50.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.229,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 184 Hz)"
+   }
+  ],
+  "heard": "The pink bun goes, and here come as many strawberries as you said. One to a bun.",
+  "match": 1
+ },
+ "ep.back.try.both": {
+  "id": "ep.back.try.both",
+  "voice": "coach",
+  "text": "You said 8, and so did your buddy. The pink buns go, and here come 8 strawberries, one to a bun.",
+  "ms": 7189,
+  "lufs": -22.2,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -67.3,
+  "headPeak": -53.9,
+  "tailRms": -64.1,
+  "tailPeak": -52.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.7,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 85 Hz; the clip's pitch 194 Hz)"
+   }
+  ],
+  "heard": "You said eight, and so did your buddy. The pink buns go, and here come eight strawberries, one to a bun.",
+  "match": 1
+ },
+ "ep.back.right": {
+  "id": "ep.back.right",
+  "voice": "coach",
+  "text": "Every bun has a strawberry, and every strawberry has a bun. Your {n} strawberries were just enough.",
+  "ms": 6211,
+  "lufs": -20,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -66.8,
+  "headPeak": -50.2,
+  "tailRms": -62.5,
+  "tailPeak": -44.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.875,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 186 Hz)"
+   }
+  ],
+  "heard": "Every bun has a strawberry, and every strawberry has a bun. Your strawberries were just enough.",
+  "match": 1
+ },
+ "ep.back.few": {
+  "id": "ep.back.few",
+  "voice": "coach",
+  "text": "All your strawberries are on buns, but not every bun has one. So more than {n} buns are left.",
+  "ms": 6525,
+  "lufs": -23.3,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.9,
+  "headPeak": -53.8,
+  "tailRms": -61.9,
+  "tailPeak": -47.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.454,
+    "kind": "lone burst",
+    "size": -43.90090543747316,
+    "why": "9 ms of sound (9 ms within 12 dB of its peak, -44 dBFS) alone between 43 ms and 16 ms of near silence"
+   }
+  ],
+  "heard": "All your strawberries are on buns, but not every bun has one. So more buns are left than you said.",
+  "match": 1
+ },
+ "ep.back.over": {
+  "id": "ep.back.over",
+  "voice": "coach",
+  "text": "Every bun has a strawberry, but not every strawberry has a bun. So fewer than {n} buns are left.",
+  "ms": 6979,
+  "lufs": -20.1,
+  "tp": -2.6,
+  "fullScale": 0,
+  "headRms": -66.2,
+  "headPeak": -54.5,
+  "tailRms": -62.7,
+  "tailPeak": -48.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Every bun has a strawberry, but not every strawberry has a bun. So fewer buns are left than you said.",
+  "match": 1
+ },
+ "ep.back.try.zero": {
+  "id": "ep.back.try.zero",
+  "voice": "coach",
+  "text": "You said 0. The pink buns go, and with 0, Sprout Bunny picks no strawberries at all.",
+  "ms": 6645,
+  "lufs": -20.5,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -52.8,
+  "headPeak": -33.2,
+  "tailRms": -63,
+  "tailPeak": -53.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.823,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 188 Hz)"
+   }
+  ],
+  "heard": "You said zero. The pink buns go. And with zero, Sprout Bunny picks no strawberries at all.",
+  "match": 1
+ },
+ "ep.back.try.zero.one": {
+  "id": "ep.back.try.zero.one",
+  "voice": "coach",
+  "text": "You said 0. The pink bun goes, and with 0, Sprout Bunny picks no strawberries at all.",
+  "ms": 6705,
+  "lufs": -21.5,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -45.1,
+  "headPeak": -26.1,
+  "tailRms": -66.1,
+  "tailPeak": -52.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.737,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 107 Hz; the clip's pitch 197 Hz)"
+   }
+  ],
+  "heard": "You said zero. The pink bun goes. And with zero, Sprout Bunny picks no strawberries at all.",
+  "match": 1
+ },
+ "ep.back.zero": {
+  "id": "ep.back.zero",
+  "voice": "coach",
+  "text": "But buns are still on the tray, and each one needs a strawberry. So more than 0 buns are left.",
+  "ms": 6166,
+  "lufs": -20.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -64,
+  "headPeak": -52.6,
+  "tailRms": -61.9,
+  "tailPeak": -47.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.436,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 77 Hz; the clip's pitch 137 Hz)"
+   }
+  ],
+  "heard": "But buns are still on the tray, and each one needs a strawberry, so more than zero buns are left.",
+  "match": 1
+ },
+ "ep.back.both.count": {
+  "id": "ep.back.both.count",
+  "voice": "coach",
+  "text": "Your buddy counted back like this: 9, 8. Counting back is the right idea.",
+  "ms": 6171,
+  "lufs": -20.9,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.5,
+  "headPeak": -49.3,
+  "tailRms": -65.9,
+  "tailPeak": -53.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Your buddy counted back like this. Nine, eight. Counting back is the right idea.",
+  "match": 1
+ },
+ "ep.back.both.why": {
+  "id": "ep.back.both.why",
+  "voice": "coach",
+  "text": "But your buddy said 9 for the first bun, and 9 is all the buns, with none gone yet. When the first bun goes, 8 are left, so we say 8.",
+  "ms": 9439,
+  "lufs": -21,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -66.7,
+  "headPeak": -51.1,
+  "tailRms": -64.2,
+  "tailPeak": -50.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.226,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 83 Hz; the clip's pitch 181 Hz)"
+   }
+  ],
+  "heard": "But your buddy said nine for the first bun, and nine is all the buns, with none gone yet. When the first bun goes, eight are left, so we say eight.",
+  "match": 1
+ },
+ "ep.back.both.tap": {
+  "id": "ep.back.both.tap",
+  "voice": "coach",
+  "text": "Now tap the other pink bun, and listen.",
+  "ms": 2844,
+  "lufs": -21.7,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -66.9,
+  "headPeak": -53.4,
+  "tailRms": -65.7,
+  "tailPeak": -50.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.41,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 155 Hz)"
+   },
+   {
+    "t": 1.236,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 155 Hz)"
+   },
+   {
+    "t": 1.535,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 155 Hz)"
+   }
+  ],
+  "heard": "Now tap the other pink bun and listen.",
+  "match": 1
+ },
+ "ep.back.first.show": {
+  "id": "ep.back.first.show",
+  "voice": "coach",
+  "text": "Let's count back and see. Here are all 9 buns, with the cloth off. Tap each pink bun, and listen for how many are left.",
+  "ms": 8402,
+  "lufs": -20.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -51.9,
+  "headPeak": -31.4,
+  "tailRms": -67.5,
+  "tailPeak": -57.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.36,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 175 Hz)"
+   },
+   {
+    "t": 5.095,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 175 Hz)"
+   },
+   {
+    "t": 6.118,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 89 Hz; the clip's pitch 175 Hz)"
+   }
+  ],
+  "heard": "Let's count back and see. Here are all nine buns with the cloth off. Tap each pink bun and listen for how many are left.",
+  "match": 1
+ },
+ "ep.back.first.yours": {
+  "id": "ep.back.first.yours",
+  "voice": "coach",
+  "text": "Now let's see how counting back finds your 7. Tap each pink bun, and listen for how many are left.",
+  "ms": 6650,
+  "lufs": -22.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -66.9,
+  "headPeak": -50.2,
+  "tailRms": -68.9,
+  "tailPeak": -56,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.119,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 84 Hz; the clip's pitch 180 Hz)"
+   }
+  ],
+  "heard": "Now let's see how counting back finds your seven. Tap each pink bun and listen for how many are left.",
+  "match": 1
+ },
+ "ep.back.first.left": {
+  "id": "ep.back.first.left",
+  "voice": "coach",
+  "text": "Each number told us how many were left, and the last number was 7. So 7 buns are left.",
+  "ms": 6565,
+  "lufs": -20.8,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -52.7,
+  "headPeak": -34,
+  "tailRms": -63.2,
+  "tailPeak": -50.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.668,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 138 Hz)"
+   }
+  ],
+  "heard": "Each number told us how many were left, and the last number was seven. So, seven buns are left.",
+  "match": 1
+ },
+ "ep.back.pal.in": {
+  "id": "ep.back.pal.in",
+  "voice": "coach",
+  "text": "Here are the 9 buns again. The 2 pink buns go, and Sprout Bunny counts like this: 10, 11.",
+  "ms": 8057,
+  "lufs": -20,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -61.8,
+  "headPeak": -45.1,
+  "tailRms": -62.7,
+  "tailPeak": -53.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.535,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 165 Hz)"
+   },
+   {
+    "t": 3.883,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 165 Hz)"
+   }
+  ],
+  "heard": "Here are the nine buns again. The two pink buns go, and Sprout Bunny counts like this. Ten. Eleven.",
+  "match": 1
+ },
+ "ep.back.pal.ask": {
+  "id": "ep.back.pal.ask",
+  "voice": "coach",
+  "text": "Sprout Bunny counted on from 9. When buns go, do we count on or count back?",
+  "ms": 6276,
+  "lufs": -20.8,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -62.6,
+  "headPeak": -49.4,
+  "tailRms": -60.9,
+  "tailPeak": -48.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.967,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 168 Hz)"
+   },
+   {
+    "t": 4.702,
+    "kind": "lone burst",
+    "size": -44.311280659452734,
+    "why": "15 ms of sound (15 ms within 12 dB of its peak, -44 dBFS) alone between 16 ms and 16 ms of near silence"
+   },
+   {
+    "t": 5.493,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 168 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny counted on from nine. When buns go, do we count on or count back?",
+  "match": 1
+ },
+ "ep.back.try.pal": {
+  "id": "ep.back.try.pal",
+  "voice": "coach",
+  "text": "Sprout Bunny says 11 are left. Let's try 11 strawberries.",
+  "ms": 4819,
+  "lufs": -20.2,
+  "tp": -3.2,
+  "fullScale": 0,
+  "headRms": -61.7,
+  "headPeak": -44.3,
+  "tailRms": -63.5,
+  "tailPeak": -49.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.597,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 173 Hz)"
+   },
+   {
+    "t": 1.204,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 173 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny says 11 are left. Let's try 11 strawberries.",
+  "match": 1
+ },
+ "ep.back.try.pal.you": {
+  "id": "ep.back.try.pal.you",
+  "voice": "coach",
+  "text": "You and Sprout Bunny counted on to 11. Let's try 11 strawberries.",
+  "ms": 5240,
+  "lufs": -20.7,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -62.9,
+  "headPeak": -46.3,
+  "tailRms": -58.5,
+  "tailPeak": -53.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.791,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 79 Hz; the clip's pitch 182 Hz)"
+   }
+  ],
+  "heard": "You and Sprout Bunny counted on to eleven. Let's try eleven strawberries.",
+  "match": 1
+ },
+ "ep.back.pal.over": {
+  "id": "ep.back.pal.over",
+  "voice": "coach",
+  "text": "4 strawberries found no bun. So fewer than 11 buns are left.",
+  "ms": 4979,
+  "lufs": -20,
+  "tp": -3.6,
+  "fullScale": 0,
+  "headRms": -66.7,
+  "headPeak": -50.6,
+  "tailRms": -62.7,
+  "tailPeak": -49.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Four strawberries found no bun, so fewer than 11 buns are left.",
+  "match": 1
+ },
+ "ep.back.pal.back": {
+  "id": "ep.back.pal.back",
+  "voice": "coach",
+  "text": "Yes, we count back. When buns go, fewer are left, so the numbers get smaller: 8, 7. If no bun goes, nothing changes. Still 7.",
+  "ms": 11810,
+  "lufs": -21,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.6,
+  "headPeak": -51.1,
+  "tailRms": -63.6,
+  "tailPeak": -49.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Yes, we count back. When bums go, fewer are left, so the numbers get smaller. Eight, seven. If no bun goes, nothing changes. Still seven.",
+  "match": 0.99
+ },
+ "ep.back.pal.on": {
+  "id": "ep.back.pal.on",
+  "voice": "coach",
+  "text": "We count on when buns come, so the numbers get bigger. But when buns go, fewer are left, so the numbers get smaller: 8, 7. If no bun goes, nothing changes. Still 7.",
+  "ms": 14028,
+  "lufs": -22.9,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -59,
+  "headPeak": -41.3,
+  "tailRms": -66.5,
+  "tailPeak": -52.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.252,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 149 Hz)"
+   },
+   {
+    "t": 1.434,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 149 Hz)"
+   }
+  ],
+  "heard": "We count on when buns come, so the numbers get bigger. But when buns go, fewer are left, so the numbers get smaller. 8. 7. If no bun goes, nothing changes. Still 7.",
+  "match": 1
+ },
+ "ep.back.buddy.in": {
+  "id": "ep.back.buddy.in",
+  "voice": "coach",
+  "text": "This next tray has 6 buns, and 3 pink buns go. Your buddy counts back like this: 6, 5, 4.",
+  "ms": 8975,
+  "lufs": -22.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -55.5,
+  "headPeak": -38.1,
+  "tailRms": -68.1,
+  "tailPeak": -53.6,
+  "blips": [],
+  "warns": [],
+  "heard": "This next tray has six buns and three pink buns go. Your buddy counts back like this. Six, five, four.",
+  "match": 1
+ },
+ "ep.back.try.buddy": {
+  "id": "ep.back.try.buddy",
+  "voice": "coach",
+  "text": "So your buddy says 4 are left. Let's try 4 strawberries.",
+  "ms": 4500,
+  "lufs": -21,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -54.1,
+  "headPeak": -37.3,
+  "tailRms": -67.3,
+  "tailPeak": -56.3,
+  "blips": [],
+  "warns": [],
+  "heard": "So your buddy says four are left. Let's try four strawberries.",
+  "match": 1
+ },
+ "ep.back.buddy.over": {
+  "id": "ep.back.buddy.over",
+  "voice": "coach",
+  "text": "One strawberry found no bun on the tray. So fewer than 4 buns are left.",
+  "ms": 5253,
+  "lufs": -20.1,
+  "tp": -3.1,
+  "fullScale": 0,
+  "headRms": -62.2,
+  "headPeak": -45.3,
+  "tailRms": -64.9,
+  "tailPeak": -51.9,
+  "blips": [],
+  "warns": [],
+  "heard": "One strawberry found no bun on the tray, so fewer than four buns are left.",
+  "match": 1
+ },
+ "ep.back.buddy.ask": {
+  "id": "ep.back.buddy.ask",
+  "voice": "coach",
+  "text": "Tap the bun where your buddy's count first went wrong.",
+  "ms": 3380,
+  "lufs": -20.8,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -51.3,
+  "headPeak": -34.6,
+  "tailRms": -63.3,
+  "tailPeak": -52.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.722,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 154 Hz)"
+   }
+  ],
+  "heard": "Tap the bun where your buddy's count first went wrong.",
+  "match": 1
+ },
+ "ep.back.buddy.hint": {
+  "id": "ep.back.buddy.hint",
+  "voice": "coach",
+  "text": "Yes, {n} is too big. But the count went wrong before that bun.",
+  "ms": 4939,
+  "lufs": -20,
+  "tp": -2.8,
+  "fullScale": 0,
+  "headRms": -66.9,
+  "headPeak": -50.8,
+  "tailRms": -62.8,
+  "tailPeak": -50.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.751,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 148 Hz)"
+   }
+  ],
+  "heard": "Yes, that number is too big. But the count went wrong before that bun.",
+  "match": 1
+ },
+ "ep.back.buddy.found": {
+  "id": "ep.back.buddy.found",
+  "voice": "coach",
+  "text": "You found it. 6 is all the buns, with none gone yet. When the first bun goes, 5 are left, so we say 5.",
+  "ms": 9100,
+  "lufs": -20,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -66.1,
+  "headPeak": -50.3,
+  "tailRms": -65.5,
+  "tailPeak": -55.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.388,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 95 Hz; the clip's pitch 186 Hz)"
+   }
+  ],
+  "heard": "You found it! Six is all the buns, with none gone yet. When the first bun goes, five are left, so we say five.",
+  "match": 1
+ },
+ "ep.back.buddy.look": {
+  "id": "ep.back.buddy.look",
+  "voice": "coach",
+  "text": "Look at this one. 6 is all the buns, with none gone yet. When the first bun goes, 5 are left, so we say 5.",
+  "ms": 8516,
+  "lufs": -20.6,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -65.4,
+  "headPeak": -51.9,
+  "tailRms": -62.7,
+  "tailPeak": -49.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.195,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 200 Hz)"
+   },
+   {
+    "t": 5.246,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 77 Hz; the clip's pitch 200 Hz)"
+   }
+  ],
+  "heard": "look at this one six is all the buns with none gone yet when the first bun goes five are left so we say five",
+  "match": 1
+ },
+ "ep.back.buddy.tap": {
+  "id": "ep.back.buddy.tap",
+  "voice": "coach",
+  "text": "Now tap the other pink buns, and listen.",
+  "ms": 3008,
+  "lufs": -22.2,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -71.2,
+  "headPeak": -59.1,
+  "tailRms": -66.5,
+  "tailPeak": -55.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.274,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 142 Hz)"
+   },
+   {
+    "t": 1.557,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 142 Hz)"
+   },
+   {
+    "t": 2.29,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 142 Hz)"
+   }
+  ],
+  "heard": "Now tap the other pink buns and listen.",
+  "match": 1
+ },
+ "ep.back.buddy.so": {
+  "id": "ep.back.buddy.so",
+  "voice": "coach",
+  "text": "So the count goes 5, 4, 3. 3 buns are left, not 4.",
+  "ms": 6506,
+  "lufs": -20.2,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -59.5,
+  "headPeak": -43.1,
+  "tailRms": -66,
+  "tailPeak": -57.3,
+  "blips": [],
+  "warns": [],
+  "heard": "So the count goes five, four, three. Three buns are left, not four.",
+  "match": 1
+ },
+ "ep.back.alone": {
+  "id": "ep.back.alone",
+  "voice": "coach",
+  "text": "This tray is just for you. It has 8 buns. The 2 pink ones will go, and a cloth keeps the others warm.",
+  "ms": 7194,
+  "lufs": -20.8,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -66.1,
+  "headPeak": -52.4,
+  "tailRms": -63.2,
+  "tailPeak": -54.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.841,
+    "kind": "lone burst",
+    "size": -30.119019041138525,
+    "why": "16 ms of sound (10 ms within 12 dB of its peak, -30 dBFS) alone between 10 ms and 10 ms of near silence"
+   }
+  ],
+  "heard": "This tray is just for you. It has eight buns. The two pink ones will go, and a cloth keeps the others warm.",
+  "match": 1
+ },
+ "ep.back.alone.show": {
+  "id": "ep.back.alone.show",
+  "voice": "coach",
+  "text": "Let's count back and see. Here are all 8 buns, with the cloth off. Tap each pink bun, and listen for how many are left.",
+  "ms": 8546,
+  "lufs": -22.9,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -65.7,
+  "headPeak": -49.5,
+  "tailRms": -65.8,
+  "tailPeak": -51,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.274,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 153 Hz)"
+   },
+   {
+    "t": 4.176,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 153 Hz)"
+   },
+   {
+    "t": 6.278,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 153 Hz)"
+   }
+  ],
+  "heard": "Let's count back and see. Here are all eight buns with the cloth off. Tap each pink bun and listen for how many are left.",
+  "match": 1
+ },
+ "ep.back.alone.left": {
+  "id": "ep.back.alone.left",
+  "voice": "coach",
+  "text": "You sent off 2 buns. Each number told us how many were left: 7, 6. So 6 buns are left.",
+  "ms": 8321,
+  "lufs": -20.1,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -58.7,
+  "headPeak": -41.2,
+  "tailRms": -63.1,
+  "tailPeak": -48.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 7.454,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 109 Hz; the clip's pitch 198 Hz)"
+   }
+  ],
+  "heard": "You sent off two buns! Each number told us how many were left. Seven. Six. So six buns are left.",
+  "match": 1
+ },
+ "ep.back.alone.seen": {
+  "id": "ep.back.alone.seen",
+  "voice": "coach",
+  "text": "The 2 pink buns went. Each number told us how many were left: 7, 6. So 6 buns are left.",
+  "ms": 8378,
+  "lufs": -20.1,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -64.1,
+  "headPeak": -51.2,
+  "tailRms": -63.1,
+  "tailPeak": -52.1,
+  "blips": [],
+  "warns": [],
+  "heard": "The two pink buns went. Each number told us how many were left. Seven. Six. So six buns are left.",
+  "match": 1
+ },
+ "ep.back.one": {
+  "id": "ep.back.one",
+  "voice": "coach",
+  "text": "One more tray. It has 6 buns. The pink bun will go, and a cloth keeps the others warm.",
+  "ms": 6186,
+  "lufs": -21.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -64.7,
+  "headPeak": -51,
+  "tailRms": -64.9,
+  "tailPeak": -52.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.344,
+    "kind": "lone burst",
+    "size": -44.55821086325958,
+    "why": "11 ms of sound (11 ms within 12 dB of its peak, -45 dBFS) alone between 242 ms and 17 ms of near silence"
+   },
+   {
+    "t": 4.588,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 155 Hz)"
+   }
+  ],
+  "heard": "One more tray. It has six buns. The pink bun will go and a cloth keeps the others warm.",
+  "match": 1
+ },
+ "ep.back.one.left": {
+  "id": "ep.back.one.left",
+  "voice": "coach",
+  "text": "Here are all 6 buns, with the cloth off. Only the pink bun goes, so we count back one number: 5. 5 buns are left.",
+  "ms": 9294,
+  "lufs": -21.9,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63.4,
+  "headPeak": -53.8,
+  "tailRms": -66.5,
+  "tailPeak": -51.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.316,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 90 Hz; the clip's pitch 173 Hz)"
+   },
+   {
+    "t": 3.251,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 173 Hz)"
+   }
+  ],
+  "heard": "Here are all six buns, with the cloth off. Only the pink bun goes, so we count back one number. Five. Five buns are left.",
+  "match": 1
+ },
+ "ep.back.sum.buddy": {
+  "id": "ep.back.sum.buddy",
+  "voice": "coach",
+  "text": "We can write what happened with numbers: 6 − 3 = 3.",
+  "ms": 5682,
+  "lufs": -20.1,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -65.7,
+  "headPeak": -47.6,
+  "tailRms": -64.5,
+  "tailPeak": -51.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.838,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 141 Hz)"
+   }
+  ],
+  "heard": "We can write what happened with numbers. Six take away three is three.",
+  "match": 1
+ },
+ "ep.back.sum.alone": {
+  "id": "ep.back.sum.alone",
+  "voice": "coach",
+  "text": "We can write what happened with numbers: 8 − 2 = 6.",
+  "ms": 5652,
+  "lufs": -20.5,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -66,
+  "headPeak": -57.2,
+  "tailRms": -59.2,
+  "tailPeak": -43.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.222,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 137 Hz)"
+   }
+  ],
+  "heard": "We can write what happened with numbers. Eight take away two is six.",
+  "match": 1
+ },
+ "ep.back.sum.one": {
+  "id": "ep.back.sum.one",
+  "voice": "coach",
+  "text": "We can write what happened with numbers: 6 − 1 = 5.",
+  "ms": 5714,
+  "lufs": -20.7,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -50.1,
+  "headPeak": -32.6,
+  "tailRms": -64.7,
+  "tailPeak": -49.8,
+  "blips": [],
+  "warns": [],
+  "heard": "We can write what happened with numbers. Six take away one is five.",
+  "match": 1
+ },
+ "ep.back.off": {
+  "id": "ep.back.off",
+  "voice": "coach",
+  "text": "You counted back, one number for each bun that went.",
+  "ms": 3602,
+  "lufs": -20.1,
+  "tp": -4,
+  "fullScale": 0,
+  "headRms": -63.1,
+  "headPeak": -49.4,
+  "tailRms": -59.5,
+  "tailPeak": -44.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.412,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 110 Hz; the clip's pitch 202 Hz)"
+   }
+  ],
+  "heard": "you counted back one number for each bun that went",
+  "match": 1
+ },
+ "ep.back.check": {
+  "id": "ep.back.check",
+  "voice": "coach",
+  "text": "It is baking day again. This tray has 10 buns. The 3 pink ones will go to the neighbours, and a cloth keeps the others warm.",
+  "ms": 8411,
+  "lufs": -21.2,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -58.7,
+  "headPeak": -41.4,
+  "tailRms": -63.7,
+  "tailPeak": -50.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.45,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 143 Hz)"
+   },
+   {
+    "t": 6.502,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 143 Hz)"
+   },
+   {
+    "t": 6.746,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 143 Hz)"
+   }
+  ],
+  "heard": "It is baking day again. This tray has ten buns. The three pink ones will go to the neighbours, and a cloth keeps the others warm.",
+  "match": 1
+ },
+ "ep.back.next.show": {
+  "id": "ep.back.next.show",
+  "voice": "coach",
+  "text": "Let's count back and see. Here are all 10 buns, with the cloth off. When the first bun goes, 9 are left. Then 8. Then 7. The last number is 7, so 7 buns are left.",
+  "ms": 14058,
+  "lufs": -23.3,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -66.1,
+  "headPeak": -51,
+  "tailRms": -67,
+  "tailPeak": -54.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.377,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 149 Hz)"
+   }
+  ],
+  "heard": "Let's count back and see. Here are all ten buns with the cloth off. When the first bun goes, nine are left, then eight, then seven. The last number is seven, so seven buns are left.",
+  "match": 1
+ },
+ "ep.back.slip.stay": {
+  "id": "ep.back.slip.stay",
+  "voice": "coach",
+  "text": "The blue buns stay on the tray. Tap a pink bun.",
+  "ms": 3672,
+  "lufs": -24,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -65.8,
+  "headPeak": -51.5,
+  "tailRms": -63.6,
+  "tailPeak": -55,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.242,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 87 Hz; the clip's pitch 188 Hz)"
+   }
+  ],
+  "heard": "the blue buns stay on the tray tap a pink bun",
+  "match": 1
+ },
+ "ep.back.slip.gone": {
+  "id": "ep.back.slip.gone",
+  "voice": "coach",
+  "text": "That bun has gone already. Tap a pink bun on the tray.",
+  "ms": 4202,
+  "lufs": -21.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -59.7,
+  "headPeak": -44.2,
+  "tailRms": -66.6,
+  "tailPeak": -58.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.361,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 148 Hz)"
+   }
+  ],
+  "heard": "That bun is gone already. Tap a pink bun on the tray.",
+  "match": 0.951
+ },
+ "ep.back.slip.find": {
+  "id": "ep.back.slip.find",
+  "voice": "coach",
+  "text": "That bun stayed on the tray. Look at the buns that went, and their numbers.",
+  "ms": 4864,
+  "lufs": -20.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -62,
+  "headPeak": -46,
+  "tailRms": -66.1,
+  "tailPeak": -53.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.856,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 168 Hz)"
+   }
+  ],
+  "heard": "That bun stayed on the tray. Look at the buns that went and their numbers.",
+  "match": 1
  }
 }
