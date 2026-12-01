@@ -56,7 +56,7 @@ The root problem they guard against: a writer who already knows the idea writes 
 
 These came from playing the next three lessons (How Many Cookies?, Fair Shares, Mystery Bags) through as a child, not from a correction. Each is one of the rules above seen from a new side.
 
-25. The picture must be able to answer the question (rule 13). Nothing the child is asked about may be hidden behind something else, and anything named by its colour or its place must really have it. The buddy's bar lay behind the child's standing pieces while the child was asked about its pieces.
+25. The picture must be able to answer the question (rule 13). Nothing the child is asked about may be hidden behind something else, and anything named by its colour or its place must really have it. The buddy's bar lay behind the child's standing pieces while the child was asked about its pieces. One exception: a cover the narrator names (a cloth over a tray), when what is under it is known from a number shown in plain sight and hiding it is the point of the step, so that the child must work the answer out rather than count it (rule 47). Count Back and Doubles Back use one; it lies flat, so nothing can be counted through it.
 26. A reason belongs to every child, most of all the one who was wrong (rule 2). Check each wrong path for a reason that only the right path says.
 27. What a result showed is said with the child's own numbers (rule 8): "the smallest piece has 1 and the biggest has 4", not "the shortest has fewer than the longest". A line can carry two numbers, `{n}` and `{m}`.
 28. Watching someone else go wrong is still watching (rule 16). When a friend makes a mistake, the child finds it: a tap that can be wrong.
@@ -100,3 +100,11 @@ Sort and Count, Count On, Doubles and Plus 10 and Plus 9 were each read in playi
 52. **What marks a mistake never marks the answer, and the answer is never marked just before it is asked for (rules 13a and 41).** The prize with no partner shook like a wrong drop; the red ring on the bare bun was on the very bun the next line asked the child to find.
 53. **A line that fits any number says "not every", never "a" or "one" (rule 27).** "There is a bun with no chip" was said while three buns were ringed.
 54. **The step is given its purpose before it is done (rules 2 and 6).** "The first tray has one empty place, so Sprout Bunny moves a pink bun over" says what, not why: a full tray is 10, and 10 is easy to add to.
+
+## K. Erik on Count On, the first lessons in George's voice, 1 December 2026
+
+Erik: "count on seems good. one of the last lines where he says 'you counted on' the emphasis isn't right. it might need a comma or period after counted to flow correctly. also the part where the pal makes a mistake the first time sounds overly sad and almost ashamed. strike a slightly lighter tone."
+
+55. **A mistake is told lightly.** When the buddy, the Glimmer or the child gets something wrong, the narrator sounds interested and kind, as if it were an ordinary thing to look into, never sad, sorry or ashamed. For the voice that means lighter directions on those lines: a hushed "gently" can come out mournful. Listen to every line that follows a mistake before it is kept.
+56. **Every line is listened to for where the voice puts its weight.** "You counted on, so Sprout Bunny knows…" came out with the stress in the wrong place, because "counted on" ran into the comma. A phrase the voice can stress wrongly is reworded or punctuated until it flows ("You counted on from the bigger number. Now Sprout Bunny knows…"), and the take is chosen by ear, not only by its words being right.
+

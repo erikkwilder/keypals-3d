@@ -95,9 +95,9 @@ const AT = {
   /** "get eight cherries and put one on each bun, and see" */
   both: [3.8, 2.9],
   /** the words that point at what is left over: "Look, not every bun", "Look, not every cherry", "Look, each of these buns" */
-  left: { few: 2.6, over: 2.7, zero: 2.1 },
+  left: { few: 2.5, over: 2.6, zero: 1.9 },
   /** each of the buddy's count words; "we already said six for the blue buns"; "the first pink bun"; "Seven" */
-  bothWhy: { count: [4.6, 5.4, 6.4], blue: 7.6, first: 10.3, more: 14.5 },
+  bothWhy: { count: [4.3, 5.1, 5.9], blue: 7.1, first: 9.8, more: 13.9 },
   /** the buns whose number is known ("The blue buns are six", "The bigger number is five, the pink buns"); each count word; "There are nine buns" */
   show: {
     p9: { known: 1.9, count: [8.1, 9, 10], all: 11 },
@@ -106,19 +106,19 @@ const AT = {
   /** "Here is another tray"; "four blue buns" */
   buddyIn: { tray: [0, 1.1], known: 1.6 },
   /** each count word after "your buddy's count" */
-  buddy: [4.6, 5.4, 6.6],
+  buddy: [4.1, 5.2, 6.1],
   /** "get six cherries and put one on each bun, and see" */
-  six: [3, 3],
+  six: [2.7, 2.8],
   /** "one bun has none" */
-  bare: 2,
+  bare: 1.7,
   /** the buddy's numbers come back onto the pink buns under "The count went wrong on one pink bun", said by 2.2; the light is off before "Tap", 2.8 */
-  ask: { count: [0.5, 0.9, 1.3], dark: 2.3 },
+  ask: { count: [0.5, 0.9, 1.3], dark: 2.4 },
   /** "We already said four for the blue buns"; "the first pink bun"; "Five" */
-  found: { blue: 1.5, first: 4.2, more: 8.3 },
+  found: { blue: 1.5, first: 4.1, more: 8.3 },
   /** "this one"; then as in `found` */
-  look: { one: 0.4, blue: 1.5, first: 4.4, more: 8.7 },
+  look: { one: 0.3, blue: 1.4, first: 4.1, more: 8.3 },
   /** each count word after "like this"; "There are seven buns" */
-  so: { count: [2.8, 3.5, 4.4], all: 5.3 },
+  so: { count: [2.9, 3.6, 4.5], all: 5.4 },
   /** "This tray", at rest by "two blue buns", where its 2 comes; "six pink buns" */
   palIn: { tray: [2.6, 0.9], a: 3.6, b: 4.9 },
   /** "starts at two, the blue buns"; each count word */
@@ -126,7 +126,7 @@ const AT = {
   /** "six pink buns already"; "the two blue buns" */
   big: { b: 2.8, a: 5 },
   /** "left six buns to count"; "If we start at six"; "the two blue buns" */
-  small: { six: 2.2, start: 4.4, a: 6.4 },
+  small: { six: 2.2, start: 4.2, a: 6.1 },
   /** "Start at six" */
   palTap: 1.5,
   /** "only two numbers"; "the same buns either way"; "the bigger number" */
@@ -141,7 +141,7 @@ const AT = {
     7: { write: 0.2, a: 3, b: 3.7, all: 4.6, bigger: 7.2, more: 9.1 },
   } as Record<number, { write: number; a: number; b: number; all: number; bigger: number; more: number }>,
   /** "Each bun gets one", every cherry on before the tray goes; "to the party they go" */
-  off: { top: [4.2, 1.7], go: [6, 1.2] },
+  off: { top: [5.4, 1.7], go: [7.2, 1.2] },
   /** "a new tray"; "three blue buns"; "five pink buns" */
   check: { tray: [1.2, 1.1], a: 3.6, b: 4.9 },
 };
