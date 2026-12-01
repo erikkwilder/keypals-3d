@@ -1261,6 +1261,54 @@ export const BEAT_LINES: Line[] = [
   ep('ep.teen.sum.17', 'Now we write it down: 10 + 7 = 17. 10 blue buns and 7 pink buns make 17 buns.', 'Now we write it down. Ten blue buns and seven pink buns make seventeen buns.'),
   ep('ep.teen.off', 'Now Sprout Bunny knows how many marshmallows to get: one for each bun. Off to the party they go!', 'Now Sprout Bunny knows how many marshmallows to get, one for each bun. Off to the party they go!'),
   ep('ep.teen.check', 'Sprout Bunny is baking for another party. Here is a full tray, and some more buns.'),
+
+  // Doubles (math/beats/twin.ts): two trays with the same number of buns are a double, and with one more bun
+  // on one tray they are the double and one more. Told by the new narrator: each spoken form begins with the
+  // feeling it is said with, in square brackets, and the words shown never carry one.
+  ep('ep.twin.intro', 'Sprout Bunny is baking for a party. Every friend gets one blue bun and one pink bun. Here are 4 blue buns.', '[calm, warm] Sprout Bunny is baking for a party. Every friend gets one blue bun and one pink bun. Here are four blue buns.'),
+  ep('ep.twin.match', 'Tap the empty tray to give every blue bun a pink partner in the same place.', '[warm] Tap the empty tray to give every blue bun a pink partner in the same place.'),
+  ep('ep.twin.need', 'Each bun needs one chocolate chip. To bring the right number, Sprout Bunny must know how many buns are on both trays.', '[calm, warm] Each bun needs one chocolate chip. To bring the right number, Sprout Bunny must know how many buns are on both trays.'),
+  ep('ep.twin.demo', 'The same number two times is called a double. We count on from 4: 5, 6, 7, 8. 4 and 4 make 8.', '[clearly] The same number two times is called a double. We count on from four. Five. Six. Seven. Eight. Four and four make eight.'),
+  ep('ep.twin.demo.more', 'Sprout Bunny wants a bun too, so one more pink bun comes. That is the double, 8, and one more: 9.', '[warm] Sprout Bunny wants a bun too, so one more pink bun comes. That is the double, eight, and one more. Nine.'),
+  ep('ep.twin.turn', 'Here are new trays, with 6 buns on each. We count on: 7, 8, 9, 10, 11, 12. 6 and 6 make 12.', '[clearly] Here are new trays, with six buns on each. We count on. Seven. Eight. Nine. Ten. Eleven. Twelve. Six and six make twelve.'),
+  ep('ep.twin.turn.more', 'Now one more pink bun comes.', '[lightly] Now one more pink bun comes.'),
+  ep('ep.twin.how', 'How many buns are on both trays?', '[curious] How many buns are on both trays?'),
+  ep('ep.twin.try.you', "You said {n}. Let's get {n} chips and put one on each bun.", "[warm] Let's get as many chips as you said, and put one on each bun."),
+  ep('ep.twin.try.both', "You said 12, and your buddy thinks 12 too. Let's get 12 chips and put one on each bun.", "[warm] You said twelve, and your buddy thinks twelve too. Let's get twelve chips, and put one on each bun."),
+  ep('ep.twin.try.palboth', "You said 15, and Sprout Bunny thinks 15 too. Let's get 15 chips and put one on each bun.", "[warm] You said fifteen, and Sprout Bunny thinks fifteen too. Let's get fifteen chips, and put one on each bun."),
+  ep('ep.twin.right', 'Every bun got one of your {n} chips, and none is left over. So {n} is right.', '[happy, proud] Every bun got one of your chips, and none is left over. So you are right.'),
+  ep('ep.twin.few', 'Your {n} chips ran out before the buns did. Look, there is a bun with no chip. So there are more than {n} buns.', '[gently] Your chips ran out before the buns did. Look, there is a bun with no chip. So there are more buns than you said.'),
+  ep('ep.twin.over', 'Every bun has one of your chips. But look, there is a chip with no bun. So there are fewer than {n} buns.', '[gently] Every bun has one of your chips. But look, there is a chip with no bun. So there are fewer buns than you said.'),
+  ep('ep.twin.try.zero', 'You said 0. Zero chips means that no bun gets a chip.', '[gently] You said zero. Zero chips means that no bun gets a chip.'),
+  ep('ep.twin.zero', 'But both trays have buns on them, and each bun needs a chip. So there are more than 0 buns.', '[gently] But both trays have buns on them, and each bun needs a chip. So there are more than zero buns.'),
+  ep('ep.twin.both.why', '12 is the double: 6 blue buns and 6 pink. But then one more pink bun came, and it needs a chip too.', '[gently, encouraging] Twelve is the double. Six blue buns and six pink. But then one more pink bun came, and it needs a chip too.'),
+  ep('ep.twin.palboth.why', '15 is 7 and 7, and one more. But there are only 6 blue buns, so the double here is 6 and 6. The 7th pink bun is the one more.', '[gently, encouraging] Fifteen is seven and seven, and one more. But there are only six blue buns, so the double here is six and six. The seventh pink bun is the one more.'),
+  ep('ep.twin.p13.show', "Let's look together. Every blue bun has a pink partner. That double, 6 and 6, makes 12. One pink bun has no partner. 12 and one more is 13.", "[clearly] Let's look together. Every blue bun has a pink partner. That double, six and six, makes twelve. One pink bun has no partner. Twelve and one more is thirteen."),
+  ep('ep.twin.try.buddy', "Here are 7 blue buns and 8 pink. Your buddy knows 7 and 7 make 14, and says 14. Let's try your buddy's 14 chips.", "[curious] Here are seven blue buns and eight pink. Your buddy knows seven and seven make fourteen, and says fourteen. Let's try your buddy's fourteen chips."),
+  ep('ep.twin.buddy.bare', 'The chips ran out, and one bun has none. 14 is too few.', '[gently] The chips ran out, and one bun has none. Fourteen is too few.'),
+  ep('ep.twin.buddy.ask', 'Your buddy left one bun out. Tap the pink bun that has no blue partner.', '[curious] Your buddy left one bun out. Tap the pink bun that has no blue partner.'),
+  ep('ep.twin.odd.hint', 'Not that one. Each blue bun has a pink partner in the same place. Look for the pink bun with no partner.', '[gently] Not that one. Each blue bun has a pink partner in the same place. Look for the pink bun with no partner.'),
+  ep('ep.twin.buddy.found', 'Yes. 7 and 7 make 14, and this bun is one more: 15.', '[happy, proud] Yes. Seven and seven make fourteen, and this bun is one more. Fifteen.'),
+  ep('ep.twin.buddy.look', 'Here it is. This pink bun has no blue partner. 7 and 7 make 14, and this bun is one more: 15.', '[gently] Here it is. This pink bun has no blue partner. Seven and seven make fourteen, and this bun is one more. Fifteen.'),
+  ep('ep.twin.try.pal', "Here are 5 blue buns and 6 pink. Sprout Bunny thinks 6 and 6 make 12, and one more is 13. Let's try Sprout Bunny's 13 chips.", "[curious] Here are five blue buns and six pink. Sprout Bunny thinks six and six make twelve, and one more is thirteen. Let's try Sprout Bunny's thirteen chips."),
+  ep('ep.twin.pal.over', 'Every bun has a chip, but 2 chips are left over. 13 is too many.', '[gently] Every bun has a chip, but two chips are left over. Thirteen is too many.'),
+  ep('ep.twin.pal.ask', 'Sprout Bunny said 6 and 6. Which double is really on these trays?', '[curious] Sprout Bunny said six and six. Which double is really on these trays?'),
+  ep('ep.twin.pal.small', 'Yes, 5 and 5. There are only 5 blue buns. 5 and 5 make 10, and one more is 11.', '[happy, proud] Yes, five and five. There are only five blue buns. Five and five make ten, and one more is eleven.'),
+  ep('ep.twin.pal.big', 'Look again. 6 and 6 would need 6 blue buns, and there are only 5. So the double here is 5 and 5. That makes 10, and one more is 11.', '[gently] Look again. Six and six would need six blue buns, and there are only five. So the double here is five and five. That makes ten, and one more is eleven.'),
+  ep('ep.twin.alone', 'Here are new trays, just for you: 3 blue buns and 4 pink. First, tap the pink bun that has no blue partner.', '[warm] Here are new trays, just for you. Three blue buns and four pink. First, tap the pink bun that has no blue partner.'),
+  ep('ep.twin.alone.found', 'Yes. That pink bun is the one more, and the other buns are the double.', '[happy, proud] Yes. That pink bun is the one more, and the other buns are the double.'),
+  ep('ep.twin.alone.look', 'Here it is. This pink bun has no blue partner, so it is the one more. The other buns are the double.', '[gently] Here it is. This pink bun has no blue partner, so it is the one more. The other buns are the double.'),
+  ep('ep.twin.alone.how', '3 and 3 make 6. How many buns are on both trays?', '[curious] Three and three make six. How many buns are on both trays?'),
+  ep('ep.twin.alone.right', 'Every bun got one of your {n} chips, and none is left over. You worked that one out all by yourself.', '[happy, proud] Every bun got one of your chips, and none is left over. You worked that one out all by yourself.'),
+  ep('ep.twin.alone.why', 'The double, 3 and 3, makes 6. The pink bun with no partner is one more, and 6 and one more is 7.', '[clearly] The double, three and three, makes six. The pink bun with no partner is one more, and six and one more is seven.'),
+  ep('ep.twin.sum.5', 'We can write that with numbers. 5 + 6 is 5 + 5 and 1 more. 10 + 1 = 11.', '[clearly] We can write that with numbers. Five plus six is five plus five, and one more. Ten plus one makes eleven.'),
+  ep('ep.twin.sum.3', 'We can write that with numbers. 3 + 4 is 3 + 3 and 1 more. 6 + 1 = 7.', '[clearly] We can write that with numbers. Three plus four is three plus three, and one more. Six plus one makes seven.'),
+  ep('ep.twin.off', "You made a double and found the one more. Now every bun gets its chip, even Sprout Bunny's own.", "[happy, proud] You made a double and found the one more. Now every bun gets its chip, even Sprout Bunny's own."),
+  ep('ep.twin.check', 'Sprout Bunny has two new trays today, with 8 buns on each. We count on: 9, 10, 11, 12, 13, 14, 15, 16. 8 and 8 make 16.', '[calm, warm] Sprout Bunny has two new trays today, with eight buns on each. We count on. Nine. Ten. Eleven. Twelve. Thirteen. Fourteen. Fifteen. Sixteen. Eight and eight make sixteen.'),
+  ep('ep.twin.check.more', 'And here comes one more pink bun.', '[lightly] And here comes one more pink bun.'),
+  ep('ep.twin.p17.show', "Let's look together. Every blue bun has a pink partner. That double, 8 and 8, makes 16. One pink bun has no partner. 16 and one more is 17.", "[clearly] Let's look together. Every blue bun has a pink partner. That double, eight and eight, makes sixteen. One pink bun has no partner. Sixteen and one more is seventeen."),
+  ep('ep.twin.slip.place', 'No blue bun is in that place on the other tray. Tap a place that has a blue bun to match.', '[gently] No blue bun is in that place on the other tray. Tap a place that has a blue bun to match.'),
+  ep('ep.twin.slip.blue', 'This tray is for the blue buns. The pink buns go on the other tray.', '[gently] This tray is for the blue buns. The pink buns go on the other tray.'),
 ];
 
 /** The count words, one, two, three: heard as each thing is touched and counted (the counting lesson's cookies).
@@ -1275,7 +1323,7 @@ export const countWord = (n: number) => `n.${n}`;
  *  lines are not in the new voice yet hears the count words kept from the earlier voice (nb.1, nb.2 ...).
  *  A lesson's voice key goes in NEW_VOICE when its lines are recorded again. When every beat lesson is there,
  *  the nb.* clips, this set, OLD_COUNT_WORDS and countWordFor all go. */
-export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton']);
+export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton', 'twin']);
 export const OLD_COUNT_WORDS: Line[] = COUNT_WORDS.map((l): Line => ({ ...l, id: l.id.replace('n.', 'nb.') }));
 /** the count word a lesson hears when its world asks for one (`key`: the lesson's voice key) */
 export const countWordFor = (key: string, id: string) => (NEW_VOICE.has(key) ? id : id.replace(/^n\.(\d+)$/, 'nb.$1'));
