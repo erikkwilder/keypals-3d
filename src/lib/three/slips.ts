@@ -1,0 +1,27 @@
+// What a kit says when a child's hand goes wrong in a step of their own: one short kind line that gives the
+// reason, the first time it happens in the lesson, and after that only the shake. A kit names no lesson: the
+// lesson hands it the ids of its lines, and the kit asks for one through `onWord`, as it does for a count word
+// (heard, not shown).
+
+/** The lines for a wrong move, by their voice ids. `drop[kind]`: a thing of that kind was let go on another
+ *  kind's row. `twice`: a thing counted already was tapped again. `count[kind]`: while that kind was being
+ *  counted, a thing in another row was tapped. `match`: while each thing on one tray was given a partner on the
+ *  other, `first`: the first tray was tapped, `place`: an empty place with nothing across from it was tapped.
+ *  `move`: while one thing was to be moved over to the first tray, `blue`: a thing of the first colour was
+ *  tapped, `place`: the first tray's empty place was tapped, `full`: a thing was tapped to move over when the first
+ *  tray was full. */
+export type Slips = { drop?: Record<string, string>; twice?: string; count?: Record<string, string>; match?: { first?: string; place?: string }; move?: { blue?: string; place?: string; full?: string } };
+
+/** every id in it, for the kit's `words` (the player keeps them on this computer with the lesson's lines) */
+export const slipIds = (s: Slips): string[] => [...Object.values(s.drop ?? {}), ...(s.twice ? [s.twice] : []), ...Object.values(s.count ?? {}),
+  ...Object.values(s.match ?? {}).filter((id): id is string => !!id), ...Object.values(s.move ?? {}).filter((id): id is string => !!id)];
+
+/** Hands each id on the first time it is asked for, and never again. */
+export class OnceEach {
+  private said = new Set<string>();
+  constructor(private out: (id: string) => void) {}
+  say(id: string | undefined) {
+    if (!id || this.said.has(id)) return;
+    this.said.add(id); this.out(id);
+  }
+}
