@@ -126,7 +126,7 @@ const AT = {
   /** "Here are the nine buns again"; "The two pink buns"; "Sprout Bunny counts"; "Ten"; "Eleven" (hops) */
   palIn: { again: 0.1, pink: 2.2, dark: 4, count: [5.9, 6.9] },
   /** "Let's try", after "Sprout Bunny says eleven are left" or "You and Sprout Bunny counted on to eleven" */
-  tryPal: { back: [2.5, 1.6], on: [3, 1.4] },
+  tryPal: { back: [2.5, 1.3], on: [3, 1.2] },
   /** "Four strawberries found no bun" */
   palOver: 0.2,
   /** "When buns go"; "Eight"; "Seven" (hops); "Seven" over; "Still seven" */
@@ -135,7 +135,7 @@ const AT = {
   /** the tray, at rest by "six"; "three pink buns"; "Your buddy counts back"; "Six"; "Five"; "Four" (hops) */
   buddyIn: { tray: [0.1, 1.1], known: 1.2, pink: 2.4, dark: 4.4, count: [6, 7, 7.9] },
   /** "Let's try" */
-  tryBuddy: [2.5, 1.2],
+  tryBuddy: [2.5, 0.8],
   /** "One strawberry found no bun" */
   buddyOver: 0.2,
   /** "You found it" or "Look at this one"; "Six is all the buns"; "When the first bun goes" (the hop) and "five are left" */
