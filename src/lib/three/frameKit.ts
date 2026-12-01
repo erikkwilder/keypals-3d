@@ -91,6 +91,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld {
   private auto = 0;
   /** the written sum, which stays when the tray has gone (the end card shows it) */
   private sum: Pin | null = null;
+  /** two trays: the place of the counter the last find-it tap missed, for light('missed') */
+  private missed: number | null = null;
   /** what the friends keep clear of in place of the tray (keepClear) */
   private trayBox: THREE.Mesh | null = null;
   /** (waits on the scene's clock, as the movements are: never setTimeout, rule 34) */
@@ -287,7 +289,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld {
     await this.wait(Math.max(dur, over) * 1000 + 60);
   }
   /** one more counter of the second colour slides onto the second tray, into its next empty place. Unlike `more`,
-   *  the lights and the count's numbers stay (the lesson changes that tray's known number in the same cue) */
+   *  the lights and the count's numbers stay (the lesson changes that tray's known number as it lands) */
   async oneMore(over = 0) {
     const t = this.tray, p = this.empties().find(q => q >= 10);
     if (!t || p == null) return;
@@ -413,13 +415,14 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld {
   private toMatch() { const t = this.tray; return t ? this.empties().filter(p => p >= 10 && t.at[partner(p)]?.c === 'a') : []; }
   /** these counters hop where they stand, a small jump and back into their places */
   private hop(ps: number[]) { const t = this.tray; if (t) for (const p of ps) { const k = t.at[p]; if (k) this.go(k.g, this.restIn(p), 0.45, { arc: C * this.s * 0.4 }); } }
-  light(what: Lit | 'ab' | 'pairs' | 'odd') {
+  /** ('missed': the counter the last find-it tap missed, and its partner on the other tray) */
+  light(what: Lit | 'ab' | 'pairs' | 'odd' | 'missed') {
     this.unmark();
     const t = this.tray; if (!t || !what) return;
     const all = t.at.map((_, p) => p);
     this.ringPlaces(what === 'all' ? all : what === 'top' ? all.filter(p => p % 10 < ROW) : what === 'bottom' ? all.filter(p => p % 10 >= ROW)
       : what === 'empty' ? this.empties() : what === 'ab' ? all.filter(p => t.at[p]) : what === 'pairs' ? this.paired() : what === 'odd' ? this.unpaired()
-      : all.filter(p => t.at[p]?.c === what));
+      : what === 'missed' ? (this.missed == null ? [] : [this.missed, partner(this.missed)]) : all.filter(p => t.at[p]?.c === what));
     // (the counter with no partner hops as it is lit, under a yellow ring: what matters most must not look like a
     // mistake, so it has no red ring and no shake)
     if (what === 'odd') this.hop(this.unpaired());
@@ -485,14 +488,17 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld {
     bSfx.tick(0);
     await this.wait(500);
   }
-  /** (`under`: lines written under the sum, such as the double and one more) */
-  writeSum(a: number, b: number, under?: string[]) {
+  /** (`under`: lines written under the sum, such as the double and one more. `rows`: how much of it is written
+   *  so far, for a sum written as it is said: 1 is the sum without its answer, each one more adds the next line
+   *  under it, and the answer comes after the last line; unset, all of it at once) */
+  writeSum(a: number, b: number, under?: string[], rows?: number) {
     // (it stands where the tray's far edge is, and stays there when the tray has gone)
     const at = this.over(this.P(MID_X, TOP - 30)).add(new THREE.Vector3(0, 0.1, 0));
     // (the count numbers on the places go: on a phone a number's card nearly covers the bun under it, and the
     // sum's line names the buns by their colours)
     this.unpin(p => p.id.startsWith('e') || p.id.startsWith('k-'));
-    this.sum = { id: 'sum', text: `${a} + ${b} = ${a + b}`, kind: 'sum', parts: [{ t: String(a), c: 'a' }, { t: '+' }, { t: String(b), c: 'b' }, { t: '=' }, { t: String(a + b) }], ...(under?.length ? { under } : {}), at: () => at };
+    const lines = under ?? [], upTo = rows ?? lines.length + 2, whole = upTo > lines.length + 1, below = lines.slice(0, Math.max(0, upTo - 1));
+    this.sum = { id: 'sum', text: whole ? `${a} + ${b} = ${a + b}` : `${a} + ${b}`, kind: 'sum', parts: [{ t: String(a), c: 'a' }, { t: '+' }, { t: String(b), c: 'b' }, ...(whole ? [{ t: '=' }, { t: String(a + b) }] : [])], ...(below.length ? { under: below } : {}), at: () => at };
     this.pin(this.sum);
   }
   /** the tray on the table lets go of it and slides away, with everything on it and beside it */
@@ -653,7 +659,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld {
       // (one tap on a counter ends it either way; a place with no counter is not an answer)
       if (!k) { bSfx.tick(0); return true; }
       if (this.wanted().includes(best)) this.found(best, 'found');
-      else { k.shakeUntil = this.now + 0.5; bSfx.tick(0); j.done('missed'); }
+      else { k.shakeUntil = this.now + 0.5; bSfx.tick(0); if (j.kind === 'odd') this.missed = best; j.done('missed'); }
       return true;
     }
     if (j.kind === 'bare' || j.kind === 'count') {

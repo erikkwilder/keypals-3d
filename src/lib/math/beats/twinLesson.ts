@@ -4,15 +4,16 @@
 // The need: Sprout Bunny is baking for a party where every friend gets one blue bun and one pink bun, so the
 // child taps a pink partner onto the second tray for each blue bun, in the same place. Each bun needs one
 // chocolate chip, so someone has to know how many buns there are. It is shown once (4 and 4, counted on to 8: a
-// double; one more pink bun, 9). Then the child sees 6 and 6 counted on to 12, one more pink bun comes, and they
-// say how many: that many chips really come, one onto each bun, so a number too small leaves buns with none and
-// a number too big leaves chips with no bun. Right or wrong, the working is then shown on the trays: the buns
-// with a partner are the double, 6 and 6, 12, and the pink bun with no partner is one more, 13. The buddy's wrong
-// idea (the double given as the answer, the one more forgotten: 7 and 8 as 14) is tried with 14 chips, and the
-// child taps the pink bun the buddy left out. Sprout Bunny's (the bigger number doubled and one more still added:
-// 5 and 6 as 6 and 6 and one more, 13) is tried with 13 chips, two left over, and the child picks which double is
-// really on the trays. A child who was not right at first finds the one more on a last pair of trays with a tap,
-// and then says how many. The sum is written last, and every bun gets its chip.
+// double; one more pink bun, 9; 9 chips, one for each bun). Then new trays of 6 and 6 come, with nothing counted,
+// one more pink bun comes, and the child says how many: that many chips really come, one onto each bun, so a
+// number too small leaves buns with none and a number too big leaves chips with no bun. Right or wrong, the
+// working is then shown on the trays: the buns with a partner are the double, 6 and 6, 12, and the pink bun with
+// no partner is one more, 13. The buddy's wrong idea (the double given as the answer, the one more forgotten: 7
+// and 8 as 14) is tried with 14 chips, and the child taps the pink bun the buddy left out. Sprout Bunny's (the
+// bigger number doubled and one more still added: 5 and 6 as 6 and 6 and one more, 13) is tried with 13 chips,
+// two left over, and the child picks which double is really on the trays. A child who was not right at first
+// finds the one more on a last pair of trays with a tap, and then works out how many. The sum is written last,
+// row by row as it is said, and every bun gets its chip.
 import type { BeatLesson, Cue, Notes, Teller, World } from './types';
 import type { EpisodeScene } from '../../three/episodeScene';
 import type { Slips } from '../../three/slips';
@@ -23,8 +24,8 @@ export const DEMO: Trays = TRAYS.demo, FIRST: Trays = TRAYS.first, BUDDY: Trays 
 type Shown = 'p13' | 'p9';
 
 /** what a light can go to: the blue buns, the pink buns, every bun, the buns with a partner in the same place on
- *  the other tray, or the bun with none (null: no light) */
-export type TwinLit = 'a' | 'b' | 'ab' | 'pairs' | 'odd' | null;
+ *  the other tray, the bun with none, or the bun a find-it tap last missed and its partner (null: no light) */
+export type TwinLit = 'a' | 'b' | 'ab' | 'pairs' | 'odd' | 'missed' | null;
 /** how the child's one tap for the pink bun with no partner ended: on that bun, on another, or with "Show me" */
 export type Odd = 'found' | 'missed' | 'shown';
 
@@ -48,8 +49,6 @@ export interface TwinWorld extends World {
   known(c: 'a' | 'b', n: number): void;
   /** the light goes to the `k`th bun of a colour (the pink ones unless said), and the number `n` stands by it */
   count(k: number, n: number, c?: 'a' | 'b'): void;
-  /** a count's numbers and its light go (a known number stays) */
-  uncount(): void;
   /** a real try: `n` chocolate chips come one after another, one onto each bun that has none, blue buns first
    *  (pink buns first with `order` 'b'); a chip with no bun stops in a row in front of the trays (`over`). A
    *  count's numbers go */
@@ -58,8 +57,8 @@ export interface TwinWorld extends World {
   dress(n: number, over?: number): Promise<void>;
   /** every chip lifts away, from the buns and from the row in front; the rings go */
   topOff(): Promise<void>;
-  /** yellow rings on the blue buns, the pink buns, every bun, the buns with a partner, or the bun with none,
-   *  which hops (null: none) */
+  /** yellow rings on the blue buns, the pink buns, every bun, the buns with a partner, the bun with none, which
+   *  hops, or the bun a find-it tap last missed and its partner (null: none) */
   light(what: TwinLit): void;
   /** a red ring on what is left over: each bun with no chip, or each chip with no bun */
   showLeft(): Promise<void>;
@@ -72,8 +71,9 @@ export interface TwinWorld extends World {
   /** do the rest of the hand's job ("Show me") */
   finish(): void;
   /** the sum stands over the trays: a + b = their total, each number in its buns' colour, and `under` it the
-   *  double and one more; the numbers by the buns and the trays go */
-  writeSum(a: number, b: number, under?: string[]): void;
+   *  double and one more; the numbers by the buns and the trays go. `rows`: how much is written so far (1: a + b
+   *  alone; each one more: the next line under it; then the answer) */
+  writeSum(a: number, b: number, under?: string[], rows?: number): void;
   /** everything on the table slides away (`over`: in that many seconds) */
   clear(over?: number): Promise<void>;
 }
@@ -93,8 +93,10 @@ const AT = {
   demo: { a: 0.3, b: 1.8, double: 4.1, from: 7.6, count: [8.4, 8.8, 9.1, 9.5], makes: 9.9 }, // TODO retime after recording
   /** "one more pink bun comes"; "The double"; "one more is"; "nine" */
   demoMore: { one: [3, 1.5], double: 4.9, more: 8, all: 9.1 }, // TODO retime after recording
-  /** "Here are new trays", at rest by "six buns on each", where the two 6s come; "We count on"; each count word; "Six and six make" */
-  turn: { trays: [0.3, 1.4], known: 2.2, on: 3.8, count: [4.9, 5.3, 5.7, 6.1, 6.5, 6.8], makes: 7.2 }, // TODO retime after recording
+  /** "brings nine chips, one for each bun" */
+  demoChips: [1.5, 2.6], // TODO retime after recording
+  /** "Here are new trays", at rest by "six buns on each", where the two 6s come */
+  turn: { trays: [0.3, 1.4], known: 2.2 }, // TODO retime after recording
   /** "one more pink bun comes" */
   turnMore: [0.7, 1.5], // TODO retime after recording
   /** "get as many chips as you said, and put one on each bun" */
@@ -103,8 +105,8 @@ const AT = {
   both: { thinks: 1.8, top: [3.8, 3.8] }, // TODO retime after recording
   /** the words that point at what is left over: "Look, not every bun", "look, not every chip", "each bun needs a chip" */
   left: { few: 3.4, over: 3.4, zero: 3.4 }, // TODO retime after recording
-  /** "The double, six and six"; "one more pink bun came" */
-  bothWhy: { double: 0.3, more: 3.8 }, // TODO retime after recording
+  /** "The double, six and six"; "makes twelve"; "one more pink bun came"; "thirteen" */
+  bothWhy: { pairs: 0.3, double: 2.2, odd: 3.8, all: 9.9 }, // TODO retime after recording
   /** "Every blue bun has a pink partner"; "makes twelve" (or eight); "One pink bun has no partner"; "thirteen" (or nine) */
   show: {
     p13: { pairs: 1.5, double: 6.1, odd: 6.8, all: 11.1 }, // TODO retime after recording
@@ -114,8 +116,8 @@ const AT = {
   buddy: { trays: [0.2, 0.9], a: 1.1, b: 2.6, idea: 4.5, top: [7.6, 2.3] }, // TODO retime after recording
   /** "one bun has none" */
   bare: 2.2, // TODO retime after recording
-  /** "Each blue bun has a pink partner" */
-  hint: 1.5, // TODO retime after recording
+  /** "Not that one" */
+  hint: 0.3, // TODO retime after recording
   /** "Seven and seven"; "make fourteen"; "this bun is one more"; "Fifteen" */
   found: { double: 0.7, makes: 1.8, odd: 3, all: 4.9 }, // TODO retime after recording
   /** "This pink bun"; then as in `found` */
@@ -130,14 +132,15 @@ const AT = {
   big: { a: 4.5, double: 6.1, makes: 9.9, odd: 10.7, all: 11.8 }, // TODO retime after recording
   /** "Here are new trays", at rest by "Three blue buns"; "four pink" */
   alone: { trays: [0.3, 1.2], a: 3, b: 4.5 }, // TODO retime after recording
-  /** "The rest is a double" */
-  aloneFound: 3.4, // TODO retime after recording
-  /** "This pink bun"; "The rest is a double" */
-  aloneLook: { odd: 1.5, double: 6.5 }, // TODO retime after recording
+  /** "That pink bun" */
+  aloneFound: 0.7, // TODO retime after recording
+  /** "This pink bun" */
+  aloneLook: 1.5, // TODO retime after recording
   /** "The double, three and three"; "makes six"; "The pink bun with no partner"; "seven" */
   why: { pairs: 0.3, double: 2.2, odd: 3, all: 8.8 }, // TODO retime after recording
-  /** the same for sum.5 and sum.3: "We can write"; "Five plus six"; "five plus five"; "one more"; "makes eleven" */
-  sum: { write: 0.3, ab: 2.6, double: 4.1, odd: 5.7, all: 7.6 }, // TODO retime after recording
+  /** the same for sum.5 and sum.3, each row written as it is said: "Five plus six"; "five plus five"; "one more";
+   *  "Ten plus one"; "makes eleven" */
+  sum: { ab: 2.6, double: 4.1, odd: 5.7, ten: 6.5, all: 7.6 }, // TODO retime after recording
   /** "every bun gets its chip"; "Sprout Bunny's own" */
   off: { top: [5.3, 1.5], odd: 7.6 }, // TODO retime after recording
   /** "two new trays", at rest by "Four blue buns"; "five pink" */
@@ -146,7 +149,7 @@ const AT = {
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the two the kit asks for when a
  *  tap goes wrong while the child gives each blue bun a partner (TWIN_SLIPS) */
-export const TWIN_LINES = ['intro', 'match', 'need', 'demo', 'demo.more', 'turn', 'turn.more', 'how', 'try.you', 'try.both', 'right', 'few', 'over', 'try.zero', 'zero',
+export const TWIN_LINES = ['intro', 'match', 'need', 'demo', 'demo.more', 'demo.chips', 'turn', 'turn.more', 'how', 'try.you', 'try.both', 'right', 'few', 'over', 'try.zero', 'zero',
   'both.why', 'p13.show', 'try.buddy', 'buddy.bare', 'buddy.ask', 'odd.hint', 'buddy.found', 'buddy.look', 'try.pal', 'pal.over', 'pal.ask', 'pal.small', 'pal.big',
   'alone', 'alone.found', 'alone.look', 'alone.how', 'alone.right', 'alone.why', 'sum.5', 'sum.3', 'off', 'check', 'p9.show', 'slip.place', 'slip.blue'].map(k => `ep.twin.${k}`);
 
@@ -190,10 +193,11 @@ async function howMany(t: Teller, w: TwinWorld, trays: Trays, shown: Shown, wher
   t.myBet(null);
   if (where === 'first' && n === forgotOne(trays)) {
     // (this child gave the buddy's answer themselves and gets no buddy trays, so the whole reason is given here,
-    // on their own trays: the chips go, the double is lit as it is named, then the pink bun that came after it)
-    await t.sayWith('ep.twin.both.why', [[0, () => { t.thought('buddy', null); return w.topOff(); }], [AT.bothWhy.double, () => w.light('pairs')], [AT.bothWhy.more, () => w.light('odd')]]);
-  }
-  await t.sayWith(`ep.twin.${shown}.show`, working(w, trays, AT.show[shown], right));
+    // on their own trays, and it is the working: the chips go, the double is lit and its number put by it as it
+    // is named, then the pink bun that came after it, and the total by that bun. The working line is not said
+    // after it, or this child would hear the double twice in a row)
+    await t.sayWith('ep.twin.both.why', [[0, () => t.thought('buddy', null)], ...working(w, trays, AT.bothWhy, false)]);
+  } else await t.sayWith(`ep.twin.${shown}.show`, working(w, trays, AT.show[shown], right));
   await t.go('Next');
   return n;
 }
@@ -205,13 +209,14 @@ async function findOdd(t: Teller, w: TwinWorld): Promise<Odd> {
   return got.how;
 }
 
-/** the find-it tap with its second go: a first wrong tap gets a hint, with the partners lit as it names them */
+/** the find-it tap with its second go: a first wrong tap gets a hint, with the tapped bun and its partner lit
+ *  as it names them, and no other ring, so the hint does not leave the answer as the one bun without a ring */
 async function findOddTwice(t: Teller, w: TwinWorld): Promise<Odd> {
   // (a stop kept on purpose: a question and a job for the child's hands, with nothing moving until the child
   // taps. After a second wrong tap, or "Show me", the bun is shown kindly in the next line)
   const how = await findOdd(t, w);
   if (how !== 'missed') return how;
-  await t.sayWith('ep.twin.odd.hint', [[AT.hint, () => w.light('pairs')]]);
+  await t.sayWith('ep.twin.odd.hint', [[AT.hint, () => w.light('missed')]]);
   return findOdd(t, w);
 }
 
@@ -229,28 +234,32 @@ async function play(t: Teller, w: TwinWorld): Promise<Notes> {
   t.buddy('clap');
   await t.sayWith('ep.twin.need', [[AT.need.chip[0], () => w.dress(1, AT.need.chip[1])], [AT.need.both, () => w.light('ab')]]);
 
-  // Shown once, on the child's own trays: what is there, then its name (rule 49), then the double counted on and
-  // one more pink bun. Each number is lit on its buns as it is said; the known numbers come with the words.
+  // Shown once, on the child's own trays: what is there, then its name (rule 49), then the double counted on, one
+  // more pink bun, and that many chips, one for each bun. Each number is lit on its buns as it is said; the known
+  // numbers come with the words.
   t.beat(1);
   await t.sayWith('ep.twin.demo', [[0, () => w.topOff()], [AT.demo.a, () => { w.light('a'); w.known('a', DEMO[0]); }], [AT.demo.b, () => { w.light('b'); w.known('b', DEMO[0]); }],
     [AT.demo.double, () => w.light('pairs')], [AT.demo.from, () => w.light('a')], ...countOn(DEMO[0], DEMO[0]).map((k, i): Cue => [AT.demo.count[i], () => w.count(i + 1, k)]),
     [AT.demo.makes, () => w.light('pairs')]]);
   t.pal('happy');
   // (the count's numbers stay as the one more pink bun comes: its 9 stands beside the 8. The pink tray's known
-  // number changes in the same cue, or it would be false)
-  await t.sayWith('ep.twin.demo.more', [[AT.demoMore.one[0], () => { const m = w.oneMore(AT.demoMore.one[1]); w.known('b', DEMO[1]); return m; }],
+  // number changes as the bun lands, not before)
+  await t.sayWith('ep.twin.demo.more', [[AT.demoMore.one[0], () => w.oneMore(AT.demoMore.one[1]).then(() => w.known('b', DEMO[1]))],
     [AT.demoMore.double, () => w.light('pairs')], [AT.demoMore.more, () => w.light('odd')], [AT.demoMore.all, () => w.count(DEMO[1], total(DEMO))]]);
+  // (what knowing how many is for: that many chips, one on each bun and none left over)
+  await t.sayWith('ep.twin.demo.chips', [[AT.demoChips[0], () => w.dress(total(DEMO), AT.demoChips[1])]]);
 
-  // The child's try, and the working. The double is counted on in the line; then its numbers and the light go,
-  // and one more pink bun comes, so when the question opens no bun has a number and nothing is lit.
+  // The child's try, asked cold, and the working. New trays of 6 and 6 come with nothing counted and nothing
+  // lit, and one more pink bun comes: the double and the one more are the child's to work out (the demo has just
+  // shown 4 and 4 and one more), and the working gives the double after.
   t.beat(2);
-  await t.sayWith('ep.twin.turn', [[AT.turn.trays[0], () => w.trays(FIRST[0], FIRST[0], AT.turn.trays[1])], [AT.turn.known, () => { w.known('a', FIRST[0]); w.known('b', FIRST[0]); }],
-    [AT.turn.on, () => w.light('a')], ...countOn(FIRST[0], FIRST[0]).map((k, i): Cue => [AT.turn.count[i], () => w.count(i + 1, k)]), [AT.turn.makes, () => w.light('pairs')]]);
-  await t.sayWith('ep.twin.turn.more', [[0, () => w.uncount()], [AT.turnMore[0], () => { const m = w.oneMore(AT.turnMore[1]); w.known('b', FIRST[1]); return m; }]]);
+  await t.sayWith('ep.twin.turn', [[AT.turn.trays[0], () => w.trays(FIRST[0], FIRST[0], AT.turn.trays[1])], [AT.turn.known, () => { w.known('a', FIRST[0]); w.known('b', FIRST[0]); }]]);
+  await t.sayWith('ep.twin.turn.more', [[AT.turnMore[0], () => w.oneMore(AT.turnMore[1]).then(() => w.known('b', FIRST[1]))]]);
   const first = await howMany(t, w, FIRST, 'p13', 'first');
 
   // The buddy's idea: the double is the answer and the one more is forgotten (7 and 8 as 7 and 7, 14). The
-  // double is right and is lit as the buddy says it; then its 14 is really tried. The chips go on the pink buns
+  // double is right, and the 7 blue buns are lit as the buddy says it (not every bun with a partner, which would
+  // leave the answer as the one bun without a ring); then its 14 is really tried. The chips go on the pink buns
   // first, so the bun they leave bare is a blue one, not the pink bun the child is about to look for. The chips
   // and the red ring go as the question begins, and the child finds the pink bun with no partner with a tap that
   // can be wrong. A child whose own first number was 12 has heard the reason on their own trays.
@@ -258,7 +267,7 @@ async function play(t: Teller, w: TwinWorld): Promise<Notes> {
     t.beat(3);
     t.buddy('think');
     await t.sayWith('ep.twin.try.buddy', [[AT.buddy.trays[0], () => w.trays(BUDDY[0], BUDDY[1], AT.buddy.trays[1])], [AT.buddy.a, () => w.known('a', BUDDY[0])], [AT.buddy.b, () => w.known('b', BUDDY[1])],
-      [AT.buddy.idea, () => { w.light('pairs'); t.thought('buddy', `${pairs(BUDDY)} + ${pairs(BUDDY)} = ${forgotOne(BUDDY)}`); }],
+      [AT.buddy.idea, () => { w.light('a'); t.thought('buddy', `${pairs(BUDDY)} + ${pairs(BUDDY)} = ${forgotOne(BUDDY)}`); }],
       [AT.buddy.top[0], () => { w.light(null); return w.top(forgotOne(BUDDY), AT.buddy.top[1], 'b'); }]]);
     t.buddy('shrug');
     await t.sayWith('ep.twin.buddy.bare', [[AT.bare, () => w.showLeft()]]);
@@ -294,15 +303,16 @@ async function play(t: Teller, w: TwinWorld): Promise<Notes> {
   await t.go('Next');
 
   // The child alone (rule 47): a child who was not right at first finds the one more on new trays with their own
-  // tap, hears the rest named as a double (its pair, never its total), and works out how many. The partners stay
-  // lit while the question is open. Right or wrong, the working comes after. A child who was right goes on.
+  // tap, told first what the tap is for, and works out how many: the double is not named, and the bun found is
+  // the only one lit while the question is open. Right or wrong, the working comes after. A child who was right
+  // goes on.
   t.beat(5);
   let last: Trays = PAL;
   if (first !== total(FIRST)) {
     await t.sayWith('ep.twin.alone', [[AT.alone.trays[0], () => w.trays(EXTRA[0], EXTRA[1], AT.alone.trays[1])], [AT.alone.a, () => w.known('a', EXTRA[0])], [AT.alone.b, () => w.known('b', EXTRA[1])]]);
     const how = await findOddTwice(t, w);
-    if (how === 'found') { t.buddy('clap'); await t.sayWith('ep.twin.alone.found', [[AT.aloneFound, () => w.light('pairs')]]); }
-    else await t.sayWith('ep.twin.alone.look', [[AT.aloneLook.odd, () => w.light('odd')], [AT.aloneLook.double, () => w.light('pairs')]]);
+    if (how === 'found') { t.buddy('clap'); await t.sayWith('ep.twin.alone.found', [[AT.aloneFound, () => w.light('odd')]]); }
+    else await t.sayWith('ep.twin.alone.look', [[AT.aloneLook, () => w.light('odd')]]);
     const n = await t.num('How many buns?', 'ep.twin.alone.how');
     t.myBet(String(n));
     const right = await tryIt(t, w, n, EXTRA, 'alone');
@@ -315,11 +325,12 @@ async function play(t: Teller, w: TwinWorld): Promise<Notes> {
   }
 
   // The written form comes last, from the trays on the table, led in by words on every path: the sum with the
-  // double and one more under it, each part lit on its buns as it is read. It stays until the child moves on.
+  // double and one more under it, each row written as it is said and each part lit on its buns as it is read,
+  // the answer last of all. It stays until the child moves on.
   t.beat(6);
-  const [a, b] = last;
-  await t.sayWith(`ep.twin.sum.${a}`, [[AT.sum.write, () => w.writeSum(a, b, [`${a} + ${a} + 1`, `${double(last)} + 1`])], [AT.sum.ab, () => w.light('ab')],
-    [AT.sum.double, () => w.light('pairs')], [AT.sum.odd, () => w.light('odd')], [AT.sum.all, () => w.light('ab')]]);
+  const [a, b] = last, rows = [`${a} + ${a} + 1`, `${double(last)} + 1`];
+  await t.sayWith(`ep.twin.sum.${a}`, [[AT.sum.ab, () => { w.writeSum(a, b, rows, 1); w.light('ab'); }], [AT.sum.double, () => { w.writeSum(a, b, rows, 2); w.light('pairs'); }],
+    [AT.sum.odd, () => w.light('odd')], [AT.sum.ten, () => w.writeSum(a, b, rows, 3)], [AT.sum.all, () => { w.writeSum(a, b, rows, 4); w.light('ab'); }]]);
   await t.go('Next');
 
   // This story's own ending: every bun gets its chip, the one more bun last of all lit, Sprout Bunny's own.
