@@ -1,7 +1,7 @@
 // The rule checks themselves (rules.ts): rule 37's still stretches, and pictures passing over rules 6 to 11.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { scriptProblems, stillStretches, type Step } from './rules';
+import { scriptProblems, spoken, stillStretches, type Step } from './rules';
 
 const W: Record<string, number> = { a: 20, b: 20, c: 10, long: 40 };
 const words = (id: string) => W[id] ?? 0;
@@ -42,5 +42,18 @@ describe('the lesson player times pictures to the narrator', () => {
     expect(s).toMatch(/await live\(whole\);\n\s*fire\(Infinity\);\n\s*await live\(Promise\.all\(acts\)\);/);
     expect(s).toContain('sayWith: (id, cues, n, m, k) => speak(id, cues, n, m, k),');
     expect(src('../../audio/voice.svelte.ts')).toContain("return audio && voiceState.playing === id && !audio.error ? audio.currentTime : null;");
+  });
+});
+
+describe('spoken: the words the voice says, without the feeling tags that steer how it says them', () => {
+  it('takes each tag away with the gap after it, wherever it stands, and leaves the words as they were', () => {
+    expect(spoken('[warmly] Here is a new tray.')).toBe('Here is a new tray.');
+    expect(spoken('[gently, encouraging] Look again. [slowly, clearly] Six. Seven.')).toBe('Look again. Six. Seven.');
+    expect(spoken('Here is a new tray.')).toBe('Here is a new tray.');
+    expect(spoken('[excited, proud] Yes, six.').split(/\s+/)).toHaveLength(2);
+  });
+  it('leaves anything else in square brackets for the words rules to find', () => {
+    expect(spoken('Type [8] now.')).toBe('Type [8] now.');
+    expect(spoken('[LOUD] No.')).toBe('[LOUD] No.');
   });
 });
