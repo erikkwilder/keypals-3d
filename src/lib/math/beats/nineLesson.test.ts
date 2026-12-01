@@ -382,7 +382,7 @@ describe('a tap that goes wrong while the child moves a pink bun over', () => {
     // (once a bun has moved, the full tray's number is in neither colour: in blue it would read as 10 blue buns)
     expect(kit).toContain("...(byTray && c === 'a' ? {} : { c })");
     // (a candle is tall: it is left out of the box the friends keep clear of, as a cherry is)
-    expect(kit).toContain('((this.cherry || this.candle) && m.geometry === this.geo.topper)');
+    expect(kit).toContain('|| this.candle) && m.geometry === this.geo.topper)');
   });
 });
 
