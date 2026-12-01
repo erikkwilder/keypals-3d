@@ -154,11 +154,12 @@ const AT = {
 };
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the two the kit asks for when a
- *  tap goes wrong while the child moves pink buns over (BRIDGE_SLIPS). `alone.shown` is the line for "Show me" on
- *  the child's own trays, which the player does not offer while the number keys are up: no run says it */
+ *  tap goes wrong while the child moves pink buns over (BRIDGE_SLIPS). (On the child's own trays
+ *  the number keys are up from the start, so no "Show me" is offered there: a child who does not move a bun answers
+ *  as they are, and the working shows the move.) */
 export const BRIDGE_LINES = ['intro', 'demo', 'demo.full', 'turn', 'how', 'try.you', 'try.palboth', 'try.zero', 'zero', 'right', 'few', 'ten', 'over', 'palboth.why', 'p12.show',
   'try.buddy', 'buddy.over', 'buddy.ask', 'gap.hint', 'buddy.found', 'buddy.bun', 'buddy.look', 'buddy.two', 'try.pal', 'pal.over', 'pal.ask', 'pal.one', 'pal.four',
-  'alone', 'alone.shown', 'alone.right', 'alone.why', 'alone.then', 'sum.75', 'sum.85', 'off', 'off.shown', 'check', 'p11.show', 'slip.blue', 'slip.place'].map(k => `ep.bridge.${k}`);
+  'alone', 'alone.right', 'alone.why', 'alone.then', 'sum.75', 'sum.85', 'off', 'off.shown', 'check', 'p11.show', 'slip.blue', 'slip.place'].map(k => `ep.bridge.${k}`);
 
 /** The child's number of buns: say whose it is, act it out whatever it is (that many raisins, one onto each bun),
  *  say what it showed. On the first trays Sprout Bunny's number is tried once for the two of them. 10 gets its own

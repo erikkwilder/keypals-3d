@@ -557,13 +557,13 @@ describe('the words', () => {
     expect(BRIDGE_LINES).toHaveLength(41);
     for (const line of BRIDGE_LINES) expect(LEARN_LINES.some(l => l.id === line), line).toBe(true);
   });
-  it('every line the script can say is said by some child; the two for a wrong tap are left to the trays, and alone.shown to a "Show me" the keys do not have', async () => {
+  it('every line the script can say is said by some child; the two for a wrong tap are left to the trays', async () => {
     const heard = new Set<string>();
     const all: Child[] = [{ nums: [12], picks: ['one'] }, { nums: [15, 11, 13], picks: ['four'], taps: ['missed', 'missed'], own: [1, 2] }, { nums: [13, 10, 14], taps: ['bun'], own: [2, 2] },
       { nums: [0, 0, 0], taps: ['missed', 'gap'], fill: 0, own: [0, 0] }, { nums: [20, 13], taps: ['shown'], own: [0] }, { nums: [11, 13] }];
     for (const c of all) for (const line of (await play(c)).said) heard.add(line);
     for (const n of [11, 12]) for (const line of (await nextDay({ nums: [n] })).said) heard.add(line);
-    expect(BRIDGE_LINES.filter(line => !heard.has(line))).toEqual([id('alone.shown'), ...slipIds(BRIDGE_SLIPS)]);
+    expect(BRIDGE_LINES.filter(line => !heard.has(line))).toEqual([...slipIds(BRIDGE_SLIPS)]);
   });
   it('a line explains in a sentence or three, and never runs on; a feeling tag opens each spoken form and is in no words on screen', () => {
     for (const line of BRIDGE_LINES) {
