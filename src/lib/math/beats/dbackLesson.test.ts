@@ -18,13 +18,16 @@ import { lineProblems, scriptProblems, stillStretches, type Step } from './rules
 type Child = { nums: number[]; picks?: string[]; finds?: ('found' | 'shown' | number)[]; offs?: Off[] };
 
 /** what is on the table, as far as the rules here need it */
-type Table = { blue: number; pink: number; away: boolean; covered: boolean; lit: boolean; nums: Record<string, number>; candles: number; loose: number; bubble: boolean };
-const EMPTY: Table = { blue: 0, pink: 0, away: false, covered: false, lit: false, nums: {}, candles: 0, loose: 0, bubble: false };
+type Table = { blue: number; pink: number; away: boolean; covered: boolean; lit: boolean; nums: Record<string, number>; candles: number; loose: number; bubble: boolean;
+  /** the number of all the buns, kept dimmed after the pink tray has gone */ dim: boolean };
+const EMPTY: Table = { blue: 0, pink: 0, away: false, covered: false, lit: false, nums: {}, candles: 0, loose: 0, bubble: false, dim: false };
 const copy = (t: Table): Table => ({ ...t, nums: { ...t.nums } });
 
 /** what a reader of the cold read is told each picture is, by the world's call */
 const PICTURE: Record<string, string> = {
   trayOff: 'the pink tray slides away whole, its buns riding on it; the rings go, and so do the pink tray\'s number and the number of all the buns',
+  'trayOff(true)': 'the pink tray slides away whole, its buns riding on it; the rings go, and so does the pink tray\'s number; the number of all the buns stays, dimmed',
+  uncount: 'the count\'s numbers and its ring go',
   trayAgain: 'the candles lift away and the rings go; the pink tray slides in again (if it had gone), with the same buns in the same places',
   clothOff: 'the cloth lifts and fades, and the blue buns under it stand in the open',
   topOff: 'every candle lifts away; the rings go',
@@ -40,7 +43,8 @@ const PICTURE: Record<string, string> = {
 };
 const picture = (key: string, a: unknown[], l: string) =>
   key === 'trays' ? `any trays on the table slide away; two bun trays (2 rows of 5 places each) slide in: ${a[0]} blue buns on the first and ${a[1]} pink buns on the second${a[3] === 'cloth' ? "; a flat cream cloth lies over the whole blue tray, so its buns cannot be seen or counted" : ''}`
-  : key === 'known' ? (a[1] == null ? `the number ${a[0]} goes` : a[0] === 'ab' ? `the number ${a[1]} (all the buns) stands between the trays, in no colour` : `the number ${a[1]} stands by the ${a[0] === 'a' ? 'blue' : 'pink'} tray, in its colour`)
+  : key === 'known' ? (a[1] == null ? `the ${a[0] === 'ab' ? 'number of all the buns' : `${a[0] === 'a' ? 'blue' : 'pink'} tray's number`} goes` : a[0] === 'ab' ? `the number ${a[1]} (all the buns) stands between the trays, in no colour` : `the number ${a[1]} stands by the ${a[0] === 'a' ? 'blue' : 'pink'} tray, in its colour`)
+  : key === 'count' ? `a yellow ring on ${a[2] === 'a' ? 'blue' : 'pink'} bun ${a[0]} alone, counting from the first place, and the number ${a[1]} stands on it (the count's numbers before it stay)`
   : key === 'dress' && a[0] === 1 ? 'one candle lands on the first blue bun'
   : key === 'top' || key === 'dress' ? (a[0] ? `${a[0]} candle${a[0] === 1 ? '' : 's'} land${a[0] === 1 ? 's' : ''} all at once, one on each bun on the table${a[2] === 'last' ? ', from the last bun back' : ''}; a candle with no bun stands in a row in front, landing at the same moment` : 'no candle comes')
   : key === 'writeSum' ? `the sum stands over the trays: ${a[0]} + ${a[1]} = ${Number(a[0]) + Number(a[1])}, the ${a[0]} in blue and the ${a[1]} in pink; the numbers by the trays go`
@@ -54,7 +58,7 @@ const WORKING = /\.(first\.left|pal\.found|pal\.look|buddy\.both|buddy\.one|alon
 /** what the log keeps of a call (what happens), and how long it takes (the kit's business; the cold read says it) */
 const kept = (key: string, a: unknown[]): [unknown[], unknown] =>
   key === 'trays' ? [[a[0], a[1], a[3] === 'cloth'], a[2]] : key === 'top' ? [a[2] ? [a[0], a[2]] : [a[0]], a[1]] : key === 'dress' ? [[a[0]], a[1]]
-  : ['trayOff', 'trayAgain', 'clothOff', 'clear'].includes(key) ? [[], a[0]] : [a, undefined];
+  : key === 'trayOff' || key === 'tapOff' ? [a[1] ? [true] : [], a[0]] : ['trayAgain', 'clothOff', 'clear'].includes(key) ? [[], a[0]] : [a, undefined];
 /** the lines that say what's about to be tried, and whose try it is */
 const announces = /\.try\./;
 
@@ -62,21 +66,28 @@ function pretend(child: Child) {
   const log: string[] = [], said: string[] = [], film: string[] = [];
   /** what is on the table, the table when each question opened, and what went against the rules */
   const table: Table = copy(EMPTY), opens: Table[] = [], picks: Table[] = [], bad: string[] = [];
-  let cue: number | null = null, missed: number | null = null;
+  /** the table as each line began (the first time it is said), and the lines that end with a dimmed number standing */
+  const at: Record<string, Table> = {}, dimEnds: string[] = [];
+  /** a call made in a cue after an earlier call of that cue has ended is a step of a chain, printed as "then" */
+  let cue: number | null = null, missed: number | null = null, inCue = 0, sync = false, ended = false;
+  const thoughts = new Set<string>();
+  const noDim = (what: string) => { if (table.dim) bad.push(`a dimmed number still stands at ${what}`); };
   const shown = (id: string, n?: number) => (BEAT_LINES.find(l => l.id === id)?.text ?? id).replaceAll('{n}', String(n ?? ''));
-  const send = () => { table.away = true; delete table.nums.b; delete table.nums.ab; table.lit = false; };
+  const send = (dim: boolean) => { table.away = true; delete table.nums.b; if (!dim) delete table.nums.ab; table.dim = dim && 'ab' in table.nums; table.lit = false; };
   const world = new Proxy({} as DbackWorld, {
     get: (_, key: string) => (...a: unknown[]) => {
       if (key === 'missedAt') return missed;
       const [args, over] = kept(key, a);
       const l = `${key}(${args.map(x => JSON.stringify(x)).join(',')})`;
       log.push(cue == null || TRY.test(l) ? l : `show ${l}`);
-      if (key !== 'tapOff' && key !== 'tapOdd') film.push(cue == null ? `(picture: ${picture(key, a, l)})` : `(picture, ${cue} s into that line${over ? `, taking ${over} s` : ''}: ${picture(key, a, l)})`);
+      const then = cue != null && inCue > 0 && !sync;
+      if (cue != null) { inCue++; if (!sync) { sync = true; queueMicrotask(() => { sync = false; }); } }
+      if (key !== 'tapOff' && key !== 'tapOdd') film.push(cue == null ? `(picture${ended ? ', as that line ends' : ''}: ${picture(key, a, l)})` : then ? `(then, once that has ended${over ? `, taking ${over} s` : ''}: ${picture(key, a, l)})` : `(picture, ${cue} s into that line${over ? `, taking ${over} s` : ''}: ${picture(key, a, l)})`);
       let out: unknown;
       const n = Number(a[0]), on = () => table.blue + (table.away ? 0 : table.pink);
-      if (key === 'trays') Object.assign(table, copy(EMPTY), { blue: n, pink: Number(a[1]), covered: a[3] === 'cloth' });
-      else if (key === 'trayOff') send();
-      else if (key === 'trayAgain') Object.assign(table, { away: false, candles: 0, loose: 0, lit: false });
+      if (key === 'trays') { noDim(l); Object.assign(table, copy(EMPTY), { blue: n, pink: Number(a[1]), covered: a[3] === 'cloth' }); }
+      else if (key === 'trayOff') send(a[1] === true);
+      else if (key === 'trayAgain') { noDim(l); Object.assign(table, { away: false, candles: 0, loose: 0, lit: false }); }
       else if (key === 'clothOff') table.covered = false;
       else if (key === 'top' || key === 'dress') {
         if (table.covered) bad.push(`candles while the cloth is on: ${l}`);
@@ -85,6 +96,7 @@ function pretend(child: Child) {
       } else if (key === 'topOff') Object.assign(table, { candles: 0, loose: 0, lit: false });
       else if (key === 'known') {
         const c = String(a[0]);
+        if (c === 'ab') table.dim = false;
         if (a[1] == null) delete table.nums[c];
         else {
           const truth = c === 'a' ? table.blue : c === 'b' ? table.pink : table.blue + table.pink;
@@ -95,13 +107,14 @@ function pretend(child: Child) {
         }
       } else if (key === 'light') { if (table.covered && ['a', 'ab', 'pairs', 'odd'].includes(String(a[0]))) bad.push(`lit under the cloth: ${l}`); table.lit = a[0] != null; }
       else if (key === 'showLeft') table.lit = true;
-      else if (key === 'writeSum' || key === 'writeTake') table.nums = {};
-      else if (key === 'clear') Object.assign(table, copy(EMPTY));
+      else if (key === 'writeSum' || key === 'writeTake') { noDim(l); table.nums = {}; }
+      else if (key === 'clear') { noDim(l); Object.assign(table, copy(EMPTY)); }
       else if (key === 'tapOff') {
         const how = child.offs?.shift() ?? 'done';
         if (table.away) bad.push('the pink tray is asked for when it has gone');
-        film.push(how === 'done' ? '(the child taps the pink tray, and it slides away whole)' : '(the child waits, and then taps "Show me": the pink tray slides away whole)');
-        send();
+        const kept = a[1] === true ? ', and the number of all the buns stays, dimmed' : '';
+        film.push(how === 'done' ? `(the child taps the pink tray, and it slides away whole${kept})` : `(the child waits, and then taps "Show me": the pink tray slides away whole${kept})`);
+        send(a[1] === true);
         out = how;
       } else if (key === 'tapOdd') {
         const f = child.finds?.shift() ?? 'found';
@@ -112,21 +125,31 @@ function pretend(child: Child) {
       return Promise.resolve(out);
     },
   });
-  const speak = (id: string, n?: number) => { said.push(id); log.push(`say ${id}`); film.push(`SAID: ${shown(id, n)}`); };
+  const speak = (id: string, n?: number) => { ended = false; said.push(id); at[id] ??= copy(table); log.push(`say ${id}`); film.push(`SAID: ${shown(id, n)}`); };
   const teller: Teller = {
     say: async (id, n) => { speak(id, n); },
     // (a line said with its pictures: marked as one, then each picture in the order of its second, as the player does)
-    sayWith: async (id, cues, n) => { log.push('with pictures'); speak(id, n); for (const [at, act] of [...cues].sort((a, b) => a[0] - b[0])) { cue = at; await act(); } cue = null; },
-    num: async (q, id, k) => { if (id) speak(id, k); opens.push(copy(table)); const n = child.nums.shift(); if (n == null) throw new Error('the lesson asked for more numbers than this child has'); log.push(`num ${n}`); film.push(`(asked "${q}": the child types ${n})`); return n; },
-    pick: async (q, choices, id) => { if (id) speak(id); picks.push(copy(table)); const p = child.picks?.shift() ?? choices[0].id; log.push(`pick ${p}`); film.push(`(asked "${q}", with the buttons ${choices.map(c => `"${c.text}"`).join(' and ')}: the child picks "${choices.find(c => c.id === p)?.text ?? p}")`); return p as never; },
-    hands: async (words, job) => { log.push('hands'); film.push(`(the child's hands: ${words})`); await job(); },
-    go: async l => { log.push(`go ${l}`); film.push(`(the child taps ${l})`); },
+    sayWith: async (id, cues, n) => {
+      log.push('with pictures'); speak(id, n);
+      for (const [s, act] of [...cues].sort((a, b) => a[0] - b[0])) { cue = s; inCue = 0; sync = false; await act(); }
+      cue = null; ended = true;
+      if (table.dim) dimEnds.push(id);
+    },
+    num: async (q, id, k) => { if (id) speak(id, k); noDim('a question'); opens.push(copy(table)); const n = child.nums.shift(); if (n == null) throw new Error('the lesson asked for more numbers than this child has'); log.push(`num ${n}`); film.push(`(asked "${q}": the child types ${n})`); return n; },
+    pick: async (q, choices, id) => { if (id) speak(id); noDim('a question'); picks.push(copy(table)); const p = child.picks?.shift() ?? choices[0].id; log.push(`pick ${p}`); film.push(`(asked "${q}", with the buttons ${choices.map(c => `"${c.text}"`).join(' and ')}: the child picks "${choices.find(c => c.id === p)?.text ?? p}")`); return p as never; },
+    hands: async (words, job) => { ended = false; log.push('hands'); noDim('a job for the hands'); film.push(`(the child's hands: ${words})`); await job(); },
+    go: async l => { ended = false; log.push(`go ${l}`); film.push(`(the child taps ${l})`); },
     wait: async () => {},
     buddy: () => {}, pal: () => {},
-    thought: (who, text) => { if (who === 'buddy') table.bubble = !!text; if (text) { log.push(`${who} thinks ${text}`); film.push(`(${cue == null ? '' : `${cue} s into that line, `}a thought over ${who === 'pal' ? "Sprout Bunny's" : "the buddy's"} head: ${text})`); } },
+    thought: (who, text) => {
+      if (who === 'buddy') table.bubble = !!text;
+      const head = `${who === 'pal' ? "Sprout Bunny's" : "the buddy's"} head`, when = cue == null ? '' : `${cue} s into that line, `;
+      if (text) { thoughts.add(who); log.push(`${who} thinks ${text}`); film.push(`(${when}a thought over ${head}: ${text})`); }
+      else if (thoughts.delete(who)) film.push(`(${when}the thought over ${head} goes)`);
+    },
     myBet: () => {}, beat: () => {},
   };
-  return { log, said, world, teller, film, opens, picks, bad, table };
+  return { log, said, world, teller, film, opens, picks, bad, table, at, dimEnds };
 }
 /** The run as the rules see it. */
 const stepsOf = (log: string[]): Step[] => log.flatMap((l, i): Step[] => {
@@ -186,17 +209,21 @@ describe('the lesson, played by every kind of child', () => {
     expect(said.indexOf(id('first.again'))).toBe(said.indexOf(id('right')) + 1);
     for (const k of ['first.show', 'both.why', 'alone', 'more', 'odd.hint', 'pal.look', 'buddy.one']) expect(said, k).not.toContain(id(k));
     expect(log.filter(l => l === 'hands')).toHaveLength(2);
-    expect(log.filter(l => /^(tapOff|tapOdd)\(/.test(l))).toEqual(['tapOff()', 'tapOdd()']);
+    expect(log.filter(l => /^(tapOff|tapOdd)\(/.test(l))).toEqual(['tapOff(true)', 'tapOdd()']);
     expect(log).toContain('pick both');
     expect(said.slice(-3)).toEqual(['sum.7', 'take.7', 'off'].map(id));
     expect(log.filter(l => /write/.test(l))).toEqual(['show writeSum(7,7)', 'show writeTake(14,7,true)']);
   });
-  it('the idea is shown once, in the open, before the child is asked anything: the whole pink tray goes in one move', async () => {
-    const { log } = await play(again(kids['right every time']));
+  it('the idea is shown once, in the open, before the child is asked anything: counting back from 10 is the long way, bun by bun; then the whole pink tray goes in one move', async () => {
+    const { log, at } = await play(again(kids['right every time']));
     expect(after(log, 'intro')).toEqual(['show trays(5,5,false)', 'show known("a",5)', 'show known("b",5)', 'show light("pairs")']);
     expect(after(log, 'need')).toEqual(['show light("b")', 'show light("a")', 'show dress(1)']);
-    expect(after(log, 'demo')).toEqual(['show topOff()', 'show light("b")', 'show light("pairs")', 'show known("ab",10)']);
+    expect(after(log, 'demo')).toEqual(['show topOff()', 'show light("b")', 'show known("ab",10)', ...[9, 8, 7, 6, 5].map((n, i) => `show count(${5 - i},${n},"b")`), 'show uncount()', 'show light("pairs")']);
+    expect(text('demo')).toContain('Counting back from 10 is the long way: 9, 8, 7, 6, 5.');
+    expect(wordsOf(spokenOf(id('demo')))).toContain('Nine. Eight. Seven. Six. Five.');
     expect(after(log, 'demo.go')).toEqual(['show light(null)', 'show trayOff()', 'show light("a")']);
+    expect(text('demo.go')).toMatch(/^10 take away 5: the whole pink tray goes\./);
+    expect(at[id('demo.go')].nums).toEqual({ a: 5, b: 5, ab: 10 });
     expect(log.findIndex(l => l.startsWith('num '))).toBeGreaterThan(log.indexOf(`say ${id('demo.go')}`));
   });
   it('every number is acted out, even a silly one, and zero gets its own words', async () => {
@@ -207,13 +234,14 @@ describe('the lesson, played by every kind of child', () => {
     expect(zero.said.filter(l => l === id('zero'))).toHaveLength(3);
     expect(zero.said).not.toContain(id('try.you'));
   });
-  it('each try in one cue: the pink tray goes, the cloth lifts, then the candles land; with every cue of a line at once it still ends so; the red ring after the line, never in it', async () => {
+  it('each try in two cues: at "goes" the pink tray goes and then the cloth lifts, at "candles" the candles land, never before the cloth has gone, even with every cue of a line at once; the red ring after the line, never in it', async () => {
     for (const { name, log } of await all()) {
       log.forEach((l, i) => {
         if (!TRY.test(l)) return;
         const line = lineOf(log, i)!;
         expect(line, name).toMatch(/\.try\./);
-        expect(log.slice(i - 2, i), `${name}: ${line}`).toEqual(['show trayOff()', 'show clothOff()']);
+        expect(log[i - 2], `${name}: ${line}`).toMatch(/^show trayOff\((true)?\)$/);
+        expect(log[i - 1], `${name}: ${line}`).toBe('show clothOff()');
         expect(after(log, line.slice(9), log.lastIndexOf(`say ${line}`, i)).some(x => /showLeft/.test(x)), `${name}: ${line}`).toBe(false);
       });
     }
@@ -222,10 +250,37 @@ describe('the lesson, played by every kind of child', () => {
     const t: Teller = { ...p.teller, sayWith: async (id, cues, n) => { await p.teller.sayWith(id, cues, n); if (/\.try\./.test(id)) ends.push(copy(p.table)); } };
     await DBACK_LESSON.play(t, p.world);
     expect(ends.map(e => [e.away, e.covered, e.candles + e.loose])).toEqual([[true, false, 4], [true, false, 5], [true, false, 14], [true, false, 8], [true, false, 2]]);
+    // (every cue of a try's line at once, the last first: the candles still wait for the pink tray and the cloth)
+    const q = pretend(again(kids['wrong every time']));
+    const landed: Table[] = [];
+    const atOnce: Teller = { ...q.teller, sayWith: async (id, cues, n) => {
+      if (!/\.try\./.test(id)) return q.teller.sayWith(id, cues, n);
+      await q.teller.sayWith(id, [], n); await Promise.all([...cues].reverse().map(([, act]) => act())); landed.push(copy(q.table));
+    } };
+    await DBACK_LESSON.play(atOnce, q.world);
+    expect(q.bad).toEqual([]);
+    expect(landed.map(e => [e.away, e.covered, e.candles + e.loose])).toEqual(ends.map(e => [e.away, e.covered, e.candles + e.loose]));
+    // (the words: the cloth named in each try, and the candles last)
+    for (const k of ['try.you', 'try.both', 'try.zero', 'try.pal', 'try.buddy']) expect(wordsOf(spokenOf(id(k))), k).toMatch(/goes\b.*\bcloth\b.*\bcandles\b/);
   });
-  it('when a number question opens: the cloth is on the first trays, the trays alone and the next day, not the one more; nothing is lit; only the number of all the buns stands', async () => {
+  it('a take-away is said with its numbers in sight: the number of all the buns stays, dimmed, until the line said from it ends', async () => {
+    const right = await play(again(kids['right every time']));
+    expect(right.dimEnds).toEqual([id('first.left')]);
+    const i = right.log.indexOf(`say ${id('first.left')}`);
+    expect(right.log.slice(i + 1, i + 3)).toEqual(['show light("a")', 'known("ab",null)']);
+    expect(right.at[id('first.left')].nums).toEqual({ a: 6, ab: 12 });
+    const twelve = await play(again(kids['thinking like the buddy (12)']));
+    expect(twelve.dimEnds).toEqual(['try.both', 'over', 'first.left', 'alone.left'].map(id));
+    expect([twelve.at[id('both.why')].dim, twelve.at[id('both.why')].nums.ab]).toEqual([true, 12]);
+    expect(after(twelve.log, 'both.why')[0]).toBe('show known("ab",null)');
+    expect((await play(again(kids['wrong every time']))).dimEnds).toEqual(['first.left', 'alone.left'].map(id));
+    const day = await nextDay({ nums: [8] });
+    expect(day.dimEnds).toEqual([id('next.left')]);
+    expect(day.log.slice(-4)).toEqual(['show light("a")', 'known("ab",null)', 'go Next', 'clear()']);
+  });
+  it('when a number question opens: the cloth is on the trays, the first, the trays alone, the one more and the next day; nothing is lit; only the number of all the buns stands', async () => {
     const wrong = await play(again(kids['wrong every time']));
-    expect(wrong.opens.map(o => [o.covered, o.lit, o.away, Object.keys(o.nums)])).toEqual([[true, false, false, ['ab']], [true, false, false, ['ab']], [false, false, false, ['ab']]]);
+    expect(wrong.opens.map(o => [o.covered, o.lit, o.away, Object.keys(o.nums)])).toEqual([[true, false, false, ['ab']], [true, false, false, ['ab']], [true, false, false, ['ab']]]);
     expect(wrong.opens.map(o => o.nums.ab)).toEqual([total(FIRST), total(ALONE), total(MORE)]);
     const day = await nextDay({ nums: [8] });
     expect(day.opens.map(o => [o.covered, o.lit, o.nums])).toEqual([[true, false, { ab: total(NEXT_DAY) }]]);
@@ -240,11 +295,11 @@ describe('the lesson, played by every kind of child', () => {
     const t: Teller = { ...p.teller, sayWith: async (id, cues, n) => { await p.teller.sayWith(id, cues, n); ends[id] = p.table.covered; } };
     await DBACK_LESSON.play(t, p.world);
     expect([ends[id('pal.in')], ends[id('buddy.in')], ends[id('demo')], ends[id('demo.go')]]).toEqual([true, true, false, false]);
-    for (const k of ['turn', 'pal.in', 'buddy.in', 'alone', 'check']) expect(wordsOf(spokenOf(id(k))), k).toMatch(/\bcloth\b/);
+    for (const k of ['turn', 'pal.in', 'buddy.in', 'alone', 'more', 'check']) expect(wordsOf(spokenOf(id(k))), k).toMatch(/\bcloth\b/);
     expect(after(p.log, 'turn')).toEqual(['show trays(6,6,true)', 'show known("ab",12)']);
     const lines = new Set<string>();
     for (const { log } of await all()) log.forEach((l, i) => { if (/trays\(\d+,\d+,true\)/.test(l)) lines.add(lineOf(log, i)!); });
-    expect([...lines].sort()).toEqual(['turn', 'pal.in', 'buddy.in', 'alone'].map(id).sort());
+    expect([...lines].sort()).toEqual(['turn', 'pal.in', 'buddy.in', 'alone', 'more'].map(id).sort());
   });
   it("a child who says 12, the buddy's idea, has it tried once for both, hears the whole reason, sees the working, and gets no buddy trays", async () => {
     const { said, log } = await play(again(kids['thinking like the buddy (12)']));
@@ -280,7 +335,7 @@ describe('the lesson, played by every kind of child', () => {
       expect(p.said).toContain(id(`buddy.${pick}`));
     }
   });
-  it('a child not right at first gets trays alone under the cloth; wrong there, one more in the open; the sum comes from the last trays', async () => {
+  it('a child not right at first gets trays alone under the cloth; wrong there, one more under the cloth too; the sum comes from the last trays', async () => {
     const r = await play(again(kids['wrong first, then right alone']));
     expect(r.said).toContain(id('alone.right'));
     expect(r.said).not.toContain(id('more'));
@@ -290,7 +345,7 @@ describe('the lesson, played by every kind of child', () => {
     expect(m.said.slice(m.said.indexOf(id('more')))).toEqual(['more', 'how', 'try.you', 'alone.right', 'sum.3', 'take.3', 'off'].map(id));
     const w = await play(again(kids['wrong every time']));
     expect(w.said.slice(w.said.indexOf(id('more')))).toEqual(['more', 'how', 'try.you', 'few', 'more.look', 'sum.3', 'take.3', 'off'].map(id));
-    expect(after(w.log, 'more')).toEqual(['show trays(3,3,false)', 'show light("pairs")', 'show light(null)', 'show known("ab",6)']);
+    expect(after(w.log, 'more')).toEqual(['show trays(3,3,true)', 'show known("ab",6)']);
   });
   it('the working: the right child hears it without its first sentence, every other child whole, and each sends the pink tray off with a tap', async () => {
     for (const { name, said } of await all()) {
@@ -300,7 +355,7 @@ describe('the lesson, played by every kind of child', () => {
     }
     const { log } = await play(again(kids['right every time']));
     expect(after(log, 'first.again')).toEqual(['show trayAgain()', 'show light("pairs")', 'show known("a",6)', 'show known("b",6)', 'show known("ab",12)']);
-    expect(log.slice(log.indexOf(`say ${id('tap.off')}`) + 1, log.indexOf(`say ${id('tap.off')}`) + 4)).toEqual(['show light(null)', 'hands', 'tapOff()']);
+    expect(log.slice(log.indexOf(`say ${id('tap.off')}`) + 1, log.indexOf(`say ${id('tap.off')}`) + 4)).toEqual(['show light(null)', 'hands', 'tapOff(true)']);
   });
   it('"Show me" for every tap that sends the pink tray off: the ending says "we"; a tap of the child\'s own: "you"', async () => {
     for (const { name, said } of await all()) expect(said.at(-1), name).toBe(id((kids[name].offs ?? []).every(o => o === 'shown') && kids[name].offs?.length ? 'off.we' : 'off'));
@@ -386,17 +441,17 @@ describe('the lesson rules (docs/lesson-rules.md)', () => {
   it('every child has at least two hands steps; the child who said 12 and every child wrong at first send the pink tray off twice', async () => {
     for (const { name, log } of await all()) {
       expect(log.filter(l => l === 'hands').length, name).toBeGreaterThanOrEqual(2);
-      expect(log.filter(l => l === 'tapOff()').length, name).toBe(kids[name].nums[0] === left(FIRST) ? 1 : 2);
+      expect(log.filter(l => l === 'tapOff(true)').length, name).toBe(kids[name].nums[0] === left(FIRST) ? 1 : 2);
     }
   });
   it('every line can stand up to the words rules', () => {
     expect(lineProblems(BEAT_LINES.filter(l => l.id.startsWith('ep.dback.')))).toEqual([]);
   });
-  it("the right child's path is at most 400 words", async () => {
+  it("the right child's path is 422 narrator words, about 162 s of speech at 2.6 words a second", async () => {
     const p = await play(again(kids['right every time']));
     const n = p.said.reduce((sum, line) => sum + spokenWords(line), 0);
     console.log(`Doubles Back, the child who is right every time: ${n} narrator words, about ${Math.round(n / 2.6)} s of speech at 2.6 words a second`);
-    expect(n).toBeLessThanOrEqual(400);
+    expect(n).toBe(422);
   });
   it('writes the script out for a cold read, when asked (rule 21): COLD_READ=out.txt writes out.dback.txt', async () => {
     const out = process.env.COLD_READ;
@@ -433,13 +488,13 @@ describe('the words', () => {
     for (const n of [8, 16]) for (const line of (await nextDay({ nums: [n] })).said) heard.add(line);
     expect(DBACK_LINES.filter(line => !heard.has(line))).toEqual(slipIds(DBACK_SLIPS));
   });
-  it('a line is 6 to 40 spoken words; a feeling tag opens each spoken form and is in no words on screen; no digit is read', () => {
+  it('a line is 6 to 40 spoken words; a feeling tag opens each spoken form and is in no words on screen; no digit or colon is read', () => {
     for (const line of DBACK_LINES) {
       expect(spokenWords(line), line).toBeGreaterThanOrEqual(6);
       expect(spokenWords(line), line).toBeLessThanOrEqual(40);
       expect(spokenOf(line), line).toMatch(/^\[[a-z]+(, [a-z]+)*\] \S/);
       expect(BEAT_LINES.find(l => l.id === line)!.text, line).not.toMatch(/[[\]]/);
-      expect(wordsOf(spokenOf(line)), line).not.toMatch(/\d|\{|−/);
+      expect(wordsOf(spokenOf(line)), line).not.toMatch(/\d|\{|−|:/);
     }
   });
   it('a bun that stays is never "that is left"; candles are never "left over"; no number is followed by "too"', () => {

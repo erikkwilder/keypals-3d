@@ -430,10 +430,13 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
    *  side trays leave by, and is kept off the table. Its places are empty at once, so toppers, lights and what is
    *  left over see the first tray only; the lights go, and so do the numbers no longer true of the table (the
    *  second tray's and the one of all the counters; the first tray's stays). While it is away, or with no such
-   *  tray, it does nothing. Called while the trays are still sliding in, it leaves from where it is */
-  async trayOff(over = 1) {
+   *  tray, it does nothing. Called while the trays are still sliding in, it leaves from where it is. `dim`: the
+   *  number of all the counters stays, dimmed, for a take-away said from it (`known('ab', null)` takes it away) */
+  async trayOff(over = 1, dim = false) {
     const t = this.tray, b = t?.b; if (!t || !b || t.away) return;
-    this.unmark(); this.unpin(p => p.id === 'k-b' || p.id === 'k-ab');
+    this.unmark(); this.unpin(p => p.id === 'k-b' || (!dim && p.id === 'k-ab'));
+    const all = this.pins.find(p => p.id === 'k-ab');
+    if (all) this.pin({ ...all, dim: true });
     t.away = t.at.filter((k, p): k is Counter => !!k && p >= 10);
     // (each keeps its place, to come back to it)
     for (const k of t.away) t.at[k.place] = null;
@@ -1061,13 +1064,13 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   /** two trays, the second a tray of its own: the child's one tap on it, or on any counter of it, sends it off
    *  whole, as `trayOff` does, and the job is over when it has gone ('done'). A tap on the first tray or its
    *  counters shakes them, and the first time a short line says why; after that only the shake. "Show me" sends
-   *  it off ('shown') */
-  tapOff() {
+   *  it off ('shown'). It slides away in `over` seconds; `dim`, as in `trayOff` */
+  tapOff(over = 1.2, dim = false) {
     return new Promise<Off>(res => {
       const t = this.tray;
       this.unmark();
       if (!t?.b || t.away) { res('done'); return; }
-      this.job = { kind: 'off', done: how => { this.job = null; this.changed(); void this.trayOff(1).then(() => res(how === 'shown' ? 'shown' : 'done')); } };
+      this.job = { kind: 'off', done: how => { this.job = null; this.changed(); void this.trayOff(over, dim).then(() => res(how === 'shown' ? 'shown' : 'done')); } };
       this.changed();
     });
   }

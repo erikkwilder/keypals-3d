@@ -3,8 +3,9 @@
 // arithmetic, the trays and the two wrong ideas are in dback.ts.
 //
 // The need: Sprout Bunny baked two trays that match, the pink tray goes to the picnic, and each bun that stays
-// gets a candle, so someone has to know how many will be left. It is shown once in the open (5 and 5 make 10; the
-// whole pink tray goes; 5 are left). Then the child's trays come with the blue buns under a flat cloth and only
+// gets a candle, so someone has to know how many will be left. It is shown once in the open (counting back from 10
+// is the long way, each pink bun lit with its number; 5 and 5 make 10 is quicker; the whole pink tray goes; 5 are
+// left). Then the child's trays come with the blue buns under a flat cloth and only
 // the number of all the buns in sight (12), so the double is needed to know how many stay. The child's number is
 // tried: the pink tray goes, the cloth lifts, and that many candles land at once, one on each bun that stays, so a
 // number too small leaves buns bare and one too big leaves candles with no bun. Right or wrong, both trays come
@@ -13,7 +14,7 @@
 // child taps the blue bun with no pink partner (5 and 5 make 10, but there are 11). The buddy gives the double's
 // total for what is left (7 and 7 make 14, so 14): 14 candles leave 7 with no bun, and the child says which has 14
 // buns, one tray or both trays together. A child who was not right at first gets trays of their own under the
-// cloth, and one more pair in the open if that number was wrong too. The double and its take-away are written
+// cloth, and one more pair under the cloth if that number was wrong too. The double and its take-away are written
 // last, from the last trays.
 import type { BeatLesson, Cue, Notes, Teller, World } from './types';
 import type { EpisodeScene } from '../../three/episodeScene';
@@ -45,8 +46,9 @@ export interface DbackWorld extends World {
    *  that were there leave at once, with everything on and beside them (`over`: never quicker than usual) */
   trays(a: number, b: number, over?: number, how?: 'cloth'): Promise<void>;
   /** the pink tray slides away whole, its buns riding on it; the lights go, and so do the pink tray's number and
-   *  the number of all the buns (the blue tray's stays). Nothing when it is away already (`over`) */
-  trayOff(over?: number): Promise<void>;
+   *  the number of all the buns (the blue tray's stays). Nothing when it is away already (`over`). `dim`: the
+   *  number of all the buns stays, dimmed, for a take-away said from it, until `known('ab', null)` */
+  trayOff(over?: number, dim?: boolean): Promise<void>;
   /** the candles lift and the rings go, and the pink tray slides in again with the same buns in the same places
    *  (`over`). No cloth comes back and no number. When the pink tray is there, only the candles lift */
   trayAgain(over?: number): Promise<void>;
@@ -55,6 +57,11 @@ export interface DbackWorld extends World {
   /** a number that is known and not counted stands by its tray in its colour ('ab': all the buns, in no colour,
    *  between the trays; null: it goes) */
   known(c: 'a' | 'b' | 'ab', n: number | null): void;
+  /** the light goes to the `k`th bun of a colour, in the order of the places, and the number `n` stands on it (a
+   *  count said in a line); the numbers stay until `uncount` */
+  count(k: number, n: number, c?: 'a' | 'b'): void;
+  /** a count's numbers and its light go */
+  uncount(): void;
   /** a real try: `n` candles land at once, one on each bun on the table that has none, those with no bun in a row
    *  in front at the same moment (`over`). 'last': they go onto the last buns, so a bun left bare is the first.
    *  After a cloth, they wait until it has gone */
@@ -67,9 +74,9 @@ export interface DbackWorld extends World {
   light(what: DbackLit): void;
   /** a red ring on what is left over: each bun with no candle, or each candle with no bun */
   showLeft(): Promise<void>;
-  /** the child's one tap on the pink tray sends it off whole, as `trayOff` does; a tap on the blue tray shakes it,
-   *  and the first time a short line says why (DBACK_SLIPS) */
-  tapOff(): Promise<Off>;
+  /** the child's one tap on the pink tray sends it off whole, as `trayOff` does (`over`, `dim`); a tap on the blue
+   *  tray shakes it, and the first time a short line says why (DBACK_SLIPS) */
+  tapOff(over?: number, dim?: boolean): Promise<Off>;
   /** the child's one tap for the bun with no partner; a tap on any other bun shakes it and ends it too */
   tapOdd(): Promise<Odd>;
   /** the place of the bun the last wrong find-it tap was on (0 to 9 the blue tray, 10 to 19 the pink), or null */
@@ -95,20 +102,21 @@ const AT = {
   intro: { trays: [0.3, 1.2], a: 1.5, b: 3, pairs: 3.8 }, // TODO retime after recording
   /** "The pink tray"; "Each bun that stays"; "gets a candle"; "Sprout Bunny must know" */
   need: { pink: 0.3, stay: 3.4, candle: [4.9, 0.8], act: 6.5 }, // TODO retime after recording
-  /** "Counting back five buns"; "The double is quicker"; "make ten" */
-  demo: { pink: 0.3, pairs: 3.4, all: 6.1 }, // TODO retime after recording
-  /** "The whole pink tray"; "five are left" */
-  demoGo: { off: [0.3, 1.4], a: 7.2 }, // TODO retime after recording
+  /** "Counting back"; "from ten"; "Nine", "Eight", "Seven", "Six", "Five", each on its pink bun from the last;
+   *  "The double is quicker" */
+  demo: { pink: 0.3, all: 1.5, count: [3.4, 3.8, 4.1, 4.5, 4.9], pairs: 5.3 }, // TODO retime after recording
+  /** "goes" (ten take away five is said first, with its numbers standing); "five are left" */
+  demoGo: { off: [3.4, 1.4], a: 6.5 }, // TODO retime after recording
   /** "These two trays", at rest by "twelve buns" */
   turn: { trays: [1.1, 1.2], all: 3.8 }, // TODO retime after recording
-  /** a try: how long the pink tray takes to go, and the candles' one drop */
+  /** how long every tray takes to slide (the demo's first going excepted), and the candles' one drop */
   drop: { off: 1.2, top: 0.5 }, // TODO retime after recording
-  /** "The pink tray goes", where the try begins */
-  you: 0.3, // TODO retime after recording
-  /** "You and your buddy"; "The pink tray goes" */
-  both: { thinks: 0.3, go: 3 }, // TODO retime after recording
-  /** "The pink tray goes" */
-  zero: 1.5, // TODO retime after recording
+  /** a try's two cues: "goes", where the pink tray goes and the cloth lifts; "candles", where they land */
+  you: [1.5, 6.8], // TODO retime after recording
+  /** "You and your buddy"; "goes"; "candles" */
+  both: { thinks: 0.3, go: [4.2, 9.9] }, // TODO retime after recording
+  /** "goes"; "zero candles" */
+  zero: [2.6, 5.3], // TODO retime after recording
   /** the words that point at what is left over: "not every bun", "not every candle", "the blue buns" */
   left: { few: 2.6, over: 2.6, zero: 0.7 }, // TODO retime after recording
   /** "Six candles are on"; "The other six"; "the pink tray went" */
@@ -120,9 +128,9 @@ const AT = {
   /** first.left and alone.left: "six are left" (or four) */
   leftOn: 3, // TODO retime after recording
   /** "Here are", at rest by "eleven buns"; "The pink tray will go" */
-  palIn: { trays: [0.2, 0.9], all: 1.1, pink: 4.5 }, // TODO retime after recording
-  /** "Sprout Bunny thinks"; "Let's try" */
-  pal: { thinks: 0.3, go: 4.1 }, // TODO retime after recording
+  palIn: { trays: [0, 1.2], all: 1.4, pink: 4.5 }, // TODO retime after recording
+  /** "Sprout Bunny thinks"; "goes" (the cloth lifts at "Let's lift the cloth"); "candles" */
+  pal: { thinks: 0.3, go: [5.7, 9.5] }, // TODO retime after recording
   /** "One bun has no candle" */
   bare: 0.3, // TODO retime after recording
   /** "Here is the pink tray again" */
@@ -131,31 +139,31 @@ const AT = {
    *  has a pink partner"), and "For one blue bun", where that light goes */
   miss: { 'odd.hint': [1.5, 8.4], 'odd.blue': [1.5, 6.8], 'odd.first': [2.6, 8.4] }, // TODO retime after recording
   /** pal.found: "That bun has no partner"; "make ten"; "there are eleven"; "When five go"; "five and one more"; "Six" */
-  found: { odd: 0.7, pairs: 3.8, all: 4.9, off: [8.4, 1], a: 9.5, left: 11.8 }, // TODO retime after recording
+  found: { odd: 0.7, pairs: 3.8, all: 4.9, off: [8.4, 1.2], a: 9.5, left: 11.8 }, // TODO retime after recording
   /** pal.look: "This blue bun"; then as in `found` */
-  look: { odd: 1.5, pairs: 5.3, all: 6.5, off: [9.9, 1], a: 11.1, left: 13.4 }, // TODO retime after recording
+  look: { odd: 1.5, pairs: 5.3, all: 6.5, off: [9.9, 1.2], a: 11.1, left: 13.4 }, // TODO retime after recording
   /** "Here are", at rest by "fourteen buns" */
-  buddyIn: { trays: [0.2, 0.9], all: 1.1 }, // TODO retime after recording
-  /** "seven and seven"; "Let's try" */
-  buddy: { thinks: 1.5, go: 5.3 }, // TODO retime after recording
+  buddyIn: { trays: [0, 1.2], all: 1.4 }, // TODO retime after recording
+  /** "seven and seven"; "goes" (the cloth lifts at "Let's lift the cloth"); "candles" */
+  buddy: { thinks: 1.5, go: [6.8, 10.7] }, // TODO retime after recording
   /** "Seven candles" */
   buddyOver: 0.3, // TODO retime after recording
   /** "Here are both trays" */
   buddyAgain: [2.2, 1.2], // TODO retime after recording
   /** buddy.both: "Fourteen is how many"; "Seven go"; "seven are left" */
-  buddyBoth: { all: 1.8, off: [4.9, 1], a: 6.1 }, // TODO retime after recording
+  buddyBoth: { all: 1.8, off: [4.9, 1.2], a: 6.1 }, // TODO retime after recording
   /** buddy.one: "One tray has"; "Fourteen is both"; "Seven go"; "seven are left" */
-  buddyOne: { a: 1.1, all: 3, off: [6.8, 1], left: 8 }, // TODO retime after recording
+  buddyOne: { a: 1.1, all: 3, off: [6.8, 1.2], left: 8 }, // TODO retime after recording
   /** "These two trays", at rest by "eight buns" */
   alone: { trays: [0.3, 1.2], all: 3.8 }, // TODO retime after recording
-  /** "Here is one more"; "match"; "six buns" */
-  more: { trays: [0.3, 1.2], pairs: 4.1, all: 5.7 }, // TODO retime after recording
+  /** "One more pair", at rest by "six buns" */
+  more: { trays: [0.3, 1.2], all: 4.2 }, // TODO retime after recording
   /** "Let's look once more" (the trays as they were); "Each blue bun" */
   moreLook: { again: [0, 1.2], pairs: 1.8 }, // TODO retime after recording
   /** sum.7, sum.4, sum.3: "Here is the double"; "Seven plus" (or four, or three) */
-  sum: { again: [2.6, 1], write: 4.5 }, // TODO retime after recording
+  sum: { again: [2.6, 1.2], write: 4.5 }, // TODO retime after recording
   /** take.7, take.4, take.3: "When one"; "the other"; "take away" */
-  take: { off: [0.3, 1], a: 1.8, write: 4.1 }, // TODO retime after recording
+  take: { off: [0.3, 1.2], a: 1.8, write: 4.1 }, // TODO retime after recording
   /** "Each bun gets" */
   off: [6.1, 0.5], // TODO retime after recording
   /** "These two trays", at rest by "sixteen buns" */
@@ -173,12 +181,14 @@ export const DBACK_LINES = ['intro', 'need', 'demo', 'demo.go', 'turn', 'how', '
   'buddy.in', 'try.buddy', 'buddy.over', 'buddy.again', 'buddy.ask', 'buddy.both', 'buddy.one', 'alone', 'alone.right', 'alone.show', 'alone.left', 'more', 'more.look',
   'sum.7', 'take.7', 'sum.4', 'take.4', 'sum.3', 'take.3', 'off', 'off.we', 'check', 'next.show', 'next.left', 'slip.blue'].map(k => `ep.dback.${k}`);
 
-/** a try, in one cue and in this order, so that with every cue of a line at once it still ends so: the pink tray
- *  goes, a cloth (if one is on) lifts, and then `n` candles land at once on the buns that stay */
-const tryCue = (w: DbackWorld, n: number, order?: 'last') => async () => {
-  await w.trayOff(AT.drop.off);
-  await w.clothOff();
-  await (order ? w.top(n, AT.drop.top, order) : w.top(n, AT.drop.top));
+/** a try, in two cues: at the first the pink tray goes and then the cloth lifts; at the second `n` candles land at
+ *  once on the buns that stay, never before the cloth has gone, so that with every cue of a line at once it still
+ *  ends so. `dim`: the number of all the buns stays, dimmed, for a line said from it */
+const tryCues = (w: DbackWorld, n: number, [go, land]: readonly number[], o: { order?: 'last'; dim?: boolean } = {}): Cue[] => {
+  let gone = () => {};
+  const open = new Promise<void>(res => { gone = res; });
+  return [[go, async () => { await (o.dim ? w.trayOff(AT.drop.off, true) : w.trayOff(AT.drop.off)); await w.clothOff(); gone(); }],
+    [land, async () => { await open; await (o.order ? w.top(n, AT.drop.top, o.order) : w.top(n, AT.drop.top)); }]];
 };
 
 /** The child's number of buns that will be left: say whose it is, act it out whatever it is (the pink tray goes,
@@ -188,15 +198,16 @@ const tryCue = (w: DbackWorld, n: number, order?: 'last') => async () => {
 async function tryIt(t: Teller, w: DbackWorld, n: number, trays: Trays, where: 'first' | 'alone' | 'day'): Promise<boolean> {
   if (n === 0) {
     // (a stop kept on purpose: no candle comes, so nothing moves under the next line's start)
-    await t.sayWith('ep.dback.try.zero', [[AT.zero, tryCue(w, 0)]]);
+    await t.sayWith('ep.dback.try.zero', tryCues(w, 0, AT.zero));
     t.buddy('shrug');
     await t.sayWith('ep.dback.zero', [[AT.left.zero, () => w.showLeft()]]);
     return false;
   }
   if (where === 'first' && n === wholeForPart(trays)) {
     t.buddy('think');
-    await t.sayWith('ep.dback.try.both', [[AT.both.thinks, () => t.thought('buddy', String(n))], [AT.both.go, tryCue(w, n)]]);
-  } else await t.sayWith('ep.dback.try.you', [[AT.you, tryCue(w, n)]], n);
+    // (the number of all the buns stays, dimmed, until "Twelve is how many buns both trays had" has been said)
+    await t.sayWith('ep.dback.try.both', [[AT.both.thinks, () => t.thought('buddy', String(n))], ...tryCues(w, n, AT.both.go, { dim: true })]);
+  } else await t.sayWith('ep.dback.try.you', tryCues(w, n, AT.you), n);
   // (a stop kept on purpose: the try stands a moment, and its result is marked in the next line)
   const m = meaning(n, trays);
   if (m.kind === 'right') { t.buddy('cheer'); t.pal('happy'); await t.say(where === 'alone' ? 'ep.dback.alone.right' : 'ep.dback.right', n); return true; }
@@ -211,7 +222,8 @@ async function sendOff(t: Teller, w: DbackWorld): Promise<Off> {
   const got: { how: Off } = { how: 'shown' };
   // (a stop kept on purpose: a job for the child's hands. A tap on the blue tray shakes it, and the first time a
   // short line from the kit says why)
-  await t.hands('Tap the pink tray', async () => { got.how = await w.tapOff(); }, () => w.finish());
+  // (the number of all the buns stays, dimmed, for the take-away said next)
+  await t.hands('Tap the pink tray', async () => { got.how = await w.tapOff(AT.drop.off, true); }, () => w.finish());
   return got.how;
 }
 
@@ -224,6 +236,8 @@ async function working(t: Teller, w: DbackWorld, trays: Trays, line: 'first.show
   await t.sayWith('ep.dback.tap.off', [[0, () => w.light(null)]]);
   const how = await sendOff(t, w);
   await t.sayWith(`ep.dback.${after}`, [[AT.leftOn, () => w.light('a')]]);
+  // (the take-away has been said from it: the number of all the buns goes)
+  w.known('ab', null);
   return how;
 }
 
@@ -259,10 +273,12 @@ async function play(t: Teller, w: DbackWorld): Promise<Notes> {
     [AT.intro.pairs, () => w.light('pairs')]]);
   await t.sayWith('ep.dback.need', [[AT.need.pink, () => w.light('b')], [AT.need.stay, () => w.light('a')], [AT.need.candle[0], () => w.dress(1, AT.need.candle[1])], [AT.need.act, () => t.pal('act')]]);
 
-  // Shown once, in the open: counting back is named as the long way before the step is shown (rule 54), the double
-  // is lit on its pairs, and the whole pink tray goes in one move: 5 went and 5 are left.
+  // Shown once, in the open: counting back from 10 is named as the long way and said, each pink bun lit with its
+  // number from the last (rules 54 and 42), the double is lit on its pairs, and once "ten take away five" is said
+  // the whole pink tray goes in one move: 5 went and 5 are left.
   t.beat(1);
-  await t.sayWith('ep.dback.demo', [[0, () => w.topOff()], [AT.demo.pink, () => w.light('b')], [AT.demo.pairs, () => w.light('pairs')], [AT.demo.all, () => w.known('ab', total(DEMO))]]);
+  await t.sayWith('ep.dback.demo', [[0, () => w.topOff()], [AT.demo.pink, () => w.light('b')], [AT.demo.all, () => w.known('ab', total(DEMO))],
+    ...AT.demo.count.map((at, i): Cue => [at, () => w.count(DEMO[1] - i, total(DEMO) - 1 - i, 'b')]), [AT.demo.pairs, () => { w.uncount(); w.light('pairs'); }]]);
   await t.sayWith('ep.dback.demo.go', [[AT.demoGo.off[0], () => { w.light(null); return w.trayOff(AT.demoGo.off[1]); }], [AT.demoGo.a, () => w.light('a')]]);
 
   // The child's try, with the blue buns under the cloth and only the number of all the buns in sight, so the
@@ -275,7 +291,7 @@ async function play(t: Teller, w: DbackWorld): Promise<Notes> {
   if (first === wholeForPart(FIRST)) {
     // (this child gave the buddy's answer themselves and gets no buddy trays, so the whole reason is given here,
     // on their own trays: the six candles on the blue buns, the six with no bun, and the pink tray that went)
-    await t.sayWith('ep.dback.both.why', [[AT.bothWhy.a, () => w.light('a')], [AT.bothWhy.loose, () => w.showLeft()], [AT.bothWhy.down, () => t.thought('buddy', null)]]);
+    await t.sayWith('ep.dback.both.why', [[AT.bothWhy.a, () => { w.known('ab', null); w.light('a'); }], [AT.bothWhy.loose, () => w.showLeft()], [AT.bothWhy.down, () => t.thought('buddy', null)]]);
   }
   const offs = [await working(t, w, FIRST, right ? 'first.again' : 'first.show', 'first.left')];
   t.myBet(null);
@@ -289,7 +305,7 @@ async function play(t: Teller, w: DbackWorld): Promise<Notes> {
   await t.sayWith('ep.dback.pal.in', [[AT.palIn.trays[0], () => { t.pal('hop'); return w.trays(PAL[0], PAL[1], AT.palIn.trays[1], 'cloth'); }], [AT.palIn.all, () => w.known('ab', total(PAL))],
     [AT.palIn.pink, () => { w.light('b'); w.known('b', gone(PAL)); }]]);
   t.pal('act');
-  await t.sayWith('ep.dback.try.pal', [[AT.pal.thinks, () => t.thought('pal', String(sameAsGone(PAL)))], [AT.pal.go, tryCue(w, sameAsGone(PAL), 'last')]]);
+  await t.sayWith('ep.dback.try.pal', [[AT.pal.thinks, () => t.thought('pal', String(sameAsGone(PAL)))], ...tryCues(w, sameAsGone(PAL), AT.pal.go, { order: 'last' })]);
   t.buddy('gasp');
   await t.sayWith('ep.dback.pal.bare', [[AT.bare, () => w.showLeft()]]);
   await t.sayWith('ep.dback.pal.ask', [[AT.palAsk[0], () => w.trayAgain(AT.palAsk[1])]]);
@@ -316,7 +332,7 @@ async function play(t: Teller, w: DbackWorld): Promise<Notes> {
     t.beat(4);
     await t.sayWith('ep.dback.buddy.in', [[AT.buddyIn.trays[0], () => w.trays(BUDDY[0], BUDDY[1], AT.buddyIn.trays[1], 'cloth')], [AT.buddyIn.all, () => w.known('ab', total(BUDDY))]]);
     t.buddy('think');
-    await t.sayWith('ep.dback.try.buddy', [[AT.buddy.thinks, () => t.thought('buddy', `${left(BUDDY)} + ${gone(BUDDY)} = ${total(BUDDY)}`)], [AT.buddy.go, tryCue(w, wholeForPart(BUDDY))]]);
+    await t.sayWith('ep.dback.try.buddy', [[AT.buddy.thinks, () => t.thought('buddy', `${left(BUDDY)} + ${gone(BUDDY)} = ${total(BUDDY)}`)], ...tryCues(w, wholeForPart(BUDDY), AT.buddy.go)]);
     t.buddy('shrug');
     await t.sayWith('ep.dback.buddy.over', [[AT.buddyOver, () => w.showLeft()]]);
     await t.sayWith('ep.dback.buddy.again', [[AT.buddyAgain[0], () => { t.thought('buddy', null); return w.trayAgain(AT.buddyAgain[1]); }]]);
@@ -336,7 +352,7 @@ async function play(t: Teller, w: DbackWorld): Promise<Notes> {
 
   // The child alone (rule 47): a child who was not right at first gets trays of their own under the cloth, asked
   // cold, and the working after with their own tap. Right there, the sum follows from those trays; wrong there,
-  // one more pair in the open, so every child gets one right alone.
+  // one more pair, under the cloth too, so every child gets one right alone.
   if (first !== left(FIRST)) {
     t.beat(5);
     await t.sayWith('ep.dback.alone', [[AT.alone.trays[0], () => w.trays(ALONE[0], ALONE[1], AT.alone.trays[1], 'cloth')], [AT.alone.all, () => w.known('ab', total(ALONE))]]);
@@ -348,7 +364,7 @@ async function play(t: Teller, w: DbackWorld): Promise<Notes> {
     last = ALONE;
     if (!ok) {
       await t.go('Next');
-      await t.sayWith('ep.dback.more', [[AT.more.trays[0], () => w.trays(MORE[0], MORE[1], AT.more.trays[1])], [AT.more.pairs, () => w.light('pairs')], [AT.more.all, () => { w.light(null); w.known('ab', total(MORE)); }]]);
+      await t.sayWith('ep.dback.more', [[AT.more.trays[0], () => w.trays(MORE[0], MORE[1], AT.more.trays[1], 'cloth')], [AT.more.all, () => w.known('ab', total(MORE))]]);
       const m = await t.num('How many will be left?', 'ep.dback.how');
       t.myBet(String(m));
       // (wrong here too: the trays as they were, and the pairs lit; the working is in the sum's own two lines)
@@ -383,10 +399,12 @@ async function check(t: Teller, w: DbackWorld) {
   const [a, b] = NEXT_DAY;
   await t.sayWith('ep.dback.next.show', [[AT.nextShow.again[0], () => w.trayAgain(AT.nextShow.again[1])], [AT.nextShow.pairs, () => w.light('pairs')],
     [AT.nextShow.parts, () => { w.known('a', a); w.known('b', b); }], [AT.nextShow.all, () => w.known('ab', total(NEXT_DAY))]]);
-  await t.sayWith('ep.dback.next.left', [[AT.nextLeft.off[0], () => w.trayOff(AT.nextLeft.off[1])], [AT.nextLeft.a, () => w.light('a')]]);
+  // (the number of all the buns stays, dimmed, until the take-away has been said from it)
+  await t.sayWith('ep.dback.next.left', [[AT.nextLeft.off[0], () => w.trayOff(AT.nextLeft.off[1], true)], [AT.nextLeft.a, () => w.light('a')]]);
+  w.known('ab', null);
   await t.go('Next');
   // (a stop kept on purpose: the trays leave after the last line, with nothing left to say over them)
-  await w.clear();
+  await w.clear(AT.drop.off);
 }
 
 export const DBACK_LESSON: BeatLesson<DbackWorld> = {
