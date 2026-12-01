@@ -1261,6 +1261,59 @@ export const BEAT_LINES: Line[] = [
   ep('ep.teen.sum.17', 'Now we write it down: 10 + 7 = 17. 10 blue buns and 7 pink buns make 17 buns.', 'Now we write it down. Ten blue buns and seven pink buns make seventeen buns.'),
   ep('ep.teen.off', 'Now Sprout Bunny knows how many marshmallows to get: one for each bun. Off to the party they go!', 'Now Sprout Bunny knows how many marshmallows to get, one for each bun. Off to the party they go!'),
   ep('ep.teen.check', 'Sprout Bunny is baking for another party. Here is a full tray, and some more buns.'),
+  // Doubles Back (math/beats/dbackLesson.ts): a double run backwards. Two trays that match, the pink tray goes,
+  // and the blue tray is left with as many buns as went. A number is tried as candles, one for each bun that
+  // stays. On some trays a cloth hides the blue buns, so the double is needed and the buns cannot be counted.
+  // The voice key is dback: the first version's lines are ep.doubles-back.* and stay apart.
+  ep('ep.dback.intro', 'Sprout Bunny baked 5 blue buns and 5 pink. Each blue bun has a pink partner, so the trays match.', '[calm, warm] Sprout Bunny baked five blue buns and five pink. Each blue bun has a pink partner, so the trays match.'),
+  ep('ep.dback.need', 'The pink tray will go to the picnic. Each bun that stays gets a candle, so Sprout Bunny must know how many will be left.', '[calm, warm] The pink tray will go to the picnic. Each bun that stays gets a candle, so Sprout Bunny must know how many will be left.'),
+  ep('ep.dback.demo', 'Counting back 5 buns is the long way. The double is quicker: 5 and 5 make 10.', '[clearly] Counting back five buns is the long way. The double is quicker. Five and five make ten.'),
+  ep('ep.dback.demo.go', 'The whole pink tray goes. That is 10 take away 5. The trays matched, so 5 went and 5 are left.', '[slowly, clearly] The whole pink tray goes. That is ten take away five. The trays matched, so five went and five are left.'),
+  ep('ep.dback.turn', 'Your turn. These two trays match, and they have 12 buns.', '[warm] Your turn. These two trays match, and they have twelve buns.'),
+  ep('ep.dback.how', 'When the pink tray goes, how many buns will be left?', '[curious] When the pink tray goes, how many buns will be left?'),
+  ep('ep.dback.try.you', 'You said {n}. The pink tray goes, and each bun that stays gets one of your {n} candles.', '[curious] The pink tray goes, and each bun that stays gets one of your candles.'),
+  ep('ep.dback.try.both', 'You and your buddy both said 12. The pink tray goes, and each bun that stays gets one of the 12 candles.', '[curious] You and your buddy both said twelve. The pink tray goes, and each bun that stays gets one of the twelve candles.'),
+  ep('ep.dback.right', 'Each bun has its candle, and no candle is without a bun. So {n} is right.', '[happy, proud] Each bun has its candle, and no candle is without a bun. So you are right.'),
+  ep('ep.dback.few', 'Your {n} candles are used up, but not every bun has one. So more than {n} buns are left.', '[gently, encouraging] Your candles are used up, but not every bun has one. So more buns are left than you said.'),
+  ep('ep.dback.over', 'Each bun has its candle, but not every candle has a bun to stand on. So fewer than {n} buns are left.', '[gently, encouraging] Each bun has its candle, but not every candle has a bun to stand on. So fewer buns are left than you said.'),
+  ep('ep.dback.try.zero', 'You said 0. The pink tray goes, and 0 candles means that no bun gets one.', '[gently] You said zero. The pink tray goes, and zero candles means that no bun gets one.'),
+  ep('ep.dback.zero', 'But the blue buns are still here, and each of them needs a candle. So more than 0 buns are left.', '[gently, encouraging] But the blue buns are still here, and each of them needs a candle. So more than zero buns are left.'),
+  ep('ep.dback.both.why', '12 is how many buns both trays had. 6 candles are on the blue buns. The other 6 would be for the pink buns, but the pink tray went.', '[gently, encouraging] Twelve is how many buns both trays had. Six candles are on the blue buns. The other six would be for the pink buns, but the pink tray went.'),
+  ep('ep.dback.first.show', "Let's see how the double tells how many are left. Here are both trays again: 6 and 6 make 12.", "[calm, warm] Let's see how the double tells how many are left. Here are both trays again. Six and six make twelve."),
+  ep('ep.dback.tap.off', 'Tap the pink tray to send it off.', '[warm] Tap the pink tray to send it off.'),
+  ep('ep.dback.first.left', 'The trays matched, so 6 went and 6 are left. 12 take away 6 is 6.', '[clearly] The trays matched, so six went and six are left. Twelve take away six is six.'),
+  ep('ep.dback.pal.in', 'Here are 11 buns on two trays. A cloth keeps the blue ones warm, and the pink tray will go.', '[calm, warm] Here are eleven buns on two trays. A cloth keeps the blue ones warm, and the pink tray will go.'),
+  ep('ep.dback.try.pal', "Sprout Bunny thinks 5 go, so 5 are left. Let's try Sprout Bunny's 5 candles.", "[curious] Sprout Bunny thinks five go, so five are left. Let's try Sprout Bunny's five candles."),
+  ep('ep.dback.pal.bare', 'One bun has no candle, so more than 5 buns are left.', '[gently] One bun has no candle, so more than five buns are left.'),
+  ep('ep.dback.pal.ask', 'Here is the pink tray again. Tap the blue bun that has no pink partner.', '[curious] Here is the pink tray again. Tap the blue bun that has no pink partner.'),
+  ep('ep.dback.odd.hint', 'That bun has a partner. Look at the same place on the pink tray. For one blue bun, that place is empty.', '[gently] That bun has a partner. Look at the same place on the pink tray. For one blue bun, that place is empty.'),
+  ep('ep.dback.pal.found', 'Yes. That bun has no partner, so these trays do not match. When 5 go, 5 and one more are left: 6.', '[happy, proud] Yes. [clearly] That bun has no partner, so these trays do not match. When five go, five and one more are left. Six.'),
+  ep('ep.dback.pal.look', 'Here it is. This blue bun has no pink partner, so these trays do not match. When 5 go, 5 and one more are left: 6.', '[gently] Here it is. This blue bun has no pink partner, so these trays do not match. When five go, five and one more are left. Six.'),
+  ep('ep.dback.buddy.in', 'Here are 14 buns, with the cloth on the blue ones. The pink tray will go.', '[calm, warm] Here are fourteen buns, with the cloth on the blue ones. The pink tray will go.'),
+  ep('ep.dback.try.buddy', "Your buddy knows 7 and 7 make 14, and says 14 are left. Let's try your buddy's 14 candles.", "[curious] Your buddy knows seven and seven make fourteen, and says fourteen are left. Let's try your buddy's fourteen candles."),
+  ep('ep.dback.buddy.over', '7 candles have no bun, so fewer than 14 buns are left.', '[gently] Seven candles have no bun, so fewer than fourteen buns are left.'),
+  ep('ep.dback.buddy.again', "Your buddy's double is right. Here are both trays again.", "[calm, warm] Your buddy's double is right. Here are both trays again."),
+  ep('ep.dback.buddy.ask', 'Which has 14 buns: one tray, or both trays together?', '[curious] Which has fourteen buns? One tray, or both trays together?'),
+  ep('ep.dback.buddy.both', 'Yes, both trays together. 14 is how many buns we start with. 7 go, and 7 are left.', '[happy, proud] Yes, both trays together. [clearly] Fourteen is how many buns we start with. Seven go, and seven are left.'),
+  ep('ep.dback.buddy.one', 'Look again. One tray has 7 buns. 14 is both trays together, the buns we start with. 7 go, and 7 are left.', '[gently] Look again. One tray has seven buns. Fourteen is both trays together, the buns we start with. Seven go, and seven are left.'),
+  ep('ep.dback.alone', 'These two trays are just for you. They have 8 buns, with the cloth on the blue ones.', '[warm] These two trays are just for you. They have eight buns, with the cloth on the blue ones.'),
+  ep('ep.dback.alone.right', 'Each bun has its candle, and no candle is without a bun. You found {n} all by yourself.', '[happy, proud] Each bun has its candle, and no candle is without a bun. You found that all by yourself.'),
+  ep('ep.dback.alone.show', "Let's see how the double tells how many are left. Here are both trays again: 4 and 4 make 8.", "[calm, warm] Let's see how the double tells how many are left. Here are both trays again. Four and four make eight."),
+  ep('ep.dback.alone.left', 'The trays matched, so 4 went and 4 are left. 8 take away 4 is 4.', '[clearly] The trays matched, so four went and four are left. Eight take away four is four.'),
+  ep('ep.dback.more', 'Here is one more, with no cloth. These two trays match, and they have 6 buns.', '[warm] Here is one more, with no cloth. These two trays match, and they have six buns.'),
+  ep('ep.dback.more.look', "Let's look once more. Each blue bun has a pink partner, so the trays match.", "[gently, encouraging] Let's look once more. Each blue bun has a pink partner, so the trays match."),
+  ep('ep.dback.sum.7', 'We can write that with numbers. Here is the double again: 7 + 7 = 14.', '[slowly, clearly] We can write that with numbers. Here is the double again. Seven plus seven makes fourteen.'),
+  ep('ep.dback.take.7', 'When one 7 goes, the other 7 is left: 14 − 7 = 7.', '[slowly, clearly] When one seven goes, the other seven is left. Fourteen take away seven is seven.'),
+  ep('ep.dback.sum.4', 'We can write that with numbers. Here is the double again: 4 + 4 = 8.', '[slowly, clearly] We can write that with numbers. Here is the double again. Four plus four makes eight.'),
+  ep('ep.dback.take.4', 'When one 4 goes, the other 4 is left: 8 − 4 = 4.', '[slowly, clearly] When one four goes, the other four is left. Eight take away four is four.'),
+  ep('ep.dback.sum.3', 'We can write that with numbers. Here is the double again: 3 + 3 = 6.', '[slowly, clearly] We can write that with numbers. Here is the double again. Three plus three makes six.'),
+  ep('ep.dback.take.3', 'When one 3 goes, the other 3 is left: 6 − 3 = 3.', '[slowly, clearly] When one three goes, the other three is left. Six take away three is three.'),
+  ep('ep.dback.off', 'You sent the pink tray off, and the double told you how many were left. Each bun gets its candle.', '[happy, proud] You sent the pink tray off, and the double told you how many were left. Each bun gets its candle.'),
+  ep('ep.dback.off.we', 'We sent the pink tray off, and the double told us how many were left. Each bun gets its candle.', '[calm, warm] We sent the pink tray off, and the double told us how many were left. Each bun gets its candle.'),
+  ep('ep.dback.check', 'Sprout Bunny has baked again for the picnic. These two trays have 14 buns, and a cloth keeps the blue ones warm.', '[calm, warm] Sprout Bunny has baked again for the picnic. These two trays have fourteen buns, and a cloth keeps the blue ones warm.'),
+  ep('ep.dback.next.show', "Let's look together. Each blue bun has a pink partner. 14 is both trays together: the double, 7 and 7.", "[clearly] Let's look together. Each blue bun has a pink partner. Fourteen is both trays together. The double, seven and seven."),
+  ep('ep.dback.next.left', 'The pink tray goes: 7 go, and 7 are left. 14 take away 7 is 7.', '[clearly] The pink tray goes. Seven go, and seven are left. Fourteen take away seven is seven.'),
+  ep('ep.dback.slip.blue', 'The blue tray stays here. It is the pink tray that goes to the picnic.', '[gently] The blue tray stays here. It is the pink tray that goes to the picnic.'),
 ];
 
 /** The count words, one, two, three: heard as each thing is touched and counted (the counting lesson's cookies).
@@ -1275,7 +1328,7 @@ export const countWord = (n: number) => `n.${n}`;
  *  lines are not in the new voice yet hears the count words kept from the earlier voice (nb.1, nb.2 ...).
  *  A lesson's voice key goes in NEW_VOICE when its lines are recorded again. When every beat lesson is there,
  *  the nb.* clips, this set, OLD_COUNT_WORDS and countWordFor all go. */
-export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton']);
+export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton', 'dback']);
 export const OLD_COUNT_WORDS: Line[] = COUNT_WORDS.map((l): Line => ({ ...l, id: l.id.replace('n.', 'nb.') }));
 /** the count word a lesson hears when its world asks for one (`key`: the lesson's voice key) */
 export const countWordFor = (key: string, id: string) => (NEW_VOICE.has(key) ? id : id.replace(/^n\.(\d+)$/, 'nb.$1'));
