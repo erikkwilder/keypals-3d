@@ -5,6 +5,7 @@
 //   node scripts/voice/check.mjs --levels     levels only (fast)
 //   node scripts/voice/check.mjs --only a,b   just these lines
 //   node scripts/voice/check.mjs --match '^ep\.'   just the lines whose ids match
+//   node scripts/voice/check.mjs --dir <folder> --only a   clips in another folder (generate.mjs --out)
 //
 // Levels: duration, loudness, true peak, full-scale samples, and the level of the first and last
 // 50 ms. Words: transcribes each clip with mlx_whisper (whisper-large-v3-turbo) and compares it
@@ -22,10 +23,12 @@ import { spawnSync, execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findBlips } from './blips.mjs';
+import { wordsOf } from './eleven.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
-const OUT = join(ROOT, 'public', 'voice');
+// --dir <folder>: check clips somewhere else (a voice tried with generate.mjs --out)
+const OUT = process.argv.includes('--dir') ? process.argv[process.argv.indexOf('--dir') + 1] : join(ROOT, 'public', 'voice');
 const SR = 44100;
 const FFMPEG = existsSync('/opt/homebrew/bin/ffmpeg') ? '/opt/homebrew/bin/ffmpeg' : 'ffmpeg';
 const args = process.argv.slice(2);
@@ -131,7 +134,7 @@ for f in sys.argv[1:]:
   const flagged = [];
   for (const l of lines) {
     const h = heard[l.id] ?? '';
-    const a = norm(l.said ?? l.text), b = norm(h);
+    const a = norm(wordsOf(l.said ?? l.text)), b = norm(h); // a [tag] is a direction, never heard
     const sim = 1 - lev(a, b) / Math.max(a.length, b.length, 1);
     results[l.id].heard = h;
     results[l.id].match = +sim.toFixed(3);
@@ -142,14 +145,14 @@ for f in sys.argv[1:]:
   // A 90% match can still pass a clip that lost a short first or last word ("So", "Now") at a cut edge, or a
   // word heard as another ("won" as "want"): the first and last word heard are compared too. (A number may be
   // heard as digits, "forty two" as "42", and "colour" as "color": those count as the same.)
-  const wordsOf = (s) => s.toLowerCase().replace(/[’']/g, '').replace(/\d+/g, (d) => ` ${words(+d)} `).replace(/(\w)-(\w)/g, '$1$2').split(/[^a-z]+/).filter(Boolean);
+  const wordsIn = (s) => s.toLowerCase().replace(/[’']/g, '').replace(/\d+/g, (d) => ` ${words(+d)} `).replace(/(\w)-(\w)/g, '$1$2').split(/[^a-z]+/).filter(Boolean);
   const endOk = (s, h, last) => {
     const a = last ? s.at(-1) : s[0], b = last ? h.at(-1) : h[0];
     const two = (x) => (last ? x.slice(-2) : x.slice(0, 2)).join('');
     return a === b || two(s) === b || two(h) === a || (!!a && !!b && a.replace(/u/g, '') === b.replace(/u/g, ''));
   };
   const ends = lines.filter((l) => !flagged.includes(l.id)).filter((l) => {
-    const s = wordsOf(l.said ?? l.text), h = wordsOf(heard[l.id] ?? '');
+    const s = wordsIn(wordsOf(l.said ?? l.text)), h = wordsIn(heard[l.id] ?? '');
     return !endOk(s, h, false) || !endOk(s, h, true);
   });
   if (ends.length) {
@@ -158,8 +161,9 @@ for f in sys.argv[1:]:
   }
 }
 
-mkdirSync(join(HERE, 'raw'), { recursive: true });
-const checkPath = join(HERE, 'raw', 'check.json');
+// (a check of clips elsewhere, --dir, is saved beside them, not over the game's clips' results)
+const checkPath = process.argv.includes('--dir') ? join(OUT, 'check.json') : join(HERE, 'raw', 'check.json');
+mkdirSync(dirname(checkPath), { recursive: true });
 // Merge into earlier results so a levels-only or --only run keeps the other clips' word checks.
 const merged = existsSync(checkPath) ? JSON.parse(readFileSync(checkPath, 'utf8')) : {};
 for (const [id, r] of Object.entries(results)) merged[id] = { ...(merged[id] || {}), ...r };
