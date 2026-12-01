@@ -84,6 +84,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld {
   private auto = 0;
   /** the written sum, which stays when the tray has gone (the end card shows it) */
   private sum: Pin | null = null;
+  /** what the friends keep clear of in place of the tray (keepClear) */
+  private trayBox: THREE.Mesh | null = null;
   /** (waits on the scene's clock, as the movements are: never setTimeout, rule 34) */
   private waits = new SceneWaits();
   private geo: Record<string, THREE.BufferGeometry> = {};
@@ -95,7 +97,28 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld {
     sc.root.add(this.root);
     if (this.frames === 2) { if (this.tall) { sc.workZoom = TWO.tallZoom; sc.tallShare = TWO.tallShare; } else { sc.closeUp(); sc.workZoom = TWO.wideZoom; } }
     else if (this.tall) { sc.workZoom = 2.4; sc.tallShare = 0.5; } else { sc.closeUp(); sc.workZoom = 1.6; }
-    sc.extraWork = () => (this.tray ? [this.tray.g, ...this.tray.spare.map(c => c.g), ...this.tray.loose] : []);
+    sc.extraWork = () => (this.tray ? [this.keepClear(this.tray), ...this.tray.spare.map(c => c.g), ...this.tray.loose] : []);
+  }
+  /** the box, not drawn, that the friends keep clear of in place of the tray: round the tray and its counters,
+   *  without the cherries on them. (A cherry is round and sits high: with cherries on, the tray was taller than
+   *  anything the scene sends the friends round, so they stepped in behind it, and on a phone the known number
+   *  stood on the buddy) */
+  private keepClear(t: Tray) {
+    const box = new THREE.Box3(), b = new THREE.Box3();
+    t.g.updateMatrixWorld(true);
+    t.g.traverse(o => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || !m.castShadow || (this.cherry && m.geometry === this.geo.topper)) return;
+      m.geometry.computeBoundingBox(); box.union(b.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld));
+    });
+    if (box.isEmpty()) return t.g;
+    if (!this.trayBox) {
+      this.geo.box = new THREE.BoxGeometry(1, 1, 1);
+      this.trayBox = new THREE.Mesh(this.geo.box, this.mat.tray); this.trayBox.visible = false; this.trayBox.castShadow = true;
+      this.root.add(this.trayBox);
+    }
+    box.getCenter(this.trayBox.position); box.getSize(this.trayBox.scale);
+    return this.trayBox;
   }
 
   async load() {
