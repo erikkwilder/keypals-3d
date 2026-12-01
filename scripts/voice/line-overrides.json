@@ -212,5 +212,81 @@
   "n.18": {
     "seed": 102,
     "why": "the first take was heard as another word by one of two listeners (Whisper large: \"A-Team\"; small: \"18\")"
+  },
+  "ep.bridge.turn": {
+    "seed": 203,
+    "why": "reworded so the voice does not lean on \"over\", rule 56"
+  },
+  "ep.bridge.try.palboth": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.try.zero": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.zero": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.few": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.over": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.try.buddy": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.buddy.over": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.gap.hint": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.buddy.found": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.buddy.bun": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.buddy.look": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.buddy.two": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.try.pal": {
+    "seed": 201,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.pal.over": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.pal.four": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.alone.hint": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.slip.place": {
+    "seed": 202,
+    "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.bridge.slip.full": {
+    "seed": 203,
+    "why": "lighter read after a mistake, rule 55"
   }
 }

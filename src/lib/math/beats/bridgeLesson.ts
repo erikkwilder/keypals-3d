@@ -105,13 +105,13 @@ const AT = {
   /** "the first tray is full"; "One bun is still"; "ten and one" */
   demoFull: { first: 0.3, second: 2.2, both: 4.5 },
   /** "Your turn", at rest by "seven blue buns"; "five pink" */
-  turn: { trays: [0.1, 1.4], a: 1.6, b: 2.9 },
+  turn: { trays: [0.1, 1.4], a: 1.6, b: 3 },
   /** "fetch as many raisins as you said, and put one on every bun", the last landing with the line */
   you: [0.4, 3.5],
   /** "Sprout Bunny thinks"; "the three that moved"; "fetch thirteen raisins", the last landing with the line */
-  palboth: { thinks: 1.7, moved: 4.7, top: [6.5, 3] },
+  palboth: { thinks: 1.7, moved: 4.5, top: [6.3, 2.8] },
   /** the words that point at what is left over: few's and over's "look", zero's "Look at the trays", ten's "But look" */
-  left: { few: 2.8, over: 2.8, zero: 0, ten: 4.6 },
+  left: { few: 2.3, over: 2.5, zero: 0, ten: 4.6 },
   /** "Ten is right for the full tray" */
   ten: { first: 0 },
   /** "The three buns that moved"; "so the ten has them"; "Only the buns still on the other tray" */
@@ -122,24 +122,24 @@ const AT = {
   p12: { moved: 1.5, first: 4.9, second: 6.5, both: 8.6 },
   /** p12.short: "Two buns are still"; "ten and two" */
   p12short: { second: 0, both: 2.5 },
-  /** "Here are", at rest during "eight blue buns"; "seven pink"; "moves one bun over"; "thinks"; "try your buddy's
+  /** "Here are", at rest during "eight blue buns"; "seven pink"; "moves one bun over"; "Then your buddy thinks"; "try your buddy's
    *  sixteen raisins", the last landing with the line */
-  buddy: { trays: [0, 0.9], a: 0.9, b: 1.9, move: [3.8, 1.2], idea: 5.4, top: [8.4, 1.9] },
+  buddy: { trays: [0, 0.9], a: 0.9, b: 1.7, move: [3.4, 1.2], idea: 5.7, top: [8.6, 1.7] },
   /** buddy.over: "Look" */
   over: 0,
   /** buddy.ask: "Your buddy thinks the first tray has ten" */
   ask: 0.2,
   /** buddy.found: "nine" in "The first tray has nine" */
-  found: { a: 3.3 },
+  found: { a: 3.5 },
   /** buddy.bun: "This place has no bun"; "nine" in "so the first tray has nine" */
-  bun: { gap: 3.2, a: 6.3 },
+  bun: { gap: 3.3, a: 6.2 },
   /** buddy.look: "nine" in "so the first tray has nine" */
-  look: { a: 4.4 },
+  look: { a: 4 },
   /** "Eight blue buns"; "One more moves over"; "ten and five" */
-  two: { a: 0, move: [4.1, 1.2], both: 5.8 },
+  two: { a: 0, move: [3.9, 1.2], both: 5.9 },
   /** "Here are", at rest during "six blue buns"; "five pink"; "fills the first tray with four pink buns", landing as
    *  "and thinks" begins; "thinks"; "try Sprout Bunny's fourteen raisins", the last landing with the line */
-  pal: { trays: [0, 0.9], a: 0.9, b: 2, move: [4.2, 2.5], idea: 7.1, top: [10.6, 2.1] },
+  pal: { trays: [0, 0.9], a: 0.9, b: 1.8, move: [4, 2.4], idea: 6.8, top: [10.1, 2] },
   /** pal.over: "Look" */
   palOver: 0,
   /** pal.ask: "added four"; "How many buns should" */
@@ -147,7 +147,7 @@ const AT = {
   /** pal.one: "The four that moved"; "so the ten has them"; "the one that stayed"; "make eleven" */
   palOne: { moved: 1.6, first: 3.8, second: 6.2, both: 7.1 },
   /** pal.four: "Four buns moved"; "so the ten has them"; "Look at the other tray"; "Only one bun"; "Ten and one" */
-  palFour: { moved: 0, first: 3.7, second: 5.7, b: 7.1, both: 9.3 },
+  palFour: { moved: 0, first: 3.3, second: 5.3, b: 6.9, both: 8.7 },
   /** "These trays are just for you", at rest by "eight blue buns"; "five pink" */
   alone: { trays: [0, 1.4], a: 2.7, b: 3.9 },
   /** alone.why: "pink buns fill the first tray" (any still needed move, landing with "tray"); "so it has ten";
