@@ -159,7 +159,7 @@ const AT = {
   sum: { card: 0.1, stick: 1.0, bars: 3.1 },
   /** off and off.x: "Blue has" (its tile); "three fewer" (the empty places across from the cubes that stick out,
    *  outlined); "three new children join blue" (into the outlines, the last by "join blue"); "the tug of war" (the
-   *  rope comes, and its one pull lands on "can begin") */
+   *  tile's ring goes and the rope comes, and its one pull lands on "can begin") */
   off: { tile: 0, empty: 0.5, join: [1.9, 1.7], tug: 4.2 },
   /** "the cubes for today's tug of war" (down by "mixed up"); "its team's row" */
   check: { cubes: [1.4, 2.4], rows: 5.7 },
@@ -332,7 +332,7 @@ async function play(t: Teller, w: BarsWorld): Promise<Notes> {
   await t.sayWith(id(shown ? 'end.shown' : 'end'), [[0, () => { w.unwrite(); w.light(null); }]]);
   t.pal('happy'); t.buddy('jump');
   await t.sayWith(id(alone >= 0 ? 'off.x' : 'off'), [[AT.off.tile, () => w.lightRow(few)], [AT.off.empty, () => w.outlineEmpty(few, howMany(g))],
-    [AT.off.join[0], () => w.addCubes(few, howMany(g), AT.off.join[1])], [AT.off.tug, () => w.tug()]]);
+    [AT.off.join[0], () => w.addCubes(few, howMany(g), AT.off.join[1])], [AT.off.tug, () => { w.light(null); return w.tug(); }]]);
   await t.wait(400);
   return { first: first ? 1 : 0, said: n, buddy, pal, alone, shown: shown ? 1 : 0 };
 }

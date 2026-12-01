@@ -299,8 +299,8 @@ describe('the lesson, played by every kind of child', () => {
       const x = notes.alone >= 0, cards = log.filter(l => l.startsWith('show writeMoreBy('));
       expect(cards, who).toEqual([x ? 'show writeMoreBy(5,2,3,"blue","pink")' : 'show writeMoreBy(5,3,2,"pink","blue")']);
       // (the empty places across from the cubes that stick out are outlined, the new cubes slide into them, and the
-      // tug of war begins)
-      expect(picsOf(log, x ? 'off.x' : 'off'), who).toEqual(x ? ['lightRow("pink")', 'outlineEmpty("pink",2)', 'addCubes("pink",2)', 'tug()'] : ['lightRow("blue")', 'outlineEmpty("blue",3)', 'addCubes("blue",3)', 'tug()']);
+      // tug of war begins with the tile's ring gone, so no ring stays on the card)
+      expect(picsOf(log, x ? 'off.x' : 'off'), who).toEqual(x ? ['lightRow("pink")', 'outlineEmpty("pink",2)', 'addCubes("pink",2)', 'light(null)', 'tug()'] : ['lightRow("blue")', 'outlineEmpty("blue",3)', 'addCubes("blue",3)', 'light(null)', 'tug()']);
       expect(fewer(x ? SOLO : MAIN), who).toBe(x ? 'pink' : 'blue');
     }
   });
