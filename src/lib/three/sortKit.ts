@@ -527,10 +527,10 @@ export class SortKit implements SortWorld {
     await this.wait(slide * 1000 + 60);
   }
   writeMore(big: number, small: number) {
-    // (over the far row's far edge. No colours on its parts: colour is what the rows are not for. On a phone the
-    // friends stand right behind that edge and the card covered Popcorn Puffling: there it lies in front of the
-    // near row, where the loose things were and nothing is now)
-    const at = this.L === TALL ? this.P(MID_X, this.rowY(this.kinds.length - 1) + this.C * 1.05).add(up(0.04)) : this.P(MID_X, ROW_Y - this.C * 0.8).add(up(0.12));
+    // (in front of the near row, where the loose things were and nothing is now, far enough forward to stand
+    // clear of that row's things and of a ring round one of them. Behind the far row it stood on the friends. No
+    // colours on its parts: colour is what the rows are not for)
+    const at = this.P(MID_X, this.rowY(this.kinds.length - 1) + this.C * 1.7).add(up(0.04));
     this.pin({ id: 'sum', text: `${big} is more than ${small}`, kind: 'sum', parts: [{ t: String(big) }, { t: 'is more than' }, { t: String(small) }], at: () => at });
   }
   async clear(over = 0.7) {
