@@ -3,17 +3,19 @@
 // (1.OA.C.6, making ten; 1.NBT.B.2b). A bun that moves is still one bun, counted once, on the tray where it is now.
 //
 // The need: Sprout Bunny is baking birthday buns, and each bun gets one candle, so someone has to know how many
-// buns are on the two trays. It is shown once (9 blue and 7 pink: a full tray is 10, and 10 is easy to add to, so
-// one pink bun moves over; 10 and 6 make 16). Then the child moves one over on 9 and 5 with a tap and says how
-// many: that many candles really come, one onto each bun, so a number too small leaves buns with none and a
-// number too big leaves candles with no bun. Right or wrong, the working is then shown on the trays: the full tray
-// is 10, with the pink bun that moved, and the other tray has 4. The buddy's wrong idea (the bun that moved
-// counted twice: 9 and 8 as 10 and 8, 18) is tried with 18 candles, and the child taps the bun counted two times.
-// Sprout Bunny's (the bun that moved left out: 9 and 3 as 9 and 2, 11) is tried with 11 candles, and the child
-// picks how many buns are on the first tray now. A child who was not right at first makes the move alone on 9
-// and 4, told only to make the buns easy to add, and then says how many. The sum is written last, row by row as
-// it is said, and every bun gets its candle. The next day asks cold: the move is the child's to think of, and
-// the working makes it after.
+// buns are on the two trays. It is shown once (9 blue and 7 pink: a full tray is 10, and adding more to 10 is
+// easy, so one pink bun moves over; 10 and 6 make 16). Then the child has 9 and 5, told only to make them easy to
+// add and say how many, with nothing lit and no hand: the move is theirs to choose, and "Show me" can make it.
+// That many candles really come, one onto each bun, so a number too small leaves buns with none and a number too
+// big leaves candles with no bun. Right or wrong, the working is then shown on the trays: the full tray is 10,
+// with the pink bun that moved, and the other tray now has 4. The buddy's wrong idea (the bun that moved added
+// twice: 9 and 8 as 10 and 8, 18) is tried with 18 candles, and the child taps the bun added two times. Sprout
+// Bunny's (the bun that moved left out: 9 and 3 as 9 and 2, 11) is tried with 11 candles, and the child picks
+// how many buns are on the first tray now. A child who was not right at first makes the move alone on 9 and 4,
+// the same way, and then says how many. The sum is written last on the child's own last trays (a child who was
+// right gets their 9 and 5 back), row by row as it is said, and every bun gets its candle. The next day asks
+// cold: the move is the child's to think of, and the working makes it after. A child who is wrong on 9 and 4
+// gets no more trays that day: the next day is their second try.
 import type { BeatLesson, Cue, Notes, Teller, World } from './types';
 import type { EpisodeScene } from '../../three/episodeScene';
 import type { Slips } from '../../three/slips';
@@ -39,12 +41,14 @@ export const NINE_SLIPS: Slips = { move: { blue: 'ep.nine.slip.blue', place: 'ep
 export interface NineWorld extends World {
   /** two trays slide onto the table, `a` blue buns in the first one's first places and `b` pink buns in the
    *  second one's first places; trays that were there leave at once, with everything on and beside them (`over`:
-   *  it takes that many seconds, never quicker than usual) */
-  trays(a: number, b: number, over?: number): Promise<void>;
+   *  it takes that many seconds, never quicker than usual; `moved`: they come back as the child left them, the
+   *  last pink bun already in the first tray's empty place) */
+  trays(a: number, b: number, over?: number, moved?: boolean): Promise<void>;
   /** the last pink bun on the second tray lifts and crosses into the first tray's empty place, and stays pink;
-   *  the trays' numbers go as it lifts, and a light that was on goes as it lands (`over`) */
+   *  the trays' numbers go as it lifts, and a light that was on goes as it lands (`over`: up to 3 s) */
   moveOver(over?: number): Promise<void>;
-  /** a tray's number, which is known and not counted, stands by it ('a': the first tray, 'b': the second) */
+  /** a tray's number, which is known and not counted, stands by it ('a': the first tray, 'b': the second), in
+   *  its buns' colour; once a bun has moved, the full tray's number is in neither colour */
   known(c: 'a' | 'b', n: number): void;
   /** a real try: `n` candles come one after another, one onto each bun that has none, in the order of the
    *  places (the first tray's first); a candle with no bun stops in a row in front of the trays (`over`) */
@@ -59,7 +63,8 @@ export interface NineWorld extends World {
   /** a red ring on what is left over: each bun with no candle, or each candle with no bun */
   showLeft(): Promise<void>;
   /** the child's tap on a pink bun on the second tray moves it over, as `moveOver` does; any other tap shakes,
-   *  and the first time of each kind a short line says why (NINE_SLIPS). Over when the bun has landed */
+   *  and the first time of each kind a short line says why (NINE_SLIPS). No hand points at a bun, and a second
+   *  wrong tap brings "Show me" at once. Over when the bun has landed */
   tapMove(): Promise<void>;
   /** the child's one tap for the bun that moved; any other bun shakes and ends it too */
   tapMoved(): Promise<Found>;
@@ -80,12 +85,13 @@ export interface NineWorld extends World {
 const AT = {
   /** "is baking", the two trays; "one candle"; "on the two trays" */
   intro: { trays: [1.1, 1.4], candle: [3.8, 0.8], both: 7.6 }, // TODO retime after recording
-  /** "nine blue buns"; "seven pink"; "A full tray" (the empty place it needs); "moves one pink bun over" */
-  demo: { a: 1.8, b: 3.4, gap: 4.1, move: [9.9, 1.2] }, // TODO retime after recording
+  /** "nine blue buns"; "seven pink"; "A full tray" (the empty place it needs); "moves one pink bun over", slowly,
+   *  to end with the line */
+  demo: { a: 1.8, b: 3.4, gap: 4.1, move: [9.9, 3] }, // TODO retime after recording
   /** "The first tray is full"; "so it has ten"; "The other tray"; "Ten and six" */
   demoFull: { first: 0.3, ten: 2.6, second: 4.1, both: 6.1 }, // TODO retime after recording
-  /** "Now it's your turn", at rest by "nine blue buns"; "five pink"; "fill the first tray" */
-  turn: { trays: [0.3, 1.4], a: 2.6, b: 4.1, gap: 8.4 }, // TODO retime after recording
+  /** "Your turn", at rest by "nine blue buns"; "five pink" */
+  turn: { trays: [0.3, 1.4], a: 1.8, b: 3.4 }, // TODO retime after recording
   /** "Let's bring as many candles as you said, and stand one on each bun" */
   you: [0.3, 5.4], // TODO retime after recording
   /** "your buddy thinks" or "Sprout Bunny thinks"; "Let's bring fifteen (thirteen) candles" */
@@ -98,7 +104,7 @@ const AT = {
   /** "one bun was left out"; "in the first tray now" */
   palbothWhy: { moved: 2.6, first: 8.8 }, // TODO retime after recording
   /** p14.show: "The full tray is ten"; "the pink bun that moved"; "The other tray"; "Ten and four" */
-  p14: { ten: 2.2, moved: 4.5, second: 6.5, both: 8.8 }, // TODO retime after recording
+  p14: { ten: 0.3, moved: 2.6, second: 4.5, both: 6.8 }, // TODO retime after recording
   /** p15.show: "One pink bun moves over"; "so it has ten"; "The other tray"; "Ten and five" */
   p15: { move: [2.2, 1.2], ten: 6.1, second: 7.6, both: 9.9 }, // TODO retime after recording
   /** "Here are", at rest by "nine blue buns"; "eight pink"; "moves one over"; "thinks"; "Let's try your buddy's eighteen candles" */
@@ -111,9 +117,9 @@ const AT = {
   found: { first: 3, b: 4.9, second: 6.8, both: 9.1 }, // TODO retime after recording
   /** "It is this pink bun"; then as in `found` */
   look: { moved: 0.3, first: 3.8, b: 5.7, second: 7.6, both: 9.9 }, // TODO retime after recording
-  /** "Here are", at rest by "nine blue buns"; "three pink"; "moves one over"; "thinks nine blue buns"; "two pink
-   *  buns"; "Let's try Sprout Bunny's eleven candles" */
-  pal: { trays: [0.2, 0.9], a: 1.1, b: 2.6, move: [4.1, 1.2], idea: 5.7, second: 7.6, top: [9.5, 2.3] }, // TODO retime after recording
+  /** "Here are", at rest by "nine blue buns"; "three pink"; "moves one over"; "thinks nine on the first tray";
+   *  "two on the other"; "Let's try Sprout Bunny's eleven candles" */
+  pal: { trays: [0.2, 0.9], a: 1.1, b: 2.6, move: [4.1, 1.2], idea: 5.7, second: 8.4, top: [10.7, 2.3] }, // TODO retime after recording
   /** pal.bare: "look" */
   bare: 3.4, // TODO retime after recording
   /** "The pink bun that moved in"; "filled the tray"; "Ten and two" */
@@ -122,15 +128,15 @@ const AT = {
   palNine: { a: 0.3, moved: 2.2, first: 6.1, second: 9.9 }, // TODO retime after recording
   /** "This one is all yours", at rest by "nine blue buns"; "four pink" */
   alone: { trays: [0.3, 1.4], a: 3, b: 4.5 }, // TODO retime after recording
-  /** "The first tray is full"; "always ten" */
-  aloneFull: { first: 0.3, ten: 4.1 }, // TODO retime after recording
-  /** "The full tray is ten"; "the other tray"; "Ten and three more" */
-  why: { first: 0.3, second: 2.6, both: 4.9 }, // TODO retime after recording
-  /** the same for sum.3 and sum.4, each row written as it is said: "Nine plus three"; "ten plus two"; "one bun
-   *  moved"; "That makes" */
+  /** alone.why, as p14.show: "The full tray is ten"; "the pink bun that moved"; "the other tray"; "Ten and three" */
+  why: { ten: 0.3, moved: 2.6, second: 4.9, both: 7.2 }, // TODO retime after recording
+  /** sum.4, each row written as it is said: "Nine plus four"; "ten plus three"; "one bun moved"; "That makes" */
   sum: { ab: 2.6, ten: 5.3, moved: 6.8, all: 8 }, // TODO retime after recording
-  /** "Now each one gets its birthday candle" */
-  off: [6.5, 2.6], // TODO retime after recording
+  /** sum.5: "Here are your", at rest by "nine and five"; "nine"; "five"; then as in sum.4: "Nine plus five";
+   *  "ten plus four"; "one bun moved"; "That makes" */
+  sum5: { trays: [0.3, 1.2], a: 1.5, b: 2.2, ab: 4.1, ten: 6.8, moved: 8.4, all: 9.5 }, // TODO retime after recording
+  /** off and off.shown: "Now each one gets its birthday candle" */
+  off: { mine: [6.5, 2.6], shown: [6.8, 2.6] }, // TODO retime after recording
   /** "Sprout Bunny is baking", at rest by "nine blue buns"; "six pink" */
   check: { trays: [0.3, 1.6], a: 3.8, b: 5.3 }, // TODO retime after recording
 };
@@ -139,7 +145,7 @@ const AT = {
  *  tap goes wrong while the child moves a pink bun over (NINE_SLIPS) */
 export const NINE_LINES = ['intro', 'demo', 'demo.full', 'turn', 'how', 'try.you', 'try.both', 'try.palboth', 'try.zero', 'zero', 'right', 'few', 'ten.why', 'over',
   'both.why', 'palboth.why', 'p14.show', 'try.buddy', 'buddy.over', 'buddy.ask', 'twice.hint', 'buddy.found', 'buddy.look', 'try.pal', 'pal.bare', 'pal.ask', 'pal.ten', 'pal.nine',
-  'alone', 'alone.full', 'alone.how', 'alone.right', 'alone.why', 'sum.3', 'sum.4', 'off', 'check', 'check.how', 'p15.show', 'slip.blue', 'slip.place'].map(k => `ep.nine.${k}`);
+  'alone', 'alone.how', 'alone.right', 'alone.why', 'sum.5', 'sum.4', 'off', 'off.shown', 'check', 'check.how', 'p15.show', 'slip.blue', 'slip.place'].map(k => `ep.nine.${k}`);
 
 /** The child's number of buns: say whose it is, act it out whatever it is (that many candles, one onto each bun),
  *  say what it showed. On the first trays a number that is a friend's too is tried once for the two of them, and
@@ -169,10 +175,21 @@ async function tryIt(t: Teller, w: NineWorld, n: number, trays: Trays, where: 'f
 }
 
 /** the working on the trays after the move, lit as it is said: the full tray and its 10, the pink bun that moved
- *  in it, the other tray and its number, then both. The candles go at the line's start, the right child's too,
- *  so the ending's candles find every bun bare */
-const working = (w: NineWorld, trays: Trays): Cue[] => [[0, () => w.topOff()], [AT.p14.ten, () => { w.light('first'); w.known('a', TEN); }], [AT.p14.moved, () => w.light('moved')],
-  [AT.p14.second, () => { w.light('second'); w.known('b', rest(trays)); }], [AT.p14.both, () => w.light('ab')]];
+ *  in it (it hops), the other tray and its number, then both. The candles go at the line's start, the right
+ *  child's too, so the ending's candles find every bun bare */
+const working = (w: NineWorld, trays: Trays, s: { ten: number; moved: number; second: number; both: number }): Cue[] => [[0, () => w.topOff()], [s.ten, () => { w.light('first'); w.known('a', TEN); }],
+  [s.moved, () => w.light('moved')], [s.second, () => { w.light('second'); w.known('b', rest(trays)); }], [s.both, () => w.light('ab')]];
+
+/** the child's own move of a pink bun over (rule 47): nothing lit and no hand, so which bun moves, and that one
+ *  does, is theirs to choose. A wrong tap shakes and the first of each kind gets a short line from the kit;
+ *  "Show me" comes after its wait, or at once after a second wrong tap, and makes the move. True when the
+ *  child's own tap made it */
+async function move(t: Teller, w: NineWorld): Promise<boolean> {
+  // (a stop kept on purpose: a job for the child's hands)
+  let made = true;
+  await t.hands('Tap a bun', () => w.tapMove(), () => { made = false; w.finish(); });
+  return made;
+}
 
 /** "How many buns?" on the first trays, after the child's own move: the number is acted out, a child who gave a
  *  friend's number hears that friend's reason whole, and then, right or wrong, the working is shown on the
@@ -188,7 +205,7 @@ async function firstTry(t: Teller, w: NineWorld): Promise<number> {
   } else if (n === leftOut(FIRST)) {
     await t.sayWith('ep.nine.palboth.why', [[0, () => { t.thought('pal', null); return w.topOff(); }], [AT.palbothWhy.moved, () => w.light('moved')], [AT.palbothWhy.first, () => w.light('first')]]);
   }
-  await t.sayWith('ep.nine.p14.show', working(w, FIRST));
+  await t.sayWith('ep.nine.p14.show', working(w, FIRST, AT.p14));
   t.myBet(null);
   await t.go('Next');
   return n;
@@ -222,19 +239,18 @@ async function play(t: Teller, w: NineWorld): Promise<Notes> {
   await t.sayWith('ep.nine.demo.full', [[AT.demoFull.first, () => w.light('first')], [AT.demoFull.ten, () => w.known('a', TEN)],
     [AT.demoFull.second, () => { w.light('second'); w.known('b', rest(DEMO)); }], [AT.demoFull.both, () => w.light('ab')]]);
 
-  // The child's own move, then the try and the working. The trays' numbers go as the bun lifts and the light as it
-  // lands, so the question opens with nothing lit and no number on the table: the 10 is the child's to bring.
+  // The child's own move, not ordered (rule 47): told only to make the buns easy to add, with no ring on the empty
+  // place, then the try and the working. The trays' numbers go as the bun lifts, so the question opens with
+  // nothing lit and no number on the table: the 10 is the child's to bring. A move made by "Show me" is never
+  // credited to the child.
   t.beat(2);
-  await t.sayWith('ep.nine.turn', [[AT.turn.trays[0], () => w.trays(FIRST[0], FIRST[1], AT.turn.trays[1])], [AT.turn.a, () => w.known('a', FIRST[0])], [AT.turn.b, () => w.known('b', FIRST[1])],
-    [AT.turn.gap, () => w.light('gap')]]);
-  // (a stop kept on purpose: a job for the child's hands. A wrong tap shakes, and the first of each kind gets one
-  // short line from the kit)
-  await t.hands('Tap a pink bun to move it over', () => w.tapMove(), () => w.finish());
+  await t.sayWith('ep.nine.turn', [[AT.turn.trays[0], () => w.trays(FIRST[0], FIRST[1], AT.turn.trays[1])], [AT.turn.a, () => w.known('a', FIRST[0])], [AT.turn.b, () => w.known('b', FIRST[1])]]);
+  let made = await move(t, w);
   const first = await firstTry(t, w);
 
-  // The buddy's idea: the bun that moved is counted twice (10 on the full tray, and all 8 pink buns: 18). Its 18
+  // The buddy's idea: the bun that moved is added twice (10 on the full tray, and all 8 pink buns: 18). Its 18
   // is really tried: one candle has no bun. The candles and the red ring go as the question begins, and the child
-  // finds the bun counted two times with a tap that can be wrong. A child whose own first number was 15 has heard
+  // finds the bun added two times with a tap that can be wrong. A child whose own first number was 15 has heard
   // the reason on their own trays.
   if (first !== countedTwice(FIRST)) {
     t.beat(3);
@@ -280,39 +296,42 @@ async function play(t: Teller, w: NineWorld): Promise<Notes> {
     await t.go('Next');
   }
 
-  // The child alone (rule 47): a child who was not right at first gets new trays and is told only to make them
-  // easy to add, so the move is theirs to choose; then the full tray is named and the child works out how many.
-  // Right or wrong, the working comes after. A child who was right goes on.
+  // The child alone (rule 47): a child who was not right at first gets new trays and makes the move the same way,
+  // told only to make them easy to add, with no hand; then works out how many, with nothing lit and no number on
+  // the table. Right or wrong, the working comes after, and the full tray's 10 is put on it only there. A child
+  // who was right goes on. A child who is wrong here gets no more trays: the next day is their second try.
   t.beat(5);
-  let last: Trays = PAL;
+  let last: Trays = FIRST;
   if (first !== total(FIRST)) {
     await t.sayWith('ep.nine.alone', [[AT.alone.trays[0], () => w.trays(EXTRA[0], EXTRA[1], AT.alone.trays[1])], [AT.alone.a, () => w.known('a', EXTRA[0])], [AT.alone.b, () => w.known('b', EXTRA[1])]]);
-    // (a stop kept on purpose: a job for the child's hands. If "Show me" made the move, being right is not
-    // credited as filling the tray)
-    let made = true;
-    await t.hands('Tap a bun', () => w.tapMove(), () => { made = false; w.finish(); });
-    await t.sayWith('ep.nine.alone.full', [[AT.aloneFull.first, () => w.light('first')], [AT.aloneFull.ten, () => w.known('a', TEN)]]);
+    made = await move(t, w);
     const n = await t.num('How many buns?', 'ep.nine.alone.how');
     t.myBet(String(n));
     const right = await tryIt(t, w, n, EXTRA, 'alone', made);
     if (right) t.buddy('clap');
-    await t.sayWith('ep.nine.alone.why', [[0, () => w.topOff()], [AT.why.first, () => w.light('first')], [AT.why.second, () => { w.light('second'); w.known('b', rest(EXTRA)); }], [AT.why.both, () => w.light('ab')]]);
+    await t.sayWith('ep.nine.alone.why', working(w, EXTRA, AT.why));
     t.myBet(null);
     last = EXTRA;
   }
 
-  // The written form comes last, from the trays on the table, led in by words on every path: the sum with the
-  // full tray and the rest under it, each row written as it is said and each part lit on its buns as it is
-  // read, the answer last of all. It stays until the child moves on.
+  // The written form comes last, from the child's own last trays, led in by words on every path: a child who was
+  // right gets their 9 and 5 back as they left them, each colour lit as it is named. Then the sum with the full
+  // tray and the rest under it, each row written as it is said and each part lit on its buns as it is read, the
+  // answer last of all. It stays until the child moves on.
   t.beat(6);
   const [a, b] = last, rows = [`${TEN} + ${rest(last)}`];
-  await t.sayWith(`ep.nine.sum.${b}`, [[AT.sum.ab, () => { w.writeSum(a, b, rows, 1); w.light('ab'); }], [AT.sum.ten, () => { w.writeSum(a, b, rows, 2); w.light('first'); }],
-    [AT.sum.moved, () => w.light('moved')], [AT.sum.all, () => { w.writeSum(a, b, rows, 3); w.light('ab'); }]]);
+  const written = (s: { ab: number; ten: number; moved: number; all: number }): Cue[] => [[s.ab, () => { w.writeSum(a, b, rows, 1); w.light('ab'); }], [s.ten, () => { w.writeSum(a, b, rows, 2); w.light('first'); }],
+    [s.moved, () => w.light('moved')], [s.all, () => { w.writeSum(a, b, rows, 3); w.light('ab'); }]];
+  await t.sayWith(`ep.nine.sum.${b}`, last === FIRST
+    ? [[AT.sum5.trays[0], () => w.trays(a, b, AT.sum5.trays[1], true)], [AT.sum5.a, () => w.light('a')], [AT.sum5.b, () => w.light('b')], ...written(AT.sum5)]
+    : written(AT.sum));
   await t.go('Next');
 
-  // This story's own ending: each bun gets its birthday candle.
+  // This story's own ending: each bun gets its birthday candle. It thanks the child for the move only when their
+  // own tap made the move on these trays (rule 48).
   t.buddy('jump');
-  await t.sayWith('ep.nine.off', [[0, () => w.light(null)], [AT.off[0], () => { t.pal('happy'); return w.dress(total(last), AT.off[1]); }]]);
+  const off = made ? AT.off.mine : AT.off.shown;
+  await t.sayWith(made ? 'ep.nine.off' : 'ep.nine.off.shown', [[0, () => w.light(null)], [off[0], () => { t.pal('happy'); return w.dress(total(last), off[1]); }]]);
   await t.wait(400);
   return { first };
 }

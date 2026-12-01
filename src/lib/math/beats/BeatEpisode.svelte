@@ -298,6 +298,8 @@
       // (a short word the world wants heard as something happens: a count word as a cookie is touched. It never
       // changes the words on screen, and never cuts into a line the narrator is saying)
       wd.onWord = id => { void say(heard(id), { caption: false }); };
+      // ("Show me" comes before its wait is over when the world says the child's hand has gone wrong twice)
+      wd.onStuck = () => { if (ask?.kind === 'hands') stuck = true; };
       s.setView(viewFor());
       sc = s; world = wd;
       s.shot('wide');
