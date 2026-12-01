@@ -416,11 +416,15 @@ async function check(t: Teller, w: BridgeWorld) {
   await w.clear();
 }
 
+/** the trays' zoom on a phone: a little closer than Ten and Some More's 2.7, so a bun the child taps on their own
+ *  trays (where the number keys are up and the trays have the least room) is 48 px or more across */
+const TALL_ZOOM = 3.1;
+
 export const BRIDGE_LESSON: BeatLesson<BridgeWorld> = {
   id: 'bridge-ten', title: 'Make Ten First', blurb: 'Fill the ten, then add the rest.', set: 'kitchen', star: 'sproutbun', color: '#e58a3a',
   // (a stand-in: the kitchen's bun card, until this lesson has a painted card of its own)
   art: 'learn/ep/card-buns.webp', voice: 'bridge', beats: 7,
-  world: async (sc: EpisodeScene) => { const { FrameKit } = await import('../../three/frameKit'); return new FrameKit(sc, { frames: 2, topper: 'raisins', raisin: true, slips: BRIDGE_SLIPS }); },
+  world: async (sc: EpisodeScene) => { const { FrameKit } = await import('../../three/frameKit'); return new FrameKit(sc, { frames: 2, topper: 'raisins', raisin: true, slips: BRIDGE_SLIPS, tallZoom: TALL_ZOOM }); },
   play, check,
   card: n => [`Your first answer: ${n.first ?? '?'} buns for ${FIRST[0]} blue and ${FIRST[1]} pink`, 'Fill the first tray to make 10, then add the buns still on the other tray.'],
 };
