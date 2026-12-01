@@ -47,7 +47,8 @@ const MOST_SPARE = 10;
 /** the two colours: the sum's first and second numbers are written in the same ones (BeatEpisode .t-a, .t-b) */
 const INK = { a: 0x1f6fd1, b: 0xd63c7c };
 /** the camera's knobs when there are two frames (Ten and Some More): a phone stands one under the other. A lesson
- *  may ask for its own zoom on a phone (`tallZoom`): Plus 10 and Plus 9's buns are tapped one by one there */
+ *  whose child taps a bun on the trays may ask for a bigger `tallZoom` (Doubles, Plus 10 and Plus 9): on a phone
+ *  the friends stand at the same spots whatever the trays' size, so the trays and their places come bigger on the screen */
 const TWO = { tallZoom: 2.7, tallShare: 0.64, wideZoom: 1.3 };
 /** two frames on a phone: the gap between the one and the one under it (a count's numbers stand in it) */
 const STACK_GAP = 30;
@@ -122,18 +123,23 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     sc.extraWork = () => (this.tray ? [this.keepClear(this.tray), ...this.tray.spare.map(c => c.g), ...this.tray.loose] : []);
   }
   /** the box, not drawn, that the friends keep clear of in place of the tray: round the tray and its counters,
-   *  without the cherries on them. (A cherry is round and sits high: with cherries on, the tray was taller than
-   *  anything the scene sends the friends round, so they stepped in behind it, and on a phone the known number
-   *  stood on the buddy. A candle is tall for the same reason, so candles are left out too; a flame casts no
-   *  shadow and is left out with the meshes that cast none) */
+   *  without the cherries, chips or candles on them. (A cherry is round and sits high: with cherries on, the tray was
+   *  taller than anything the scene sends the friends round, so they stepped in behind it, and on a phone the known
+   *  number stood on the buddy. A candle is tall for the same reason; a flame casts no shadow and is left out with
+   *  the meshes that cast none. A chip drops onto its bun from well above it and lifts away the same way, so while
+   *  chips came or went the friends stepped in behind the trays, and on a phone the camera moved in with them). It is
+   *  measured where the tray comes to rest, as the scene measures a tin still growing in: measured as it slid in
+   *  from the left, the tray pushed the buddy off the screen's edge each time new trays came */
   private keepClear(t: Tray) {
-    const box = new THREE.Box3(), b = new THREE.Box3();
+    const box = new THREE.Box3(), b = new THREE.Box3(), at = t.g.position.clone();
+    t.g.position.set(0, 0, 0);
     t.g.updateMatrixWorld(true);
     t.g.traverse(o => {
       const m = o as THREE.Mesh;
-      if (!m.isMesh || !m.castShadow || ((this.cherry || this.candle) && m.geometry === this.geo.topper)) return;
+      if (!m.isMesh || !m.castShadow || ((this.cherry || this.chip || this.candle) && m.geometry === this.geo.topper)) return;
       m.geometry.computeBoundingBox(); box.union(b.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld));
     });
+    t.g.position.copy(at); t.g.updateMatrixWorld(true);
     if (box.isEmpty()) return t.g;
     if (!this.trayBox) {
       this.geo.box = new THREE.BoxGeometry(1, 1, 1);
