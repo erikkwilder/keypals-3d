@@ -1261,6 +1261,51 @@ export const BEAT_LINES: Line[] = [
   ep('ep.teen.sum.17', 'Now we write it down: 10 + 7 = 17. 10 blue buns and 7 pink buns make 17 buns.', 'Now we write it down. Ten blue buns and seven pink buns make seventeen buns.'),
   ep('ep.teen.off', 'Now Sprout Bunny knows how many marshmallows to get: one for each bun. Off to the party they go!', 'Now Sprout Bunny knows how many marshmallows to get, one for each bun. Off to the party they go!'),
   ep('ep.teen.check', 'Sprout Bunny is baking for another party. Here is a full tray, and some more buns.'),
+  // Count Back (math/beats/back.ts): grade 1, the first taking-away lesson on the tray. Buns that "go" have gone from
+  // the tray and buns that "are left" are still on it: "left" is never said for going. Each spoken form begins
+  // with the narrator's feeling tag, and a count's numbers are said one at a time.
+  ep('ep.back.intro', 'Sprout Bunny baked 7 buns. The 2 pink ones are a present for the neighbours, so they will go.', '[calm, warm] Sprout Bunny baked seven buns. The two pink ones are a present for the neighbours, so they will go.'),
+  ep('ep.back.need', 'Each bun that is left gets a strawberry. To pick the right number, Sprout Bunny needs to know how many will be left.', '[curious] Each bun that is left gets a strawberry. To pick the right number, Sprout Bunny needs to know how many will be left.'),
+  ep('ep.back.demo', 'Watch first. We know there are 7 buns, so we can start at 7.', '[slowly, clearly] Watch first. We know there are seven buns, so we can start at seven.'),
+  ep('ep.back.demo.count', 'One bun goes, and 6 are left. One more goes, and 5 are left. That is counting back.', '[slowly, clearly] One bun goes, and six are left. One more goes, and five are left. That is counting back.'),
+  ep('ep.back.demo.left', 'The last number is 5, so Sprout Bunny picks 5 strawberries: one for each bun.', '[calm, warm] The last number is five, so Sprout Bunny picks five strawberries, one for each bun.'),
+  ep('ep.back.turn', 'Your turn now. This tray has 9 buns, and its 2 pink buns will go.', '[calm, warm] Your turn now. This tray has nine buns, and its two pink buns will go.'),
+  ep('ep.back.how', 'How many buns will be left on the tray?', '[curious] How many buns will be left on the tray?'),
+  ep('ep.back.try.you', 'You said {n}. The pink buns go, and here come {n} strawberries, one for each bun that is left.', '[curious] The pink buns go, and here come as many strawberries as you said, one for each bun that is left.'),
+  ep('ep.back.try.both', 'You said 8, and so did your buddy. The pink buns go, and here come 8 strawberries, one for each bun that is left.', '[curious] You said eight, and so did your buddy. The pink buns go, and here come eight strawberries, one for each bun that is left.'),
+  ep('ep.back.right', 'Every bun has a strawberry, and every strawberry has a bun. So {n} is right.', '[happy, proud] Every bun has a strawberry, and every strawberry has a bun. So your number is right.'),
+  ep('ep.back.few', 'All your strawberries are on buns, but not every bun has one. So more than {n} buns are left.', '[gently, encouraging] All your strawberries are on buns, but not every bun has one. So more buns are left than you said.'),
+  ep('ep.back.over', 'Every bun has a strawberry, but not every strawberry has a bun. So fewer than {n} buns are left.', '[gently, encouraging] Every bun has a strawberry, but not every strawberry has a bun. So fewer buns are left than you said.'),
+  ep('ep.back.try.zero', 'You said 0. The pink buns go, and with 0, Sprout Bunny picks no strawberries at all.', '[gently] You said zero. The pink buns go, and with zero, Sprout Bunny picks no strawberries at all.'),
+  ep('ep.back.zero', 'But buns are still on the tray, and each one needs a strawberry. So more than 0 buns are left.', '[gently, encouraging] But buns are still on the tray, and each one needs a strawberry. So more than zero buns are left.'),
+  ep('ep.back.both.why', 'Your buddy counted back, and that is the right idea. But the count began at 9, and 9 is all the buns, with none gone yet. When the first bun goes, we say the number just before 9: 8.', '[gently] Your buddy counted back, and that is the right idea. But the count began at nine, and nine is all the buns, with none gone yet. When the first bun goes, we say the number just before nine. Eight.'),
+  ep('ep.back.first.show', "Let's count back together. Here are the 9 buns again. Tap each pink bun to send it off, and listen for its number.", "[calm, warm] Let's count back together. Here are the nine buns again. Tap each pink bun to send it off, and listen for its number."),
+  ep('ep.back.first.left', 'Each bun that went got one number, and the last number was 7. So 7 buns are left.', '[calm, warm] Each bun that went got one number, and the last number was seven. So seven buns are left.'),
+  ep('ep.back.pal.in', 'Now Sprout Bunny has an idea. This tray has 5 buns. The neighbours are away, so 0 buns go.', '[calm, warm] Now Sprout Bunny has an idea. This tray has five buns. The neighbours are away, so zero buns go.'),
+  ep('ep.back.try.pal', "Sprout Bunny thinks that taking away 0 leaves 0 buns. Let's try 0: no strawberries come.", "[curious] Sprout Bunny thinks that taking away zero leaves zero buns. Let's try zero. No strawberries come."),
+  ep('ep.back.pal.ask', 'Look at the tray. Are 0 buns left on it?', '[curious] Look at the tray. Are zero buns left on it?'),
+  ep('ep.back.pal.no', "That's right. No bun went, so we say no number, and 5 stays 5. Taking away 0 changes nothing.", "[happy, proud] That's right. [calm, warm] No bun went, so we say no number, and five stays five. Taking away zero changes nothing."),
+  ep('ep.back.pal.yes', 'Look again. Every bun is still on the tray. No bun went, so we say no number, and 5 stays 5. Taking away 0 changes nothing.', '[gently, encouraging] Look again. Every bun is still on the tray. No bun went, so we say no number, and five stays five. Taking away zero changes nothing.'),
+  ep('ep.back.buddy.in', 'This next tray has 9 buns, and 3 pink buns go. Your buddy counts back like this: 9, 8, 7.', '[calm, warm] This next tray has nine buns, and three pink buns go. [curious] Your buddy counts back like this. Nine. Eight. Seven.'),
+  ep('ep.back.try.buddy', "So your buddy says 7 are left. Let's try 7 strawberries, one for each bun on the tray.", "[curious] So your buddy says seven are left. Let's try seven strawberries, one for each bun on the tray."),
+  ep('ep.back.buddy.over', 'One strawberry found no bun on the tray. So fewer than 7 buns are left.', '[gently] One strawberry found no bun on the tray. So fewer than seven buns are left.'),
+  ep('ep.back.buddy.ask', 'One of these numbers does not belong in the count. Tap the bun that has it.', '[curious] One of these numbers does not belong in the count. Tap the bun that has it.'),
+  ep('ep.back.buddy.hint', 'Not that one. Look for the bun that has the number we started with.', '[gently] Not that one. Look for the bun that has the number we started with.'),
+  ep('ep.back.buddy.found', 'You found it. 9 is all the buns, with none gone yet. When the first bun goes, we say the number just before 9: 8.', '[happy, proud] You found it. [calm, warm] Nine is all the buns, with none gone yet. When the first bun goes, we say the number just before nine. Eight.'),
+  ep('ep.back.buddy.look', 'Look at this one. 9 is all the buns, with none gone yet. When the first bun goes, we say the number just before 9: 8.', '[gently] Look at this one. Nine is all the buns, with none gone yet. When the first bun goes, we say the number just before nine. Eight.'),
+  ep('ep.back.buddy.so', 'So counting back from 9 goes like this: 8, 7, 6. 6 buns are left, not 7.', '[calm, warm] So counting back from nine goes like this. Eight. Seven. Six. Six buns are left, not seven.'),
+  ep('ep.back.alone', 'This tray is just for you. It has 8 buns, and its 2 pink buns will go.', '[calm, warm] This tray is just for you. It has eight buns, and its two pink buns will go.'),
+  ep('ep.back.alone.show', "Let's count back and see. Here are the 8 buns again. Tap each pink bun to send it off, and listen for its number.", "[calm, warm] Let's count back and see. Here are the eight buns again. Tap each pink bun to send it off, and listen for its number."),
+  ep('ep.back.alone.left', 'You sent off 2 buns, and the count went 7, 6. The last number, 6, is how many buns are left.', '[happy, proud] You sent off two buns, and the count went like this. Seven. Six. The last number, six, is how many buns are left.'),
+  ep('ep.back.alone.seen', 'Each bun that went got one number: 7, 6. The last number, 6, is how many buns are left.', '[calm, warm] Each bun that went got one number. Seven. Six. The last number, six, is how many buns are left.'),
+  ep('ep.back.sum.9', 'We can write that count with numbers: 9 − 3 = 6. The little line means take away.', '[slowly, clearly] We can write that count with numbers. Nine take away three is six. The little line means take away.'),
+  ep('ep.back.sum.8', 'We can write that count with numbers: 8 − 2 = 6. The little line means take away.', '[slowly, clearly] We can write that count with numbers. Eight take away two is six. The little line means take away.'),
+  ep('ep.back.off', 'You counted back as each bun went, so Sprout Bunny knows how many strawberries to pick.', '[happy, proud] You counted back as each bun went, so Sprout Bunny knows how many strawberries to pick.'),
+  ep('ep.back.off.we', 'We counted back as each bun went, so Sprout Bunny knows how many strawberries to pick.', '[calm, warm] We counted back as each bun went, so Sprout Bunny knows how many strawberries to pick.'),
+  ep('ep.back.check', 'It is baking day again. This full tray has 10 buns, and its 3 pink buns will go to the neighbours.', '[calm, warm] It is baking day again. This full tray has ten buns, and its three pink buns will go to the neighbours.'),
+  ep('ep.back.next.show', "Let's count back together. Here are the 10 buns again, and one number is said for each bun that goes: 9, 8, 7. The last number is 7, so 7 buns are left.", "[calm, warm] Let's count back together. Here are the ten buns again, and one number is said for each bun that goes. Nine. Eight. Seven. The last number is seven, so seven buns are left."),
+  ep('ep.back.slip.stay', 'The blue buns stay on the tray. Tap a pink bun.', '[gently] The blue buns stay on the tray. Tap a pink bun.'),
+  ep('ep.back.slip.gone', 'That bun has gone already. Tap a pink bun on the tray.', '[gently] That bun has gone already. Tap a pink bun on the tray.'),
 ];
 
 /** The count words, one, two, three: heard as each thing is touched and counted (the counting lesson's cookies).
@@ -1275,7 +1320,7 @@ export const countWord = (n: number) => `n.${n}`;
  *  lines are not in the new voice yet hears the count words kept from the earlier voice (nb.1, nb.2 ...).
  *  A lesson's voice key goes in NEW_VOICE when its lines are recorded again. When every beat lesson is there,
  *  the nb.* clips, this set, OLD_COUNT_WORDS and countWordFor all go. */
-export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton']);
+export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton', 'back']);
 export const OLD_COUNT_WORDS: Line[] = COUNT_WORDS.map((l): Line => ({ ...l, id: l.id.replace('n.', 'nb.') }));
 /** the count word a lesson hears when its world asks for one (`key`: the lesson's voice key) */
 export const countWordFor = (key: string, id: string) => (NEW_VOICE.has(key) ? id : id.replace(/^n\.(\d+)$/, 'nb.$1'));
