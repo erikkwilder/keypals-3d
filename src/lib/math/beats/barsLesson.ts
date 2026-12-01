@@ -105,66 +105,68 @@ export interface BarsWorld extends World {
   unwrite(): void;
 }
 
-// When each picture comes, in seconds into its line: a picture comes as its words begin, and a movement begins
-// while the words about it are said and ends with them (docs/lesson-authoring.md, section 5). A movement:
-// [the second it begins, how many seconds it takes].
-// TODO retime after recording: every second here is an estimate at 2.6 words a second, not read off a clip.
+// When each picture comes, in seconds into its line, read off the clips' word times: a picture comes as its words
+// begin, and a movement begins while the words about it are said and ends with them (docs/lesson-authoring.md,
+// section 5). A movement: [the second it begins, how many seconds it takes].
 const AT = {
-  /** "blue"; "pink"; "hands in a cube" (the demo's cubes tumble) */
-  intro: { blue: 7.3, pink: 8.1, cubes: [8.9, 2.3] }, // TODO retime after recording
-  /** "Each cube goes in its team's row ... so the two rows line up" (blue, then pink: the last cube lands near "line
+  /** "blue"; "pink"; "hands in a cube" (the demo's cubes tumble, down before the line ends) */
+  intro: { blue: 6.5, pink: 7.0, cubes: [7.8, 1.7] },
+  /** "Each cube goes in its team's row ... so the two rows line up" (blue, then pink: the last cube lands on "line
    *  up"); "the white line"; "make a bar" */
-  demo: { sort: 0.4, blue: 6.8, pink: 1, line: 4.2, bars: 10.4 }, // TODO retime after recording
-  /** "numbers"; "The blue bar ends at 3" */
-  numbers: { on: 0.8, ends: 3.1 }, // TODO retime after recording
-  /** "both teams"; "Blue has more"; "join pink" */
-  need: { both: 2.3, blue: 5.4, pink: 11.5 }, // TODO retime after recording
+  demo: { sort: 1.3, blue: 5.9, pink: 1, line: 4.6, bars: 10.2 },
+  /** "numbers"; "The blue bar" (a frame round it); "at 3" (its number) */
+  numbers: { on: 1.0, bar: 2.0, at: 3.1 },
+  /** "both teams"; "Blue has more"; "can join pink" */
+  need: { both: 1.7, blue: 4.5, pink: 10.1 },
   /** "a blue partner" (the one pair joined); "The other 2 blue cubes stick out" */
-  more: { partner: [1.9, 0.5], stick: 4.2 }, // TODO retime after recording
-  /** "Here are the cubes" */
-  turn: [1.9, 2.3], // TODO retime after recording
+  more: { partner: [1.5, 0.5], stick: 4.0 },
+  /** "Here are the cubes" (down by "another game") */
+  turn: [2.0, 1.7],
   /** "blue cube", "blue row", "pink cube", "pink row" */
-  build: { blue: 0.8, blueRow: 2.3, pink: 3.8, pinkRow: 5.4 }, // TODO retime after recording
+  build: { blue: 0.5, blueRow: 1.5, pink: 2.9, pinkRow: 3.9 },
   /** "light" (that many cubes at once) in try.you and try.solo */
-  you: 0.4, // TODO retime after recording
+  you: 0.4,
   /** in try.day: "Pink is missing" (its tile); "light" */
-  day: { tile: 0, light: 5.4 }, // TODO retime after recording
+  day: { tile: 0, light: 4.9 },
   /** in few: "sticks out" (a frame round the other bar, past whose end the unlit cubes are) */
-  few: 2.3, // TODO retime after recording
+  few: 2.6,
   /** "one bar sticks out" */
-  zero: 0.8, // TODO retime after recording
+  zero: 1.0,
   /** "two of them have a blue partner" */
-  whole: 3.5, // TODO retime after recording
-  /** "at 2"; "It has a partner" */
-  from: { at: 2.5, partner: 5.8 }, // TODO retime after recording
-  /** "Each blue cube gets a pink partner" (pair by pair); in solo.tap, "Each pink cube gets a blue partner" */
-  work: { 'work.right': [1.2, 1.5], 'work.wrong': [1.5, 1.5], 'solo.tap': [0.3, 2] } as Record<string, number[]>, // TODO retime after recording
+  whole: 3.4,
+  /** "two" (in "at 2"); "It has a partner" */
+  from: { at: 1.8, partner: 4.6 },
+  /** "Each blue cube gets a pink partner" (pair by pair, the last as "partner" ends); in solo.tap, "Each pink cube
+   *  gets a blue partner" */
+  work: { 'work.right': [1.4, 2.0], 'work.wrong': [1.6, 1.9], 'solo.tap': [0.1, 2.0] } as Record<string, number[]>,
   /** "Three pink cubes" */
-  so: 0.3, // TODO retime after recording
-  /** "ends at five"; "light" (the ring goes as the cubes light) */
-  buddy: { num: 2.3, light: 5.8 }, // TODO retime after recording
+  so: 0.1,
+  /** "five" (in "ends at five"); "light" (the ring goes as the cubes light) */
+  buddy: { num: 1.9, light: 4.8 },
   /** "five is the whole pink bar"; "only three cubes stick out" */
-  buddyEnd: { found: { whole: 5.0, stick: 8.1 }, look: { whole: 5.8, stick: 8.8 } }, // TODO retime after recording
+  buddyEnd: { found: { whole: 4.7, stick: 7.1 }, look: { whole: 4.4, stick: 6.6 } },
   /** "the 2" (its number); "where the blue bar ends" (a frame round the blue bar); "counts the numbers" (the
    *  number's ring goes, so the count is seen starting on it); "One. Two. Three. Four." on 2, 3, 4, 5; "light" (the
    *  frame and the rings go as the cubes light, so nothing points at the cube the question asks for) */
-  pal: { two: 1.9, bar: 2.3, counts: 5.0, count: [6.3, 7.0, 7.7, 8.4], light: 9.5 }, // TODO retime after recording
-  /** "at 2"; "counted this one" (that cube goes dark); "Only the 3 cubes after it" */
-  palEnd: { found: { num: 2, dark: 5.4, stick: 6.5 }, look: { num: 1.5, dark: 8.1, stick: 9.2 } }, // TODO retime after recording
-  /** "Here are the cubes ... in their bars" (the old bars go and the new ones come) */
-  alone: [0.3, 3.5], // TODO retime after recording
+  pal: { two: 1.7, bar: 2.0, counts: 3.9, count: [5.4, 6.1, 7.0, 7.9], light: 9.2 },
+  /** "2" (in "at 2"); "counted this one" (that cube goes dark); "Only the 3 cubes after it" */
+  palEnd: { found: { num: 1.7, dark: 5.5, stick: 6.8 }, look: { num: 1.3, dark: 6.7, stick: 8.1 } },
+  /** "Here are the cubes ... in their bars" (the old bars go and the new ones come, down by "bars") */
+  alone: [0.3, 2.5],
   /** "the 2 blue cubes" (solo.so); "2 blue cubes" (solo.so.wrong) */
-  soloSo: { right: 2.7, wrong: 0.2 }, // TODO retime after recording
-  /** "5 is 3 more than 2" (the card); "three more"; "Bars like these" */
-  sum: { card: 0.2, stick: 0.8, bars: 2.3 }, // TODO retime after recording
-  /** "Blue has" (its tile); "three fewer" (the empty places across from the cubes that stick out, outlined);
-   *  "three new children join blue" (into the outlines); "begin" (the rope, and one pull) */
-  off: { tile: 0, empty: 0.8, join: [2.3, 2], begin: 6.2 }, // TODO retime after recording
-  /** "cubes for today's tug of war"; "its team's row" */
-  check: { cubes: [1.4, 2.2], rows: 6.5 }, // TODO retime after recording
+  soloSo: { right: 2.6, wrong: 0.1 },
+  /** "5 is 3 more than 2" (the card); "three more"; "Bars like these" (sum.m and sum.x, within 0.1 s of each other) */
+  sum: { card: 0.1, stick: 1.0, bars: 3.1 },
+  /** off and off.x: "Blue has" (its tile); "three fewer" (the empty places across from the cubes that stick out,
+   *  outlined); "three new children join blue" (into the outlines, the last by "join blue"); "the tug of war" (the
+   *  rope comes, and its one pull lands on "can begin") */
+  off: { tile: 0, empty: 0.5, join: [1.9, 1.7], tug: 4.2 },
+  /** "the cubes for today's tug of war" (down by "mixed up"); "its team's row" */
+  check: { cubes: [1.4, 2.4], rows: 5.7 },
   /** "Four blue cubes stick out"; "pink has" (its tile); "four fewer" (the empty places outlined); "five is four
-   *  more than one"; "four new children join pink" (into the outlines); "today's game is fair" */
-  daySo: { stick: 0.3, tile: 2.3, empty: 3.1, card: 4.2, join: [7.3, 2], level: 10 }, // TODO retime after recording
+   *  more than one"; "four new children join pink" (into the outlines, the last by "join pink"); "today's game is
+   *  fair" */
+  daySo: { stick: 0.1, tile: 2.5, empty: 3.1, card: 4.4, join: [7.2, 1.8], level: 9.5 },
 };
 
 /** What the kit says, once each, the first time a hand goes wrong (heard, not shown): a cube let go on the other
@@ -239,7 +241,8 @@ async function play(t: Teller, w: BarsWorld): Promise<Notes> {
   // pink waits for the blue), the numbers under the bars, and why it matters. No question is open.
   await t.sayWith(id('demo'), [[0, () => w.light(null)], [AT.demo.sort, async () => { await w.toRow('blue', AT.demo.blue); await w.toRow('pink', AT.demo.pink); }],
     [AT.demo.line, () => w.lightLine()], [AT.demo.bars, () => w.light('both')]]);
-  await t.sayWith(id('demo.numbers'), [[AT.numbers.on, () => { w.light(null); w.numbers(true); }], [AT.numbers.ends, () => { w.light('blue'); w.lightNum(DEMO.blue); }]]);
+  await t.sayWith(id('demo.numbers'), [[AT.numbers.on, () => { w.light(null); w.numbers(true); }], [AT.numbers.bar, () => w.light('blue')],
+    [AT.numbers.at, () => w.lightNum(DEMO.blue)]]);
   await t.sayWith(id('need'), [[0, () => w.lightNum(null)], [AT.need.both, () => w.lightRow('both')], [AT.need.blue, () => w.light('blue')], [AT.need.pink, () => w.lightRow('pink')]]);
   t.beat(1);
   t.buddy('point');
@@ -329,7 +332,7 @@ async function play(t: Teller, w: BarsWorld): Promise<Notes> {
   await t.sayWith(id(shown ? 'end.shown' : 'end'), [[0, () => { w.unwrite(); w.light(null); }]]);
   t.pal('happy'); t.buddy('jump');
   await t.sayWith(id(alone >= 0 ? 'off.x' : 'off'), [[AT.off.tile, () => w.lightRow(few)], [AT.off.empty, () => w.outlineEmpty(few, howMany(g))],
-    [AT.off.join[0], () => w.addCubes(few, howMany(g), AT.off.join[1])], [AT.off.begin, () => w.tug()]]);
+    [AT.off.join[0], () => w.addCubes(few, howMany(g), AT.off.join[1])], [AT.off.tug, () => w.tug()]]);
   await t.wait(400);
   return { first: first ? 1 : 0, said: n, buddy, pal, alone, shown: shown ? 1 : 0 };
 }

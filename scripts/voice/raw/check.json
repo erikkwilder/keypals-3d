@@ -16811,5 +16811,1149 @@
   ],
   "heard": "That one is a ball. Now we are counting the blocks.",
   "match": 1
+ },
+ "ep.bars.intro": {
+  "id": "ep.bars.intro",
+  "voice": "coach",
+  "text": "This is Popcorn Puffling's picnic, and today there is a tug of war. Each child picks a team, blue or pink, and hands in a cube of that colour.",
+  "ms": 9549,
+  "lufs": -22.6,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -65.7,
+  "headPeak": -51.6,
+  "tailRms": -65.3,
+  "tailPeak": -50.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.768,
+    "kind": "lone burst",
+    "size": -28.724447801170435,
+    "why": "27 ms of sound (6 ms within 12 dB of its peak, -29 dBFS) alone between 18 ms and 23 ms of near silence"
+   },
+   {
+    "t": 1.131,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 155 Hz)"
+   },
+   {
+    "t": 7.685,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 78 Hz; the clip's pitch 155 Hz)"
+   }
+  ],
+  "heard": "This is Popcorn Puffling's picnic, and today there is a tug of war. Each child picks a team, blue or pink, and hands in a cube of that colour.",
+  "match": 1
+ },
+ "ep.bars.demo": {
+  "id": "ep.bars.demo",
+  "voice": "coach",
+  "text": "Watch. Each cube goes in its team's row, starting at the white line, with no gaps, so the two rows line up. The cubes in a row make a bar.",
+  "ms": 11310,
+  "lufs": -21.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -68,
+  "headPeak": -57.2,
+  "tailRms": -63.6,
+  "tailPeak": -53.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.128,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 134 Hz)"
+   }
+  ],
+  "heard": "Watch. Each cube goes in its team's row, starting at the white line, with no gaps, so the two rows line up. The cubes in a row make a bar.",
+  "match": 1
+ },
+ "ep.bars.demo.numbers": {
+  "id": "ep.bars.demo.numbers",
+  "voice": "coach",
+  "text": "Under the bars are numbers. The blue bar ends at 3, so 3 children picked blue.",
+  "ms": 6101,
+  "lufs": -21,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -62.5,
+  "headPeak": -44.7,
+  "tailRms": -65.8,
+  "tailPeak": -54.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Under the bars are numbers. The blue bar ends at three, so three children picked blue.",
+  "match": 1
+ },
+ "ep.bars.need": {
+  "id": "ep.bars.need",
+  "voice": "coach",
+  "text": "The game is only fair when both teams have the same number of children. Blue has more, so Popcorn Puffling needs to know how many more. That many new children can join pink.",
+  "ms": 11145,
+  "lufs": -22.8,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -72.3,
+  "headPeak": -50.7,
+  "tailRms": -68.1,
+  "tailPeak": -53.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.704,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 172 Hz)"
+   }
+  ],
+  "heard": "The game is only fair when both teams have the same number of children. Blue has more, so Popcorn Puffling needs to know how many more. That many new children can join pink.",
+  "match": 1
+ },
+ "ep.bars.demo.more": {
+  "id": "ep.bars.demo.more",
+  "voice": "coach",
+  "text": "The pink cube has a blue partner across from it. The other 2 blue cubes stick out past the pink bar, so blue has 2 more children.",
+  "ms": 9948,
+  "lufs": -21.2,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -69.2,
+  "headPeak": -53.6,
+  "tailRms": -64.9,
+  "tailPeak": -51.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.71,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 142 Hz)"
+   },
+   {
+    "t": 6.228,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 142 Hz)"
+   }
+  ],
+  "heard": "The pink cube has a blue partner across from it. The other two blue cubes stick out past the pink bar, so blue has two more children.",
+  "match": 1
+ },
+ "ep.bars.turn": {
+  "id": "ep.bars.turn",
+  "voice": "coach",
+  "text": "Now it is your turn. Here are the cubes for another game.",
+  "ms": 3792,
+  "lufs": -20.7,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -64.9,
+  "headPeak": -47.7,
+  "tailRms": -67.2,
+  "tailPeak": -53.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Now it is your turn. Here are the cubes for another game.",
+  "match": 1
+ },
+ "ep.bars.build": {
+  "id": "ep.bars.build",
+  "voice": "coach",
+  "text": "Put each blue cube in the blue row, and each pink cube in the pink row.",
+  "ms": 4600,
+  "lufs": -20.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63.5,
+  "headPeak": -47.8,
+  "tailRms": -60.6,
+  "tailPeak": -45.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.44,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 148 Hz)"
+   }
+  ],
+  "heard": "Put each blue cube in the blue row and each pink cube in the pink row.",
+  "match": 1
+ },
+ "ep.bars.ask": {
+  "id": "ep.bars.ask",
+  "voice": "coach",
+  "text": "How many more children does pink have than blue?",
+  "ms": 3133,
+  "lufs": -20,
+  "tp": -3.5,
+  "fullScale": 0,
+  "headRms": -58,
+  "headPeak": -41.4,
+  "tailRms": -64.9,
+  "tailPeak": -51,
+  "blips": [],
+  "warns": [],
+  "heard": "How many more children does pink have than blue?",
+  "match": 1
+ },
+ "ep.bars.try.you": {
+  "id": "ep.bars.try.you",
+  "voice": "coach",
+  "text": "You said {n}. Let's light that many pink cubes at the end of the pink bar, and see if just those stick out.",
+  "ms": 6461,
+  "lufs": -21.8,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -59.6,
+  "headPeak": -41.6,
+  "tailRms": -64.4,
+  "tailPeak": -50.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's light as many pink cubes as you said at the end of the pink bar and see if just those stick out.",
+  "match": 1
+ },
+ "ep.bars.right": {
+  "id": "ep.bars.right",
+  "voice": "coach",
+  "text": "Yes! Your {n} lit cubes are just the ones that stick out.",
+  "ms": 3667,
+  "lufs": -20.1,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -44.9,
+  "headPeak": -28.2,
+  "tailRms": -60.9,
+  "tailPeak": -44.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.954,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 115 Hz; the clip's pitch 226 Hz)"
+   }
+  ],
+  "heard": "Yes! Your lit cubes are just the ones that stick out.",
+  "match": 1
+ },
+ "ep.bars.few": {
+  "id": "ep.bars.few",
+  "voice": "coach",
+  "text": "Let's see. Not every cube that sticks out is lit, so {n} is not enough.",
+  "ms": 5937,
+  "lufs": -20,
+  "tp": -4.3,
+  "fullScale": 0,
+  "headRms": -65,
+  "headPeak": -49.6,
+  "tailRms": -61.2,
+  "tailPeak": -45.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's see, not every cube that sticks out is lit, so your number is not enough.",
+  "match": 1
+ },
+ "ep.bars.over": {
+  "id": "ep.bars.over",
+  "voice": "coach",
+  "text": "Let's see. Not every lit cube sticks out. A lit cube with a partner does not stick out, so {n} is too many.",
+  "ms": 8600,
+  "lufs": -23.2,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -63.4,
+  "headPeak": -48.8,
+  "tailRms": -67.5,
+  "tailPeak": -59.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.897,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 85 Hz; the clip's pitch 165 Hz)"
+   },
+   {
+    "t": 4.904,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 165 Hz)"
+   }
+  ],
+  "heard": "Let's see, not every lit cube sticks out. A lit cube with a partner does not stick out, so your number is too many.",
+  "match": 1
+ },
+ "ep.bars.whole": {
+  "id": "ep.bars.whole",
+  "voice": "coach",
+  "text": "Your 5 lit cubes are the whole pink bar. But 2 of them have a blue partner, so they do not stick out, and 5 is too many.",
+  "ms": 8361,
+  "lufs": -22.9,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -48.4,
+  "headPeak": -27.9,
+  "tailRms": -61.6,
+  "tailPeak": -49.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Your five lit cubes are the whole pink bar, but two of them have a blue partner, so they do not stick out, and five is too many.",
+  "match": 1
+ },
+ "ep.bars.from": {
+  "id": "ep.bars.from",
+  "voice": "coach",
+  "text": "One of your 4 lit cubes is at 2, across from the last blue cube. It has a partner, so it does not stick out, and 4 is too many.",
+  "ms": 8675,
+  "lufs": -20.4,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -65.8,
+  "headPeak": -54.3,
+  "tailRms": -64,
+  "tailPeak": -50.1,
+  "blips": [],
+  "warns": [],
+  "heard": "One of your four lit cubes is at two, across from the last blue cube. It has a partner, so it does not stick out, and four is too many.",
+  "match": 1
+ },
+ "ep.bars.beyond": {
+  "id": "ep.bars.beyond",
+  "voice": "coach",
+  "text": "Even the whole bar has only {m} cubes, so {n} is too many.",
+  "ms": 4859,
+  "lufs": -20.1,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -66.1,
+  "headPeak": -48.3,
+  "tailRms": -63.3,
+  "tailPeak": -49,
+  "blips": [],
+  "warns": [],
+  "heard": "Even the whole bar has fewer cubes than that, so your number is too many.",
+  "match": 1
+ },
+ "ep.bars.try.zero": {
+  "id": "ep.bars.try.zero",
+  "voice": "coach",
+  "text": "You said 0. Zero more would mean both bars end at the same place.",
+  "ms": 5153,
+  "lufs": -20.1,
+  "tp": -3.3,
+  "fullScale": 0,
+  "headRms": -49.1,
+  "headPeak": -32.6,
+  "tailRms": -60.6,
+  "tailPeak": -41.8,
+  "blips": [],
+  "warns": [],
+  "heard": "You said zero. Zero more would mean both bars end at the same place.",
+  "match": 1
+ },
+ "ep.bars.zero": {
+  "id": "ep.bars.zero",
+  "voice": "coach",
+  "text": "But look, one bar sticks out past the other. So the answer is more than 0.",
+  "ms": 5533,
+  "lufs": -20.1,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -59.3,
+  "headPeak": -41.8,
+  "tailRms": -62.2,
+  "tailPeak": -50.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.242,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 163 Hz)"
+   }
+  ],
+  "heard": "But look, one bar sticks out past the other, so the answer is more than zero.",
+  "match": 1
+ },
+ "ep.bars.work.right": {
+  "id": "ep.bars.work.right",
+  "voice": "coach",
+  "text": "Here is why. Each blue cube gets a pink partner. Tap each pink cube with no partner.",
+  "ms": 6550,
+  "lufs": -21,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -65.8,
+  "headPeak": -50.7,
+  "tailRms": -62.3,
+  "tailPeak": -52.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.124,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 88 Hz; the clip's pitch 166 Hz)"
+   },
+   {
+    "t": 5.994,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 65 Hz; the clip's pitch 166 Hz)"
+   }
+  ],
+  "heard": "Here is why. Each blue cube gets a pink partner. Tap each pink cube with no partner.",
+  "match": 1
+ },
+ "ep.bars.work.wrong": {
+  "id": "ep.bars.work.wrong",
+  "voice": "coach",
+  "text": "Let's find it together. Each blue cube gets a pink partner. Tap each pink cube with no partner.",
+  "ms": 6482,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -66.6,
+  "headPeak": -49.1,
+  "tailRms": -63.1,
+  "tailPeak": -52,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's find it together. Each blue cube gets a pink partner. Tap each pink cube with no partner.",
+  "match": 1
+ },
+ "ep.bars.so": {
+  "id": "ep.bars.so",
+  "voice": "coach",
+  "text": "3 pink cubes stick out, with no partner. Pink has 3 more children than blue.",
+  "ms": 7169,
+  "lufs": -20,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -65.8,
+  "headPeak": -46.6,
+  "tailRms": -64.1,
+  "tailPeak": -52.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.724,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 137 Hz)"
+   },
+   {
+    "t": 4.495,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 137 Hz)"
+   }
+  ],
+  "heard": "Three pink cubes stick out, with no partner. Pink has three more children than blue.",
+  "match": 1
+ },
+ "ep.bars.try.buddy": {
+  "id": "ep.bars.try.buddy",
+  "voice": "coach",
+  "text": "Your buddy thinks the pink bar ends at 5, so pink has 5 more. Let's light your buddy's 5 pink cubes.",
+  "ms": 6710,
+  "lufs": -22.7,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -64.5,
+  "headPeak": -46.8,
+  "tailRms": -60.2,
+  "tailPeak": -45.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.095,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 136 Hz)"
+   }
+  ],
+  "heard": "Your buddy thinks the pink bar ends at five, so pink has five more. Let's light your buddy's five pink cubes.",
+  "match": 1
+ },
+ "ep.bars.buddy.ask": {
+  "id": "ep.bars.buddy.ask",
+  "voice": "coach",
+  "text": "Tap a lit cube that has a blue partner.",
+  "ms": 2649,
+  "lufs": -20.1,
+  "tp": -3.8,
+  "fullScale": 0,
+  "headRms": -57.7,
+  "headPeak": -41.3,
+  "tailRms": -63,
+  "tailPeak": -49.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.045,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 171 Hz)"
+   }
+  ],
+  "heard": "Tap a lit cube that has a blue partner.",
+  "match": 1
+ },
+ "ep.bars.buddy.found": {
+  "id": "ep.bars.buddy.found",
+  "voice": "coach",
+  "text": "Yes, that cube has a blue partner, so it does not stick out. 5 is the whole pink bar, but only 3 cubes stick out.",
+  "ms": 8960,
+  "lufs": -21.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -61.1,
+  "headPeak": -44.1,
+  "tailRms": -64.4,
+  "tailPeak": -50.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.16,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 178 Hz)"
+   }
+  ],
+  "heard": "Yes! That cube has a blue partner, so it does not stick out. Five is the whole pink bar, but only three cubes stick out.",
+  "match": 1
+ },
+ "ep.bars.buddy.look": {
+  "id": "ep.bars.buddy.look",
+  "voice": "coach",
+  "text": "Look at this one. It has a blue partner, so it does not stick out. 5 is the whole pink bar, but only 3 cubes stick out.",
+  "ms": 8516,
+  "lufs": -22.6,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -67.6,
+  "headPeak": -50.2,
+  "tailRms": -67.2,
+  "tailPeak": -51.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Look at this one. It has a blue partner, so it does not stick out. Five is the whole pink bar, but only three cubes stick out.",
+  "match": 1
+ },
+ "ep.bars.try.pal": {
+  "id": "ep.bars.try.pal",
+  "voice": "coach",
+  "text": "Popcorn Puffling starts on the 2, where the blue bar ends, and counts the numbers. One. Two. Three. Four. Let's light those 4 pink cubes.",
+  "ms": 11070,
+  "lufs": -21.7,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.6,
+  "headPeak": -57.4,
+  "tailRms": -64.2,
+  "tailPeak": -51.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.117,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 93 Hz; the clip's pitch 178 Hz)"
+   },
+   {
+    "t": 0.619,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 178 Hz)"
+   },
+   {
+    "t": 3.92,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 178 Hz)"
+   }
+  ],
+  "heard": "Popcorn puffling starts on the 2 where the blue bar ends and counts the numbers. 1, 2, 3, 4. Let's light those 4 pink cubes.",
+  "match": 1
+ },
+ "ep.bars.pal.ask": {
+  "id": "ep.bars.pal.ask",
+  "voice": "coach",
+  "text": "One lit pink cube has a blue partner. Tap it.",
+  "ms": 3667,
+  "lufs": -22.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -59.2,
+  "headPeak": -42.5,
+  "tailRms": -66.3,
+  "tailPeak": -52.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.206,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 208 Hz)"
+   },
+   {
+    "t": 3.335,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 98 Hz; the clip's pitch 208 Hz)"
+   }
+  ],
+  "heard": "One lit pink cube has a blue partner. Tap it.",
+  "match": 1
+ },
+ "ep.bars.pal.found": {
+  "id": "ep.bars.pal.found",
+  "voice": "coach",
+  "text": "Yes, that cube is at 2, across from the last blue cube. Popcorn Puffling counted this one. Only the 3 cubes after it stick out.",
+  "ms": 9394,
+  "lufs": -21.2,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -57.2,
+  "headPeak": -41,
+  "tailRms": -62.4,
+  "tailPeak": -54.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.151,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 185 Hz)"
+   }
+  ],
+  "heard": "Yes, that cube is at two, across from the last blue cube. Popcorn Puffling counted this one. Only the three cubes after it stick out.",
+  "match": 1
+ },
+ "ep.bars.pal.look": {
+  "id": "ep.bars.pal.look",
+  "voice": "coach",
+  "text": "Look at this one, at 2. It is across from the last blue cube, so it has a partner. Popcorn Puffling counted this one. Only the 3 cubes after it stick out.",
+  "ms": 10636,
+  "lufs": -21.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66,
+  "headPeak": -49,
+  "tailRms": -63.3,
+  "tailPeak": -50.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.563,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 72 Hz; the clip's pitch 166 Hz)"
+   },
+   {
+    "t": 6.143,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 166 Hz)"
+   },
+   {
+    "t": 9.614,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 166 Hz)"
+   }
+  ],
+  "heard": "Look at this one, at two. It is across from the last blue cube, so it has a partner. Popcorn Puffling counted this one. Only the three cubes after it stick out.",
+  "match": 1
+ },
+ "ep.bars.alone": {
+  "id": "ep.bars.alone",
+  "voice": "coach",
+  "text": "Here are the cubes for the next game, in their bars. This time you find how many more, all by yourself.",
+  "ms": 6251,
+  "lufs": -21.4,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -66.5,
+  "headPeak": -50.7,
+  "tailRms": -63.7,
+  "tailPeak": -48.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.476,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 161 Hz)"
+   }
+  ],
+  "heard": "Here are the cubes for the next game, in their bars. This time, you find how many more, all by yourself.",
+  "match": 1
+ },
+ "ep.bars.alone.ask": {
+  "id": "ep.bars.alone.ask",
+  "voice": "coach",
+  "text": "How many more children does blue have than pink?",
+  "ms": 3013,
+  "lufs": -20.2,
+  "tp": -5.2,
+  "fullScale": 0,
+  "headRms": -52.5,
+  "headPeak": -37,
+  "tailRms": -62.2,
+  "tailPeak": -48.7,
+  "blips": [],
+  "warns": [],
+  "heard": "How many more children does blue have than pink?",
+  "match": 1
+ },
+ "ep.bars.try.solo": {
+  "id": "ep.bars.try.solo",
+  "voice": "coach",
+  "text": "You said {n}. Let's light that many blue cubes at the end of the blue bar, and see if just those stick out.",
+  "ms": 6515,
+  "lufs": -21.2,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -46.1,
+  "headPeak": -25.4,
+  "tailRms": -66.7,
+  "tailPeak": -53.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.545,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 157 Hz)"
+   }
+  ],
+  "heard": "Let's light as many blue cubes as you said at the end of the blue bar and see if just those stick out.",
+  "match": 1
+ },
+ "ep.bars.solo.tap": {
+  "id": "ep.bars.solo.tap",
+  "voice": "coach",
+  "text": "Each pink cube gets a blue partner. Now tap each blue cube that has no partner.",
+  "ms": 5812,
+  "lufs": -23.2,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -55.1,
+  "headPeak": -38.3,
+  "tailRms": -65.4,
+  "tailPeak": -55.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 5.246,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 181 Hz)"
+   }
+  ],
+  "heard": "Each pink cube gets a blue partner. Now tap each blue cube that has no partner.",
+  "match": 1
+ },
+ "ep.bars.solo.so": {
+  "id": "ep.bars.solo.so",
+  "voice": "coach",
+  "text": "You said 2 all by yourself, and the 2 blue cubes with no partner show it.",
+  "ms": 5243,
+  "lufs": -20.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -62.1,
+  "headPeak": -42.6,
+  "tailRms": -64.2,
+  "tailPeak": -51.1,
+  "blips": [],
+  "warns": [],
+  "heard": "You said two all by yourself. And the two blue cubes with no partner show it.",
+  "match": 1
+ },
+ "ep.bars.solo.so.wrong": {
+  "id": "ep.bars.solo.so.wrong",
+  "voice": "coach",
+  "text": "2 blue cubes have no partner, so they stick out. Blue has 2 more children than pink.",
+  "ms": 6351,
+  "lufs": -20.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -46,
+  "headPeak": -27.5,
+  "tailRms": -64,
+  "tailPeak": -52.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Two blue cubes have no partner, so they stick out. Blue has two more children than pink.",
+  "match": 1
+ },
+ "ep.bars.sum.m": {
+  "id": "ep.bars.sum.m",
+  "voice": "coach",
+  "text": "5 is 3 more than 2. Bars like these, one cube for each child, are a bar graph.",
+  "ms": 8246,
+  "lufs": -21.7,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -66,
+  "headPeak": -47.9,
+  "tailRms": -63.8,
+  "tailPeak": -48.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 7.718,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 175 Hz)"
+   }
+  ],
+  "heard": "Five is three more than two. Bars like these, one cube for each child, are a bar graph.",
+  "match": 1
+ },
+ "ep.bars.sum.x": {
+  "id": "ep.bars.sum.x",
+  "voice": "coach",
+  "text": "5 is 2 more than 3. Bars like these, one cube for each child, are a bar graph.",
+  "ms": 8271,
+  "lufs": -20.9,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -68.2,
+  "headPeak": -57,
+  "tailRms": -65,
+  "tailPeak": -50,
+  "blips": [],
+  "warns": [],
+  "heard": "Five is two more than three. Bars like these, one cube for each child, are a bar graph.",
+  "match": 1
+ },
+ "ep.bars.end": {
+  "id": "ep.bars.end",
+  "voice": "coach",
+  "text": "You built the bars and found the cubes that stick out.",
+  "ms": 3143,
+  "lufs": -21.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -64.5,
+  "headPeak": -45.7,
+  "tailRms": -69,
+  "tailPeak": -55.3,
+  "blips": [],
+  "warns": [],
+  "heard": "You built the bars and found the cubes that stick out.",
+  "match": 1
+ },
+ "ep.bars.end.shown": {
+  "id": "ep.bars.end.shown",
+  "voice": "coach",
+  "text": "You built the bars, and together we found the cubes that stick out.",
+  "ms": 4086,
+  "lufs": -20.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -52.2,
+  "headPeak": -34.5,
+  "tailRms": -65.1,
+  "tailPeak": -52,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.365,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 182 Hz)"
+   }
+  ],
+  "heard": "You built the bars, and together we found the cubes that stick out.",
+  "match": 1
+ },
+ "ep.bars.off": {
+  "id": "ep.bars.off",
+  "voice": "coach",
+  "text": "Blue has 3 fewer, so 3 new children join blue, and the tug of war can begin.",
+  "ms": 5927,
+  "lufs": -21,
+  "tp": -2.7,
+  "fullScale": 0,
+  "headRms": -63,
+  "headPeak": -47.4,
+  "tailRms": -66.7,
+  "tailPeak": -53.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.427,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 177 Hz)"
+   }
+  ],
+  "heard": "Blue has three fewer, so three new children join Blue and the tug of war can begin.",
+  "match": 1
+ },
+ "ep.bars.off.x": {
+  "id": "ep.bars.off.x",
+  "voice": "coach",
+  "text": "Pink has 2 fewer, so 2 new children join pink, and the tug of war can begin.",
+  "ms": 5772,
+  "lufs": -20.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -65.7,
+  "headPeak": -49.6,
+  "tailRms": -63.8,
+  "tailPeak": -51.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Pink has two fewer, so two new children join Pink and the tug of war can begin.",
+  "match": 1
+ },
+ "ep.bars.check": {
+  "id": "ep.bars.check",
+  "voice": "coach",
+  "text": "Popcorn Puffling has the cubes for today's tug of war, all mixed up. Put each cube in its team's row.",
+  "ms": 6740,
+  "lufs": -21.7,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -64.2,
+  "headPeak": -54.7,
+  "tailRms": -67.1,
+  "tailPeak": -53.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.88,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 165 Hz)"
+   }
+  ],
+  "heard": "Popcorn Puffling has the cubes for today's tug-of-war, all mixed up. Put each cube in its team's row.",
+  "match": 1
+ },
+ "ep.bars.day.ask": {
+  "id": "ep.bars.day.ask",
+  "voice": "coach",
+  "text": "Pink has fewer children, so new children can join pink to make the game fair. How many fewer?",
+  "ms": 6575,
+  "lufs": -20,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -52.6,
+  "headPeak": -34.6,
+  "tailRms": -64.7,
+  "tailPeak": -53.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Pink has fewer children, so new children can join Pink to make the game fair. How many fewer?",
+  "match": 1
+ },
+ "ep.bars.try.day": {
+  "id": "ep.bars.try.day",
+  "voice": "coach",
+  "text": "You said {n}. Pink is missing one cube for each blue cube that sticks out, so let's light {n} blue cubes at the end of the blue bar.",
+  "ms": 8825,
+  "lufs": -20.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -56.9,
+  "headPeak": -38.4,
+  "tailRms": -59.8,
+  "tailPeak": -42.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 7.262,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 174 Hz)"
+   }
+  ],
+  "heard": "Pink is missing one cube for each blue cube that sticks out, so let's light as many blue cubes as you said at the end of the blue bar.",
+  "match": 1
+ },
+ "ep.bars.day.so": {
+  "id": "ep.bars.day.so",
+  "voice": "coach",
+  "text": "4 blue cubes stick out, so pink has 4 fewer, and 5 is 4 more than 1. That means 4 new children join pink, and today's game is fair.",
+  "ms": 11070,
+  "lufs": -20.9,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -65,
+  "headPeak": -49.9,
+  "tailRms": -64.2,
+  "tailPeak": -52.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.579,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 155 Hz)"
+   }
+  ],
+  "heard": "Four blue cubes stick out, so pink has four fewer, and five is four more than one. That means four new children join pink, and today's game is fair.",
+  "match": 1
+ },
+ "ep.bars.slip.drop.blue": {
+  "id": "ep.bars.slip.drop.blue",
+  "voice": "coach",
+  "text": "That cube is blue, so it goes in the blue row.",
+  "ms": 3323,
+  "lufs": -20.1,
+  "tp": -4.1,
+  "fullScale": 0,
+  "headRms": -61.9,
+  "headPeak": -50.7,
+  "tailRms": -63.3,
+  "tailPeak": -48.8,
+  "blips": [],
+  "warns": [],
+  "heard": "That cube is blue, so it goes in the blue row.",
+  "match": 1
+ },
+ "ep.bars.slip.drop.pink": {
+  "id": "ep.bars.slip.drop.pink",
+  "voice": "coach",
+  "text": "That cube is pink, so it goes in the pink row.",
+  "ms": 3163,
+  "lufs": -20.5,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -64.3,
+  "headPeak": -51.8,
+  "tailRms": -63.5,
+  "tailPeak": -50.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.883,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 174 Hz)"
+   },
+   {
+    "t": 2.5,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 174 Hz)"
+   }
+  ],
+  "heard": "That cube is pink, so it goes in the pink row.",
+  "match": 1
+ },
+ "ep.bars.slip.partner": {
+  "id": "ep.bars.slip.partner",
+  "voice": "coach",
+  "text": "That cube has a partner across from it. Tap a cube with no partner.",
+  "ms": 4415,
+  "lufs": -22.5,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -68.8,
+  "headPeak": -59.2,
+  "tailRms": -67,
+  "tailPeak": -54.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.13,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 140 Hz)"
+   },
+   {
+    "t": 1.656,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 140 Hz)"
+   },
+   {
+    "t": 3.849,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 140 Hz)"
+   }
+  ],
+  "heard": "That cube has a partner across from it. Tap a cube with no partner.",
+  "match": 1
+ },
+ "ep.bars.slip.twice": {
+  "id": "ep.bars.slip.twice",
+  "voice": "coach",
+  "text": "You counted that one already. Tap a cube with no number.",
+  "ms": 3846,
+  "lufs": -20.7,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -61.2,
+  "headPeak": -45.1,
+  "tailRms": -65.4,
+  "tailPeak": -53.7,
+  "blips": [],
+  "warns": [],
+  "heard": "You counted that one already. Tap a cube with no number.",
+  "match": 1
+ },
+ "ep.bars.slip.find": {
+  "id": "ep.bars.slip.find",
+  "voice": "coach",
+  "text": "That cube sticks out past the blue bar. Look for a lit cube with a blue cube across from it.",
+  "ms": 5882,
+  "lufs": -20.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -62.5,
+  "headPeak": -47.6,
+  "tailRms": -64.6,
+  "tailPeak": -52.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.402,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 130 Hz)"
+   }
+  ],
+  "heard": "That cube sticks out past the blue bar. Look for a lit cube with a blue cube across from it.",
+  "match": 1
+ },
+ "ep.bars.slip.find.one": {
+  "id": "ep.bars.slip.find.one",
+  "voice": "coach",
+  "text": "That cube sticks out past the blue bar. Find the lit cube with a blue cube across from it.",
+  "ms": 5752,
+  "lufs": -21.6,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -65.1,
+  "headPeak": -51,
+  "tailRms": -63.3,
+  "tailPeak": -47.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.374,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 149 Hz)"
+   }
+  ],
+  "heard": "That cube sticks out past the blue bar. Find the lit cube with a blue cube across from it.",
+  "match": 1
  }
 }
