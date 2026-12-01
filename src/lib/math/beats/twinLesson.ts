@@ -78,73 +78,78 @@ export interface TwinWorld extends World {
   clear(over?: number): Promise<void>;
 }
 
-// When each picture comes, in seconds into its line. A picture: the second its words begin. A movement: [the
-// second it begins, how many seconds it takes], so that it ends with the line. Nothing is recorded yet: every
-// second is an estimate at 2.6 words a second after 0.3 s, to be read off the clip's word times once it is. A
-// known number stands at a fixed place by its tray, so it comes when its tray has come to rest.
+// When each picture comes, in seconds into its line, read off the clip's word times. A picture: the second its
+// words begin; a counted number: the second its number word begins. A movement: [the second it begins, how many
+// seconds it takes], so that it ends with the line (a tray's slide takes 0.9 to 1.6 s, one bun's 0.5 to 0.75 s,
+// whatever is asked). A known number stands at a fixed place by its tray, so it comes when its tray has come to
+// rest. The sums' lines say the same words with other numbers, so each has its own seconds.
 const AT = {
   /** "is baking", the two empty trays; "Here are four blue buns" */
-  intro: { trays: [1.1, 1.4], fill: [6.8, 2] }, // TODO retime after recording
+  intro: { trays: [0.8, 1.4], fill: [6.6, 1.8] },
   /** "every blue bun" */
-  match: 2.6, // TODO retime after recording
+  match: 1.5,
   /** "one chocolate chip"; "on both trays" */
-  need: { chip: [1.5, 0.8], both: 7.6 }, // TODO retime after recording
+  need: { chip: [0.9, 0.8], both: 6.4 },
   /** "Four blue buns"; "four pink buns"; "two times"; "from four"; each count word; "Four and four make" */
-  demo: { a: 0.3, b: 1.8, double: 4.1, from: 7.6, count: [8.4, 8.8, 9.1, 9.5], makes: 9.9 }, // TODO retime after recording
+  demo: { a: 0.3, b: 1.4, double: 3.9, from: 7.0, count: [8.4, 9.2, 9.9, 10.7], makes: 11.7 },
   /** "one more pink bun comes"; "The double"; "one more is"; "nine" */
-  demoMore: { one: [3, 1.5], double: 4.9, more: 8, all: 9.1 }, // TODO retime after recording
+  demoMore: { one: [2.3, 1.5], double: 4.5, more: 7.3, all: 8.1 },
   /** "brings nine chips, one for each bun" */
-  demoChips: [1.5, 2.6], // TODO retime after recording
+  demoChips: [0.9, 2.7],
   /** "Here are new trays", at rest by "six buns on each", where the two 6s come */
-  turn: { trays: [0.3, 1.4], known: 2.2 }, // TODO retime after recording
+  turn: { trays: [0, 1.6], known: 1.7 },
   /** "one more pink bun comes" */
-  turnMore: [0.7, 1.5], // TODO retime after recording
+  turnMore: [0.3, 1.5],
   /** "get as many chips as you said, and put one on each bun" */
-  you: [0.3, 5.4], // TODO retime after recording
+  you: [0.4, 3.2],
   /** "your buddy thinks twelve"; "get twelve chips, and put one on each bun" */
-  both: { thinks: 1.8, top: [3.8, 3.8] }, // TODO retime after recording
+  both: { thinks: 2.0, top: [3.8, 2.6] },
   /** the words that point at what is left over: "Look, not every bun", "look, not every chip", "each bun needs a chip" */
-  left: { few: 3.4, over: 3.4, zero: 3.4 }, // TODO retime after recording
-  /** "The double, six and six"; "makes twelve"; "one more pink bun came"; "thirteen" */
-  bothWhy: { pairs: 0.3, double: 2.2, odd: 3.8, all: 9.9 }, // TODO retime after recording
-  /** "Every blue bun has a pink partner"; "makes twelve" (or eight); "One pink bun has no partner"; "thirteen" (or nine) */
+  left: { few: 2.8, over: 2.9, zero: 2.7 },
+  /** "The double, six and six"; "twelve"; "one more pink bun came"; "thirteen" */
+  bothWhy: { pairs: 0.3, double: 2.4, odd: 3.8, all: 8.9 },
+  /** "Every blue bun has a pink partner"; "twelve" (or "eight"); "One pink bun has no partner"; "thirteen" (or "nine") */
   show: {
-    p13: { pairs: 1.5, double: 6.1, odd: 6.8, all: 11.1 }, // TODO retime after recording
-    p9: { pairs: 1.5, double: 6.1, odd: 6.8, all: 11.1 }, // TODO retime after recording
+    p13: { pairs: 1.5, double: 6.2, odd: 7.3, all: 11.2 },
+    p9: { pairs: 1.6, double: 6.5, odd: 7.5, all: 11.5 },
   } as Record<Shown, { pairs: number; double: number; odd: number; all: number }>,
-  /** "Here are", at rest by "seven blue buns"; "eight pink"; "seven and seven make fourteen"; "Let's try your buddy's fourteen chips" */
-  buddy: { trays: [0.2, 0.9], a: 1.1, b: 2.6, idea: 4.5, top: [7.6, 2.3] }, // TODO retime after recording
+  /** "Here are", at rest by "blue buns" ("seven" is said before the tray can stop); "eight pink"; "seven and seven
+   *  make fourteen"; "Let's try your buddy's fourteen chips" */
+  buddy: { trays: [0, 0.9], a: 1.0, b: 1.9, idea: 4.0, top: [8.0, 2.1] },
   /** "one bun has none" */
-  bare: 2.2, // TODO retime after recording
+  bare: 1.9,
   /** "Not that one" */
-  hint: 0.3, // TODO retime after recording
-  /** "Seven and seven"; "make fourteen"; "this bun is one more"; "Fifteen" */
-  found: { double: 0.7, makes: 1.8, odd: 3, all: 4.9 }, // TODO retime after recording
+  hint: 0.3,
+  /** "Seven and seven"; "fourteen"; "this bun is one more"; "Fifteen" */
+  found: { double: 1.0, makes: 2.1, odd: 3.3, all: 5.2 },
   /** "This pink bun"; then as in `found` */
-  look: { odd: 1.5, double: 4.1, makes: 5.3, more: 6.5, all: 8.4 }, // TODO retime after recording
-  /** "Here are", at rest by "five blue buns"; "six pink"; "six and six make twelve, and one more"; "Let's try Sprout Bunny's thirteen chips" */
-  pal: { trays: [0.2, 0.9], a: 1.1, b: 2.6, idea: 4.5, top: [8.4, 2.3] }, // TODO retime after recording
+  look: { odd: 1.4, double: 4.3, makes: 5.7, more: 6.9, all: 8.7 },
+  /** "Here are", at rest by "blue buns"; "six pink"; "six and six make twelve, and one more"; "Let's try Sprout Bunny's thirteen chips" */
+  pal: { trays: [0, 0.9], a: 1.0, b: 2.0, idea: 4.4, top: [8.7, 2.5] },
   /** "two chips are left over" */
-  palOver: 2.6, // TODO retime after recording
+  palOver: 2.2,
   /** "only five blue buns"; "Five and five make"; "ten"; "one more"; "eleven" */
-  small: { a: 2.6, double: 4.1, makes: 5.7, odd: 6.5, all: 7.6 }, // TODO retime after recording
+  small: { a: 2.5, double: 4.3, makes: 5.4, odd: 6.4, all: 7.1 },
   /** "there are only five"; "So the double here"; "ten"; "one more"; "eleven" */
-  big: { a: 4.5, double: 6.1, makes: 9.9, odd: 10.7, all: 11.8 }, // TODO retime after recording
+  big: { a: 4.6, double: 6.2, makes: 9.5, odd: 10.4, all: 11.2 },
   /** "Here are new trays", at rest by "Three blue buns"; "four pink" */
-  alone: { trays: [0.3, 1.2], a: 3, b: 4.5 }, // TODO retime after recording
+  alone: { trays: [0, 1.6], a: 2.7, b: 3.8 },
   /** "That pink bun" */
-  aloneFound: 0.7, // TODO retime after recording
+  aloneFound: 1.0,
   /** "This pink bun" */
-  aloneLook: 1.5, // TODO retime after recording
-  /** "The double, three and three"; "makes six"; "The pink bun with no partner"; "seven" */
-  why: { pairs: 0.3, double: 2.2, odd: 3, all: 8.8 }, // TODO retime after recording
-  /** the same for sum.5 and sum.3, each row written as it is said: "Five plus six"; "five plus five"; "one more";
-   *  "Ten plus one"; "makes eleven" */
-  sum: { ab: 2.6, double: 4.1, odd: 5.7, ten: 6.5, all: 7.6 }, // TODO retime after recording
-  /** "every bun gets its chip"; "Sprout Bunny's own" */
-  off: { top: [5.3, 1.5], odd: 7.6 }, // TODO retime after recording
+  aloneLook: 1.5,
+  /** "The double, three and three"; "six"; "The pink bun with no partner"; "seven" */
+  why: { pairs: 0.3, double: 2.2, odd: 3.3, all: 7.7 },
+  /** each row written as it is said: "Five plus six"; "five plus five"; "and one more"; "Ten plus one"; "eleven"
+   *  (and the same words of sum.3 with three, four, six and seven) */
+  sum: {
+    5: { ab: 1.8, double: 3.3, odd: 4.3, ten: 5.8, all: 7.1 },
+    3: { ab: 1.9, double: 3.2, odd: 4.2, ten: 5.7, all: 7.1 },
+  } as Record<number, { ab: number; double: number; odd: number; ten: number; all: number }>,
+  /** "every bun gets its chip", the last chip on the one more bun as the line ends; "Sprout Bunny's own" */
+  off: { top: [3.9, 3.3], odd: 6.1 },
   /** "two new trays", at rest by "Four blue buns"; "five pink" */
-  check: { trays: [1.5, 1.2], a: 3, b: 4.5 }, // TODO retime after recording
+  check: { trays: [1.1, 1.6], a: 2.9, b: 4.3 },
 };
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the two the kit asks for when a
@@ -328,9 +333,9 @@ async function play(t: Teller, w: TwinWorld): Promise<Notes> {
   // double and one more under it, each row written as it is said and each part lit on its buns as it is read,
   // the answer last of all. It stays until the child moves on.
   t.beat(6);
-  const [a, b] = last, rows = [`${a} + ${a} + 1`, `${double(last)} + 1`];
-  await t.sayWith(`ep.twin.sum.${a}`, [[AT.sum.ab, () => { w.writeSum(a, b, rows, 1); w.light('ab'); }], [AT.sum.double, () => { w.writeSum(a, b, rows, 2); w.light('pairs'); }],
-    [AT.sum.odd, () => w.light('odd')], [AT.sum.ten, () => w.writeSum(a, b, rows, 3)], [AT.sum.all, () => { w.writeSum(a, b, rows, 4); w.light('ab'); }]]);
+  const [a, b] = last, rows = [`${a} + ${a} + 1`, `${double(last)} + 1`], at = AT.sum[a];
+  await t.sayWith(`ep.twin.sum.${a}`, [[at.ab, () => { w.writeSum(a, b, rows, 1); w.light('ab'); }], [at.double, () => { w.writeSum(a, b, rows, 2); w.light('pairs'); }],
+    [at.odd, () => w.light('odd')], [at.ten, () => w.writeSum(a, b, rows, 3)], [at.all, () => { w.writeSum(a, b, rows, 4); w.light('ab'); }]]);
   await t.go('Next');
 
   // This story's own ending: every bun gets its chip, the one more bun last of all lit, Sprout Bunny's own.
