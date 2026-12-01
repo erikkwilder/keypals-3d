@@ -7,8 +7,7 @@
 // Children's Mathematics: Cognitively Guided Instruction, on "join, change unknown" problems: a child who
 // cannot yet model the missing part gives back one of the given numbers). The Glimmer's: on a ten frame whose
 // top row is not full, a child counts the empty bottom row and misses the empty places beside the counters
-// (seen in ten-frame work in class; written here from experience, not from the vault's research notes, which
-// the builder did not read: the lead should check it against them).
+// (no study named for this one: it is a slip the frame itself invites).
 
 /** a ten frame's places: two rows of five */
 export const TEN = 10, ROW = 5;

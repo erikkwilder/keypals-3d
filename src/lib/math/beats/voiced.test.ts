@@ -2,7 +2,7 @@
 // The player (BeatEpisode.svelte) holds a line for at most 2.5 s + 95 ms a letter of the words shown, then
 // moves on, and the next line stops a clip still playing: a clip longer than that is cut off mid-sentence.
 import { describe, expect, it } from 'vitest';
-import { BEAT_LINES, COUNT_WORDS, EQ_LINES } from '../../content/voice';
+import { BEAT_LINES, COUNT_WORDS, EQ_LINES, OLD_COUNT_WORDS } from '../../content/voice';
 import manifest from '../../content/voice-manifest.json';
 
 const made = manifest as Record<string, { voice: string; ms: number }>;
@@ -17,7 +17,7 @@ describe('the beat lessons are voiced', () => {
   });
 
   it('every line and count word has a clip', () => {
-    const missing = [...lines, ...COUNT_WORDS].filter(l => !made[l.id]).map(l => l.id);
+    const missing = [...lines, ...COUNT_WORDS, ...OLD_COUNT_WORDS].filter(l => !made[l.id]).map(l => l.id);
     expect(missing).toEqual([]);
   });
 
@@ -28,7 +28,7 @@ describe('the beat lessons are voiced', () => {
 
   it('a count word ends before the next cookie is counted', () => {
     // the narrator counts a cookie every 0.9 s (countKit demoCount), and the next word stops the one before
-    const long = COUNT_WORDS.filter(l => made[l.id] && made[l.id].ms > 850).map(l => `${l.id}: ${made[l.id].ms} ms`);
+    const long = [...COUNT_WORDS, ...OLD_COUNT_WORDS].filter(l => made[l.id] && made[l.id].ms > 850).map(l => `${l.id}: ${made[l.id].ms} ms`);
     expect(long).toEqual([]);
   });
 });

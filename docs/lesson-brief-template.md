@@ -53,6 +53,7 @@ Do not read the player (`BeatEpisode.svelte`), `episodeScene.ts` or a finished l
 5. Commit on your branch in Erik's name only: no other name or credit line anywhere. Message in your own file, `git commit -F`. Style (see `git log -5`): what a child now sees, how it was seen, ending "Held by tests in <files>".
 6. Do not push, merge or publish. Never print secrets.
 7. Stop after about ____ steps, finished or not, and write the note. Commit only what is whole and passing; list the rest.
+8. Code comments are public. Name a source only when you are sure of it, and keep working notes (what was checked, what is left, who should look) in your note, never in the code.
 
 ## Done
 

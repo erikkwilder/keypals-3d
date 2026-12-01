@@ -1313,6 +1313,16 @@ export const COUNT_WORDS: Line[] = ['one', 'two', 'three', 'four', 'five', 'six'
 /** the id of a count word's line */
 export const countWord = (n: number) => `n.${n}`;
 
+/** The narrator is being recorded again in a new voice, a lesson at a time, and every lesson shares the count
+ *  words. So that a child never hears one narrator tell a lesson and another count in it, a lesson whose own
+ *  lines are not in the new voice yet hears the count words kept from the earlier voice (nb.1, nb.2 ...).
+ *  A lesson's voice key goes in NEW_VOICE when its lines are recorded again. When every beat lesson is there,
+ *  the nb.* clips, this set, OLD_COUNT_WORDS and countWordFor all go. */
+export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton']);
+export const OLD_COUNT_WORDS: Line[] = COUNT_WORDS.map((l): Line => ({ ...l, id: l.id.replace('n.', 'nb.') }));
+/** the count word a lesson hears when its world asks for one (`key`: the lesson's voice key) */
+export const countWordFor = (key: string, id: string) => (NEW_VOICE.has(key) ? id : id.replace(/^n\.(\d+)$/, 'nb.$1'));
+
 export const LEARN_LINES: Line[] = [...EPISODE_LINES, ...BEAT_LINES, ...EQ_LINES, ...MARKET_EPISODE_LINES, ...FRACTION_LINES, ...MEASURE_EPISODE_LINES, ...SHAPE_EPISODE_LINES, ...RATIO_LINES, ...NEGATIVE_LINES, ...DATA_EPISODE_LINES, ...ALGEBRA_EPISODE_LINES, ...BUDDY_LINES];
 
-export const ALL_LINES: Line[] = [...HOME_TUTORIAL, ...LESSON_LINES, ...FINGER_LINES, ...REGION_LINES, ...COACH_BARKS, ...FRIEND_LINES, ...LEARN_LINES, ...COUNT_WORDS];
+export const ALL_LINES: Line[] = [...HOME_TUTORIAL, ...LESSON_LINES, ...FINGER_LINES, ...REGION_LINES, ...COACH_BARKS, ...FRIEND_LINES, ...LEARN_LINES, ...COUNT_WORDS, ...OLD_COUNT_WORDS];

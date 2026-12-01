@@ -11,6 +11,7 @@
   import { game } from '../../state/game.svelte';
   import { quietForLesson, sfx } from '../../audio/sound';
   import { hush, keepLesson, keepWords, lineText, saidSoFar, say, wordDone } from '../../audio/voice.svelte';
+  import { countWordFor } from '../../content/voice';
   import { settleCards, type Card, type Free } from './cardLayout';
   import { danceOf } from '../../engine/profile';
   import { advView } from '../../adventure/state';
@@ -37,6 +38,8 @@
   // (keyed by its lesson: this doesn't change while it's open)
   // svelte-ignore state_referenced_locally
   const L = lesson, place = SETS[L.set], buddy = game.profile!.buddy;
+  // (a count word is heard in the voice that tells this lesson: content/voice.ts, NEW_VOICE)
+  const heard = (id: string) => countWordFor(L.voice ?? L.id, id);
   const CLEAR: Board = { cell: 48, dots: [], frames: [], plates: [], line: null, tags: [] };
   const DOCK_H = { wide: 92, narrow: 74 };
   /** Pause stops the lesson right then, and Keep going carries it on from there (ui/lessonPause.ts) */
@@ -283,7 +286,7 @@
       if (gone) { s.dispose(); return; }
       const wd = await L.world(s);
       // and the short words it says (the count words), kept the same way
-      letGoWords = keepWords(wd.words ?? []);
+      letGoWords = keepWords((wd.words ?? []).map(heard));
       await wd.load();
       if (gone) { s.dispose(); return; }
       ctl = { fps: 60, update: (dt, t) => { const [d, lt] = P.clock(dt, t); s.update(d, lt); wd.update(d, lt); }, focus: () => s.focus(), dispose: () => {} };
@@ -294,7 +297,7 @@
       wd.onChange = () => { pins = wd.pins; };
       // (a short word the world wants heard as something happens: a count word as a cookie is touched. It never
       // changes the words on screen, and never cuts into a line the narrator is saying)
-      wd.onWord = id => { void say(id, { caption: false }); };
+      wd.onWord = id => { void say(heard(id), { caption: false }); };
       s.setView(viewFor());
       sc = s; world = wd;
       s.shot('wide');

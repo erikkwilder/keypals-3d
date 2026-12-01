@@ -6098,5 +6098,85 @@
   "n.20": {
     "voice": "coach",
     "ms": 669
+  },
+  "nb.1": {
+    "voice": "coach",
+    "ms": 469
+  },
+  "nb.2": {
+    "voice": "coach",
+    "ms": 489
+  },
+  "nb.3": {
+    "voice": "coach",
+    "ms": 749
+  },
+  "nb.4": {
+    "voice": "coach",
+    "ms": 534
+  },
+  "nb.5": {
+    "voice": "coach",
+    "ms": 564
+  },
+  "nb.6": {
+    "voice": "coach",
+    "ms": 569
+  },
+  "nb.7": {
+    "voice": "coach",
+    "ms": 634
+  },
+  "nb.8": {
+    "voice": "coach",
+    "ms": 386
+  },
+  "nb.9": {
+    "voice": "coach",
+    "ms": 584
+  },
+  "nb.10": {
+    "voice": "coach",
+    "ms": 484
+  },
+  "nb.11": {
+    "voice": "coach",
+    "ms": 609
+  },
+  "nb.12": {
+    "voice": "coach",
+    "ms": 614
+  },
+  "nb.13": {
+    "voice": "coach",
+    "ms": 624
+  },
+  "nb.14": {
+    "voice": "coach",
+    "ms": 650
+  },
+  "nb.15": {
+    "voice": "coach",
+    "ms": 584
+  },
+  "nb.16": {
+    "voice": "coach",
+    "ms": 808
+  },
+  "nb.17": {
+    "voice": "coach",
+    "ms": 808
+  },
+  "nb.18": {
+    "voice": "coach",
+    "ms": 589
+  },
+  "nb.19": {
+    "voice": "coach",
+    "ms": 763
+  },
+  "nb.20": {
+    "voice": "coach",
+    "ms": 564
   }
 }
