@@ -322,6 +322,8 @@ The full text, with Erik's words and why each exists, is `docs/lesson-rules.md`.
 - 52. What marks a mistake never marks the answer, and the answer is never marked just before it is asked for.
 - 53. A line that fits any number says "not every", never "a" or "one".
 - 54. The step is given its purpose before it is done.
+- 55. A mistake is told lightly: interested and kind, never sad, sorry or ashamed (no hushed "[gently]" on a mistake line).
+- 56. Every line is listened to for where the voice puts its weight; a phrase the voice can stress wrongly is reworded or punctuated.
 
 ## 15. Traps others fell into
 
@@ -367,7 +369,7 @@ Each script is read once more by someone who did not write it, before it is reco
 - **The ending credits the child** for what their hands did: "You put every prize in its own row and counted them all, so…".
 - **Nothing is said to have happened that the child did not see** ("Sprout Bunny counted them when they went on the tray"). Say "We know there are 5 blue buns" and show the number.
 - **Words that can be heard another way.** "Counts on every pink bun" is heard as counting on top of the buns: "counts on, one number for every pink bun". A question asked again on another day must not lean on "now".
-- **The narrator's feeling tags.** The narrator is recorded with ElevenLabs v4 (the lead records; a builder never does). Each spoken form starts with one gentle direction in square brackets, and may carry a second where the feeling turns: `[calm, warm]`, `[warm]`, `[curious]`, `[gently]`, `[gently, encouraging]`, `[clearly]`, `[slowly, clearly]`, `[lightly]`, `[happy, proud]`. Nothing bigger (no "excited"). The words shown never carry a tag. Count and check words with `wordsOf()` from `scripts/voice/eleven.mjs`.
+- **The narrator's feeling tags.** The narrator is recorded with ElevenLabs v4 (the lead records; a builder never does). Each spoken form starts with one gentle direction in square brackets, and may carry a second where the feeling turns: `[calm, warm]`, `[warm]`, `[curious]`, `[lightly, kindly]` (every line after a mistake: rule 55), `[clearly]`, `[slowly, clearly]`, `[lightly]`, `[happy, proud]`. Nothing bigger (no "excited"), and no hushed `[gently]` on a mistake line. The words shown never carry a tag. Count and check words with `wordsOf()` from `scripts/voice/eleven.mjs`.
 - **Count words belong to the narrator's voice.** A lesson recorded in the new voice has its voice key in `NEW_VOICE` (`src/lib/content/voice.ts`); the others hear the earlier voice's count words.
 - **Sources.** Name a study in the code only when you are sure of what it says; put the rest, and every working note, in your hand-off note. Code comments are public.
 - **Send the script for its second read when the lines are written**, before the lesson's code is: notes then cost nothing.
