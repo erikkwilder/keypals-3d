@@ -36,6 +36,14 @@ export function scriptProblems({ steps: all, announces }: Script): string[] {
   return bad;
 }
 
+/** How the voice should feel a line, written in its spoken form in square brackets before the words it colours
+ *  ("[warmly] This is the booth.", "[gently, encouraging]"): lower-case words and commas only. The narrator from
+ *  ElevenLabs v4 reads these as directions and does not say them. */
+const DIRECTION = /\[[a-z][a-z ,]*\]\s*/g;
+/** A spoken form as it is heard: without its voice directions. Count its words and check its wording on this,
+ *  never on the raw form. (Anything else in square brackets is left in, so the words tests still fail it.) */
+export const spoken = (said: string) => said.replace(DIRECTION, '').trim();
+
 const CLOSERS = [/explaining is the best way to learn/i, /you won the/i, /^thank you/i];
 
 /** Rules that can be read off the words alone, for every line of every beat lesson. */
@@ -50,6 +58,8 @@ export function lineProblems(lines: Line[]): string[] {
     if (CLOSERS.some(c => c.test(l.text))) bad.push(`rule 18: "${l.text}" is a stock closing line (${l.id})`);
     // the words on screen and the words said are the same line
     if (l.said && /\{[nmk]\}/.test(l.said)) bad.push(`rule 7: the voice can't say {n}, {m} or {k} (${l.id})`);
+    // a voice direction is for the voice alone: it is never in the words shown
+    if (l.text !== spoken(l.text)) bad.push(`rule 19: a voice direction in square brackets is in the words shown (${l.id})`);
   }
   return bad;
 }
