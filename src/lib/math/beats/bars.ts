@@ -6,15 +6,15 @@
 // A bar is one team's cubes in a row, one cube for each child, side by side with no gaps from the same white
 // line. Lined up like that, each cube of the shorter bar has a partner across from it in the longer bar, and the
 // cubes of the longer bar past the shorter bar's end have none: they stick out, and how many of them there are
-// is how many more children that team has. A cube's place is counted from the line: place 1 is next to it, and
+// is how many more children that team has, and how many fewer the other team has. A cube's place is counted from the line: place 1 is next to it, and
 // the numbers under the bars are the places.
 //
 // The two wrong ideas:
 // - The buddy's: how many more is where the longer bar ends, so its whole count (5 for bars of 5 and 2). The
 //   child is answering "how many" for one bar when the question compares two.
-// - The Glimmer's: counting the numbers under the bars from where the shorter bar ends to where the longer one
-//   ends, both of them (2, 3, 4, 5: four). The number the shorter bar ends at belongs to a cube that has a
-//   partner, so the count is one too many.
+// - The Glimmer's: starting on the number under the bars where the shorter bar ends and counting the numbers
+//   from there to where the longer bar ends, the first one counted as one (2, 3, 4, 5 counted one, two, three,
+//   four). The number the shorter bar ends at belongs to a cube that has a partner, so the count is one too many.
 
 /** a team, and the colour of its cubes; the far row is blue, the near row pink */
 export type Team = 'blue' | 'pink';
@@ -28,6 +28,11 @@ export const other = (t: Team): Team => (t === 'blue' ? 'pink' : 'blue');
 /** the team with more children (null: as many on each) */
 export function more(g: Graph): Team | null {
   return g.blue > g.pink ? 'blue' : g.pink > g.blue ? 'pink' : null;
+}
+/** the team with fewer children, short by as many as the other has more (null: as many on each) */
+export function fewer(g: Graph): Team | null {
+  const m = more(g);
+  return m && other(m);
 }
 const longest = (g: Graph) => Math.max(g.blue, g.pink);
 const shortest = (g: Graph) => Math.min(g.blue, g.pink);
@@ -66,6 +71,12 @@ export const wholeBar = (g: Graph) => longest(g);
  *  one ends, both counted. */
 export const countedFrom = (g: Graph) => places(shortest(g), longest(g));
 export const fromEnd = (g: Graph) => countedFrom(g).length;
+/** The lit cube with a partner shown to a child who has not found one in the buddy's lit bar: the one nearest the
+ *  line that the Glimmer's lit cubes do not share, so showing it does not answer the Glimmer's question next. */
+export const shownWhole = (g: Graph) => {
+  const glimmer = pairedLit(fromEnd(g), g);
+  return pairedLit(wholeBar(g), g).find(p => !glimmer.includes(p)) ?? pairedLit(wholeBar(g), g)[0];
+};
 
 /** shown once: 3 blue and 1 pink, so 2 more for blue */
 export const DEMO: Graph = { blue: 3, pink: 1 };

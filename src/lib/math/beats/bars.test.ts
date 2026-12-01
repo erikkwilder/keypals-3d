@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { DEMO, MAIN, SOLO, NEXT_DAY, PLACES, countedFrom, fromEnd, howMany, lit, meaning, more, pairedLit, stickOut, wholeBar, type Graph } from './bars';
+import { DEMO, MAIN, SOLO, NEXT_DAY, PLACES, countedFrom, fewer, fromEnd, howMany, lit, meaning, more, pairedLit, shownWhole, stickOut, wholeBar, type Graph } from './bars';
 
 const ALL: Graph[] = [DEMO, MAIN, SOLO, NEXT_DAY];
 const short = (g: Graph) => Math.min(g.blue, g.pink);
@@ -11,6 +11,12 @@ describe('Build a Bar Graph, in numbers', () => {
     expect(more(MAIN)).toBe('pink');
     expect([DEMO, SOLO, NEXT_DAY].map(more)).toEqual(['blue', 'blue', 'blue']);
     expect(ALL.map(howMany)).toEqual([2, 3, 2, 4]);
+  });
+
+  it('the team said to have fewer is the other one, short by the same cubes: blue on the first day, pink after', () => {
+    expect(fewer(MAIN)).toBe('blue');
+    expect([DEMO, SOLO, NEXT_DAY].map(fewer)).toEqual(['pink', 'pink', 'pink']);
+    expect(fewer({ blue: 3, pink: 3 })).toBeNull();
   });
 
   it('every bar fits its places, and so do both bars once the shorter one is made as long', () => {
@@ -39,6 +45,13 @@ describe('Build a Bar Graph, in numbers', () => {
     // the Glimmer's 4: one lit cube with a partner, at 2, where the blue bar ends
     expect(meaning(fromEnd(MAIN), MAIN)).toEqual({ kind: 'over', paired: 1 });
     expect(pairedLit(fromEnd(MAIN), MAIN)).toEqual([2]);
+    // the Glimmer's count word one falls on the number where the blue bar ends, under a cube with a partner
+    expect(countedFrom(MAIN)[0]).toBe(short(MAIN));
+  });
+
+  it("the cube shown to a child who misses the buddy's is not the one the Glimmer's question asks for", () => {
+    expect(shownWhole(MAIN)).toBe(1);
+    expect(pairedLit(fromEnd(MAIN), MAIN)).not.toContain(shownWhole(MAIN));
   });
 
   it('any number a child types is acted out: zero, too few, too many, more than the whole bar', () => {
