@@ -8,6 +8,7 @@ import { TEN_LESSON } from './tenLesson';
 import { TEEN_LESSON } from './teenLesson';
 import { SORT_LESSON } from './sortLesson';
 import { COUNTON_LESSON } from './countonLesson';
+import { BARS_LESSON } from './barsLesson';
 
-export const BEAT_LESSONS: BeatLesson<World>[] = [CRATE_LESSON, COUNT_LESSON, SHARE_LESSON, EQUATION_LESSON, TEN_LESSON, TEEN_LESSON, SORT_LESSON, COUNTON_LESSON].map(l => l as unknown as BeatLesson<World>);
+export const BEAT_LESSONS: BeatLesson<World>[] = [CRATE_LESSON, COUNT_LESSON, SHARE_LESSON, EQUATION_LESSON, TEN_LESSON, TEEN_LESSON, SORT_LESSON, COUNTON_LESSON, BARS_LESSON].map(l => l as unknown as BeatLesson<World>);
 export const BEAT_LESSON: Record<string, BeatLesson<World>> = Object.fromEntries(BEAT_LESSONS.map(l => [l.id, l]));

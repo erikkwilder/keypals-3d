@@ -292,6 +292,7 @@ export const TRIMS: Record<string, { base: string; steps: number; title?: string
   'make-ten~old': { base: 'make-ten', steps: 99 },
   'pv-make-ten~old': { base: 'pv-make-ten', steps: 99 },
   'data-sort~old': { base: 'data-sort', steps: 99 },
+  'data-bars~old': { base: 'data-bars', steps: 99 },
   'count-on~old': { base: 'count-on', steps: 99 },
 };
 /** The episode whose words a (trimmed) episode speaks. */
