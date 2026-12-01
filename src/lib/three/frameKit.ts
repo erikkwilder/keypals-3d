@@ -731,7 +731,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   }
   /** two trays: from now until `stopMove`, each tap on a counter of the second colour on the second tray moves it
    *  over as in `tapToFill`, while other things (the number keys) wait for the child. Nothing ends it by itself:
-   *  how many move is the child's to decide, and a full first tray refuses another (the counter shakes). Wrong
+   *  how many move is the child's to decide, and a full first tray refuses another (the counter shakes, and the
+   *  first time the lesson's `move.full` line, if it has one, says why). Wrong
    *  taps as in `tapMove`. No hand points, and no "Show me" */
   freeMove() {
     this.job = { kind: 'own', miss: 0, own: 0, done: () => {} };
@@ -802,8 +803,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     const k = t.at[best], j = this.job;
     if (j.kind === 'moves' || j.kind === 'own') {
       if (k?.c === 'b' && best >= 10) {
-        // (a full first tray takes no more: the counter shakes)
-        if (!this.wanted().length) { k.shakeUntil = this.now + 0.5; bSfx.tick(0); return true; }
+        // (a full first tray takes no more: the counter shakes, and the first time a short line says why)
+        if (!this.wanted().length) { k.shakeUntil = this.now + 0.5; bSfx.tick(0); this.once.say(this.slips.move?.full); return true; }
         const last = this.empties().filter(p => p < 10).length === 1;
         j.own = (j.own ?? 0) + 1;
         this.moveOne(best, 0, 0, !last);

@@ -11,16 +11,21 @@
 // trays. The buddy's wrong idea (one bun moved, as a tray of 9 is filled, and the tray called 10: 8 and 7 as 10 and
 // 6, 16) is tried with 16 raisins, and the child taps what the buddy missed: the empty place, or a pink bun that
 // should have moved. Sprout Bunny's (the tray filled rightly, and then the buns that moved added to the 10: 6 and 5
-// as 10 and 4, 14) is tried with 14 raisins, and the child picks how many buns go with the 10. A child who was not
-// right at first gets 8 and 5 of their own, told only to make them easy to add and say how many: the number keys
-// are up at once and the trays still take taps, so how many buns move, if any, is the child's to decide. A wrong
-// first answer there gets one more go before the working. The sum is written last on the child's own trays (a
-// child who was right gets their 7 and 5 back, and the 5 is broken into 3 and 2 as it is said), row by row, and
-// every bun gets its raisin. The next day asks cold, and the working makes the move after.
+// as 10 and 4, 14) is tried with 14 raisins, and the child picks how many buns Sprout Bunny should add to the 10.
+// A child who was not right at first gets 8 and 5 of their own, told they can move pink buns as before to make
+// them easy to add, and then say how many: the number keys are up at once and the trays still take taps, so how
+// many buns move, if any, is the child's to decide. A wrong first answer there gets one more go before the
+// working, the first try's raisins lifted as the keys come back up. The sum is written last on the child's own
+// trays (a child who was right gets their 7 and 5 back, and the 5 is broken into 3 and 2 as it is said), row by
+// row, and every bun gets its raisin. The next day asks cold, the trays taking taps while the keys are up, and the
+// working moves any bun still needed after.
 import type { BeatLesson, Cue, Notes, Teller, World } from './types';
 import type { EpisodeScene } from '../../three/episodeScene';
 import type { Slips } from '../../three/slips';
 import { type Trays, TEN, TRAYS, gap, meaning, movedAdded, oneMoved, rest, total } from './bridge';
+
+/** the buns that moved counted on both trays: 10, and every pink bun (15 for 7 and 5) */
+const bothTrays = (t: Trays) => TEN + t[1];
 
 /** each pair of trays, as [blue buns, pink buns] before any bun has moved */
 export const DEMO: Trays = TRAYS.demo, FIRST: Trays = TRAYS.first, BUDDY: Trays = TRAYS.buddy, PAL: Trays = TRAYS.pal, EXTRA: Trays = TRAYS.extra, NEXT_DAY: Trays = TRAYS.nextDay;
@@ -35,7 +40,7 @@ export type Gap = 'gap' | 'bun' | 'missed' | 'shown';
 
 /** the short lines for a wrong tap while the child moves pink buns over (three/slips.ts): heard once each, then
  *  only the shake */
-export const BRIDGE_SLIPS: Slips = { move: { blue: 'ep.bridge.slip.blue', place: 'ep.bridge.slip.place' } };
+export const BRIDGE_SLIPS: Slips = { move: { blue: 'ep.bridge.slip.blue', place: 'ep.bridge.slip.place', full: 'ep.bridge.slip.full' } };
 
 /** What's on the table in this lesson (three/frameKit.ts with two frames as two trays, and raisins): a tray of 10
  *  places with blue buns in its first places, and one with pink buns in its first places, side by side (one under
@@ -70,7 +75,8 @@ export interface BridgeWorld extends World {
    *  has landed, with how many the child's own taps moved */
   tapToFill(): Promise<number>;
   /** from now until `stopMove`, while the child does something else (the number keys), each tap on a pink bun of
-   *  the second tray moves it over; a full first tray refuses another, and nothing ends by itself. No hand */
+   *  the second tray moves it over; a full first tray refuses another (the first time, a short line says why:
+   *  BRIDGE_SLIPS), and nothing ends by itself. No hand */
   freeMove(): void;
   /** the trays stop taking taps; how many buns on the first tray have moved over */
   stopMove(): number;
@@ -93,12 +99,13 @@ export interface BridgeWorld extends World {
 const AT = {
   /** "Sprout Bunny baked buns", the two trays; "one raisin"; "how many buns" */
   intro: { trays: [0.3, 1.4], raisin: [4.1, 0.8], all: 6.5 }, // TODO retime after recording
-  /** "eight blue buns"; "three pink"; "The first tray has" (its empty places); "so two pink buns move over" */
-  demo: { a: 1.8, b: 3.4, gap: 8.4, move: [11.1, 3] }, // TODO retime after recording
+  /** "eight blue buns"; "three pink"; "The first tray has" (its empty places); "two pink buns move over", ending
+   *  with the words (two buns take 2.1 s at most, each crossing in 1.2 s) */
+  demo: { a: 1.8, b: 3.4, gap: 8.4, move: [11.5, 2.1] }, // TODO retime after recording
   /** "Now the first tray is full"; "One bun is still"; "ten and one" */
   demoFull: { first: 0.3, second: 2.6, both: 6.1 }, // TODO retime after recording
-  /** "Your turn", at rest by "seven blue buns"; "five pink"; "fill the first tray" */
-  turn: { trays: [0.3, 1.4], a: 1.8, b: 3.4, gap: 7.2 }, // TODO retime after recording
+  /** "Your turn", at rest by "seven blue buns"; "five pink" */
+  turn: { trays: [0.3, 1.4], a: 1.8, b: 3.4 }, // TODO retime after recording
   /** "Let's fetch as many raisins as you said, and put one on every bun" */
   you: [0.3, 5.4], // TODO retime after recording
   /** "Sprout Bunny thinks"; "ten and the three that moved"; "Let's fetch thirteen raisins" */
@@ -109,8 +116,12 @@ const AT = {
   ten: { first: 0.3 }, // TODO retime after recording
   /** "The three buns that moved"; "so the ten has them"; "Only the buns still on the other tray" */
   palbothWhy: { moved: 2.2, first: 6.1, second: 8.4 }, // TODO retime after recording
+  /** fifteen.why: "The three buns that moved"; "so the ten has them" */
+  fifteen: { moved: 0.3, first: 4.1 }, // TODO retime after recording
   /** p12.show: "The three pink buns that moved"; "so it has ten"; "Two buns are still"; "ten and two" */
   p12: { moved: 1.5, first: 5.3, second: 6.8, both: 10.3 }, // TODO retime after recording
+  /** p12.short: "Two buns are still"; "ten and two" */
+  p12short: { second: 0.3, both: 3.8 }, // TODO retime after recording
   /** "Here are", at rest by "eight blue buns"; "seven pink"; "moves one bun over"; "and thinks"; "Let's try your buddy's sixteen raisins" */
   buddy: { trays: [0.2, 0.9], a: 1.1, b: 2.6, move: [4.1, 1.2], idea: 5.7, top: [8.4, 2.3] }, // TODO retime after recording
   /** buddy.over: "Look" */
@@ -123,15 +134,15 @@ const AT = {
   bun: { gap: 2.6, a: 4.5 }, // TODO retime after recording
   /** buddy.look: "so the first tray has nine" */
   look: { a: 3.8 }, // TODO retime after recording
-  /** "A tray of eight"; "One more moves over"; "now ten and five" */
+  /** "Eight blue buns"; "One more moves over"; "now ten and five" */
   two: { a: 0.3, move: [4.9, 1.2], both: 6.8 }, // TODO retime after recording
   /** "Here are", at rest by "six blue buns"; "five pink"; "fills the first tray with four pink buns"; "and thinks";
    *  "Let's try Sprout Bunny's fourteen raisins" */
   pal: { trays: [0.2, 0.9], a: 1.1, b: 2.6, move: [4.1, 2.4], idea: 7.2, top: [10.3, 2.3] }, // TODO retime after recording
   /** pal.over: "Look" */
   palOver: 0.3, // TODO retime after recording
-  /** pal.ask: "added four"; "Look at the trays" */
-  palAsk: { moved: 1.1, look: 3 }, // TODO retime after recording
+  /** pal.ask: "added four"; "How many buns should" */
+  palAsk: { moved: 1.1, how: 3 }, // TODO retime after recording
   /** pal.one: "The four that moved"; "so the ten has them"; "Ten and the one that stayed"; "make eleven" */
   palOne: { moved: 1.1, first: 4.5, second: 6.8, both: 9.1 }, // TODO retime after recording
   /** pal.four: "Four buns moved"; "so the ten has them"; "Look at the other tray"; "Only one bun"; "Ten and one" */
@@ -149,28 +160,29 @@ const AT = {
   off: { mine: [5.3, 3], shown: [4.5, 3] }, // TODO retime after recording
   /** "Sprout Bunny baked", at rest by "seven blue buns"; "four pink" */
   check: { trays: [0.3, 1.6], a: 3.8, b: 5.3 }, // TODO retime after recording
-  /** p11.show: "Three pink buns move over"; "so it has ten"; "One bun is still"; "ten and one" */
-  p11: { move: [1.5, 1.6], first: 5.3, second: 6.8, both: 10.3 }, // TODO retime after recording
+  /** p11.show: "Three pink buns fill the first tray" (any still needed move); "so it has ten"; "One bun is still";
+   *  "ten and one" */
+  p11: { move: [1.5, 2.6], first: 4.1, second: 5.7, both: 9.2 }, // TODO retime after recording
 };
 
-/** the words a run of the lesson can say, all of them: the script's lines, and the two the kit asks for when a
+/** the words a run of the lesson can say, all of them: the script's lines, and the three the kit asks for when a
  *  tap goes wrong while the child moves pink buns over (BRIDGE_SLIPS). (On the child's own trays
  *  the number keys are up from the start, so no "Show me" is offered there: a child who does not move a bun answers
  *  as they are, and the working shows the move.) */
-export const BRIDGE_LINES = ['intro', 'demo', 'demo.full', 'turn', 'how', 'try.you', 'try.palboth', 'try.zero', 'zero', 'right', 'few', 'ten', 'over', 'palboth.why', 'p12.show',
-  'try.buddy', 'buddy.over', 'buddy.ask', 'gap.hint', 'buddy.found', 'buddy.bun', 'buddy.look', 'buddy.two', 'try.pal', 'pal.over', 'pal.ask', 'pal.one', 'pal.four',
-  'alone', 'alone.right', 'alone.why', 'alone.then', 'sum.75', 'sum.85', 'off', 'off.shown', 'check', 'p11.show', 'slip.blue', 'slip.place'].map(k => `ep.bridge.${k}`);
+export const BRIDGE_LINES = ['intro', 'demo', 'demo.full', 'turn', 'how', 'try.you', 'try.palboth', 'try.zero', 'zero', 'right', 'few', 'ten', 'over', 'fifteen.why', 'palboth.why', 'p12.show',
+  'p12.short', 'try.buddy', 'buddy.over', 'buddy.ask', 'gap.hint', 'buddy.found', 'buddy.bun', 'buddy.look', 'buddy.two', 'try.pal', 'pal.over', 'pal.ask', 'pal.one', 'pal.four',
+  'alone', 'alone.hint', 'alone.right', 'alone.found', 'alone.why', 'alone.then', 'sum.75', 'sum.85', 'off', 'off.shown', 'check', 'p11.show', 'slip.blue', 'slip.place',
+  'slip.full'].map(k => `ep.bridge.${k}`);
 
 /** The child's number of buns: say whose it is, act it out whatever it is (that many raisins, one onto each bun),
  *  say what it showed. On the first trays Sprout Bunny's number is tried once for the two of them. 10 gets its own
  *  words when the first tray is full (`full`). On the child's own trays being right gets its own words: with the
- *  tray filled by their taps, or as a second answer (`again`, which lifts the first try's raisins as it begins).
- *  True when every bun has a raisin and none is left. */
+ *  tray filled by their taps, without it, or as a second answer (`again`). True when every bun has a raisin and
+ *  none is left. */
 async function tryIt(t: Teller, w: BridgeWorld, n: number, trays: Trays, where: 'first' | 'alone' | 'day', o: { full?: boolean; again?: boolean } = {}): Promise<boolean> {
-  const clear: Cue[] = o.again ? [[0, () => w.topOff()]] : [];
   if (n === 0) {
     // (a stop kept on purpose: nothing is coming, so there is no movement to put under these words)
-    await t.sayWith('ep.bridge.try.zero', [...clear, [0, () => w.top(0)]]);
+    await t.sayWith('ep.bridge.try.zero', [[0, () => w.top(0)]]);
     t.buddy('shrug');
     await t.sayWith('ep.bridge.zero', [[AT.left.zero, () => w.showLeft()]]);
     return false;
@@ -179,16 +191,16 @@ async function tryIt(t: Teller, w: BridgeWorld, n: number, trays: Trays, where: 
     t.pal('act');
     await t.sayWith('ep.bridge.try.palboth', [[AT.palboth.thinks, () => t.thought('pal', `${TEN} + ${gap(trays)} = ${n}`)], [AT.palboth.moved, () => w.light('moved')],
       [AT.palboth.top[0], () => { w.light(null); return w.top(n, AT.palboth.top[1]); }]]);
-  } else await t.sayWith('ep.bridge.try.you', [...clear, [AT.you[0], () => w.top(n, AT.you[1])]], n);
+  } else await t.sayWith('ep.bridge.try.you', [[AT.you[0], () => w.top(n, AT.you[1])]], n);
   const m = meaning(n, total(trays));
   if (m.kind === 'right') {
     t.buddy('cheer'); t.pal('happy');
-    await t.say(where !== 'alone' ? 'ep.bridge.right' : o.again ? 'ep.bridge.alone.then' : o.full ? 'ep.bridge.alone.right' : 'ep.bridge.right', n);
+    await t.say(where !== 'alone' ? 'ep.bridge.right' : o.again ? 'ep.bridge.alone.then' : o.full ? 'ep.bridge.alone.right' : 'ep.bridge.alone.found', n);
     return true;
   }
   t.buddy(m.kind === 'few' ? 'shrug' : 'oops'); t.pal('sad');
   // (what is left over is ringed at the words that point to it, not before: the line is its picture's reason)
-  if (where !== 'day' && n === TEN && o.full) await t.sayWith('ep.bridge.ten', [[AT.ten.first, () => w.light('first')], [AT.left.ten, () => w.showLeft()]]);
+  if (n === TEN && o.full) await t.sayWith('ep.bridge.ten', [[AT.ten.first, () => w.light('first')], [AT.left.ten, () => w.showLeft()]]);
   else await t.sayWith(`ep.bridge.${m.kind}`, [[AT.left[m.kind], () => w.showLeft()]], n);
   return false;
 }
@@ -200,8 +212,10 @@ const working = (w: BridgeWorld, trays: Trays, s: { moved: number; first: number
   [s.first, () => { w.light('first'); w.known('a', TEN); }], [s.second, () => { w.light('second'); w.known('b', rest(trays)); }], [s.both, () => w.light('ab')]];
 
 /** "How many buns?" on the first trays, after the child's own taps filled the first tray: the number is acted out,
- *  a child who gave Sprout Bunny's number hears her reason whole, and then, right or wrong, the working is shown
- *  on the trays. It stays until the child taps Next. Returns their number. */
+ *  a child who gave Sprout Bunny's number hears her reason whole and then only the end of the working (rule 44:
+ *  the buns that moved and the full tray have just been named), a child who added every pink bun to the 10 hears
+ *  why the buns that moved are not added again, and then, right or wrong, the working is shown on the trays. It
+ *  stays until the child taps Next. Returns their number. */
 async function firstTry(t: Teller, w: BridgeWorld): Promise<number> {
   const n = await t.num('How many buns?', 'ep.bridge.how');
   t.myBet(String(n));
@@ -211,8 +225,12 @@ async function firstTry(t: Teller, w: BridgeWorld): Promise<number> {
   if (n === movedAdded(FIRST)) {
     await t.sayWith('ep.bridge.palboth.why', [[0, () => { t.thought('pal', null); return w.topOff(); }], [AT.palbothWhy.moved, () => w.light('moved')],
       [AT.palbothWhy.first, () => { w.light('first'); w.known('a', TEN); }], [AT.palbothWhy.second, () => { w.light('second'); w.known('b', rest(FIRST)); }]]);
+    await t.sayWith('ep.bridge.p12.short', [[AT.p12short.second, () => { w.light('second'); w.known('b', rest(FIRST)); }], [AT.p12short.both, () => w.light('ab')]]);
+  } else {
+    // (10 and every pink bun: the buns that moved, lit as they are named, are on the full tray already)
+    if (n === bothTrays(FIRST)) await t.sayWith('ep.bridge.fifteen.why', [[0, () => w.topOff()], [AT.fifteen.moved, () => w.light('moved')], [AT.fifteen.first, () => { w.light('first'); w.known('a', TEN); }]]);
+    await t.sayWith('ep.bridge.p12.show', working(w, FIRST, AT.p12));
   }
-  await t.sayWith('ep.bridge.p12.show', working(w, FIRST, AT.p12));
   t.myBet(null);
   await t.go('Next');
   return n;
@@ -233,8 +251,9 @@ async function findGap(t: Teller, w: BridgeWorld): Promise<Gap> {
 
 /** The child's own trays (rule 47): the number keys are up at once and the trays take taps while they are, so
  *  whether to move buns, and how many, is the child's to decide; nothing ends by itself. A wrong first answer gets
- *  one more go, with the trays still taking taps, before any working. Then the working, true from any state: any
- *  pink bun still needed moves as it is said. True when a bun was moved by the child's own tap. */
+ *  one more go, with the trays still taking taps, before any working (a child who moved no bun hears first that a
+ *  full tray is easy to add to). Then the working, true from any state: any pink bun still needed moves as it is
+ *  said. True when a bun was moved by the child's own tap. */
 async function alone(t: Teller, w: BridgeWorld): Promise<boolean> {
   // (a stop kept on purpose: a question, while the trays wait for the child's hands too)
   const ask = async (q: string) => { w.freeMove(); const n = await t.num(q); return { n, moved: w.stopMove() }; };
@@ -243,6 +262,10 @@ async function alone(t: Teller, w: BridgeWorld): Promise<boolean> {
   t.myBet(String(n));
   let right = await tryIt(t, w, n, EXTRA, 'alone', { full: moved >= gap(EXTRA) });
   if (!right) {
+    if (!moved) await t.say('ep.bridge.alone.hint');
+    // (a stop kept on purpose: the first try's raisins and red rings lift as the keys come back up, so the second
+    // answer is not read off the first one's marks)
+    await w.topOff();
     ({ n, moved } = await ask('Once more: how many buns?'));
     mine ||= moved > 0;
     t.myBet(String(n));
@@ -273,12 +296,11 @@ async function play(t: Teller, w: BridgeWorld): Promise<Notes> {
   t.pal('happy');
   await t.sayWith('ep.bridge.demo.full', [[AT.demoFull.first, () => { w.light('first'); w.known('a', TEN); }], [AT.demoFull.second, () => { w.light('second'); w.known('b', rest(DEMO)); }], [AT.demoFull.both, () => w.light('ab')]]);
 
-  // The child's turn: the move is named and the empty places lit, but not how many buns: the taps go on until the
-  // first tray is full. The trays' numbers go as the first bun lifts and the light as the last lands, so the
-  // question opens with nothing lit and no number on the table.
+  // The child's turn: the move is named, but not how many buns, and the empty places are not lit (the demo showed
+  // them; rule 47): the taps go on until the first tray is full, a hand pointing at a pink bun. The trays' numbers
+  // go as the first bun lifts, so the question opens with nothing lit and no number on the table.
   t.beat(2);
-  await t.sayWith('ep.bridge.turn', [[AT.turn.trays[0], () => w.trays(FIRST[0], FIRST[1], AT.turn.trays[1])], [AT.turn.a, () => w.known('a', FIRST[0])], [AT.turn.b, () => w.known('b', FIRST[1])],
-    [AT.turn.gap, () => w.light('gap')]]);
+  await t.sayWith('ep.bridge.turn', [[AT.turn.trays[0], () => w.trays(FIRST[0], FIRST[1], AT.turn.trays[1])], [AT.turn.a, () => w.known('a', FIRST[0])], [AT.turn.b, () => w.known('b', FIRST[1])]]);
   // (a stop kept on purpose: a job for the child's hands)
   const filled = { own: 0 };
   await t.hands('Tap pink buns to fill the first tray', async () => { filled.own = await w.tapToFill(); }, () => w.finish());
@@ -304,14 +326,14 @@ async function play(t: Teller, w: BridgeWorld): Promise<Notes> {
   else if (how === 'bun') await t.sayWith('ep.bridge.buddy.bun', [[0, () => t.thought('buddy', null)], [AT.bun.gap, () => w.light('gap')], [AT.bun.a, () => w.known('a', nine)]]);
   else await t.sayWith('ep.bridge.buddy.look', [[0, () => { t.thought('buddy', null); w.light('gap'); }], [AT.look.a, () => w.known('a', nine)]]);
   t.buddy('nod');
-  // ("A tray of eight": the blue buns lit; then the bun it still needs moves over as it is said)
+  // ("Eight blue buns": the blue buns lit; then the bun the tray still needs moves over as it is said)
   await t.sayWith('ep.bridge.buddy.two', [[AT.two.a, () => w.light('a')], [AT.two.move[0], () => w.moveOver(AT.two.move[1])],
     [AT.two.both, () => { w.light('ab'); w.known('a', TEN); w.known('b', rest(BUDDY)); }]]);
   await t.go('Next');
 
   // Sprout Bunny's idea: the tray filled rightly, and then the buns that moved added to the 10 in place of the buns
   // still on the other tray (14). Its 14 is really tried: three raisins have no bun. The raisins go, the buns that
-  // moved are lit as her idea is named, and the child picks how many buns go with the 10; then the reason, lit as
+  // moved are lit as her idea is named, and the child picks how many buns to add to the 10; then the reason, lit as
   // it is said. A child whose own first number was 13 has heard the reason on their own trays.
   if (first !== movedAdded(FIRST)) {
     t.beat(4);
@@ -321,9 +343,9 @@ async function play(t: Teller, w: BridgeWorld): Promise<Notes> {
       [AT.pal.top[0], () => { w.light(null); return w.top(movedAdded(PAL), AT.pal.top[1]); }]]);
     t.buddy('gasp');
     await t.sayWith('ep.bridge.pal.over', [[AT.palOver, () => w.showLeft()]]);
-    await t.sayWith('ep.bridge.pal.ask', [[0, () => w.topOff()], [AT.palAsk.moved, () => w.light('moved')], [AT.palAsk.look, () => w.light(null)]]);
+    await t.sayWith('ep.bridge.pal.ask', [[0, () => w.topOff()], [AT.palAsk.moved, () => w.light('moved')], [AT.palAsk.how, () => w.light(null)]]);
     // (a stop kept on purpose: a question, asked in the line just said; its buttons go as numbers go)
-    const pick = await t.pick('How many buns go with the 10?', [{ id: 'one', text: String(rest(PAL)) }, { id: 'four', text: String(gap(PAL)) }]);
+    const pick = await t.pick('How many to add to the 10?', [{ id: 'one', text: String(rest(PAL)) }, { id: 'four', text: String(gap(PAL)) }]);
     if (pick === 'one') { t.buddy('nod'); t.pal('happy'); } else t.buddy('shrug');
     const clear: Cue = [0, () => t.thought('pal', null)];
     if (pick === 'one') {
@@ -336,9 +358,9 @@ async function play(t: Teller, w: BridgeWorld): Promise<Notes> {
     await t.go('Next');
   }
 
-  // The child alone (rule 47): a child who was not right at first gets new trays, told only to make them easy to
-  // add and say how many, with nothing lit and no hand; the move, and how many buns it takes, are theirs. A child
-  // who was right goes on.
+  // The child alone (rule 47): a child who was not right at first gets new trays, told they can move pink buns as
+  // before to make them easy to add, and then say how many, with nothing lit and no hand; whether to move buns, and
+  // how many, is theirs. A child who was right goes on.
   t.beat(5);
   let last: Trays = FIRST;
   if (first !== total(FIRST)) {
@@ -374,13 +396,17 @@ async function play(t: Teller, w: BridgeWorld): Promise<Notes> {
 }
 
 /** The next day: new trays of 7 and 4, asked cold, with no move made for the child (rule 47): thinking of it is
- *  theirs. Right or wrong, the working makes the move after. */
+ *  theirs. The trays take taps while the number keys are up, as on the child's own trays. Right or wrong, the
+ *  working moves any bun still needed after. */
 async function check(t: Teller, w: BridgeWorld) {
   await t.sayWith('ep.bridge.check', [[AT.check.trays[0], () => w.trays(NEXT_DAY[0], NEXT_DAY[1], AT.check.trays[1])], [AT.check.a, () => w.known('a', NEXT_DAY[0])], [AT.check.b, () => w.known('b', NEXT_DAY[1])]]);
-  const n = await t.num('How many buns?', 'ep.bridge.how');
+  // (a stop kept on purpose: a question, while the trays wait for the child's hands too)
+  w.freeMove();
+  const n = await t.num('How many buns?', 'ep.bridge.how'), moved = w.stopMove();
   t.myBet(String(n));
-  await tryIt(t, w, n, NEXT_DAY, 'day');
-  await t.sayWith('ep.bridge.p11.show', [[0, () => w.topOff()], [AT.p11.move[0], () => w.moveOver(AT.p11.move[1], gap(NEXT_DAY))], [AT.p11.first, () => { w.light('first'); w.known('a', TEN); }],
+  await tryIt(t, w, n, NEXT_DAY, 'day', { full: moved >= gap(NEXT_DAY) });
+  // ("Three pink buns fill the first tray": the buns the child moved hop, and any still needed move in as it is said)
+  await t.sayWith('ep.bridge.p11.show', [[0, () => w.topOff()], [AT.p11.move[0], () => { w.light('moved'); return w.moveOver(AT.p11.move[1], gap(NEXT_DAY)); }], [AT.p11.first, () => { w.light('first'); w.known('a', TEN); }],
     [AT.p11.second, () => { w.light('second'); w.known('b', rest(NEXT_DAY)); }], [AT.p11.both, () => w.light('ab')]]);
   t.myBet(null);
   await t.go('Next');

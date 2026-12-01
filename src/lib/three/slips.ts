@@ -8,8 +8,9 @@
  *  counted, a thing in another row was tapped. `match`: while each thing on one tray was given a partner on the
  *  other, `first`: the first tray was tapped, `place`: an empty place with nothing across from it was tapped.
  *  `move`: while one thing was to be moved over to the first tray, `blue`: a thing of the first colour was
- *  tapped, `place`: the first tray's empty place was tapped. */
-export type Slips = { drop?: Record<string, string>; twice?: string; count?: Record<string, string>; match?: { first?: string; place?: string }; move?: { blue?: string; place?: string } };
+ *  tapped, `place`: the first tray's empty place was tapped, `full`: a thing was tapped to move over when the first
+ *  tray was full. */
+export type Slips = { drop?: Record<string, string>; twice?: string; count?: Record<string, string>; match?: { first?: string; place?: string }; move?: { blue?: string; place?: string; full?: string } };
 
 /** every id in it, for the kit's `words` (the player keeps them on this computer with the lesson's lines) */
 export const slipIds = (s: Slips): string[] => [...Object.values(s.drop ?? {}), ...(s.twice ? [s.twice] : []), ...Object.values(s.count ?? {}),
