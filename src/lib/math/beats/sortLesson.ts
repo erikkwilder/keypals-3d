@@ -101,11 +101,11 @@ const AT = {
   /** "This is Popcorn Puffling's prize booth": the rows, then the prizes; "balls"; "blocks"; "all mixed up" */
   intro: { rows: 0.2, prizes: [1, 1.6], balls: 3.5, blocks: 4.3, off: 5.3 },
   /** "the balls"; "or the blocks" */
-  need: { balls: 4.3, blocks: 5.2 },
+  need: { balls: 6.8, blocks: 7.8 },
   /** "Each ball goes in the row for balls"; "each block goes in the row for blocks" */
   demoSort: { balls: [0.7, 2.2], blocks: [3.4, 1.8] },
-  /** "each block gets a ball as its partner"; "This ball has no partner" */
-  demoMatch: { partners: [0.3, 2.4], left: 3.8 },
+  /** "They are partners" (the one pair is joined); "The other ball has no partner" */
+  demoMatch: { partners: [4.8, 1], left: 6.6 },
   /** "Here come more prizes" (the three from before leave as the new ones come) */
   again: [1.8, 2.4],
   /** "each ball in the row for balls"; "each block in the row for blocks" */
@@ -115,27 +115,27 @@ const AT = {
   /** "You said there are more balls": the flag at once, the last partners joined as the line ends */
   you: [0.3, 6],
   /** "one ball is left with no partner", in each line that says what the child's answer showed */
-  left: { 'right.ball': 4, 'right.block': 4, 'wrong.ball': 6.8, 'wrong.block': 4.8 } as Record<string, number>,
+  left: { 'right.ball': 4, 'right.block': 4, 'wrong.ball': 7.2, 'wrong.block': 5.2 } as Record<string, number>,
   /** "four balls"; "three blocks"; "Four is more than three" (where the written form comes, on the child's own rows) */
   why: { a: 0.8, b: 2, sum: 2.8 },
   /** "Push the blocks apart" */
   buddy: [1.9, 3],
   /** "there are still three blocks", in the two lines that answer the buddy's question */
-  still: { right: 6.4, wrong: 7.2 },
+  still: { right: 6.8, wrong: 7.2 },
   /** "Push each block back to its partner" (back, then joined); "one ball still has no partner" */
   back: { home: [0.2, 1.2], partners: 1.4, left: 3.2 },
   /** "Here comes one more prize ... it goes with the blocks": dropped, then put in the row by "like them" */
-  pal: [0.2, 6.6],
+  pal: [0.2, 6],
   /** "this one" (the ring) to "So it goes in the row for balls" (it has gone by the line's end) */
-  fix: { found: [0.2, 7], look: [0.2, 7.4] },
+  fix: { found: [0.2, 7.2], look: [0.3, 7.8] },
   /** "five balls"; "three blocks" */
-  so: { a: 3.6, b: 4.8 },
+  so: { a: 4, b: 5.2 },
   /** "Five is more than three" */
-  sum: 2.2,
+  sum: 2.5,
   /** "Here are a few new prizes" */
   extra: [0.2, 2.4],
   /** "Popcorn Puffling can open the booth" */
-  off: [3.4, 2.4],
+  off: [3.6, 2.4],
   /** "new prizes today, all mixed up" */
   check: { rows: 0.2, prizes: [0.6, 2.6] },
 };

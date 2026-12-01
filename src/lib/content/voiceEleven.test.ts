@@ -7,7 +7,13 @@ import { ALL_LINES } from './voice';
 
 describe('emotion tags', () => {
   it('leaves a line without tags exactly as it is', () => {
-    for (const l of ALL_LINES) { const s = l.said ?? l.text; expect(wordsOf(s), l.id).toBe(s); }
+    // (the only lines with tags so far are Sort and Count's, written for the new narrator and not recorded yet:
+    // a tag in any other line would make its recorded clip stale)
+    const tagged = ALL_LINES.filter(l => (l.said ?? l.text).includes('['));
+    expect(tagged.filter(l => !l.id.startsWith('ep.sort.')).map(l => l.id)).toEqual([]);
+    for (const l of ALL_LINES) { const s = l.said ?? l.text; if (!tagged.includes(l)) expect(wordsOf(s), l.id).toBe(s); }
+    // a line with tags loses only its tags, and the words shown never carry one
+    for (const l of tagged) { expect(wordsOf(l.said ?? ''), l.id).not.toMatch(/[[\]]/); expect(l.text, l.id).not.toMatch(/[[\]]/); }
   });
   it('takes the tags out and keeps every word and stop', () => {
     expect(wordsOf('[warmly] Look at the crate.')).toBe('Look at the crate.');

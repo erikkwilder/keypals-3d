@@ -1264,7 +1264,7 @@ export const BEAT_LINES: Line[] = [
   // Sort and Count (math/beats/sortLesson.ts): Kindergarten, for a child who cannot read yet, so short plain
   // sentences, and the picture carries each one. Each spoken form begins with how the new narrator (ElevenLabs
   // v4) should feel it, in square brackets: for the voice alone, never in the words shown and never counted as
-  // words (math/beats/rules.ts, spoken()). NOT RECORDED YET: no clip exists for any of these lines.
+  // words (wordsOf() in scripts/voice/eleven.mjs takes them out). NOT RECORDED YET: no clip exists for any of these lines.
   ep('ep.sort.intro', "This is Popcorn Puffling's prize booth. The prizes are balls and blocks, and they are all mixed up.", "[warmly] This is Popcorn Puffling's prize booth. The prizes are balls and blocks, and they are all mixed up."),
   ep('ep.sort.need', 'Each winner gets one prize. So Popcorn Puffling wants to know which there are more of, the balls or the blocks.', '[curious] Each winner gets one prize. So Popcorn Puffling wants to know which there are more of, the balls or the blocks.'),
   ep('ep.sort.demo.sort', 'Watch. Each ball goes in the row for balls, and each block goes in the row for blocks.', '[slowly, clearly] Watch. Each ball goes in the row for balls, and each block goes in the row for blocks.'),

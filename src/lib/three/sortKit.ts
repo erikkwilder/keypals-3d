@@ -1,0 +1,625 @@
+// Things sorted into rows by what they are, one row lined up against the next. The world of Sort and Count
+// (math/beats/sortLesson.ts), and written to be used again: a kind and a colour are plain words (SHAPES and HUES
+// say how each is drawn), and there can be any number of rows and of places in a row.
+//
+// On the table: one row for each kind, a strip of green felt with a white model of its kind on a dark mat at
+// its head (the row's sign, for a child who cannot read). The rows lie one behind another with their places
+// lined up, so the third thing of one row stands right across from the third thing of the next: its partner.
+// New things tumble down mixed up in front of the rows, in two loose lines.
+//
+// What each mark means:
+// - a yellow circle round a thing or a sign: the one being talked about, held or counted;
+// - a white circle round a sign: the row the child chose;
+// - a yellow bar from a thing to the one across from it: they are partners;
+// - a red circle: a thing with no partner, which is what "more" looks like when rows are lined up;
+// - a number on a thing: its place in its row's count. It is pinned on the thing, so it travels with it when
+//   a row is pushed apart (the row gets longer and every number stays).
+// The circles face the screen and the bars are drawn over the things: from the side a block in the near row
+// hides the table behind it, and a mark lying on the table there could not be seen.
+//
+// A right drop lands in the row's next place with a clack. A wrong drop shakes where it was dropped, thuds, and
+// goes back to where it lay. A thing can be dragged, or tapped and then its row tapped. A place is 62 board
+// units wide (56 on a phone) and a ball fills 0.84 of it, a block 0.74: over 44 px at 390 wide is the aim, to
+// be measured when it is played. A row is never wrapped on a phone: that would break the lining up.
+import * as THREE from 'three';
+import { stage } from './stage';
+import { SceneWaits } from './sceneWaits';
+import type { EpisodeScene } from './episodeScene';
+import type { Pin } from '../math/beats/types';
+import type { SortWorld } from '../math/beats/sortLesson';
+import { bSfx } from '../math/beats/sounds';
+import { COUNT_WORDS, countWord } from '../content/voice';
+
+/** something to sort: what it is, and what colour it is */
+export type Item = { kind: string; hue: string };
+export type Shape = 'sphere' | 'box' | 'cone';
+/** how each kind is drawn (a kind that is not here is a box) */
+export const SHAPES: Record<string, Shape> = { ball: 'sphere', block: 'box' };
+/** each colour's paint (a colour that is not here is grey) */
+export const HUES: Record<string, number> = { red: 0xe5483c, blue: 0x2f7fe0, green: 0x3fae5a };
+/** how tall each shape stands, in places */
+const HIGH: Record<Shape, number> = { sphere: 0.84, box: 0.74, cone: 0.84 };
+
+/** the table top's height, in metres */
+const TY = 0.48;
+/** the board is 600 units across; this is its middle */
+const MID_X = 300;
+/** the far row's middle, in board units (y runs toward the child) */
+const ROW_Y = 70;
+/** the felt between one row and the next, in board units */
+const ROW_GAP = 6;
+/** how high a thing is lifted while it is held, in metres */
+const LIFT = 0.035;
+// A place's width in board units, and how much bigger than usual things are on the table. The camera frames
+// `bounds()`, which wraps the rows and the loose things closely.
+type Layout = { c: number; zoom: number };
+const WIDE: Layout = { c: 62, zoom: 1.6 };
+const TALL: Layout = { c: 56, zoom: 2.4 };
+/** How steeply a wide screen looks down at the rows. At the usual 0.32 a block in the near row hid half of
+ *  the ball behind it; from 0.7 the far row stands clear. (A phone already looks down more steeply than this.) */
+const WIDE_PITCH = 0.7;
+const smooth = (k: number) => k * k * (3 - 2 * k);
+const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
+const up = (m: number) => new THREE.Vector3(0, m, 0);
+
+type Move = { from: THREE.Vector3; to: THREE.Vector3; t0: number; dur: number; arc: number; done?: () => void };
+/** `row`: the row it is in (-1: loose in front); `num`: its number in its row's count (0: not counted);
+ *  `home`: where it lay when it tumbled down; `h`: how tall it stands, in metres */
+type Thing = { id: number; g: THREE.Group; kind: string; hue: string; h: number; row: number; num: number; home: THREE.Vector3; shakeUntil: number };
+type Row = { kind: string; g: THREE.Group; sign: THREE.Group; things: Thing[] };
+type Tap = 'found' | 'missed' | 'shown';
+/** what the child's hands are doing: 'sort' every loose thing into its row, 'count' the things of one row,
+ *  or find the 'odd' one that is in the wrong row */
+type Job = { kind: 'sort' | 'count' | 'odd'; row: number; done: (how?: Tap) => void };
+
+export class SortKit implements SortWorld {
+  readonly root = new THREE.Group();
+  /** the count words it says as each thing is counted (a young child hears the count: rule 31) */
+  readonly words: string[];
+  pins: Pin[] = [];
+  onChange: (() => void) | null = null;
+  /** a count word to be heard as a thing is counted (the page sets it) */
+  onWord: ((id: string) => void) | null = null;
+  private now = 0;
+  /** metres to a board unit (set in refit) */
+  private s = 0.0032;
+  /** the layout, chosen once by the screen's shape */
+  private L: Layout = innerWidth < innerHeight * 0.9 ? TALL : WIDE;
+  /** the kind each row is for, the far row first */
+  private kinds: string[];
+  /** how many places a row has */
+  private cols: number;
+  private rows: Row[] = [];
+  /** the things not in a row yet */
+  private loose: Thing[] = [];
+  /** a thing put in a row that is not its own */
+  private odd: Thing | null = null;
+  private lines: { m: THREE.Mesh; t0: number; len: number }[] = [];
+  private marks: THREE.Mesh[] = [];
+  private flag: THREE.Mesh | null = null;
+  private moves = new Map<THREE.Object3D, Move>();
+  /** what the child's taps and drags do now (null: nothing). The play-through driver reads this name */
+  private job: Job | null = null;
+  /** the thing under the child's finger, and where the finger went down */
+  private drag: { t: Thing; x: number; y: number; moved: boolean } | null = null;
+  /** a thing that was tapped and waits, lifted, for a tap on a row */
+  private held: Thing | null = null;
+  private auto = 0;
+  /** goes up each time the table is cleared, so a move that was waiting its turn knows its things have gone */
+  private gen = 0;
+  private ids = 0;
+  /** (waits on the scene's clock, as the movements are: never setTimeout, rule 34) */
+  private waits = new SceneWaits();
+  private ray = new THREE.Raycaster();
+  private geo: { sphere?: THREE.BufferGeometry; box?: THREE.BufferGeometry; cone?: THREE.BufferGeometry; ring?: THREE.BufferGeometry; flag?: THREE.BufferGeometry; runner?: THREE.BufferGeometry; mat?: THREE.BufferGeometry; line?: THREE.BufferGeometry } = {};
+  private mat: { felt?: THREE.Material; pad?: THREE.Material; white?: THREE.Material; mark?: THREE.MeshBasicMaterial; bad?: THREE.MeshBasicMaterial; flag?: THREE.MeshBasicMaterial; line?: THREE.MeshBasicMaterial } = {};
+  private paint = new Map<string, THREE.Material>();
+
+  /** `rows`: the kind each row is for, the far row first; `cols`: how many places a row has */
+  constructor(private sc: EpisodeScene, o: { rows?: string[]; cols?: number } = {}) {
+    this.kinds = o.rows ?? ['ball', 'block']; this.cols = o.cols ?? 5;
+    this.words = COUNT_WORDS.slice(0, this.cols).map(l => l.id);
+    sc.root.add(this.root);
+    // (close and from higher up on a wide screen, so the far row is seen over the near one; on a phone the
+    // picture sits in the middle of the screen with the room above it)
+    if (this.L === WIDE) { sc.closeUp(); sc.widePitch = WIDE_PITCH; } else sc.tallShare = 0.5;
+    sc.workZoom = this.L.zoom;
+    // (the friends and the corner props keep clear of the rows and the things)
+    sc.extraWork = () => [...this.rows.map(r => r.g), ...this.all().filter(t => t.g.visible).map(t => t.g)];
+  }
+
+  async load() {
+    this.mat.felt = new THREE.MeshStandardMaterial({ color: 0x3d6b58, roughness: 1 });
+    this.mat.pad = new THREE.MeshStandardMaterial({ color: 0x24382f, roughness: 1 });
+    this.mat.white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
+    // (the marks are drawn over everything: see the top of the file)
+    const over = { transparent: true, opacity: 0.95, depthWrite: false, depthTest: false };
+    this.mat.mark = new THREE.MeshBasicMaterial({ color: 0xffc93d, ...over });
+    this.mat.bad = new THREE.MeshBasicMaterial({ color: 0xe0413a, ...over });
+    this.mat.flag = new THREE.MeshBasicMaterial({ color: 0xffffff, ...over });
+    this.mat.line = new THREE.MeshBasicMaterial({ color: 0xffc93d, ...over });
+  }
+  private get C() { return this.L.c; }
+  /** the rows' left edge, in board units: the sign's place, then `cols` places */
+  private get x0() { return MID_X - ((this.cols + 1) * this.C) / 2; }
+  private rowY(r: number) { return ROW_Y + r * (this.C + ROW_GAP); }
+  /** the middle of the first loose line, in front of the near row */
+  private get pileY() { return this.rowY(this.kinds.length - 1) + this.C * 1.2; }
+  bounds() {
+    const C = this.C;
+    return { x: this.x0 - 10, y: ROW_Y - C / 2 - 15, w: (this.cols + 1) * C + 20, h: (this.kinds.length - 1) * (C + ROW_GAP) + 3.3 * C + 30 };
+  }
+  refit() {
+    const a = this.sc.boardPoint(0, 0), b = this.sc.boardPoint(100, 0); this.s = (b.x - a.x) / 100;
+    // (made once: things already on the table keep theirs)
+    if (this.geo.ring) return;
+    const c = this.C * this.s;
+    this.geo.sphere = new THREE.SphereGeometry(c * 0.42, 28, 20);
+    this.geo.box = new THREE.BoxGeometry(c * 0.74, c * 0.74, c * 0.74);
+    this.geo.cone = new THREE.ConeGeometry(c * 0.4, c * 0.84, 28);
+    this.geo.ring = new THREE.TorusGeometry(c * 0.62, c * 0.05, 8, 44);
+    this.geo.flag = new THREE.TorusGeometry(c * 0.8, c * 0.06, 8, 48);
+    this.geo.runner = new THREE.BoxGeometry((this.cols + 1) * c, 0.004, c * 0.96);
+    this.geo.mat = new THREE.BoxGeometry(c * 0.9, 0.003, c * 0.9);
+    this.geo.line = new THREE.BoxGeometry(c * 0.1, c * 0.02, 1);
+  }
+
+  // ---------- the small tools every kit has ----------
+  private wait(ms: number) { return this.waits.wait(ms); }
+  private later(ms: number, fn: () => void) { this.waits.later(ms, fn); }
+  private changed() { this.onChange?.(); }
+  /** a word card on a point in the room (the same id again replaces it) */
+  private pin(p: Pin) { this.pins = [...this.pins.filter(x => x.id !== p.id), p]; this.changed(); }
+  private unpin(test: (p: Pin) => boolean) { this.pins = this.pins.filter(p => !test(p)); this.changed(); }
+  /** a point on the table, in board units */
+  private P(x: number, y: number) { const p = this.sc.boardPoint(x, y); p.y = TY; return p; }
+  /** where a point in the room is on the screen (the play-through driver reads this name) */
+  private screenOf(p: THREE.Vector3) { const v = p.clone().project(stage.camera); return { x: ((v.x + 1) / 2) * innerWidth, y: ((1 - v.y) / 2) * innerHeight }; }
+  /** a thing moves to a place in `dur` seconds of the scene's time (one waiting its turn is not seen until then) */
+  private go(o: THREE.Object3D, to: THREE.Vector3, dur: number, o2: { delay?: number; arc?: number; done?: () => void } = {}) {
+    this.moves.set(o, { from: o.position.clone(), to: to.clone(), t0: this.now + (o2.delay ?? 0), dur, arc: o2.arc ?? 0, done: o2.done });
+  }
+  private all() { return [...this.loose, ...this.rows.flatMap(r => r.things)]; }
+  /** the loose things that have a row to go to */
+  private todo() { return this.loose.filter(t => this.kinds.includes(t.kind)); }
+  private mid(t: Thing) { return t.g.getWorldPosition(new THREE.Vector3()).add(up(t.h / 2)); }
+  private topOf(t: Thing) { return t.g.getWorldPosition(new THREE.Vector3()).add(up(t.h)); }
+  /** how far a point in the room is from a spot on the screen, in px */
+  private far(p: THREE.Vector3, x: number, y: number) { const q = this.screenOf(p); return Math.hypot(q.x - x, q.y - y); }
+  /** a place's width on the screen, in px */
+  private cellPx() { const a = this.screenOf(this.slotAt(0, 0)), b = this.screenOf(this.slotAt(0, 1)); return Math.hypot(a.x - b.x, a.y - b.y); }
+  /** the thing nearest a touch, within a small child's reach */
+  private nearest(list: Thing[], x: number, y: number) {
+    let best: Thing | null = null, bestD = Math.max(64, innerWidth * 0.05);
+    for (const t of list) { if (!t.g.visible) continue; const d = this.far(this.mid(t), x, y); if (d < bestD) { best = t; bestD = d; } }
+    return best;
+  }
+  /** the row nearest a touch (its sign counts as one of its places), and how far off it is in px */
+  private rowAt(x: number, y: number) {
+    let r = -1, d = Infinity;
+    const half = up(this.C * this.s * 0.37);
+    this.rows.forEach((_, i) => { for (let c = -1; c < this.cols; c++) { const q = this.far(this.slotAt(i, c).add(half), x, y); if (q < d) { d = q; r = i; } } });
+    return { r, d };
+  }
+  /** the point under a touch, on a level `high` metres above the table */
+  private tableAt(x: number, y: number, high = 0) {
+    this.ray.setFromCamera(new THREE.Vector2((x / innerWidth) * 2 - 1, 1 - (y / innerHeight) * 2), stage.camera);
+    return this.ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -(TY + high)), new THREE.Vector3());
+  }
+  /** The place `col` of a row (by its number, the far row 0, or by its kind), on the table. A place can be
+   *  between two others (a row pushed apart); -1 is the sign's place. The play-through driver reads this name. */
+  slotAt(row: number | string, col: number) {
+    const r = typeof row === 'number' ? row : this.kinds.indexOf(row);
+    return this.P(this.x0 + this.C * (col + 1.5), this.rowY(r));
+  }
+  /** where the `i`th of `n` loose things lies: two loose lines in front of the rows, never quite straight */
+  private pilePlace(i: number, n: number): [number, number] {
+    const C = this.C, per = Math.ceil(n / 2), line = i < per ? 0 : 1, k = line ? i - per : i, inLine = line ? n - per : per;
+    const sp = Math.min(1.3 * C, ((this.cols + 0.4) * C) / Math.max(1, inLine));
+    const off = [[0.05, -0.04], [-0.06, 0.05], [0.04, 0.06], [-0.03, -0.05], [0.06, 0.02], [-0.05, -0.02], [0.02, 0.05], [-0.04, 0.03]][i % 8];
+    return [MID_X + (k - (inLine - 1) / 2) * sp + off[0] * C, this.pileY + line * 0.98 * C + off[1] * C];
+  }
+
+  // ---------- making things ----------
+  private shapeOf(kind: string): Shape { return SHAPES[kind] ?? 'box'; }
+  private paintOf(hue: string) {
+    let m = this.paint.get(hue);
+    if (!m) { m = new THREE.MeshStandardMaterial({ color: HUES[hue] ?? 0x9aa3ad, roughness: 0.45 }); this.paint.set(hue, m); }
+    return m;
+  }
+  private model(kind: string, m: THREE.Material, size = 1) {
+    const shape = this.shapeOf(kind), h = HIGH[shape] * this.C * this.s * size;
+    const mesh = new THREE.Mesh(this.geo[shape], m);
+    mesh.scale.setScalar(size); mesh.position.y = h / 2 + 0.004; mesh.castShadow = true; mesh.receiveShadow = true;
+    return { mesh, h };
+  }
+  private make(kind: string, hue: string): Thing {
+    const g = new THREE.Group(), { mesh, h } = this.model(kind, this.paintOf(hue));
+    g.add(mesh); g.userData.h = h;
+    this.root.add(g);
+    return { id: ++this.ids, g, kind, hue, h, row: -1, num: 0, home: new THREE.Vector3(), shakeUntil: 0 };
+  }
+  /** a row: its strip of felt, and at its head a white model of its kind on a dark mat */
+  private makeRow(kind: string, r: number): Row {
+    const g = new THREE.Group(), sign = new THREE.Group(), c = this.C * this.s;
+    const felt = new THREE.Mesh(this.geo.runner, this.mat.felt); felt.position.y = 0.002; felt.receiveShadow = true;
+    const pad = new THREE.Mesh(this.geo.mat, this.mat.pad); pad.position.y = 0.0045;
+    const { mesh, h } = this.model(kind, this.mat.white!, 0.85);
+    sign.add(pad, mesh); sign.position.x = (-this.cols * c) / 2; sign.userData.h = h;
+    g.add(felt, sign);
+    g.position.copy(this.P(MID_X, this.rowY(r)));
+    this.root.add(g);
+    return { kind, g, sign, things: [] };
+  }
+  /** a circle round each of these, facing the screen: yellow for the one talked about, red for one with no partner */
+  private markOn(objs: THREE.Object3D[], bad = false) {
+    this.unmark();
+    for (const o of objs) {
+      const m = new THREE.Mesh(this.geo.ring, bad ? this.mat.bad : this.mat.mark);
+      m.position.y = (o.userData.h ?? 0) / 2; m.renderOrder = 6; o.add(m); this.marks.push(m);
+    }
+  }
+  private unmark() { for (const m of this.marks) m.removeFromParent(); this.marks = []; }
+  /** the white circle on the sign of the row the child chose (null: it goes) */
+  private setFlag(on: THREE.Object3D | null) {
+    this.flag?.removeFromParent(); this.flag = null;
+    if (!on) return;
+    this.flag = new THREE.Mesh(this.geo.flag, this.mat.flag);
+    this.flag.position.y = (on.userData.h ?? 0) / 2; this.flag.renderOrder = 6; on.add(this.flag);
+  }
+  private unline() { for (const l of this.lines) l.m.removeFromParent(); this.lines = []; }
+  /** a yellow bar from one thing's place to its partner's, growing out from its middle, `delay` seconds from now */
+  private join(a: Thing, b: Thing, delay: number) {
+    const p = this.slotAt(a.row, a.row < 0 ? 0 : this.rows[a.row].things.indexOf(a)), q = this.slotAt(b.row, this.rows[b.row].things.indexOf(b));
+    const m = new THREE.Mesh(this.geo.line, this.mat.line);
+    m.position.copy(p).lerp(q, 0.5).add(up(Math.min(a.h, b.h) / 2)); m.lookAt(q.clone().add(up(Math.min(a.h, b.h) / 2)));
+    m.scale.z = 0.001; m.visible = false; m.renderOrder = 5;
+    this.root.add(m);
+    this.lines.push({ m, t0: this.now + delay, len: p.distanceTo(q) });
+    const gen = this.gen;
+    this.later(delay * 1000, () => { if (gen === this.gen) bSfx.tink(); });
+  }
+  /** a number on a thing: its place in its row's count */
+  private number(t: Thing, n: number) {
+    t.num = n;
+    this.pin({ id: `n${t.id}`, text: String(n), kind: 'tick', big: true, at: () => this.mid(t) });
+  }
+  /** the ring that says which number is being talked about goes to this thing's number (null: to none) */
+  private heat(t: Thing | null) {
+    this.pins = this.pins.map(p => (p.kind === 'tick' ? { ...p, hot: !!t && p.id === `n${t.id}` } : p));
+    this.changed();
+  }
+  /** a thing goes into a row's next place (it is in the row at once; the slide takes `dur` seconds) */
+  private place(t: Thing, r: number, dur: number, o: { delay?: number; arc?: number } = {}) {
+    const row = this.rows[r];
+    this.loose = this.loose.filter(q => q !== t);
+    t.row = r; row.things.push(t); t.g.rotation.y = 0;
+    this.go(t.g, this.slotAt(r, row.things.length - 1), dur, { ...o, done: () => bSfx.clack() });
+  }
+  private putBack(t: Thing, delay = 0) { this.go(t.g, t.home, 0.35, { delay }); }
+  /** everything that was sorted or waiting to be lets go of the table at once and slides away; the rows stay.
+   *  (A new pile that comes while the old one is still leaving is whole: the player acts out every picture of a
+   *  line together when a clip can't play.) */
+  private letGo(over: number) {
+    const gone = this.all();
+    this.loose = []; for (const r of this.rows) r.things = [];
+    this.odd = null; this.drag = null; this.held = null; this.gen++; this.auto++;
+    this.unline(); this.unmark(); this.setFlag(null); this.unpin(() => true);
+    for (const t of gone) {
+      // (one that had not dropped yet never shows)
+      if (!t.g.visible) { this.moves.delete(t.g); t.g.removeFromParent(); continue; }
+      this.go(t.g, t.g.position.clone().add(new THREE.Vector3(1.8, 0, 0)), over, { done: () => t.g.removeFromParent() });
+    }
+  }
+
+  // ---------- what the script can ask for (SortWorld) ----------
+  async rowsIn(over?: number) {
+    if (this.rows.length) return;
+    const n = this.kinds.length, gap = Math.max(0.2, Math.min(0.6, ((over ?? 0) - 0.55) / Math.max(1, n - 1)));
+    this.kinds.forEach((kind, r) => {
+      const row = this.makeRow(kind, r), to = row.g.position.clone();
+      row.g.position.add(new THREE.Vector3(-1.8, 0, 0)); row.g.visible = false;
+      this.go(row.g, to, 0.55, { delay: r * gap, done: () => bSfx.thunk() });
+      this.rows.push(row);
+    });
+    this.changed();
+    await this.wait((n - 1) * gap * 1000 + 620);
+  }
+  async jumble(things: Item[], over?: number) {
+    this.letGo(0.5);
+    const n = things.length, gap = Math.max(0.12, Math.min(0.5, ((over ?? 0) - 0.5) / Math.max(1, n - 1)));
+    things.forEach((p, i) => {
+      const t = this.make(p.kind, p.hue), [x, y] = this.pilePlace(i, n);
+      t.home = this.P(x, y);
+      // (a block lies a little askew while it is loose, and squares up in its row)
+      t.g.position.copy(t.home).add(up(0.5)); t.g.rotation.y = ((i % 3) - 1) * 0.3; t.g.visible = false;
+      this.go(t.g, t.home, 0.45, { delay: i * gap, done: () => bSfx.clack() });
+      this.loose.push(t);
+    });
+    this.changed();
+    await this.wait(Math.max(0, n - 1) * gap * 1000 + 500);
+  }
+  light(kind: string | null) {
+    if (kind) this.markOn(this.all().filter(t => t.kind === kind).map(t => t.g)); else this.unmark();
+  }
+  lightRow(kind: string) {
+    const row = this.rows[this.kinds.indexOf(kind)];
+    if (row) this.markOn([row.sign]);
+  }
+  async toRow(kind: string, over?: number) {
+    const r = this.kinds.indexOf(kind), list = this.loose.filter(t => t.kind === kind);
+    if (r < 0 || !this.rows[r] || !list.length) return;
+    const gap = Math.max(0.3, Math.min(0.9, ((over ?? 0) - 0.55) / Math.max(1, list.length - 1)));
+    list.forEach((t, i) => this.place(t, r, 0.5, { delay: i * gap, arc: 0.04 }));
+    await this.wait((list.length - 1) * gap * 1000 + 560);
+  }
+  sortAll() {
+    return new Promise<void>(res => {
+      this.unmark();
+      if (!this.todo().length) { res(); return; }
+      this.job = { kind: 'sort', row: -1, done: () => { this.job = null; this.drag = null; this.held = null; this.unmark(); this.changed(); this.later(450, res); } };
+      this.changed();
+    });
+  }
+  tapCount(kind: string) {
+    return new Promise<void>(res => {
+      this.unmark();
+      const r = this.kinds.indexOf(kind);
+      if (r < 0 || !this.rows[r]?.things.some(t => !t.num)) { res(); return; }
+      this.job = { kind: 'count', row: r, done: () => { this.job = null; this.changed(); this.later(350, res); } };
+      this.changed();
+    });
+  }
+  private countOne(t: Thing) {
+    const n = this.rows[t.row].things.filter(q => q.num).length + 1;
+    this.number(t, n); this.heat(t);
+    this.markOn([t.g]);
+    bSfx.tick(Math.min(8, n));
+    this.onWord?.(countWord(n));
+  }
+  finish() {
+    const j = this.job;
+    if (!j) return;
+    if (j.kind === 'odd') { j.done('shown'); return; }
+    // (one thing, then the next, until the job is done; `auto` changes when the table is cleared or "Show me" is
+    // asked again, which stops an older run)
+    const run = ++this.auto;
+    if (this.drag) { this.putBack(this.drag.t); this.drag = null; }
+    this.held = null; this.unmark();
+    const step = () => {
+      if (run !== this.auto || this.job !== j) return;
+      if (j.kind === 'sort') {
+        const t = this.todo()[0];
+        if (t) this.place(t, this.kinds.indexOf(t.kind), 0.45, { arc: 0.05 });
+        if (!this.todo().length) j.done(); else this.later(620, step);
+      } else {
+        const t = this.rows[j.row].things.find(q => !q.num);
+        if (t) this.countOne(t);
+        if (!this.rows[j.row].things.some(q => !q.num)) j.done(); else this.later(620, step);
+      }
+    };
+    step();
+  }
+  async match(over?: number) {
+    this.unline();
+    const pairs: [Thing, Thing][] = [];
+    for (let r = 0; r + 1 < this.rows.length; r++) {
+      const a = this.rows[r].things, b = this.rows[r + 1].things;
+      for (let i = 0; i < Math.min(a.length, b.length); i++) pairs.push([b[i], a[i]]);
+    }
+    // (pair by pair, the last one `over` seconds from now)
+    const n = pairs.length, gap = n > 1 ? Math.max(0.4, ((over ?? 0) - 0.3) / (n - 1)) : 0;
+    pairs.forEach(([a, b], i) => this.join(a, b, i * gap));
+    await this.wait(Math.max(0, n - 1) * gap * 1000 + 300);
+  }
+  async tryMore(kind: string, over?: number) {
+    this.unmark(); this.heat(null);
+    const row = this.rows[this.kinds.indexOf(kind)];
+    if (row) this.setFlag(row.sign);
+    await this.match(over);
+  }
+  async showLeft() {
+    // (lined up one to one, a thing has a partner when every row reaches its place)
+    const least = Math.min(...this.rows.map(r => r.things.length));
+    const bare = this.rows.flatMap(r => r.things.slice(least));
+    this.markOn(bare.map(t => t.g), true);
+    for (const t of bare) t.shakeUntil = this.now + 0.5;
+    await this.wait(500);
+  }
+  count(kind: string) {
+    const row = this.rows[this.kinds.indexOf(kind)];
+    if (!row) return;
+    let n = row.things.filter(t => t.num).length;
+    for (const t of row.things) if (!t.num) { this.number(t, ++n); bSfx.tick(Math.min(8, n)); }
+    this.heat(row.things.find(t => t.num === n) ?? null);
+  }
+  async spread(kind: string, over?: number) {
+    const r = this.kinds.indexOf(kind), row = this.rows[r];
+    if (!row) return;
+    // (the bars and circles go, and with them the white circle on the row the child chose: that try is over)
+    this.unline(); this.unmark(); this.setFlag(null);
+    // (the far end goes first, so no thing passes another; the first one stays where it is)
+    const n = row.things.length;
+    const movers = row.things.map((t, i) => ({ t, to: n > 1 ? (i * (this.cols - 1)) / (n - 1) : i, i })).filter(m => m.to !== m.i).reverse();
+    const k = movers.length, dur = Math.max(0.7, Math.min(1.05, (over ?? 0) / Math.max(1, k)));
+    const gap = k > 1 ? Math.max(0.25, ((over ?? 0) - dur) / (k - 1)) : 0;
+    movers.forEach((m, j) => this.go(m.t.g, this.slotAt(r, m.to), dur, { delay: j * gap, done: () => bSfx.clack() }));
+    await this.wait(Math.max(0, k - 1) * gap * 1000 + dur * 1000 + 60);
+  }
+  async lineUp(over?: number) {
+    const dur = Math.max(0.6, Math.min(0.9, over ?? 0));
+    this.rows.forEach((row, r) => row.things.forEach((t, i) => this.go(t.g, this.slotAt(r, i), dur)));
+    await this.wait(dur * 1000 + 60);
+  }
+  async late(thing: Item, rowKind: string, over?: number) {
+    const r = this.kinds.indexOf(rowKind), row = this.rows[r];
+    if (!row) return;
+    // (the red circle from before would now stand across from the new thing: it goes)
+    this.unmark();
+    const t = this.make(thing.kind, thing.hue), slide = 0.8, total = Math.max(2.2, over ?? 0), gen = this.gen;
+    t.home = this.P(MID_X, this.pileY + this.C * 0.3);
+    t.g.position.copy(t.home).add(up(0.5));
+    this.go(t.g, t.home, 0.45, { done: () => bSfx.clack() });
+    // (it is in the row at once, so what follows finds it there even when every picture comes together)
+    t.row = r; row.things.push(t);
+    if (row.kind !== t.kind) this.odd = t;
+    this.changed();
+    await this.wait((total - slide) * 1000);
+    if (gen !== this.gen) return;
+    this.go(t.g, this.slotAt(r, row.things.indexOf(t)), slide, { arc: 0.04, done: () => bSfx.clack() });
+    await this.wait(slide * 1000 + 60);
+  }
+  tapOdd() {
+    return new Promise<Tap>(res => {
+      this.unmark();
+      this.job = { kind: 'odd', row: -1, done: how => { this.job = null; this.changed(); this.later(350, () => res(how ?? 'shown')); } };
+      this.changed();
+    });
+  }
+  async fix(over?: number) {
+    const t = this.odd;
+    if (!t) return;
+    const from = this.rows[t.row], r = this.kinds.indexOf(t.kind), to = this.rows[r], slide = 1.4, gen = this.gen;
+    this.odd = null;
+    this.markOn([t.g]);
+    if (!to) return;
+    // (it is in its own row at once, so a count in the next line finds it there)
+    from.things = from.things.filter(q => q !== t); t.row = r; to.things.push(t);
+    await this.wait(Math.max(0, (over ?? 0) - slide) * 1000);
+    if (gen !== this.gen) return;
+    this.go(t.g, this.slotAt(r, to.things.indexOf(t)), slide, { arc: 0.07, done: () => bSfx.clack() });
+    await this.wait(slide * 1000 + 60);
+  }
+  writeMore(big: number, small: number) {
+    // (over the far row's far edge. No colours on its parts: colour is what the rows are not for)
+    const at = this.P(MID_X, ROW_Y - this.C * 0.8).add(up(0.12));
+    this.pin({ id: 'sum', text: `${big} is more than ${small}`, kind: 'sum', parts: [{ t: String(big) }, { t: 'is more than' }, { t: String(small) }], at: () => at });
+  }
+  async clear(over = 0.7) {
+    this.letGo(over);
+    const gone = this.rows.map(r => r.g);
+    this.rows = []; this.job = null;
+    for (const o of gone) this.go(o, o.position.clone().add(new THREE.Vector3(1.8, 0, 0)), over, { done: () => o.removeFromParent() });
+    await this.wait(over * 1000 + 60);
+  }
+
+  // ---------- the child's hands ----------
+  pointer(kind: 'down' | 'move' | 'up', x: number, y: number): boolean {
+    const j = this.job;
+    if (!j) return false;
+    if (j.kind === 'sort') return this.sortTouch(j, kind, x, y);
+    if (kind !== 'down') return false;
+    const t = this.nearest(this.rows.flatMap(r => r.things), x, y);
+    if (!t) return false;
+    if (j.kind === 'odd') {
+      // one tap decides: the one in the wrong row is circled; any other shakes, and the answer comes in the next line
+      if (t === this.odd) { this.markOn([t.g]); bSfx.tink(); j.done('found'); } else { t.shakeUntil = this.now + 0.5; bSfx.thunk(); j.done('missed'); }
+      return true;
+    }
+    // counting: one already counted, or one in the other row, shakes and gets no number
+    if (t.row !== j.row || t.num) { t.shakeUntil = this.now + 0.5; bSfx.tick(0); return true; }
+    this.countOne(t);
+    if (!this.rows[j.row].things.some(q => !q.num)) j.done();
+    return true;
+  }
+  /** Sorting by hand. Down picks up the nearest loose thing; moving drags it; letting go over a row judges it.
+   *  Let go without moving and it waits, lifted, for a tap on a row (tap, then tap). */
+  private sortTouch(j: Job, kind: 'down' | 'move' | 'up', x: number, y: number): boolean {
+    if (kind === 'down') {
+      const t = this.nearest(this.todo(), x, y), dT = t ? this.far(this.mid(t), x, y) : Infinity;
+      if (this.held) {
+        const at = this.rowAt(x, y);
+        if (at.r >= 0 && at.d < this.cellPx() * 0.7 && at.d <= dT) { const h = this.held; this.held = null; this.drop(j, h, at.r); return true; }
+      }
+      if (!t) return false;
+      if (this.held && this.held !== t) this.putBack(this.held);
+      this.held = null;
+      this.moves.delete(t.g);
+      this.drag = { t, x, y, moved: false };
+      t.g.position.y = TY + LIFT;
+      this.markOn([t.g]);
+      this.changed();
+      return true;
+    }
+    const d = this.drag;
+    if (!d) return false;
+    if (kind === 'move') {
+      if (Math.hypot(x - d.x, y - d.y) > 10) d.moved = true;
+      const p = d.moved ? this.tableAt(x, y, LIFT + d.t.h / 2) : null;
+      if (p) {
+        // (it stays over the table)
+        const b = this.bounds(), lo = this.P(b.x, b.y), hi = this.P(b.x + b.w, b.y + b.h);
+        d.t.g.position.set(Math.max(lo.x, Math.min(hi.x, p.x)), TY + LIFT, Math.max(lo.z, Math.min(hi.z, p.z)));
+      }
+      return true;
+    }
+    this.drag = null;
+    if (!d.moved) { this.held = d.t; this.changed(); return true; }
+    // (let go nearer a row than where it lay: that row judges it. Anywhere else it just goes back)
+    const at = this.rowAt(x, y), home = this.far(d.t.home.clone().add(up(d.t.h / 2)), x, y);
+    if (at.r >= 0 && at.d < this.cellPx() * 0.9 && at.d < home) this.drop(j, d.t, at.r); else { this.unmark(); this.putBack(d.t); }
+    this.changed();
+    return true;
+  }
+  /** a loose thing is let go on a row: its own takes it; another shakes it off, and it goes back to where it lay */
+  private drop(j: Job, t: Thing, r: number) {
+    this.unmark();
+    if (this.kinds[r] !== t.kind) { t.shakeUntil = this.now + 0.5; bSfx.thunk(); this.putBack(t, 0.3); return; }
+    this.place(t, r, 0.25);
+    if (!this.todo().length) j.done();
+  }
+  /** the thing the hand's hint is on: the one held, or the next loose one; in a count, the row's next */
+  private next(): Thing | null {
+    const j = this.job;
+    if (!j || j.kind === 'odd' || this.drag) return null;
+    if (j.kind === 'count') return this.rows[j.row].things.find(q => !q.num) ?? null;
+    return this.held ?? this.todo()[0] ?? null;
+  }
+  /** where the hint hand shows (it bobs). Finding the one in the wrong row gets no hint: it would give it away */
+  handPoint() {
+    const t = this.next();
+    if (!t) return null;
+    const bob = up(-0.03 + Math.sin(this.now * 5) * 0.012), r = this.kinds.indexOf(t.kind);
+    // (a thing that is held: the hint goes to its row's next place)
+    if (t === this.held && this.rows[r]) return this.slotAt(r, this.rows[r].things.length).add(up(t.h)).add(bob);
+    return this.topOf(t).add(bob);
+  }
+  tryPoint() { const t = this.next(); return t ? this.topOf(t) : null; }
+  /** the arrow for a drag: from the next loose thing to its place in its own row */
+  dragPath() {
+    const j = this.job, t = this.next();
+    if (!j || j.kind !== 'sort' || !t) return null;
+    const r = this.kinds.indexOf(t.kind);
+    if (!this.rows[r]) return null;
+    return { a: this.screenOf(this.mid(t)), b: this.screenOf(this.slotAt(r, this.rows[r].things.length).add(up(t.h / 2))) };
+  }
+
+  update(_dt: number, t: number) {
+    this.now = t;
+    this.waits.tick(t);
+    for (const [o, m] of this.moves) {
+      if (t < m.t0) continue;
+      o.visible = true;
+      const k = clamp01((t - m.t0) / m.dur);
+      o.position.lerpVectors(m.from, m.to, smooth(k));
+      o.position.y += Math.sin(Math.PI * k) * m.arc;
+      if (k >= 1) { this.moves.delete(o); m.done?.(); }
+    }
+    for (const th of this.all()) th.g.rotation.z = th.shakeUntil > t ? Math.sin(t * 40) * 0.14 * (th.shakeUntil - t) : 0;
+    for (const l of this.lines) { const k = clamp01((t - l.t0) / 0.25); l.m.visible = k > 0; l.m.scale.z = Math.max(0.001, smooth(k) * l.len); }
+    // (the circles face the screen whichever way their thing is turned, and breathe a little)
+    const pulse = 1 + Math.sin(t * 6) * 0.07, q = new THREE.Quaternion();
+    for (const m of this.flag ? [...this.marks, this.flag] : this.marks) {
+      if (m.parent) m.quaternion.copy(m.parent.getWorldQuaternion(q).invert().multiply(stage.camera.quaternion));
+      if (m !== this.flag) m.scale.setScalar(pulse);
+    }
+  }
+  dispose() {
+    this.auto++; this.gen++; this.waits.clear();
+    this.root.removeFromParent();
+    for (const g of Object.values(this.geo)) g?.dispose();
+    for (const m of [...Object.values(this.mat), ...this.paint.values()]) m?.dispose();
+    this.sc.extraWork = () => [];
+    this.sc.workZoom = 1; this.sc.tallShare = null; this.sc.widePitch = null;
+  }
+}
