@@ -100,8 +100,8 @@ const AT = {
   turn: { trays: [0, 1.6], known: 1.7 },
   /** "one more pink bun comes" */
   turnMore: [0.3, 1.5],
-  /** "get as many chips as you said, and put one on each bun" */
-  you: [0.4, 3.2],
+  /** "get that many chips. One goes on each bun" */
+  you: [0.4, 2.8],
   /** "your buddy thinks twelve"; "get twelve chips, and put one on each bun" */
   both: { thinks: 2.0, top: [3.7, 2.6] },
   /** the words that point at what is left over: "Look, not every bun", "look, not every chip", "each bun needs a chip" */

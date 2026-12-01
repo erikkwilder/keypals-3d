@@ -272,5 +272,9 @@
   "ep.twin.try.pal": {
     "seed": 201,
     "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.twin.try.you": {
+    "seed": 301,
+    "why": "slower read, two short sentences, rule 56: 2.96 words a second where the old ran 3.73; the lightest of seeds 301 to 303"
   }
 }

@@ -1365,7 +1365,7 @@ export const BEAT_LINES: Line[] = [
   ep('ep.twin.turn', 'Here are new trays, with 6 buns on each.', '[clearly] Here are new trays, with six buns on each.'),
   ep('ep.twin.turn.more', 'Now one more pink bun comes.', '[lightly] Now one more pink bun comes.'),
   ep('ep.twin.how', 'How many buns are on both trays?', '[curious] How many buns are on both trays?'),
-  ep('ep.twin.try.you', "You said {n}. Let's get {n} chips and put one on each bun.", "[warm] Let's get as many chips as you said, and put one on each bun."),
+  ep('ep.twin.try.you', "You said {n}. Let's get {n} chips. One goes on each bun.", "[warm] Let's get that many chips. One goes on each bun."),
   ep('ep.twin.try.both', "You said 12, and your buddy thinks 12 too. Let's get 12 chips and put one on each bun.", "[lightly, kindly] You said twelve, and your buddy thinks twelve too. Let's get twelve chips, and put one on each bun."),
   ep('ep.twin.right', 'Every bun got one of your {n} chips, and none is left over. So {n} is right.', '[happy, proud] Every bun got one of your chips, and none is left over. So you are right.'),
   ep('ep.twin.few', 'Your {n} chips ran out before the buns did. Look, not every bun has a chip. So there are more than {n} buns.', '[lightly, kindly] Your chips ran out before the buns did. Look, not every bun has a chip. So there are more buns than you said.'),
