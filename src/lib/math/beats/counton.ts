@@ -3,12 +3,11 @@
 // wrong or go the long way round, each as a function, so the world can act them out and the test can check
 // them without a screen.
 //
-// Where the two ideas come from (named from memory of the research, not checked against the vault's notes):
+// Where the two ideas come from:
 // - The slip (the buddy's): the number you start from is said again for the first new thing, so 6 and 3 more
-//   are counted "6, 7, 8" and the answer is one too small. It is the old Count On lesson's own teaching line,
-//   and the mistake Fuson describes in her study of how children count on (Fuson 1982, "An analysis of the
-//   counting-on solution procedure in addition"): the last word of the first group and the first word of the
-//   second have to be kept apart.
+//   are counted "6, 7, 8" and the answer is one too small. It is the old Count On lesson's own teaching line:
+//   moving from counting all to counting on takes steps of its own (Secada, Fuson and Hall, 1983), and keeping
+//   the first group's last number apart from the first new one is where this slip happens.
 // - The long way (the Glimmer's): counting on from the first number whichever it is, so 2 and 6 more take six
 //   count words where starting from 6 takes two. It is not wrong, only slow: Carpenter and Moser (1984)
 //   found children count on from the first number before they learn to count on from the larger, and Groen
