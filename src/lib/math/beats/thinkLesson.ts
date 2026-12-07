@@ -411,11 +411,13 @@ async function check(t: Teller, w: ThinkWorld) {
   await w.clear();
 }
 
+/** on a phone the trays come a little closer, so an empty case is big enough to tap (48 px or more at 390 wide) */
+const TALL_ZOOM = 3.1;
 export const THINK_LESSON: BeatLesson<ThinkWorld> = {
   id: 'think-plus', title: 'Think Addition', blurb: '13 − 5? Think: 5 and what make 13?', set: 'kitchen', star: 'sproutbun', color: '#e58a3a',
   // (a stand-in: the kitchen's bun card, until this lesson has a picture of its own)
   art: 'learn/ep/card-buns.webp', voice: 'think', beats: 7,
-  world: async (sc: EpisodeScene) => { const { FrameKit } = await import('../../three/frameKit'); return new FrameKit(sc, { frames: 2, cases: true, slips: THINK_SLIPS }); },
+  world: async (sc: EpisodeScene) => { const { FrameKit } = await import('../../three/frameKit'); return new FrameKit(sc, { frames: 2, tallZoom: TALL_ZOOM, cases: true, slips: THINK_SLIPS }); },
   play, check,
   // (a wrong first answer is never printed alone: the way to the right one stands beside it)
   card: n => [`Your first answer: ${n.first ?? '?'} more buns for ${FIRST[0]} with ${FIRST[1]} baked.`, 'Fill the ten, then add the rest. That is the take-away.'],
