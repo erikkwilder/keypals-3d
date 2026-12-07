@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MIDDLE, PLACES, TRAYS, bigger, buddyName, equal, nameOf, palBigger, parts, sticksOut, through, type Place, type Shape } from './halves';
+import { MIDDLE, PLACES, TRAYS, bigger, buddyName, equal, lastSandwich, nameOf, palBigger, parts, sticksOut, through, type Place, type Shape } from './halves';
 
 const SHAPES: Shape[] = ['rect', 'circle'];
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
@@ -65,5 +65,29 @@ describe('Equal Parts: the names and the two wrong ideas', () => {
     for (const t of [TRAYS.first, TRAYS.four, TRAYS.alone, TRAYS.one, TRAYS.nextDay]) expect([2, 4]).toContain(t.pieces);
     // a round thing and a rectangle are both cut by the child on the first day
     expect(new Set([TRAYS.first.shape, TRAYS.four.shape, TRAYS.alone.shape])).toEqual(new Set(['circle', 'rect']));
+  });
+});
+
+describe('Equal Parts: the last sandwich comes again until it is right', () => {
+  const was = (goes: Parameters<typeof lastSandwich>[0]) => lastSandwich(goes).map((g) => g.was + (g.marked ? '+dot' : ''));
+
+  it('ends at the first cut through the middle, however many misses come first', () => {
+    expect(was([3])).toEqual(['right']);
+    expect(was([2, 4, 1, 5, 3])).toEqual(['miss', 'miss', 'miss', 'miss', 'right']);
+    expect(was([2, 3, 4])).toEqual(['miss', 'right']);
+    expect(TRAYS.one.untilRight).toBe(true);
+  });
+
+  it('marks the middle only after Show me and two more misses', () => {
+    expect(was(['shown', 2, 4, 3])).toEqual(['shown', 'miss', 'miss', 'right+dot']);
+    expect(was([1, 'shown', 5, 3])).toEqual(['miss', 'shown', 'miss', 'right']);
+    expect(was(['shown', 2, 4, 1, 3])).toEqual(['shown', 'miss', 'miss', 'miss+dot', 'right+dot']);
+    // a child who never uses Show me is never given the dot
+    expect(lastSandwich([1, 2, 4, 5, 1, 2, 4, 5, 3]).some((g) => g.marked)).toBe(false);
+  });
+
+  it('Show me there cuts a different sandwich through the middle', () => {
+    expect(TRAYS.shown.shape).toBe(TRAYS.one.shape);
+    expect(equal(parts(TRAYS.shown.shape, TRAYS.shown.cuts))).toBe(true);
   });
 });
