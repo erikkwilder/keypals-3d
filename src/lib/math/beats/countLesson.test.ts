@@ -117,7 +117,10 @@ describe('the lesson, played by every kind of child', () => {
     expect(said).toContain('ep.count.b5.why');
     expect(said).toContain('ep.count.b7.why');
     expect(said).not.toContain('ep.count.b5.show');
-    expect(log.filter(l => l.startsWith('pointCount'))).toHaveLength(3); // the demo, then each of their counts
+    expect(log.filter(l => l.startsWith('pointCount'))).toHaveLength(2); // each of their counts
+    // (the shown count's last line lights each cookie as its number is said)
+    const demo = log.indexOf('say ep.count.demo.last');
+    expect(log.slice(demo + 1, demo + 4)).toEqual(['show pointAt(1)', 'show pointAt(2)', 'show pointAt(3)']);
     // (they knew the number hadn't changed: told why, and not made to count them again)
     expect(log).not.toContain('tapHere()');
     expect(said).toContain('ep.count.moved.right');

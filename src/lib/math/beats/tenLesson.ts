@@ -64,59 +64,60 @@ export interface FrameWorld extends World {
 // second it begins, how many seconds it takes]. A line recorded again needs its seconds read again.
 const AT = {
   /** "This is the bun tray"; "Five in the top row"; "five in the bottom row" */
-  intro: { tray: [2.9, 1.3], top: 6, bottom: 7.5 },
+  intro: { tray: [3.5, 1.3], top: 7.4, bottom: 9 },
   /** "with a bun in every place"; "So Sprout Bunny needs to know" */
-  need: { every: 2.5, more: 4.8 },
+  need: { every: 2.7, more: 4.8 },
   /** "Here are nine blue buns on the tray"; "One place is still empty" */
-  demo: { buns: [1.1, 2], empty: 3.2 },
+  demo: { buns: [1.8, 2.3], empty: 5.2 },
   /** "pink bun in the empty place" */
-  put: [1.4, 1.3],
+  put: [2, 1.7],
   /** "Nine blue buns"; "one pink bun"; "make ten" */
-  full: { a: 1.4, b: 2.5, all: 3.1 },
+  full: { a: 1.8, b: 3.2, all: 4.3 },
   /** "Here is a new tray, with seven blue buns on it" */
-  turn: [1.3, 2.5],
+  turn: [1.7, 2.8],
   /** "put as many pink buns on the tray as you said, and see if it is full" */
-  you: [0.3, 3.5],
+  you: [0.4, 3.9],
   /** "Let's put ten pink buns on the tray and see if it is full", when the child and the buddy both said 10 */
-  both: [3.2, 3],
+  both: [3.8, 3.1],
   /** "look", in each line that says what a wrong number showed; where 2 or more places are left, "empty places" */
-  left: { few: 3.1, places: 4.6, over: 1.3, zero: 3 },
+  left: { few: 2.6, places: 4.1, over: 1.6, zero: 3.5 },
   /** "The tray holds ten buns in all"; "seven were on it already"; "only the empty places" */
-  bothWhy: { all: 0.1, had: 2, empty: 4 },
+  bothWhy: { all: 0.1, had: 2.4, empty: 4.3 },
   /** "Each empty place needed one bun" */
   why: 0.2,
   /** each number of the count said after "so we count the empty places": where each count word's sound begins (ffmpeg
-   *  silencedetect on the clip; Whisper's word times agree to within 0.1 s) */
-  show: { p3: [4.91, 5.47, 6.1], p6: [5, 5.69, 6.15, 6.61, 7.18, 7.91] } as Record<Shown, number[]>,
+   *  silencedetect on the clip; Whisper's word times agree to within 0.2 s) */
+  show: { p3: [6.31, 7.29, 8.13], p6: [6.19, 7.13, 7.94, 8.8, 9.68, 10.54] } as Record<Shown, number[]>,
   /** "put one pink bun in each empty place" */
-  fix: [0.5, 2],
+  fix: [0.6, 2.5],
   /** "Here is another tray, with six blue buns on it" */
-  buddyIn: [0.1, 2.6],
-  /** "so it needs ten more. Let's try your buddy's ten pink buns": ten buns need the 3.2 s from "so" */
-  buddy: [2.2, 3.2],
+  buddyIn: [0.1, 2.9],
+  /** "so it needs ten more. Let's try your buddy's ten pink buns": ten buns need the 3.6 s from "so" */
+  buddy: [2.3, 3.6],
   /** "Six buns have no place"; "six places had a bun already"; "Only the empty places", in the two lines that answer the question */
-  ring: { no: { left: 1.2, had: 3, only: 5.3 }, yes: { left: 1.8, had: 3.3, only: 5.5 } },
+  ring: { no: { left: 1.5, had: 3.6, only: 5.8 }, yes: { left: 1.3, had: 3.4, only: 5.6 } },
   /** "There were four empty places": the buns with no place go one after another from the line's start, and the
    *  last has gone at "four more buns", where the pink buns on the tray are lit */
-  so: { off: [0, 2.3], pink: 2.4 },
+  so: { off: [0, 2.2], pink: 2.3 },
   /** "Here is a tray with three blue buns on it" */
-  palIn: [2.5, 2],
+  palIn: [2.4, 2.6],
   /** "the empty places in the bottom row"; "Let's try Sprout Bunny's five pink buns" */
-  pal: { row: 1, put: [4.3, 2.6] },
+  pal: { row: 1, put: [4.8, 2.4] },
   /** "The top row has two empty places too" */
-  found: 1.2,
+  found: 1.5,
   /** "put two more pink buns in the top row" */
-  top: [0.6, 1.9],
+  top: [0.5, 2.1],
   /** "Here is one more tray, just for you, with eight blue buns on it" */
-  extra: [0.1, 3.2],
+  extra: [0.1, 3.8],
   /** "One bun went into each empty place" */
-  done: 1.6,
-  /** "We write"; the first number's buns; the second's; "make ten" */
-  sum: { 3: { write: 0.1, a: 3.1, b: 4.4, all: 5.3 }, 8: { write: 0.3, a: 3, b: 4.3, all: 5.1 } } as Record<number, { write: number; a: number; b: number; all: number }>,
+  done: 1.7,
+  /** "We write"; "It says three blue buns"; "and seven pink buns"; "make ten" (the sum is read first, "Three plus
+   *  seven makes ten", under the sum just written) */
+  sum: { 3: { write: 0.1, a: 7.1, b: 9, all: 10.2 }, 8: { write: 0.1, a: 6.9, b: 8.5, all: 9.6 } } as Record<number, { write: number; a: number; b: number; all: number }>,
   /** "so into the oven it goes" */
-  off: [1.3, 1.8],
+  off: [1.8, 1.5],
   /** "This tray has four blue buns on it" */
-  check: [2.2, 1.8],
+  check: [2.4, 2.2],
 };
 
 /** the words a run of the lesson can say, all of them */

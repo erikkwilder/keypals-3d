@@ -4681,8 +4681,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 1178904170,
-  "h": "daf2ba8542"
+  "seed": 101,
+  "h": "331ec98156"
  },
  "ep.count.b7.why": {
   "engine": "eleven",
@@ -4791,8 +4791,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 55884213,
-  "h": "93015fcfb3"
+  "seed": 101,
+  "h": "10c57a9b15"
  },
  "ep.count.fit": {
   "engine": "eleven",
@@ -4835,8 +4835,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 1970352613,
-  "h": "1eca97d800"
+  "seed": 101,
+  "h": "25da25e32f"
  },
  "ep.count.intro": {
   "engine": "eleven",
@@ -11578,8 +11578,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 1859535040,
-  "h": "b04e7cf57b"
+  "seed": 101,
+  "h": "847e982087"
  },
  "ep.ten.check": {
   "engine": "eleven",
@@ -11853,8 +11853,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 2452448584,
-  "h": "f590573bb6"
+  "seed": 101,
+  "h": "114ed9a399"
  },
  "ep.ten.try.pal": {
   "engine": "eleven",
