@@ -6502,20 +6502,18 @@
  },
  "ep.crate.intro": {
   "id": "ep.crate.intro",
-  "gain": 3.4,
-  "rawLufs": -23.1,
-  "notes": [
-   "cut lead blip 5ms@-57dB"
-  ],
-  "ms": 7493,
-  "lufs": -20.1,
-  "tp": -1.5,
-  "maxAbs": 0.8444,
+  "gain": 3.8,
+  "rawLufs": -23.3,
+  "notes": [],
+  "ms": 8177,
+  "lufs": -20,
+  "tp": -1.8,
+  "maxAbs": 0.8091,
   "fullScale": 0,
-  "head50Rms": -63.8,
-  "head50Peak": -48.7,
-  "tail50Rms": -63.1,
-  "tail50Peak": -55.5,
+  "head50Rms": -59.9,
+  "head50Peak": -38.7,
+  "tail50Rms": -65.5,
+  "tail50Peak": -57.7,
   "voice": "coach"
  },
  "ep.crate.watch": {

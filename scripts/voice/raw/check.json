@@ -270,23 +270,23 @@
   "id": "ep.crate.shut",
   "voice": "coach",
   "text": "Here's Prism's next crate, with the lid on, so we can't see inside. The lines on the outside show it's 6 cubes long, 3 cubes wide and 4 cubes tall. How many cubes will fill it?",
-  "ms": 12422,
-  "lufs": -22.2,
-  "tp": -1.6,
+  "ms": 12836,
+  "lufs": -22.9,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -68.3,
-  "headPeak": -53.4,
-  "tailRms": -66.4,
-  "tailPeak": -54,
-  "heard": "Here's prison's next crate, with the lid on so we can't see inside. The lines on the outside show it's six cubes long, three cubes wide and four cubes tall. How many cubes will fill it?",
-  "match": 0.985,
+  "headRms": -68.6,
+  "headPeak": -53,
+  "tailRms": -69.7,
+  "tailPeak": -56.3,
+  "heard": "Here's Prism's next crate, with the lid on so we can't see inside. The lines on the outside show it's six cubes long, three cubes wide and four cubes tall. How many cubes will fill it?",
+  "match": 1,
   "blips": [],
   "warns": [
    {
-    "t": 1.255,
+    "t": 3.101,
     "kind": "creaky start",
-    "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (down to 77 Hz; the clip's pitch 178 Hz)"
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 179 Hz)"
    }
   ]
  },
@@ -2485,26 +2485,19 @@
  "ep.eq.other.few": {
   "id": "ep.eq.other.few",
   "voice": "coach",
-  "text": "Your {n} wasn't enough: the other side is still heavier, so it stays down. The bags' side lost 3, so the other side has to lose 3 too.",
-  "ms": 9266,
-  "lufs": -22.4,
-  "tp": -1.5,
+  "text": "Your {n} wasn't enough: the other side is still heavier, so it stays down. The side with the bags lost 3, so the other side has to lose 3 too.",
+  "ms": 9384,
+  "lufs": -20.8,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -68.8,
-  "headPeak": -52.6,
-  "tailRms": -69.3,
-  "tailPeak": -62.4,
-  "heard": "Your number wasn't enough. The other side is still heavier, so it stays down. The back side lost three, so the other side has to lose three too.",
-  "match": 0.981,
+  "headRms": -64,
+  "headPeak": -50.1,
+  "tailRms": -62.1,
+  "tailPeak": -52.8,
+  "heard": "Your number wasn't enough. The other side is still heavier, so it stays down. The side with the bags lost three, so the other side has to lose three too.",
+  "match": 1,
   "blips": [],
-  "warns": [
-   {
-    "t": 4.193,
-    "kind": "creaky start",
-    "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 168 Hz)"
-   }
-  ]
+  "warns": []
  },
  "ep.eq.other.many": {
   "id": "ep.eq.other.many",
@@ -3309,23 +3302,41 @@
   "id": "ep.eq.end",
   "voice": "coach",
   "text": "You found how heavy the bags are, so the Comet Cat writes each number on its tag. The x on each bag was just a number we didn't know yet, and now we do.",
-  "ms": 9918,
-  "lufs": -22,
-  "tp": -1.7,
+  "ms": 9683,
+  "lufs": -21.5,
+  "tp": -1.8,
   "fullScale": 0,
-  "headRms": -64.1,
-  "headPeak": -45,
-  "tailRms": -62.6,
-  "tailPeak": -50.6,
-  "heard": "You've found how heavy the bags are. So the Comet Cat writes each number on its tag. The X on each bag was just a number we didn't know yet. And now we do.",
-  "match": 0.982,
+  "headRms": -65.7,
+  "headPeak": -49.1,
+  "tailRms": -66.1,
+  "tailPeak": -55.2,
+  "heard": "You found how heavy the bags are! So the Comet Cat writes each number on its tag. The X on each bag was just a number we didn't know yet. And now we do!",
+  "match": 1,
   "blips": [],
   "warns": [
    {
-    "t": 2.859,
+    "t": 2.551,
     "kind": "creaky start",
     "size": 60,
-    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 208 Hz)"
+    "why": "60 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 159 Hz)"
+   },
+   {
+    "t": 2.873,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 159 Hz)"
+   },
+   {
+    "t": 6.339,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 159 Hz)"
+   },
+   {
+    "t": 8.712,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 81 Hz; the clip's pitch 159 Hz)"
    }
   ]
  },
@@ -5707,30 +5718,24 @@
  "ep.crate.intro": {
   "id": "ep.crate.intro",
   "voice": "coach",
-  "text": "This is Prism Hornback. Prism is sending crystal cubes to a friend, and the Sky Ferry will carry them in this crate.",
-  "ms": 7353,
-  "lufs": -20.9,
-  "tp": -1.5,
+  "text": "This is Prism Hornback. Prism is sending crystal cubes to a friend, and a ferry will carry them across the sky in this crate.",
+  "ms": 8177,
+  "lufs": -20,
+  "tp": -1.8,
   "fullScale": 0,
-  "headRms": -63.6,
-  "headPeak": -42.5,
-  "tailRms": -64.7,
-  "tailPeak": -51.5,
-  "heard": "This is Prism Hornback. Prism is sending crystal cubes to a friend, and the Sky Fairy will carry them in this crate.",
-  "match": 0.977,
+  "headRms": -59.9,
+  "headPeak": -38.7,
+  "tailRms": -65.5,
+  "tailPeak": -57.7,
+  "heard": "This is Prism Hornback. Prism is sending crystal cubes to a friend, and a ferry will carry them across the sky in this crate.",
+  "match": 1,
   "blips": [],
   "warns": [
    {
-    "t": 3.143,
+    "t": 6.915,
     "kind": "creaky start",
-    "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 155 Hz)"
-   },
-   {
-    "t": 5.986,
-    "kind": "creaky start",
-    "size": 60,
-    "why": "60 ms of creak in the first 80 ms of a word (down to 78 Hz; the clip's pitch 155 Hz)"
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 160 Hz)"
    }
   ]
  },
