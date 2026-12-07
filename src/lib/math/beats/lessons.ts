@@ -14,6 +14,7 @@ import { BRIDGE_LESSON } from './bridgeLesson';
 import { BARS_LESSON } from './barsLesson';
 import { BACK_LESSON } from './backLesson';
 import { DBACK_LESSON } from './dbackLesson';
+import { LEVEL_LESSON } from './levelLesson';
 
-export const BEAT_LESSONS: BeatLesson<World>[] = [CRATE_LESSON, COUNT_LESSON, SHARE_LESSON, EQUATION_LESSON, TEN_LESSON, TEEN_LESSON, SORT_LESSON, COUNTON_LESSON, TWIN_LESSON, NINE_LESSON, BRIDGE_LESSON, BARS_LESSON, BACK_LESSON, DBACK_LESSON].map(l => l as unknown as BeatLesson<World>);
+export const BEAT_LESSONS: BeatLesson<World>[] = [CRATE_LESSON, COUNT_LESSON, SHARE_LESSON, EQUATION_LESSON, TEN_LESSON, TEEN_LESSON, SORT_LESSON, COUNTON_LESSON, TWIN_LESSON, NINE_LESSON, BRIDGE_LESSON, BARS_LESSON, BACK_LESSON, DBACK_LESSON, LEVEL_LESSON].map(l => l as unknown as BeatLesson<World>);
 export const BEAT_LESSON: Record<string, BeatLesson<World>> = Object.fromEntries(BEAT_LESSONS.map(l => [l.id, l]));
