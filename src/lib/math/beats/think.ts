@@ -65,13 +65,14 @@ export const asked = ([whole, made]: Party) => `${whole} − ${made} = ?`;
 /** the sum the full trays write, and the take-away the blue buns going leaves */
 export const written = (p: Party) => ({ sum: [p[1], toBake(p), p[0]] as const, take: [p[0], p[1], toBake(p)] as const });
 
-/** the lesson's parties. `demo` is the narrator's, `buddy` and `pal` the friends', `first`, `alone` and `nextDay`
- *  the child's */
+/** the lesson's parties. `demo` is the narrator's, `buddy` and `pal` the friends', `first`, `alone`, `more` (for a
+ *  child wrong on both goes alone) and `nextDay` the child's */
 export const PARTIES = {
   demo: [12, 7],
   first: [13, 5],
   buddy: [12, 5],
   pal: [11, 3],
   alone: [14, 8],
+  more: [11, 6],
   nextDay: [13, 6],
 } as const satisfies Record<string, Party>;

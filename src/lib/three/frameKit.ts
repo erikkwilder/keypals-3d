@@ -21,7 +21,9 @@
 // Count Back (math/beats/backLesson.ts) pink buns go: each hops off the tray to stand in front with the number of
 // buns left on it, a flat cloth can cover the blue buns that stay, and the toppers are strawberries. In Doubles
 // Back (math/beats/dbackLesson.ts) the second tray goes from the table whole and comes again, the same cloth can
-// lie over the whole first tray, and the candles of a try land all at once.
+// lie over the whole first tray, and the candles of a try land all at once. In Think Addition
+// (math/beats/thinkLesson.ts) each place of a party has a paper case, and on the child's own trays one flat cloth
+// lies over both trays, cases and buns, until the buns are tried.
 import * as THREE from 'three';
 import { stage } from './stage';
 import { SceneWaits } from './sceneWaits';
@@ -83,7 +85,8 @@ type Tray = {
   g: THREE.Group; /** which counter is in each place */ at: (Counter | null)[]; /** the places that had no counter of the first colour, in order */ open: number[]; spare: Counter[]; counted: number;
   /** the toppers that found no counter, in rows in front; and whether toppers have been asked for (then what is left over is counters with none, or these) */
   loose: THREE.Object3D[]; topped: boolean;
-  /** the flat cloth over the blue counters' places, while it is on (their counters are hidden and take no tap) */
+  /** the flat cloth over the blue counters' places, while it is on (their counters are hidden and take no tap);
+   *  with paper cases, over every place of both trays, the cases and every counter hidden */
   cloth?: THREE.Mesh | null;
   /** two trays, the second a tray of its own (`trayGoes`): its base, its places and its counters, which ride with
    *  it; and, while it is away from the table, its counters, which are then in no place */
@@ -419,9 +422,14 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   /** the cloth: one flat cream piece over all ten places, the same shape whatever is under it, about as high as a
    *  counter, with soft corners and no bumps or lines between places, so what is under it cannot be counted. The
    *  counters of the first colour are hidden under it; those of the second stand on its top */
-  private cover(t: Tray) {
+  private cover(t: Tray, all = false) {
     const c = C * this.s, m = C * 0.1, [x0, y0] = this.placeXY(0);
-    const L = x0 - C / 2 + m, T = y0 - C / 2 + m, R = x0 + (ROW - 0.5) * C - m, B = y0 + 1.5 * C - m;
+    let L = x0 - C / 2 + m, T = y0 - C / 2 + m, R = x0 + (ROW - 0.5) * C - m, B = y0 + 1.5 * C - m;
+    // (`all`: one piece over every place of both trays, side by side or one under the other)
+    if (all) {
+      const xy = Array.from({ length: this.places() }, (_, p) => this.placeXY(p)), xs = xy.map(q => q[0]), ys = xy.map(q => q[1]);
+      L = Math.min(...xs) - C / 2 + m; R = Math.max(...xs) + C / 2 - m; T = Math.min(...ys) - C / 2 + m; B = Math.max(...ys) + C / 2 - m;
+    }
     const corners: [number, number][] = [[L, T], [R, T], [R, B], [L, B]];
     // (the outline on the table, as x across and z towards the front; each corner rounded)
     const pts = corners.map(([x, y]) => { const q = this.P(x, y); return new THREE.Vector2(q.x, q.z); }), r = c * 0.18, shape = new THREE.Shape();
@@ -441,11 +449,13 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     const cl = new THREE.Mesh(geo, this.mat.cloth);
     cl.position.y = TY + c * 0.1 + bevel + h; cl.castShadow = true; cl.receiveShadow = true;
     t.g.add(cl); t.cloth = cl;
-    for (const k of t.at) if (k?.c === 'a') k.g.visible = false;
+    for (const k of t.at) if (k && (all || k.c === 'a')) k.g.visible = false;
+    if (all) for (const cs of t.cased ?? []) if (cs) cs.visible = false;
   }
   /** the cloth lifts and fades (`dur` seconds), and the counters under it stand in the open */
   private lift(t: Tray, cl: THREE.Mesh, dur: number) {
     for (const k of t.at) if (k) k.g.visible = true;
+    for (const cs of t.cased ?? []) if (cs) cs.visible = true;
     this.go(cl, cl.position.clone().add(new THREE.Vector3(0, C * this.s * 0.8, 0)), dur);
     this.fade = { m: cl, t0: this.now, dur };
     this.changed();
@@ -676,8 +686,9 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   }
   /** paper cases: two trays slide in as `trays` does (any trays there leave at once), a paper case in each place
    *  from 0 to `whole` − 1 (the first tray's ten, then the other tray's first ones), `made` counters of the first
-   *  colour in the first cases, and with `filled` one of the second colour in every other case */
-  async casesIn(whole: number, made: number, over = 0, filled = false) {
+   *  colour in the first cases, and with `filled` one of the second colour in every other case. `cloth`: they come
+   *  under one flat cloth over both trays, so neither the cases nor the counters can be counted (`clothOff`) */
+  async casesIn(whole: number, made: number, over = 0, filled = false, cloth = false) {
     this.leave(0.7);
     const t = this.makeTray(); this.tray = t;
     t.cased = t.at.map((_, p) => (p < whole ? this.makeCase(t.g, p) : null));
@@ -686,6 +697,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
       const k = this.makeCounter(p < made ? 'a' : 'b', t.g); k.place = p; k.g.position.copy(this.restIn(p)); t.at[p] = k;
     }
     t.open = this.empties();
+    if (cloth) this.cover(t, true);
     await this.slideIn(t, over);
   }
   /** one paper case on a place, standing under where a counter rests */
@@ -885,7 +897,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   /** ('missed': the counter the last find-it tap missed, and its partner on the other tray. Two trays: 'gap' the
    *  first tray's empty places, 'first' and 'second' every counter on that tray, 'moved' the counter that moved
    *  over, which hops) */
-  light(what: Lit | 'ab' | 'pairs' | 'odd' | 'missed' | 'gap' | 'first' | 'second' | 'moved' | 'gone' | 'every' | 'sign' | 'under1' | 'under2' | 'cases') {
+  light(what: Lit | 'ab' | 'pairs' | 'odd' | 'missed' | 'gap' | 'first' | 'second' | 'firstB' | 'moved' | 'gone' | 'every' | 'sign' | 'under1' | 'under2' | 'cases') {
     this.unmark();
     // (a part of the sum lit at its words goes out with the next light)
     if (this.sum?.parts?.some(x => x.hot)) { this.sum = { ...this.sum, parts: this.sum.parts.map(x => ({ t: x.t, ...(x.c ? { c: x.c } : {}) })) }; this.pin(this.sum); }
@@ -914,16 +926,27 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     }
     const all = t.at.map((_, p) => p);
     // (nothing under a cloth is lit)
-    const seen = (ps: number[]) => ps.filter(p => !t.at[p] || t.at[p]!.g.visible);
+    const seen = (ps: number[]) => ps.filter(p => (!t.at[p] || t.at[p]!.g.visible) && t.cased?.[p]?.visible !== false);
     this.ringPlaces(seen(what === 'all' ? all : what === 'top' ? all.filter(p => p % 10 < ROW) : what === 'bottom' ? all.filter(p => p % 10 >= ROW)
       : what === 'cases' ? all.filter(p => !!t.cased?.[p]) : what === 'empty' ? this.empties() : what === 'ab' ? all.filter(p => t.at[p]) : what === 'pairs' ? this.paired() : what === 'odd' ? this.unpaired()
       : what === 'missed' ? (this.missed == null ? [] : [this.missed, partner(this.missed)])
       : what === 'gap' ? this.empties().filter(p => p < 10) : what === 'first' ? all.filter(p => p < 10 && t.at[p]) : what === 'second' ? all.filter(p => p >= 10 && t.at[p])
+      : what === 'firstB' ? all.filter(p => p < 10 && t.at[p]?.c === 'b')
       : what === 'moved' ? this.movedOnes() : all.filter(p => t.at[p]?.c === what)));
     // (the counter with no partner, or the one that moved, hops as it is lit, under a yellow ring: what matters
     // most must not look like a mistake, so it has no red ring and no shake)
     if (what === 'odd') this.hop(this.unpaired());
     if (what === 'moved') this.hop(this.movedOnes());
+    bSfx.tink();
+  }
+  /** the sum's number in a colour glows as it is said, the first one in that colour (it goes out with the next
+   *  light); the rings on the counters stay */
+  lightSum(c: 'a' | 'b') {
+    if (!this.sum?.parts) return;
+    const i = this.sum.parts.findIndex(x => x.c === c);
+    if (i < 0) return;
+    this.sum = { ...this.sum, parts: this.sum.parts.map((x, j) => (j === i ? { ...x, hot: true } : x)) };
+    this.pin(this.sum);
     bSfx.tink();
   }
   /** (`from`: the count goes on from this number, so the `k`th place gets `from + k`) */
@@ -1002,7 +1025,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   }
   /** (`under`: lines written under the sum, such as the double and one more. `rows`: how much of it is written
    *  so far, for a sum written as it is said: 1 is the sum without its answer, each one more adds the next line
-   *  under it, and the answer comes after the last line; unset, all of it at once) */
+   *  under it, and the answer comes after the last line; 0 is the first number alone; unset, all of it at once) */
   writeSum(a: number, b: number, under?: string[], rows?: number) {
     // (it stands where the tray's far edge is, and stays there when the tray has gone)
     const at = this.over(this.P(MID_X, TOP - 30)).add(new THREE.Vector3(0, 0.1, 0));
@@ -1011,7 +1034,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     this.unpin(p => p.id.startsWith('e') || p.id.startsWith('k-'));
     this.takeRows = null; this.takeShown = 0; this.asking = false;
     const lines = under ?? [], upTo = rows ?? lines.length + 2, whole = upTo > lines.length + 1, below = lines.slice(0, Math.max(0, upTo - 1));
-    this.sum = { id: 'sum', text: whole ? `${a} + ${b} = ${a + b}` : `${a} + ${b}`, kind: 'sum', parts: [{ t: String(a), c: 'a' }, { t: '+' }, { t: String(b), c: 'b' }, ...(whole ? [{ t: '=' }, { t: String(a + b) }] : [])], ...(below.length ? { under: below } : {}), at: () => at };
+    const parts: { t: string; c?: 'a' | 'b' }[] = upTo === 0 ? [{ t: String(a), c: 'a' }] : [{ t: String(a), c: 'a' }, { t: '+' }, { t: String(b), c: 'b' }, ...(whole ? [{ t: '=' }, { t: String(a + b) }] : [])];
+    this.sum = { id: 'sum', text: parts.map(x => x.t).join(' '), kind: 'sum', parts, ...(below.length ? { under: below } : {}), at: () => at };
     this.pin(this.sum);
   }
   /** the take-away sum where `writeSum` puts its sum: start − away = what is left, the counters that went in the

@@ -11,9 +11,10 @@
 // into the other tray's cases and the first tray's stay empty, and the child taps a case where a bun should go.
 // Sprout Bunny's idea adds the two numbers (11 and 3 make 14): 14 buns leave 6 with no case, and the child says
 // whether the 3 baked buns are part of the 11 already. A child not right at first gets trays of their own, asked
-// cold, and one more go. The sum is written last, the blue buns are taken away with the child's tap to see what is
-// left, and the take-away is written under the sum and asked again as an adding. The next day shows "13 − 6 = ?"
-// over the trays before the keys open.
+// cold with the cases and buns under a cloth that lifts as the buns are tried, and one more go; wrong on both, two
+// more trays the same way (11 with 6 baked). The sum is written last, a part at a time as it is said, the blue buns
+// are taken away with the child's tap to see what is left, and the take-away is written under the sum and asked
+// again as an adding. The next day shows "13 − 6 = ?" over the trays, under the cloth, before the keys open.
 import type { BeatLesson, Cue, Notes, Teller, World } from './types';
 import type { EpisodeScene } from '../../three/episodeScene';
 import type { Slips } from '../../three/slips';
@@ -21,11 +22,11 @@ import type { Gap } from './bridgeLesson';
 import { type Party, PARTIES, bothAdded, fillTen, lastStepOnly, meaning, toBake } from './think';
 
 /** each party, as [the buns it needs, the blue buns baked] */
-export const DEMO: Party = PARTIES.demo, FIRST: Party = PARTIES.first, BUDDY: Party = PARTIES.buddy, PAL: Party = PARTIES.pal, ALONE: Party = PARTIES.alone, NEXT_DAY: Party = PARTIES.nextDay;
+export const DEMO: Party = PARTIES.demo, FIRST: Party = PARTIES.first, BUDDY: Party = PARTIES.buddy, PAL: Party = PARTIES.pal, ALONE: Party = PARTIES.alone, MORE: Party = PARTIES.more, NEXT_DAY: Party = PARTIES.nextDay;
 
 /** what a light can go to: the blue buns, the pink buns, every paper case, every empty case, the first tray's empty
- *  cases, every bun on the first tray, every bun on the other tray (null: no light) */
-export type ThinkLit = 'a' | 'b' | 'cases' | 'empty' | 'gap' | 'first' | 'second' | null;
+ *  cases, every bun on the first tray, every bun on the other tray, the pink buns on the first tray (null: no light) */
+export type ThinkLit = 'a' | 'b' | 'cases' | 'empty' | 'gap' | 'first' | 'second' | 'firstB' | null;
 
 /** the short lines the trays ask for when a tap goes wrong (three/slips.ts), each heard once in the lesson: while
  *  the first tray is filled, a tap on the other tray's empty case or on a case with a bun; a tap where there is no
@@ -39,8 +40,11 @@ export const THINK_SLIPS: Slips = { fill: { other: 'ep.think.slip.other', bun: '
 export interface ThinkWorld extends World {
   /** two trays slide onto the table, with a case in each of the first `whole` places and `made` blue buns in the
    *  first cases; trays that were there leave at once, with everything on and beside them (`over`: never quicker
-   *  than usual). `filled`: a pink bun in every other case */
-  casesIn(whole: number, made: number, over?: number, filled?: boolean): Promise<void>;
+   *  than usual). `filled`: a pink bun in every other case. `cloth`: one flat cloth lies over both trays, so neither
+   *  the cases nor the buns can be counted */
+  casesIn(whole: number, made: number, over?: number, filled?: boolean, cloth?: boolean): Promise<void>;
+  /** the cloth lifts and fades, and the cases and buns under it are seen (no cloth: nothing happens) */
+  clothOff(over?: number): Promise<void>;
   /** a number, known and not counted, stands by the trays: 'cases' the number of cases (between the trays, in no
    *  colour), 'a' by the first tray, 'b' by the other (null: it goes) */
   known(c: 'a' | 'b' | 'cases', n: number | null): void;
@@ -68,8 +72,11 @@ export interface ThinkWorld extends World {
   tapTake(n: number, hint: boolean, which: 'a'): Promise<'done' | 'shown'>;
   /** do the rest of the hand's job ("Show me") */
   finish(): void;
-  /** the sum over the trays, a + b = whole, the blue buns' number in blue and the pink's in pink */
-  writeSum(a: number, b: number): void;
+  /** the sum over the trays, a + b = whole, the blue buns' number in blue and the pink's in pink; the numbers by the
+   *  trays go. `rows`: written as it is said, 0 the blue number alone, 1 with the pink, unset all of it */
+  writeSum(a: number, b: number, under?: string[], rows?: number): void;
+  /** the sum's number in a colour glows (it goes out with the next light) */
+  lightSum(c: 'a' | 'b'): void;
   /** the take-away written whole under the sum (`then` true), the number that went in blue and what is left in pink */
   writeTake(start: number, away: number, then: true, o: { away: 'a'; left: 'b' }): void;
   /** the take-away still to be answered, start − away = ?, where the sum goes; the sum takes its place */
@@ -83,30 +90,33 @@ export interface ThinkWorld extends World {
 // by the trays comes when they have come to rest.
 // TODO retime after recording: every second here is an estimate, 2.6 words a second after 0.3 s.
 const AT = {
-  /** "Sprout Bunny is baking", at rest by "paper case"; "twelve buns"; "twelve cases"; "Seven are baked"; "How many
-   *  more" */
-  intro: { trays: [0.3, 1.4], cases: 6.8, ring: 8.8, a: 9.5, empty: 10.7 },
+  /** "Sprout Bunny is baking", at rest by "paper case"; "paper case"; "twelve buns"; "Seven are baked", the ring
+   *  moving to the blue buns; "How many more" */
+  intro: { trays: [0.3, 1.4], ring: 4.9, cases: 6.8, a: 9.5, empty: 10.7 },
   /** "Seven and how many"; "fill the first tray" */
-  demo: { a: 1.8, gap: 7.6 },
-  /** "so three pink buns"; "so two more"; "Three and two" */
-  demoTen: { fill: [2.2, 2.4], more: [7.2, 1.6], b: 8.4 },
+  demo: { a: 0.3, gap: 6.1 },
+  /** "so three pink buns"; "two," ending with "so two more"; "Three and two", once they have landed */
+  demoTen: { fill: [2.2, 2.4], more: [6.8, 1.6], b: 8.5 },
   /** "Now it's your turn", at rest by "thirteen buns"; "thirteen buns"; "five are baked" */
   turn: { trays: [0.2, 1.4], cases: 3.0, a: 4.1 },
   /** try.you: "Let's bring", the buns landing together */
-  you: [0.3, 1.0],
+  you: [1.5, 1.0],
+  /** the cloth lifting: try.you's "You said", before the buns come; try.zero's "Let's look at the cases" */
+  lift: { you: 0.3, zero: 4.1 },
   /** try.rest: "Let's bring", the buns landing together */
   rest: [1.5, 1.0],
-  /** the words that point at what is left over: zero's "the empty cases", rest's and ten.only's "But look", few's
-   *  "Look", over's "Look" */
-  left: { zero: 0.3, rest: 3.8, 'ten.only': 3.8, few: 1.8, over: 2.2 },
+  /** the words that point at what is left over: rest's and ten.only's "But look", few's "Look", over's "Look" */
+  left: { rest: 3.8, 'ten.only': 3.8, few: 1.8, over: 2.2 },
+  /** zero: "the empty cases", a yellow ring (no red ring: nothing was tried) */
+  zero: 1.8,
   /** both.why: "Thirteen is every bun"; "the five baked buns"; "only for the empty cases" */
   bothWhy: { cases: 0.3, a: 3.4, empty: 8.4 },
-  /** fill: "Fill the first tray" */
-  fill: { gap: 1.5 },
-  /** ten: "Five and five"; "so three more" */
-  ten: { first: 0.3, more: [4.1, 2.4] },
-  /** eight: "Five and three" */
-  eight: { b: 0.3 },
+  /** fill: "Fill the first tray"; fill.look: "Fill the first tray" */
+  fill: { gap: 3.0, look: 1.5 },
+  /** ten: "Five"; "and five"; "make ten"; "three," ending with "so three more" */
+  ten: { a: 0.3, b: 1.1, made: 1.5, more: [3.8, 1.5] },
+  /** eight: "Five", the pink buns on the first tray; "and three", those on the other tray; "make eight" */
+  eight: { first: 0.3, second: 1.1, b: 1.5 },
   /** try.buddy: "This party needs", at rest by "twelve"; "twelve"; "five are baked"; "Your buddy thinks"; "Let's try
    *  two", landing together just after the line */
   buddy: { trays: [0.2, 1.4], cases: 1.5, a: 2.2, thinks: 3.4, try: [9.1, 1.0] },
@@ -129,34 +139,38 @@ const AT = {
   palNo: { a: 1.1, cases: 4.9, empty: 12.2 },
   /** alone: "These trays", at rest by "fourteen"; "fourteen"; "eight are baked" */
   alone: { trays: [0.2, 1.4], cases: 3.8, a: 4.9 },
-  /** alone.why: "eight and two"; "so two fill"; "so four more"; "two and four" */
-  aloneWhy: { gap: 3.0, fill: [4.9, 1.4], more: [9.1, 1.8], b: 10.3 },
-  /** sum.13: "Here are your first trays", at rest by "five blue"; "Five blue buns"; "eight pink buns" */
-  sum13: { trays: [0.2, 1.2], write: 2.6, b: 4.1 },
-  /** sum.14: "We can write"; "Eight blue buns"; "six pink buns" */
-  sum14: { write: 0.3, a: 2.6, b: 4.1 },
+  /** more: "Here are two more trays", at rest by "eleven"; "eleven"; "six are baked" */
+  more: { trays: [0.2, 1.4], cases: 4.5, a: 5.7 },
+  /** alone.why and more.why: "Eight and two" (or six and four); "so two fill"; "four," ending with "so four
+   *  more"; "Two and four", once they have landed */
+  why: { gap: 3.0, fill: [4.9, 1.4], more: [8.8, 1.5], b: 10.4 },
+  /** sum.13: "Here are your first trays", at rest by "blue buns"; "blue buns"; "pink buns"; "make" */
+  sum13: { trays: [0.2, 1.2], a: 3.0, b: 4.5, whole: 5.3 },
+  /** sum.14 and sum.11: "blue buns"; "pink buns"; "make" */
+  sum: { a: 3.0, b: 4.5, whole: 5.3 },
   /** send: "the blue buns" */
   send: { a: 1.1 },
   /** take.13 and take.14: "the eight pink buns" (or six); "Thirteen take away five" (or fourteen and eight) */
   take: { b: 1.1, write: 2.6 },
-  /** ask.13 and ask.14: "So when you need"; "how many more" */
-  ask: { none: 0.3, b: 5.3 },
+  /** ask.13, ask.14 and ask.11: "So when you need"; "five and" (or eight, or six), the sum's blue number; "how
+   *  many more", the pink buns and the sum's pink number */
+  ask: { none: 0.3, a: 4.5, b: 5.3 },
   /** off and off.we: "Now they go to the party" */
   off: [5.7, 2.0],
-  /** check: "Sprout Bunny is baking", at rest by "thirteen"; "thirteen"; "six are baked"; the line's end */
-  check: { trays: [0.3, 1.6], cases: 3.8, a: 4.9, ask: 5.8 },
-  /** next.show: "so four fill"; "so three more"; "four and three" */
-  nextShow: { fill: [3.4, 1.6], more: [7.6, 1.4], b: 8.8 },
-  /** next.take: "So six and seven"; "and thirteen take away six" */
-  nextTake: { write: 0.3, take: 2.6 },
+  /** check: "Sprout Bunny is baking", at rest by "thirteen"; "thirteen"; "six are baked"; "thirteen take away six" */
+  check: { trays: [0.3, 1.6], cases: 3.8, a: 4.9, ask: 10.3 },
+  /** next.show: "so four fill"; "three," ending with "so three more"; "Four and three", once they have landed */
+  nextShow: { fill: [3.4, 1.6], more: [7.3, 1.5], b: 8.9 },
+  /** next.take: "six"; "seven"; "make"; "thirteen take away six" */
+  nextTake: { a: 0.7, b: 1.5, whole: 1.9, take: 3.0 },
 };
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the four the trays ask for when a tap
  *  goes wrong (THINK_SLIPS) */
 export const THINK_LINES = ['intro', 'demo', 'demo.ten', 'turn', 'how', 'try.you', 'right', 'few', 'over', 'try.zero', 'zero', 'try.rest', 'rest', 'ten.only', 'both.why',
-  'fill', 'ten', 'eight', 'try.buddy', 'buddy.few', 'buddy.ask', 'gap.hint', 'buddy.found', 'buddy.look', 'try.pal', 'pal.over', 'pal.ask', 'pal.yes', 'pal.no', 'alone',
-  'alone.right', 'alone.again', 'alone.then', 'alone.why', 'sum.13', 'sum.14', 'send', 'take.13', 'ask.13', 'take.14', 'ask.14', 'off', 'off.we', 'check', 'next.show',
-  'next.take', 'slip.other', 'slip.bun', 'slip.none', 'slip.pink'].map(k => `ep.think.${k}`);
+  'fill', 'fill.look', 'ten', 'eight', 'try.buddy', 'buddy.few', 'buddy.ask', 'gap.hint', 'buddy.found', 'buddy.look', 'try.pal', 'pal.over', 'pal.ask', 'pal.yes', 'pal.no', 'alone',
+  'alone.right', 'alone.again', 'alone.once', 'alone.then', 'alone.why', 'more', 'more.why', 'sum.13', 'sum.14', 'sum.11', 'send', 'take.13', 'ask.13', 'take.14', 'ask.14',
+  'take.11', 'ask.11', 'off', 'off.we', 'check', 'next.show', 'next.take', 'slip.other', 'slip.bun', 'slip.none', 'slip.pink'].map(k => `ep.think.${k}`);
 
 const id = (k: string) => `ep.think.${k}`;
 
@@ -174,9 +188,13 @@ const inOrder = (cues: Cue[]): Cue[] => {
 };
 const say = (t: Teller, k: string, cues: Cue[], n?: number) => t.sayWith(id(k), inOrder(cues), n);
 
-/** the trays coming in with a party's numbers by them, the cases' number first */
-const partyCues = (w: ThinkWorld, [whole, made]: Party, s: { trays: number[]; cases: number; a: number }): Cue[] =>
-  [[s.trays[0], () => w.casesIn(whole, made, s.trays[1])], [s.cases, () => w.known('cases', whole)], [s.a, () => w.known('a', made)]];
+/** the trays coming in with a party's numbers by them, the cases' number first (`cloth`: under the cloth) */
+const partyCues = (w: ThinkWorld, [whole, made]: Party, s: { trays: number[]; cases: number; a: number }, cloth = false): Cue[] =>
+  [[s.trays[0], () => (cloth ? w.casesIn(whole, made, s.trays[1], false, true) : w.casesIn(whole, made, s.trays[1]))], [s.cases, () => w.known('cases', whole)], [s.a, () => w.known('a', made)]];
+/** a sum written as it is said: the blue number with the blue buns lit, the pink number with the pink buns, then
+ *  the whole sum */
+const sumCues = (w: ThinkWorld, a: number, b: number, s: { a: number; b: number; whole: number }): Cue[] =>
+  [[s.a, () => { w.writeSum(a, b, [], 0); w.light('a'); }], [s.b, () => { w.writeSum(a, b, [], 1); w.light('b'); }], [s.whole, () => w.writeSum(a, b)]];
 /** a try's pink buns go back and every ring and number with them; the party's two numbers stand again at once */
 const back = (w: ThinkWorld, [whole, made]: Party) => () => { const p = w.moreOff(); w.known('cases', whole); w.known('a', made); return p; };
 /** the working on a party's trays, said as the line names it: the pink buns that fill the first tray, then those
@@ -191,12 +209,13 @@ type Where = 'first' | 'alone' | 'nextDay';
 /** The child's number of pink buns: say whose it is, act it out whatever it is (that many pink buns land together
  *  in the empty cases), and say what it showed, with what is left over ringed at the words that point to it. True
  *  when every case has a bun and no bun is left without one. */
-async function tryIt(t: Teller, w: ThinkWorld, n: number, p: Party, where: Where, right: 'right' | 'alone.right' | 'alone.then'): Promise<boolean> {
+async function tryIt(t: Teller, w: ThinkWorld, n: number, p: Party, where: Where, right: 'right' | 'alone.right' | 'alone.then', cloth = false): Promise<boolean> {
   if (n === 0) {
-    // (a stop kept on purpose: no bun comes, so nothing moves under the line)
-    await t.say(id('try.zero'));
+    // (a stop kept on purpose: no bun comes, so nothing moves under the line but a cloth lifting)
+    if (cloth) await say(t, 'try.zero', [[AT.lift.zero, () => w.clothOff()]]);
+    else await t.say(id('try.zero'));
     t.buddy('shrug');
-    await say(t, 'zero', [[AT.left.zero, () => w.showLeft()]]);
+    await say(t, 'zero', [[AT.zero, () => w.light('empty')]]);
     return false;
   }
   if (where === 'first' && n === lastStepOnly(p)) {
@@ -206,7 +225,7 @@ async function tryIt(t: Teller, w: ThinkWorld, n: number, p: Party, where: Where
     await say(t, 'rest', [[AT.left.rest, () => w.showLeft()]]);
     return false;
   }
-  await say(t, 'try.you', [[AT.you[0], () => w.more(n, AT.you[1], 'first', true)]], n);
+  await say(t, 'try.you', [...(cloth ? [[AT.lift.you, () => w.clothOff()] as Cue] : []), [AT.you[0], () => w.more(n, AT.you[1], 'first', true)]], n);
   // (a stop kept on purpose: the try stands a moment, and its result is marked in the next line)
   const m = meaning(n, p);
   if (m.kind === 'right') { t.buddy('cheer'); t.pal('happy'); await t.say(id(right), n); return true; }
@@ -220,18 +239,20 @@ async function tryIt(t: Teller, w: ThinkWorld, n: number, p: Party, where: Where
   return false;
 }
 
-/** The working on the first trays, one for both children: the try's buns go back, the child's own taps fill the
- *  first tray (rule 54: the line says why first), then the rest is named and lands. Returns how many cases the
- *  child's own taps filled. */
-async function working(t: Teller, w: ThinkWorld): Promise<number> {
+/** The working on the first trays, one for both children: the try's buns go back (after zero none came), the
+ *  child's own taps fill the first tray (rule 54: the line says why first), then the rest is named and lands.
+ *  Returns how many cases the child's own taps filled. */
+async function working(t: Teller, w: ThinkWorld, first: number): Promise<number> {
   t.myBet(null);
-  await say(t, 'fill', [[0, back(w, FIRST)], [AT.fill.gap, () => w.light('gap')]]);
+  if (first === 0) await say(t, 'fill.look', [[0, back(w, FIRST)], [AT.fill.look, () => w.light('gap')]]);
+  else await say(t, 'fill', [[0, back(w, FIRST)], [AT.fill.gap, () => w.light('gap')]]);
   let own = 0;
   // (a stop kept on purpose: a job for the child's hands, each bun counted as it lands)
   await t.hands('Fill the first tray', async () => { own += await w.tapFill('first'); }, () => w.finish());
-  await say(t, 'ten', [[AT.ten.first, () => { w.light('first'); w.known('a', 10); }],
-    [AT.ten.more[0], async () => { await w.more(toBake(FIRST) - fillTen(FIRST), AT.ten.more[1]); w.known('b', toBake(FIRST) - fillTen(FIRST)); }]]);
-  await say(t, 'eight', [[AT.eight.b, () => w.light('b')]]);
+  const rest = toBake(FIRST) - fillTen(FIRST);
+  await say(t, 'ten', [[AT.ten.a, () => w.light('a')], [AT.ten.b, () => w.light('b')], [AT.ten.made, () => w.known('a', 10)],
+    [AT.ten.more[0], async () => { await w.more(rest, AT.ten.more[1]); w.known('b', rest); }]]);
+  await say(t, 'eight', [[AT.eight.first, () => w.light('firstB')], [AT.eight.second, () => w.light('second')], [AT.eight.b, () => w.light('b')]]);
   await t.go('Next');
   return own;
 }
@@ -248,13 +269,38 @@ async function findGap(t: Teller, w: ThinkWorld): Promise<Gap> {
   return (await tap()) === 'gap' ? 'gap' : 'shown';
 }
 
+/** The child's own trays (rule 47): asked cold, the cases and buns under the cloth, which lifts as the buns are
+ *  tried. Wrong, one more go on the same trays (after zero, with no buns to go back); then the working, for every
+ *  child. True when right on either go. */
+async function own(t: Teller, w: ThinkWorld, p: Party, line: 'alone' | 'more', s: { trays: number[]; cases: number; a: number }): Promise<boolean> {
+  await say(t, line, partyCues(w, p, s, true));
+  // (a stop kept on purpose: a question)
+  const n = await t.num('How many more buns?', id('how'));
+  t.myBet(String(n));
+  let right = await tryIt(t, w, n, p, 'alone', 'alone.right', true);
+  if (!right) {
+    if (n === 0) await say(t, 'alone.once', [[0, () => w.light(null)]]);
+    else await say(t, 'alone.again', [[0, back(w, p)]]);
+    // (a stop kept on purpose: the question again, asked in the line just said)
+    const m = await t.num('How many more buns?');
+    t.myBet(String(m));
+    right = await tryIt(t, w, m, p, 'alone', 'alone.then');
+  }
+  if (right) t.buddy('clap');
+  const y = AT.why;
+  await say(t, `${line}.why`, [[0, back(w, p)], [y.gap, () => w.light('gap')], ...fillThenMore(w, p, y.fill, y.more), [y.b, () => w.light('b')]]);
+  t.myBet(null);
+  await t.go('Next');
+  return right;
+}
+
 async function play(t: Teller, w: ThinkWorld): Promise<Notes> {
   // The need: a party's buns, one in each paper case, some baked, and every empty case needs a bun.
   t.beat(0);
   await t.wait(700);
   t.pal('hop');
-  await say(t, 'intro', [[AT.intro.trays[0], () => w.casesIn(DEMO[0], DEMO[1], AT.intro.trays[1])], [AT.intro.cases, () => w.known('cases', DEMO[0])], [AT.intro.ring, () => w.light('cases')],
-    [AT.intro.a, () => w.known('a', DEMO[1])], [AT.intro.empty, () => w.light('empty')]]);
+  await say(t, 'intro', [[AT.intro.trays[0], () => w.casesIn(DEMO[0], DEMO[1], AT.intro.trays[1])], [AT.intro.ring, () => w.light('cases')], [AT.intro.cases, () => w.known('cases', DEMO[0])],
+    [AT.intro.a, () => { w.known('a', DEMO[1]); w.light('a'); }], [AT.intro.empty, () => w.light('empty')]]);
 
   // Shown once: the question as an adding, and why the first tray is filled first (rule 54), then the working.
   t.beat(1);
@@ -269,7 +315,7 @@ async function play(t: Teller, w: ThinkWorld): Promise<Notes> {
   const first = await t.num('How many more buns?', id('how'));
   t.myBet(String(first));
   await tryIt(t, w, first, FIRST, 'first', 'right');
-  const own = await working(t, w);
+  const filled = await working(t, w, first);
 
   // The buddy's idea: the ten filled in his head and forgotten, so only the buns past ten (12 with 5 baked: 2). His
   // 2 go into the other tray's cases, and the first tray's stay empty, with no ring on them (rule 52) until the
@@ -306,67 +352,56 @@ async function play(t: Teller, w: ThinkWorld): Promise<Notes> {
     await t.go('Next');
   }
 
-  // The child alone (rule 47), only when the first answer was not right: trays of their own, asked cold, a second go
-  // when wrong, and the working after for every child.
+  // The child alone (rule 47), only when the first answer was not right: trays of their own, asked cold under the
+  // cloth, a second go when wrong, and the working after for every child. Wrong on both goes, two more trays the
+  // same way (rule 12a), and the working shows it after a second miss there.
   t.beat(5);
   let last = FIRST;
   if (first !== toBake(FIRST)) {
     last = ALONE;
-    await say(t, 'alone', partyCues(w, ALONE, AT.alone));
-    // (a stop kept on purpose: a question)
-    const n = await t.num('How many more buns?', id('how'));
-    t.myBet(String(n));
-    if (!(await tryIt(t, w, n, ALONE, 'alone', 'alone.right'))) {
-      await say(t, 'alone.again', [[0, back(w, ALONE)]]);
-      // (a stop kept on purpose: the question again, asked in the line just said)
-      const m = await t.num('How many more buns?');
-      t.myBet(String(m));
-      if (await tryIt(t, w, m, ALONE, 'alone', 'alone.then')) t.buddy('clap');
-    } else t.buddy('clap');
-    const s = AT.aloneWhy;
-    await say(t, 'alone.why', [[0, back(w, ALONE)], [s.gap, () => w.light('gap')], ...fillThenMore(w, ALONE, s.fill, s.more), [s.b, () => w.light('b')]]);
-    t.myBet(null);
-    await t.go('Next');
+    if (!(await own(t, w, ALONE, 'alone', AT.alone))) {
+      last = MORE;
+      await own(t, w, MORE, 'more', AT.more);
+    }
   }
 
-  // The written form, led in by words on every path: the sum on full trays, then the blue buns taken away by the
-  // child's tap to see what is left, the take-away written under the sum, and the idea asked as an adding.
+  // The written form, led in by words on every path: the sum on full trays, a part at a time as it is said, then
+  // the blue buns taken away by the child's tap to see what is left, the take-away written under the sum, and the
+  // idea asked as an adding, each number of the sum glowing as the question names it.
   t.beat(6);
   const [whole, made] = last, pink = toBake(last);
   if (last === FIRST) {
     const s = AT.sum13;
-    await say(t, 'sum.13', [[s.trays[0], () => w.casesIn(whole, made, s.trays[1], true)], [s.write, () => { w.writeSum(made, pink); w.light('a'); }], [s.b, () => w.light('b')]]);
-  } else {
-    const s = AT.sum14;
-    await say(t, 'sum.14', [[s.write, () => w.writeSum(made, pink)], [s.a, () => w.light('a')], [s.b, () => w.light('b')]]);
-  }
+    await say(t, 'sum.13', [[s.trays[0], () => w.casesIn(whole, made, s.trays[1], true)], ...sumCues(w, made, pink, s)]);
+  } else await say(t, `sum.${whole}`, sumCues(w, made, pink, AT.sum));
   await say(t, 'send', [[AT.send.a, () => w.light('a')]]);
   // (a stop kept on purpose: a job for the child's hands. A tap on a pink bun shakes it, and the first time a short
   // line from the trays says why)
   await t.hands('Send the blue buns', async () => { await w.tapTake(made, true, 'a'); }, () => w.finish());
   await say(t, `take.${whole}`, [[AT.take.b, () => w.light('b')], [AT.take.write, () => w.writeTake(whole, made, true, { away: 'a', left: 'b' })]]);
-  await say(t, `ask.${whole}`, [[AT.ask.none, () => w.light(null)], [AT.ask.b, () => w.light('b')]]);
+  await say(t, `ask.${whole}`, [[AT.ask.none, () => w.light(null)], [AT.ask.a, () => w.lightSum('a')], [AT.ask.b, () => { w.light('b'); w.lightSum('b'); }]]);
   await t.go('Next');
 
-  // The ending credits the child's own taps on the first tray only when there was at least one (rule 48).
+  // The ending credits the child with filling the tray only when their own taps filled all of it (rule 48).
   t.buddy('jump');
-  await say(t, own > 0 ? 'off' : 'off.we', [[0, () => { w.light(null); t.pal('happy'); }], [AT.off[0], () => w.clear(AT.off[1])]]);
+  await say(t, filled >= fillTen(FIRST) ? 'off' : 'off.we', [[0, () => { w.light(null); t.pal('happy'); }], [AT.off[0], () => w.clear(AT.off[1])]]);
   await t.wait(400);
   return { first };
 }
 
-/** The next day: 13 with 6 baked, shown first as "13 − 6 = ?" over the trays and asked cold with no hands step (rule
- *  47). The number is tried, and the working comes after, then the sum and the take-away it answers. */
+/** The next day: 13 with 6 baked, under the cloth, shown as "13 − 6 = ?" over the trays and asked cold as an adding
+ *  with no hands step (rule 47). The number is tried, and the working comes after, then the sum, written as it is
+ *  said, and the take-away it answers. */
 async function check(t: Teller, w: ThinkWorld) {
-  const [whole, made] = NEXT_DAY, s = AT.check;
-  await say(t, 'check', [...partyCues(w, NEXT_DAY, s), [s.ask, () => w.writeAsk(whole, made)]]);
-  // (a stop kept on purpose: a question)
-  const n = await t.num('How many more buns?', id('how'));
+  const [whole, made] = NEXT_DAY, s = AT.check, pink = toBake(NEXT_DAY), x = AT.nextTake;
+  await say(t, 'check', [...partyCues(w, NEXT_DAY, s, true), [s.ask, () => w.writeAsk(whole, made)]]);
+  // (a stop kept on purpose: a question, asked in the line just said)
+  const n = await t.num('How many more buns?');
   t.myBet(String(n));
-  await tryIt(t, w, n, NEXT_DAY, 'nextDay', 'right');
+  await tryIt(t, w, n, NEXT_DAY, 'nextDay', 'right', true);
   t.myBet(null);
   await say(t, 'next.show', [[0, back(w, NEXT_DAY)], ...fillThenMore(w, NEXT_DAY, AT.nextShow.fill, AT.nextShow.more), [AT.nextShow.b, () => w.light('b')]]);
-  await say(t, 'next.take', [[AT.nextTake.write, () => w.writeSum(made, toBake(NEXT_DAY))], [AT.nextTake.take, () => w.writeTake(whole, made, true, { away: 'a', left: 'b' })]]);
+  await say(t, 'next.take', [...sumCues(w, made, pink, x), [x.take, () => w.writeTake(whole, made, true, { away: 'a', left: 'b' })]]);
   await t.go('Next');
   // (a stop kept on purpose: the trays leave after the last line, with nothing left to say over them)
   await w.clear();
