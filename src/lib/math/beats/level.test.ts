@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHILD_TRAYS, MOST, TRAYS, added, ideaOf, inBox, oneSide, resultOf, takeOff, tryIn, written } from './level';
+import { CHILD_TRAYS, MOST, SHOW_ME_AFTER, TRAYS, added, ideaOf, inBox, oneSide, resultOf, takeOff, tryIn, untilRight, weightsText, written } from './level';
 
 describe('Keep It Level: the arithmetic', () => {
   it('has the numbers the lines say', () => {
@@ -55,5 +55,32 @@ describe('Keep It Level: the arithmetic', () => {
       expect(takeOff(t, t.loose, t.loose - 1)).toBe(-1);
       for (let k = 0; k <= t.loose; k++) expect(takeOff(t, k, k)).toBe(0);
     }
+  });
+
+  it('asks one more box until the right number comes, with Show me from the second miss', () => {
+    const one = TRAYS.one;
+    expect(SHOW_ME_AFTER).toBe(2);
+    const wrongThenRight = untilRight(one, [1, 2, 3, 9]);
+    expect(wrongThenRight.asked.map(a => [a.n, a.result, a.showMe])).toEqual([
+      [1, 'few', false],
+      [2, 'few', true],
+      [3, 'right', false],
+    ]);
+    expect(wrongThenRight.done).toBe(true);
+    expect(untilRight(one, [3]).asked).toEqual([{ n: 3, result: 'right', showMe: false }]);
+    expect(untilRight(one, [0, 9999, 11, 7]).asked.map(a => [a.result, a.showMe])).toEqual([
+      ['zero', false],
+      ['over', true],
+      ['over', true],
+      ['over', true],
+    ]);
+    expect(untilRight(one, [0, 9999]).done).toBe(false);
+  });
+
+  it('shows one weight as "1 weight" and any other number as weights', () => {
+    expect(weightsText(1)).toBe('1 weight');
+    expect(weightsText(0)).toBe('0 weights');
+    expect(weightsText(9)).toBe('9 weights');
+    expect('Let\'s put {n} weights where the box was.'.replace('{n} weights', weightsText(1))).toBe('Let\'s put 1 weight where the box was.');
   });
 });
