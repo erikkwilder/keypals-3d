@@ -14572,25 +14572,25 @@
  "ep.ten.try.fix": {
   "id": "ep.ten.try.fix",
   "voice": "coach",
-  "text": "So let's put 1 pink bun in each empty place.",
-  "ms": 3542,
+  "text": "So let's fill each empty place with a pink bun.",
+  "ms": 3248,
   "lufs": -20,
-  "tp": -3,
+  "tp": -4.1,
   "fullScale": 0,
-  "headRms": -65,
-  "headPeak": -52.3,
-  "tailRms": -56.9,
-  "tailPeak": -41.4,
+  "headRms": -64.7,
+  "headPeak": -50.3,
+  "tailRms": -62.7,
+  "tailPeak": -49.3,
   "blips": [],
   "warns": [
    {
-    "t": 1.309,
+    "t": 2.444,
     "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 154 Hz)"
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 161 Hz)"
    }
   ],
-  "heard": "so let's put one pink bun in each empty place",
+  "heard": "So let's fill each empty place with a pink bun.",
   "match": 1
  },
  "ep.ten.fit": {
