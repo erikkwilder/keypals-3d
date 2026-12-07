@@ -87,7 +87,7 @@ const AT = {
   /** "The full tray is ten"; then each count word */
   show: {
     p15: { ten: 2, count: [6.93, 7.95, 9.02, 10.22, 11.39] },
-    p18: { ten: 2, count: [6.84, 7.89, 8.97, 10.08, 11.23, 12.29, 13.38, 14.58] },
+    p18: { ten: 2, count: [6.78, 7.70, 8.55, 9.51, 10.48, 11.40, 12.36, 13.42] },
   } as Record<Shown, { ten: number; count: number[] }>,
   /** "Here are new trays" */
   buddyIn: [0.2, 3.6],
@@ -98,7 +98,7 @@ const AT = {
   /** "a full tray has ten buns on it"; "counts as ten" */
   why: { tray: 3.2, ten: 5.9 },
   /** each count word after "Ten, and four more" */
-  so: [2.37, 3.47, 4.54, 5.69],
+  so: [2.29, 3.05, 3.83, 4.63],
   /** "Here are new trays"; "starts at ten"; then each count word */
   palIn: { trays: [0.2, 1.6], ten: 2.5, count: [5.49, 6.48, 7.47, 8.5, 9.57, 10.53] },
   /** "writes a six and then a one"; "Let's try sixty-one marshmallows" */
