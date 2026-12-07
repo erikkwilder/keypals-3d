@@ -66,3 +66,24 @@ export function ideaOf(t: Tray, n: number): Idea {
 
 /** The written form, from what the hands did: the box and 3 make 8; with 3 off both sides, the box makes 5. */
 export const written = (t: Tray): [string, string] => [`□ + ${t.loose} = ${t.other}`, `□ = ${inBox(t)}`];
+
+/** "1 weight" or "N weights": the words shown with a child's number (the voice never says the number). */
+export const weightsText = (n: number) => (n === 1 ? '1 weight' : `${n} weights`);
+
+/** Misses on one more box before a Show me button stands beside the keys. */
+export const SHOW_ME_AFTER = 2;
+
+/** One more box (the child who missed their own box) is asked until the right number comes: what each number
+ *  tried shows, whether Show me stands beside the keys after it, and where the asking stops. Numbers after the
+ *  right one are never asked. */
+export function untilRight(t: Tray, tries: readonly number[]) {
+  const asked: { n: number; result: Result; showMe: boolean }[] = [];
+  let misses = 0;
+  for (const n of tries) {
+    const result = resultOf(t, n);
+    if (result !== 'right') misses++;
+    asked.push({ n, result, showMe: result !== 'right' && misses >= SHOW_ME_AFTER });
+    if (result === 'right') break;
+  }
+  return { asked, done: asked.at(-1)?.result === 'right' };
+}
