@@ -91,13 +91,36 @@ export function through(cuts: Cuts): 'both' | 'down' | 'side' | 'none' {
 }
 
 /** The things on the table, in the order they come. `cuts` are made by Sprout Bunny's or the buddy's knife;
- *  `pieces` are asked of the child (2: the up and down cut alone; 4: both cuts). */
+ *  `pieces` are asked of the child (2: the up and down cut alone; 4: both cuts). `one` is the last sandwich: a new
+ *  one comes again until the child cuts it through the middle. `shown` is what Show me does there: Sprout Bunny
+ *  cuts a different sandwich through the middle, and the child's next sandwich comes with nothing on it. */
 export const TRAYS = {
   demo: { shape: 'rect', cuts: { down: 3 } },
   first: { shape: 'circle', pieces: 2 },
   buddy: { shape: 'rect', cuts: { down: 2 } },
   four: { shape: 'circle', pieces: 4 },
   alone: { shape: 'rect', pieces: 4 },
-  one: { shape: 'rect', pieces: 2 },
+  one: { shape: 'rect', pieces: 2, untilRight: true },
+  shown: { shape: 'rect', cuts: { down: 3 } },
   nextDay: { shape: 'rect', pieces: 4 },
 } as const;
+
+/** One go at the last sandwich: the place the child's cut went, or Show me. */
+export type Go = Place | 'shown';
+
+/** The last sandwich, go by go, until the first cut through the middle. `marked`: a dot shows the middle on that
+ *  sandwich, which happens only once Show me has been used and two more cuts after it missed. A child who never
+ *  uses Show me is never given the dot. */
+export function lastSandwich(goes: readonly Go[]): { was: 'right' | 'miss' | 'shown'; marked: boolean }[] {
+  const out: { was: 'right' | 'miss' | 'shown'; marked: boolean }[] = [];
+  let shown = false, missed = 0;
+  for (const g of goes) {
+    const marked = shown && missed >= 2;
+    if (g === 'shown') { out.push({ was: 'shown', marked }); shown = true; continue; }
+    const right = equal(parts(TRAYS.one.shape, { down: g }));
+    out.push({ was: right ? 'right' : 'miss', marked });
+    if (right) break;
+    if (shown) missed++;
+  }
+  return out;
+}
