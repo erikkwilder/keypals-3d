@@ -230,946 +230,1693 @@
   "id": "ep.share.intro",
   "voice": "coach",
   "text": "This is Pebble Tortoise. Pebble made this chocolate bar for snack time. It has 8 squares, and 4 friends are going to share it.",
-  "ms": 8651,
-  "lufs": -20,
-  "tp": -2.3,
+  "ms": 8381,
+  "lufs": -21.3,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -57.5,
-  "headPeak": -45.5,
-  "tailRms": -59,
-  "tailPeak": -44.4,
-  "heard": "This is Pebble Tortoise. Pebble made this chocolate bar for snack time. It has eight squares, and four friends are going to share it.",
-  "match": 1
+  "headRms": -69.4,
+  "headPeak": -50.2,
+  "tailRms": -61.5,
+  "tailPeak": -48.2,
+  "heard": "This is Pebble Tortoise. Pebble made this chocolate bar for snack time. It has eight squares and four friends are going to share it.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.814,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 139 Hz)"
+   },
+   {
+    "t": 3.288,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 139 Hz)"
+   },
+   {
+    "t": 3.494,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 139 Hz)"
+   }
+  ]
  },
  "ep.share.plates": {
   "id": "ep.share.plates",
   "voice": "coach",
   "text": "Here is a plate for each of the 4 friends. Sharing is only fair if every friend gets a piece the same size.",
-  "ms": 6376,
-  "lufs": -20,
-  "tp": -3.5,
+  "ms": 6949,
+  "lufs": -20.2,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -62.2,
-  "headPeak": -47.5,
-  "tailRms": -66.8,
-  "tailPeak": -52.8,
+  "headRms": -60.4,
+  "headPeak": -44.5,
+  "tailRms": -63.2,
+  "tailPeak": -55.5,
   "heard": "Here is a plate for each of the four friends. Sharing is only fair if every friend gets a piece the same size.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.57,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 171 Hz)"
+   }
+  ]
  },
  "ep.share.cut": {
   "id": "ep.share.cut",
   "voice": "coach",
   "text": "You get to cut the bar for them. Tap between two squares to make a cut. Each cut makes one more piece, and we stop when there are 4 pieces.",
-  "ms": 9149,
-  "lufs": -20,
-  "tp": -2.3,
+  "ms": 9030,
+  "lufs": -21.2,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -58.3,
-  "headPeak": -43,
-  "tailRms": -57,
-  "tailPeak": -40,
+  "headRms": -66.7,
+  "headPeak": -50.2,
+  "tailRms": -65.5,
+  "tailPeak": -52.4,
   "heard": "You get to cut the bar for them. Tap between two squares to make a cut. Each cut makes one more piece, and we stop when there are four pieces.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.637,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 185 Hz)"
+   },
+   {
+    "t": 2.317,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 185 Hz)"
+   },
+   {
+    "t": 4.139,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 185 Hz)"
+   },
+   {
+    "t": 5.279,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 78 Hz; the clip's pitch 185 Hz)"
+   },
+   {
+    "t": 6.998,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 185 Hz)"
+   },
+   {
+    "t": 8.437,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 91 Hz; the clip's pitch 185 Hz)"
+   }
+  ]
  },
  "ep.share.try.you": {
   "id": "ep.share.try.you",
   "voice": "coach",
   "text": "Let's see your cut. Each piece goes onto a plate, and then the pieces stand up side by side, so we can compare them.",
-  "ms": 7059,
-  "lufs": -20.1,
-  "tp": -2.9,
+  "ms": 7314,
+  "lufs": -20.8,
+  "tp": -1.9,
   "fullScale": 0,
-  "headRms": -67,
-  "headPeak": -56.1,
-  "tailRms": -65.8,
-  "tailPeak": -54.4,
-  "heard": "Let's see your cut. Each piece goes onto a plate, and then the pieces stand up side by side, so we can compare them.",
-  "match": 1
+  "headRms": -48.6,
+  "headPeak": -30.9,
+  "tailRms": -65.1,
+  "tailPeak": -56.5,
+  "heard": "Let's see your cut. Each piece goes onto a plate and then the pieces stand up side by side so we can compare them.",
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.try.again": {
   "id": "ep.share.try.again",
   "voice": "coach",
   "text": "Let's see your new cut. The pieces go onto the plates and stand up again.",
-  "ms": 4390,
-  "lufs": -20.3,
-  "tp": -3.6,
+  "ms": 4525,
+  "lufs": -20.1,
+  "tp": -4.5,
   "fullScale": 0,
-  "headRms": -65.1,
-  "headPeak": -50.1,
-  "tailRms": -45,
-  "tailPeak": -32.5,
+  "headRms": -63,
+  "headPeak": -47.6,
+  "tailRms": -62.2,
+  "tailPeak": -49.7,
   "heard": "Let's see your new cut. The pieces go onto the plates and stand up again.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.944,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 200 Hz)"
+   }
+  ]
  },
  "ep.share.try.together": {
   "id": "ep.share.try.together",
   "voice": "coach",
-  "text": "Let's see the pieces we cut together. They go onto the plates and stand up.",
-  "ms": 5009,
-  "lufs": -20.1,
-  "tp": -2.7,
+  "text": "Let's see the pieces we cut together. They go onto the plates and stand up side by side.",
+  "ms": 5523,
+  "lufs": -23.4,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -56.9,
-  "headPeak": -43.3,
-  "tailRms": -64.1,
-  "tailPeak": -51.2,
-  "heard": "Let's see the pieces we cut together. They go onto the plates and stand up.",
-  "match": 1
+  "headRms": -66.9,
+  "headPeak": -50.9,
+  "tailRms": -64.3,
+  "tailPeak": -52,
+  "heard": "Let's see the pieces we cut together. They go onto the plates and stand up side by side.",
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.try.last": {
   "id": "ep.share.try.last",
   "voice": "coach",
-  "text": "Let's see your cut. The pieces go onto the 3 plates and stand up.",
-  "ms": 4570,
+  "text": "Let's see your cut. The pieces go onto the 3 plates and stand up side by side.",
+  "ms": 5618,
   "lufs": -20,
-  "tp": -1.9,
+  "tp": -2.2,
   "fullScale": 0,
-  "headRms": -63.5,
-  "headPeak": -49.5,
-  "tailRms": -63.2,
-  "tailPeak": -49.5,
-  "heard": "Let's see your cut. The pieces go onto the three plates and stand up.",
-  "match": 1
+  "headRms": -52.6,
+  "headPeak": -35,
+  "tailRms": -63.7,
+  "tailPeak": -56.4,
+  "heard": "Let's see your cut. The pieces go onto the three plates and stand up side by side.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.75,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 166 Hz)"
+   }
+  ]
  },
  "ep.share.fair": {
   "id": "ep.share.fair",
   "voice": "coach",
   "text": "Your pieces are all the same size, {n} squares each, so no friend gets more chocolate than another. That's a fair share.",
-  "ms": 6366,
-  "lufs": -20.1,
-  "tp": -2.5,
+  "ms": 6316,
+  "lufs": -20.7,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -63.6,
-  "headPeak": -52.6,
-  "tailRms": -64,
-  "tailPeak": -50.3,
+  "headRms": -68.2,
+  "headPeak": -52.4,
+  "tailRms": -68.2,
+  "tailPeak": -54.7,
   "heard": "Your pieces are all the same size, so no friend gets more chocolate than another. That's a fair share.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.051,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 178 Hz)"
+   }
+  ]
  },
  "ep.share.fair.together": {
   "id": "ep.share.fair.together",
   "voice": "coach",
   "text": "Now the pieces are all the same size, {n} squares each, so no friend gets more chocolate than another. That's a fair share.",
-  "ms": 6585,
-  "lufs": -20,
-  "tp": -3.2,
+  "ms": 6426,
+  "lufs": -22.3,
+  "tp": -1.8,
   "fullScale": 0,
-  "headRms": -54.9,
-  "headPeak": -36.9,
-  "tailRms": -64.7,
-  "tailPeak": -53.4,
+  "headRms": -67.6,
+  "headPeak": -51.4,
+  "tailRms": -66.2,
+  "tailPeak": -54.6,
   "heard": "Now the pieces are all the same size, so no friend gets more chocolate than another. That's a fair share.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.unfair": {
   "id": "ep.share.unfair",
   "voice": "coach",
   "text": "Your pieces aren't all the same size. Count the squares: the smallest piece has {n} and the biggest has {m}. So one friend would get less chocolate than another, and that isn't fair yet.",
-  "ms": 11930,
-  "lufs": -20.1,
-  "tp": -2.7,
+  "ms": 10985,
+  "lufs": -22.4,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -62.7,
-  "headPeak": -49.5,
-  "tailRms": -64.6,
-  "tailPeak": -51.1,
-  "heard": "Your pieces aren't all the same size. Count the square. The smallest piece has fewer than the biggest. So one friend would get less chocolate than another. And that isn't fair yet.",
-  "match": 0.993
+  "headRms": -65.3,
+  "headPeak": -52.3,
+  "tailRms": -63.5,
+  "tailPeak": -57.2,
+  "heard": "Your pieces aren't all the same size. Count the squares. The smallest piece has fewer than the biggest. So one friend would get less chocolate than another, and that isn't fair yet.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.017,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 146 Hz)"
+   },
+   {
+    "t": 2.662,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 146 Hz)"
+   }
+  ]
  },
  "ep.share.again": {
   "id": "ep.share.again",
   "voice": "coach",
   "text": "The pieces go back together into one whole bar. Try cutting it again, so that all {n} pieces have the same number of squares.",
-  "ms": 7867,
-  "lufs": -20.1,
-  "tp": -3.2,
+  "ms": 7363,
+  "lufs": -23.1,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -55.7,
-  "headPeak": -31.8,
-  "tailRms": -57.5,
-  "tailPeak": -41.8,
+  "headRms": -65.6,
+  "headPeak": -50.3,
+  "tailRms": -68.6,
+  "tailPeak": -55.3,
   "heard": "The pieces go back together into one whole bar. Try cutting it again so that all the pieces have the same number of squares.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.247,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 179 Hz)"
+   },
+   {
+    "t": 0.901,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 179 Hz)"
+   },
+   {
+    "t": 1.074,
+    "kind": "lone burst",
+    "size": -37.897504930606715,
+    "why": "11 ms of sound (7 ms within 12 dB of its peak, -38 dBFS) alone between 23 ms and 27 ms of near silence"
+   },
+   {
+    "t": 3.59,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 179 Hz)"
+   }
+  ]
  },
  "ep.share.together": {
   "id": "ep.share.together",
   "voice": "coach",
   "text": "Cutting pieces that are all the same size is hard to do in one go, so let's do it together in two steps: first 2 pieces the same size, then each of those into 2.",
-  "ms": 11060,
-  "lufs": -20,
-  "tp": -2.5,
+  "ms": 10711,
+  "lufs": -22.8,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -52.2,
-  "headPeak": -38.6,
-  "tailRms": -56.4,
-  "tailPeak": -42.8,
+  "headRms": -52.7,
+  "headPeak": -36.2,
+  "tailRms": -65.2,
+  "tailPeak": -56.3,
   "heard": "Cutting pieces that are all the same size is hard to do in one go, so let's do it together in two steps. First two pieces the same size, then each of those into two.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.465,
+    "kind": "lone burst",
+    "size": -42.6511742862289,
+    "why": "10 ms of sound (10 ms within 12 dB of its peak, -43 dBFS) alone between 12 ms and 72 ms of near silence"
+   }
+  ]
  },
  "ep.share.half": {
   "id": "ep.share.half",
   "voice": "coach",
   "text": "First, cut the bar in half. Halves are 2 pieces the same size, so the cut goes in the middle, with the same number of squares on each side.",
-  "ms": 9040,
-  "lufs": -20,
-  "tp": -2.6,
+  "ms": 10566,
+  "lufs": -20.3,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -64.3,
-  "headPeak": -51,
-  "tailRms": -63,
-  "tailPeak": -48.4,
-  "heard": "First, cut the bar in half. Halves are two pieces the same size, so the cut goes in the middle, with the same number of squares on each side.",
-  "match": 1
+  "headRms": -66.5,
+  "headPeak": -56.3,
+  "tailRms": -64.2,
+  "tailPeak": -56.4,
+  "heard": "First, cut the bar in half. Halves are two pieces the same size, so the cut goes in the middle with the same number of squares on each side.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.605,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 135 Hz)"
+   }
+  ]
  },
  "ep.share.half.yes": {
   "id": "ep.share.half.yes",
   "voice": "coach",
   "text": "Both halves are {n} squares long, so they're the same size, and that cut is right in the middle.",
-  "ms": 6456,
-  "lufs": -20,
-  "tp": -2.6,
+  "ms": 6381,
+  "lufs": -21.5,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -49.7,
-  "headPeak": -32.2,
-  "tailRms": -47.3,
-  "tailPeak": -34.6,
+  "headRms": -68.6,
+  "headPeak": -54.1,
+  "tailRms": -64.2,
+  "tailPeak": -53.7,
   "heard": "Both halves have the same number of squares, so they're the same size, and that cut is right in the middle.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.317,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 170 Hz)"
+   },
+   {
+    "t": 4.819,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 170 Hz)"
+   }
+  ]
  },
  "ep.share.eight.half.no": {
   "id": "ep.share.eight.half.no",
   "voice": "coach",
   "text": "Those two pieces are {n} squares and {m} squares, so that cut isn't in the middle. 4 and 4 make 8, so the middle has 4 squares on each side.",
-  "ms": 8795,
-  "lufs": -19.9,
-  "tp": -2.7,
+  "ms": 9239,
+  "lufs": -20.3,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -53.9,
-  "headPeak": -33.5,
-  "tailRms": -65.7,
-  "tailPeak": -52.6,
+  "headRms": -64.4,
+  "headPeak": -49.4,
+  "tailRms": -63.6,
+  "tailPeak": -54.5,
   "heard": "Those two pieces aren't the same size, so that cut isn't in the middle. Four and four make eight, so the middle has four squares on each side.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.976,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 70 Hz; the clip's pitch 152 Hz)"
+   }
+  ]
  },
  "ep.share.eight.quarter": {
   "id": "ep.share.eight.quarter",
   "voice": "coach",
   "text": "Now cut each half in half the same way. Each half is 4 squares long, so its middle has 2 squares on each side. Then all 4 pieces will be the same size.",
-  "ms": 10566,
-  "lufs": -20,
-  "tp": -2.4,
+  "ms": 12282,
+  "lufs": -21.6,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -57.3,
-  "headPeak": -44.7,
-  "tailRms": -63.8,
-  "tailPeak": -49,
+  "headRms": -62.8,
+  "headPeak": -46.7,
+  "tailRms": -62.8,
+  "tailPeak": -49.6,
   "heard": "Now cut each half in half the same way. Each half is four squares long, so its middle has two squares on each side. Then all four pieces will be the same size.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.432,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 132 Hz)"
+   }
+  ]
  },
  "ep.share.quarter.yes": {
   "id": "ep.share.quarter.yes",
   "voice": "coach",
   "text": "That cut is right in the middle of a half, with {n} squares on each side. Now do the same in the other half.",
-  "ms": 7503,
-  "lufs": -19.9,
-  "tp": -2.3,
+  "ms": 7394,
+  "lufs": -22.1,
+  "tp": -2.4,
   "fullScale": 0,
   "headRms": -67.3,
-  "headPeak": -55.3,
-  "tailRms": -65.3,
-  "tailPeak": -51.4,
+  "headPeak": -54.5,
+  "tailRms": -62.5,
+  "tailPeak": -44.8,
   "heard": "That cut is right in the middle of a half, with the same number of squares on each side. Now do the same in the other half.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.556,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 208 Hz)"
+   }
+  ]
  },
  "ep.share.eight.quarter.no": {
   "id": "ep.share.eight.quarter.no",
   "voice": "coach",
   "text": "Those pieces aren't the same size, so that cut isn't in the middle of a half. Each half has 4 squares, so its middle has 2 squares on each side.",
-  "ms": 9015,
+  "ms": 9650,
   "lufs": -20,
-  "tp": -3.1,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -55.4,
-  "headPeak": -40.8,
+  "headRms": -60.3,
+  "headPeak": -42.8,
   "tailRms": -62.9,
-  "tailPeak": -47.5,
+  "tailPeak": -54.3,
   "heard": "Those pieces aren't the same size, so that cut isn't in the middle of a half. Each half has four squares, so its middle has two squares on each side.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.735,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 129 Hz)"
+   }
+  ]
  },
  "ep.share.twelve.half.no": {
   "id": "ep.share.twelve.half.no",
   "voice": "coach",
   "text": "Those two pieces are {n} squares and {m} squares, so that cut isn't in the middle. 6 and 6 make 12, so the middle has 6 squares on each side.",
-  "ms": 9394,
-  "lufs": -20,
-  "tp": -3.3,
+  "ms": 9319,
+  "lufs": -21.8,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -59.1,
-  "headPeak": -46.3,
-  "tailRms": -64.1,
-  "tailPeak": -50,
+  "headRms": -67.2,
+  "headPeak": -51.6,
+  "tailRms": -63.6,
+  "tailPeak": -49.1,
   "heard": "Those two pieces aren't the same size, so that cut isn't in the middle. Six and six make twelve, so the middle has six squares on each side.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.831,
+    "kind": "lone burst",
+    "size": -32.92858333082101,
+    "why": "14 ms of sound (6 ms within 12 dB of its peak, -33 dBFS) alone between 13 ms and 45 ms of near silence"
+   },
+   {
+    "t": 2.904,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 130 Hz)"
+   }
+  ]
  },
  "ep.share.twelve.quarter": {
   "id": "ep.share.twelve.quarter",
   "voice": "coach",
   "text": "Now cut each half in half the same way. Each half is 6 squares long, so its middle has 3 squares on each side. Then all 4 pieces will be the same size.",
-  "ms": 10337,
-  "lufs": -20,
-  "tp": -2.7,
+  "ms": 12437,
+  "lufs": -22.8,
+  "tp": -2.8,
   "fullScale": 0,
-  "headRms": -64.8,
-  "headPeak": -54,
-  "tailRms": -62.4,
-  "tailPeak": -47.5,
-  "heard": "Now cut each half and half the same way. Each half is six squares long, so its middle has three squares on each side. Then all four pieces will be the same size.",
-  "match": 0.983
+  "headRms": -67.6,
+  "headPeak": -52.9,
+  "tailRms": -69.4,
+  "tailPeak": -56,
+  "heard": "Now cut each half in half the same way. Each half is six squares long, so its middle has three squares on each side. Then all four pieces will be the same size.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.433,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 138 Hz)"
+   }
+  ]
  },
  "ep.share.twelve.quarter.no": {
   "id": "ep.share.twelve.quarter.no",
   "voice": "coach",
   "text": "Those pieces aren't the same size, so that cut isn't in the middle of a half. Each half has 6 squares, so its middle has 3 squares on each side.",
-  "ms": 9449,
-  "lufs": -20,
-  "tp": -1.9,
+  "ms": 9219,
+  "lufs": -20.4,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -61.3,
-  "headPeak": -43.2,
-  "tailRms": -61.9,
-  "tailPeak": -47.6,
+  "headRms": -63,
+  "headPeak": -46.2,
+  "tailRms": -63.9,
+  "tailPeak": -56.6,
   "heard": "Those pieces aren't the same size, so that cut isn't in the middle of a half. Each half has six squares, so its middle has three squares on each side.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.617,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 132 Hz)"
+   }
+  ]
  },
  "ep.share.name": {
   "id": "ep.share.name",
   "voice": "coach",
   "text": "These 4 pieces are all the same size, so they are equal pieces. Each one is one of 4 equal pieces, so it is called one fourth, and we write it like this.",
-  "ms": 10456,
-  "lufs": -19.9,
-  "tp": -3.2,
+  "ms": 12302,
+  "lufs": -20.6,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -57.5,
-  "headPeak": -45,
-  "tailRms": -59,
-  "tailPeak": -42.4,
+  "headRms": -50.3,
+  "headPeak": -33.2,
+  "tailRms": -63.4,
+  "tailPeak": -48.1,
   "heard": "These four pieces are all the same size, so they are equal pieces. Each one is one of four equal pieces, so it is called one-fourth, and we write it like this.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.46,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 130 Hz)"
+   },
+   {
+    "t": 10.775,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 130 Hz)"
+   }
+  ]
  },
  "ep.share.name.why": {
   "id": "ep.share.name.why",
   "voice": "coach",
   "text": "The 4 on the bottom says the whole bar was cut into 4 equal pieces. The 1 on top says we mean 1 of those pieces.",
-  "ms": 7852,
-  "lufs": -19.9,
-  "tp": -4.6,
+  "ms": 8561,
+  "lufs": -20.8,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -65.1,
-  "headPeak": -50.9,
-  "tailRms": -64,
-  "tailPeak": -47.8,
+  "headRms": -66.1,
+  "headPeak": -49.9,
+  "tailRms": -66.5,
+  "tailPeak": -53.1,
   "heard": "The four on the bottom says the whole bar was cut into four equal pieces. The one on top says we mean one of those pieces.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.122,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 143 Hz)"
+   }
+  ]
  },
  "ep.share.try.buddy": {
   "id": "ep.share.try.buddy",
   "voice": "coach",
   "text": "Now your buddy's idea. Your buddy cuts a bar the same size into 4 pieces, and thinks each piece is one fourth, because there are 4 of them.",
-  "ms": 9045,
-  "lufs": -20,
-  "tp": -2.5,
+  "ms": 9364,
+  "lufs": -20.9,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -64.1,
-  "headPeak": -53.5,
-  "tailRms": -61.7,
-  "tailPeak": -46.6,
+  "headRms": -68.1,
+  "headPeak": -52.4,
+  "tailRms": -64.7,
+  "tailPeak": -53.5,
   "heard": "Now your buddy's idea. Your buddy cuts a bar the same size into four pieces and thinks each piece is one-fourth because there are four of them.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.839,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 159 Hz)"
+   }
+  ]
  },
  "ep.share.buddy.ask": {
   "id": "ep.share.buddy.ask",
   "voice": "coach",
   "text": "Your buddy's bar is the lighter one, at the front. Is each of its 4 pieces one fourth of the bar?",
-  "ms": 6186,
-  "lufs": -20,
-  "tp": -4.3,
+  "ms": 6321,
+  "lufs": -20.6,
+  "tp": -1.8,
   "fullScale": 0,
-  "headRms": -58.4,
-  "headPeak": -50.1,
-  "tailRms": -64.6,
-  "tailPeak": -52.9,
-  "heard": "Your buddy's bar is the lighter one at the front. Is each of its four pieces one-fourth of the bar?",
-  "match": 1
+  "headRms": -57.1,
+  "headPeak": -32.1,
+  "tailRms": -66.1,
+  "tailPeak": -50.4,
+  "heard": "Your buddy's bar is the lighter one, at the front. Is each of its four pieces one-fourth of the bar?",
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.try.test": {
   "id": "ep.share.try.test",
   "voice": "coach",
   "text": "Let's test your buddy's pieces. They stand up next to your fair ones.",
-  "ms": 4405,
-  "lufs": -20,
-  "tp": -2.1,
+  "ms": 4151,
+  "lufs": -20.3,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -62.3,
-  "headPeak": -52.6,
-  "tailRms": -62.3,
-  "tailPeak": -49.6,
+  "headRms": -58.6,
+  "headPeak": -40.3,
+  "tailRms": -60.7,
+  "tailPeak": -45.3,
   "heard": "Let's test your buddy's pieces. They stand up next to your fair ones.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.buddy.yes": {
   "id": "ep.share.buddy.yes",
   "voice": "coach",
   "text": "You said yes, and your buddy's bar does have 4 pieces. But one fourth of this bar is 2 squares, like each of your pieces. Your buddy's are 1, 1, 3 and 3 squares, so none is one fourth.",
-  "ms": 13420,
-  "lufs": -19.9,
-  "tp": -2.6,
+  "ms": 12831,
+  "lufs": -21,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -64.2,
-  "headPeak": -51.9,
-  "tailRms": -62.8,
-  "tailPeak": -48.2,
-  "heard": "You said yes, and your buddy's bar does have four pieces. But one-fourth of this bar is two squares, like each of your pieces. Your buddies are one, one-three, and three squares, so none is one-fourth.",
-  "match": 0.986
+  "headRms": -69.3,
+  "headPeak": -54.2,
+  "tailRms": -62,
+  "tailPeak": -46.8,
+  "heard": "You said yes, and your buddy's bar has four pieces. But one-fourth of this bar is two squares, like each of your pieces. Your buddy's are one, one, three, and three squares, so none is one-fourth.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.889,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 142 Hz)"
+   }
+  ]
  },
  "ep.share.buddy.no": {
   "id": "ep.share.buddy.no",
   "voice": "coach",
   "text": "You were right to say no. One fourth of this bar is 2 squares, like each of your pieces. Your buddy's pieces are 1, 1, 3 and 3 squares, so none of them is one fourth.",
-  "ms": 11798,
-  "lufs": -20,
-  "tp": -2.4,
+  "ms": 11783,
+  "lufs": -20.2,
+  "tp": -1.8,
   "fullScale": 0,
-  "headRms": -64.9,
-  "headPeak": -55.3,
-  "tailRms": -59,
-  "tailPeak": -44.5,
-  "heard": "You were right to say no. One-fourth of this bar is two squares, like each of your pieces. Your buddy's pieces are one, one, three, and three squares, so none of them is one-fourth.",
-  "match": 1
+  "headRms": -67.1,
+  "headPeak": -51,
+  "tailRms": -63.8,
+  "tailPeak": -46.9,
+  "heard": "You were right to say no. One-fourth of this bar is two squares, like each of your pieces. Your buddy's pieces are one, one, three and three squares, so none of them is one-fourth.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.063,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 161 Hz)"
+   }
+  ]
  },
  "ep.share.buddy.why": {
   "id": "ep.share.buddy.why",
   "voice": "coach",
   "text": "So 4 pieces are not always fourths. They are fourths only when all 4 are the same size.",
-  "ms": 6086,
-  "lufs": -20.2,
-  "tp": -3.9,
+  "ms": 6565,
+  "lufs": -22.4,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -59.9,
-  "headPeak": -41.6,
-  "tailRms": -64.6,
-  "tailPeak": -49.5,
-  "heard": "So four pieces are not always fourths. They are fourths only when all four are in the same size.",
-  "match": 0.973
+  "headRms": -62,
+  "headPeak": -43.1,
+  "tailRms": -64.4,
+  "tailPeak": -50.2,
+  "heard": "So, four pieces are not always fourths. They are fourths only when all four are the same size.",
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.more": {
   "id": "ep.share.more",
   "voice": "coach",
   "text": "Pebble wonders what would happen if 8 friends shared a bar the same size. Each piece would be one of 8 equal pieces, so it would be called one eighth, written 1/8.",
-  "ms": 10342,
-  "lufs": -20,
-  "tp": -3.8,
+  "ms": 9738,
+  "lufs": -20.8,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -65.4,
-  "headPeak": -55.3,
-  "tailRms": -47.6,
-  "tailPeak": -32.7,
+  "headRms": -66.5,
+  "headPeak": -54.8,
+  "tailRms": -61.1,
+  "tailPeak": -45.9,
   "heard": "Pebble wonders what would happen if eight friends shared a bar the same size. Each piece would be one of eight equal pieces, so it would be called one-eighth.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.022,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 155 Hz)"
+   },
+   {
+    "t": 6.866,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 155 Hz)"
+   },
+   {
+    "t": 8.414,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 155 Hz)"
+   }
+  ]
  },
  "ep.share.which": {
   "id": "ep.share.which",
   "voice": "coach",
   "text": "Pebble thinks one eighth is more chocolate than one fourth, because 8 is more than 4. What do you think? Which piece has more chocolate?",
-  "ms": 9149,
-  "lufs": -20,
-  "tp": -3.2,
+  "ms": 8860,
+  "lufs": -20.1,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -60.9,
-  "headPeak": -50.4,
-  "tailRms": -56.2,
-  "tailPeak": -41,
+  "headRms": -54.8,
+  "headPeak": -37.3,
+  "tailRms": -62.6,
+  "tailPeak": -49.6,
   "heard": "Pebble thinks one-eighth is more chocolate than one-fourth, because eight is more than four. What do you think? Which piece has more chocolate?",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.248,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 96 Hz; the clip's pitch 176 Hz)"
+   },
+   {
+    "t": 8.49,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 95 Hz; the clip's pitch 176 Hz)"
+   }
+  ]
  },
  "ep.share.try.pal": {
   "id": "ep.share.try.pal",
   "voice": "coach",
   "text": "Let's test Pebble's idea. Pebble cuts a bar the same size into 8 equal pieces, and one of them stands next to your fourths.",
-  "ms": 8501,
-  "lufs": -20,
-  "tp": -2.7,
+  "ms": 8561,
+  "lufs": -21.6,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -56.7,
-  "headPeak": -42.5,
-  "tailRms": -61.4,
-  "tailPeak": -44.9,
+  "headRms": -57,
+  "headPeak": -37,
+  "tailRms": -66.2,
+  "tailPeak": -51.5,
   "heard": "Let's test Pebble's idea. Pebble cuts a bar the same size into eight equal pieces, and one of them stands next to your fourths.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.464,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 152 Hz)"
+   },
+   {
+    "t": 0.836,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 152 Hz)"
+   },
+   {
+    "t": 2.642,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 152 Hz)"
+   }
+  ]
  },
  "ep.share.eighth.you": {
   "id": "ep.share.eighth.you",
   "voice": "coach",
   "text": "You were right: one eighth is less chocolate than one fourth. One eighth is only 1 square, and one fourth is 2 squares.",
-  "ms": 7523,
+  "ms": 8261,
   "lufs": -20,
-  "tp": -2.5,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -58.9,
-  "headPeak": -46.4,
-  "tailRms": -59.6,
-  "tailPeak": -42.4,
-  "heard": "You were right. One-eighth is less chocolate than one-fourth. One-eighth is only one square, and one-fourth is two squares.",
-  "match": 1
+  "headRms": -61.6,
+  "headPeak": -44.8,
+  "tailRms": -62.5,
+  "tailPeak": -48,
+  "heard": "You were right! One-eighth is less chocolate than one-fourth. One-eighth is only one square, and one-fourth is two squares.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.414,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 113 Hz; the clip's pitch 203 Hz)"
+   }
+  ]
  },
  "ep.share.eighth.pal": {
   "id": "ep.share.eighth.pal",
   "voice": "coach",
   "text": "You and Pebble both picked one eighth, but look: one eighth is only 1 square, and one fourth is 2 squares. One eighth is less chocolate.",
-  "ms": 9139,
-  "lufs": -20,
-  "tp": -2.4,
+  "ms": 9379,
+  "lufs": -21.6,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -63.7,
-  "headPeak": -50.8,
-  "tailRms": -43.8,
-  "tailPeak": -27.2,
-  "heard": "You and Pebble both picked 1-8, but look. 1-8 is only one square, and 1-4 is two squares. 1-8 is less chocolate.",
-  "match": 0.949
+  "headRms": -67.8,
+  "headPeak": -51.4,
+  "tailRms": -64.4,
+  "tailPeak": -49.9,
+  "heard": "You and Pebble both picked one-eighth, but look! One-eighth is only one square, and one-fourth is two squares. One-eighth is less chocolate.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.568,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 167 Hz)"
+   },
+   {
+    "t": 2.813,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 167 Hz)"
+   },
+   {
+    "t": 8.978,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 167 Hz)"
+   }
+  ]
  },
  "ep.share.eighth.same": {
   "id": "ep.share.eighth.same",
   "voice": "coach",
   "text": "They aren't the same: one eighth is only 1 square, and one fourth is 2 squares. One eighth is less chocolate.",
-  "ms": 7174,
+  "ms": 8022,
   "lufs": -20,
-  "tp": -3.4,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -51.6,
-  "headPeak": -33.3,
-  "tailRms": -61.4,
-  "tailPeak": -45.6,
+  "headRms": -66,
+  "headPeak": -50.9,
+  "tailRms": -67,
+  "tailPeak": -53.1,
   "heard": "They aren't the same. One-eighth is only one square, and one-fourth is two squares. One-eighth is less chocolate.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 7.631,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 65 Hz; the clip's pitch 163 Hz)"
+   }
+  ]
  },
  "ep.share.eighth.why": {
   "id": "ep.share.eighth.why",
   "voice": "coach",
   "text": "8 is a bigger number than 4, but here it means the same bar was shared by more friends, so each piece had to be smaller.",
-  "ms": 7563,
-  "lufs": -20,
-  "tp": -3.6,
+  "ms": 7822,
+  "lufs": -20.1,
+  "tp": -2.4,
   "fullScale": 0,
-  "headRms": -30.4,
-  "headPeak": -13.6,
-  "tailRms": -64.8,
-  "tailPeak": -50.4,
+  "headRms": -66,
+  "headPeak": -48,
+  "tailRms": -62.4,
+  "tailPeak": -53.4,
   "heard": "Eight is a bigger number than four, but here it means the same bar was shared by more friends, so each piece had to be smaller.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.557,
+    "kind": "lone burst",
+    "size": -43.347498708732104,
+    "why": "11 ms of sound (11 ms within 12 dB of its peak, -43 dBFS) alone between 44 ms and 10 ms of near silence"
+   },
+   {
+    "t": 6.549,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 155 Hz)"
+   }
+  ]
  },
  "ep.share.last": {
   "id": "ep.share.last",
   "voice": "coach",
   "text": "Here's a new bar with 6 squares. This time 3 friends share it: your buddy, Pebble and you. Cut it so all 3 pieces are the same size.",
-  "ms": 9554,
-  "lufs": -20,
-  "tp": -2.1,
+  "ms": 10012,
+  "lufs": -20.7,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -57.2,
-  "headPeak": -44.7,
-  "tailRms": -65.2,
-  "tailPeak": -52.1,
-  "heard": "Here's a new bar with six squares. This time three friends share it. Your buddy, Pebble and you. Cut it so all three pieces are the same size.",
-  "match": 1
+  "headRms": -62.9,
+  "headPeak": -46.3,
+  "tailRms": -63.4,
+  "tailPeak": -47.8,
+  "heard": "Here's a new bar with six squares. This time, three friends share it. Your buddy, Pebble and you. Cut it so all three pieces are the same size.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 5.648,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 137 Hz)"
+   },
+   {
+    "t": 7.099,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 137 Hz)"
+   }
+  ]
  },
  "ep.share.hint": {
   "id": "ep.share.hint",
   "voice": "coach",
   "text": "The pieces go back together. Here's a way to find where to cut: 2 and 2 and 2 make 6, so each of the 3 friends can have 2 squares. Try a cut after every 2 squares.",
-  "ms": 11260,
-  "lufs": -20,
-  "tp": -2.2,
+  "ms": 12008,
+  "lufs": -22.8,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -44.6,
-  "headPeak": -20.7,
+  "headRms": -69.1,
+  "headPeak": -55,
   "tailRms": -66.7,
-  "tailPeak": -51.9,
+  "tailPeak": -50,
   "heard": "The pieces go back together. Here's a way to find where to cut. Two and two and two make six, so each of the three friends can have two squares. Try a cut after every two squares.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.233,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 168 Hz)"
+   },
+   {
+    "t": 0.902,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 168 Hz)"
+   },
+   {
+    "t": 3.352,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 168 Hz)"
+   },
+   {
+    "t": 9.703,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 168 Hz)"
+   },
+   {
+    "t": 10.074,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 168 Hz)"
+   }
+  ]
  },
  "ep.share.call": {
   "id": "ep.share.call",
   "voice": "coach",
   "text": "Each of you has one piece now. What is each piece called?",
-  "ms": 3672,
-  "lufs": -20.2,
-  "tp": -3.1,
+  "ms": 3951,
+  "lufs": -20,
+  "tp": -3.3,
   "fullScale": 0,
-  "headRms": -59.3,
-  "headPeak": -44.8,
-  "tailRms": -64.4,
-  "tailPeak": -51.6,
+  "headRms": -62.7,
+  "headPeak": -44.4,
+  "tailRms": -62.7,
+  "tailPeak": -52.1,
   "heard": "Each of you has one piece now. What is each piece called?",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.363,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 86 Hz; the clip's pitch 210 Hz)"
+   }
+  ]
  },
  "ep.share.try.name": {
   "id": "ep.share.try.name",
   "voice": "coach",
   "text": "Let's see what 1/{n} of this bar looks like, next to your pieces.",
-  "ms": 3208,
-  "lufs": -19.9,
-  "tp": -1.7,
+  "ms": 3333,
+  "lufs": -20.2,
+  "tp": -3.3,
   "fullScale": 0,
-  "headRms": -63.4,
-  "headPeak": -52.2,
-  "tailRms": -63.3,
-  "tailPeak": -47.9,
+  "headRms": -61.8,
+  "headPeak": -46.1,
+  "tailRms": -62.3,
+  "tailPeak": -47.3,
   "heard": "Let's see what your answer looks like next to your pieces.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.call.squares": {
   "id": "ep.share.call.squares",
   "voice": "coach",
   "text": "One sixth would be 1 of 6 equal pieces, and that is only 1 square of this bar. Each of your pieces is 2 squares.",
-  "ms": 7733,
-  "lufs": -20,
-  "tp": -3.1,
+  "ms": 8138,
+  "lufs": -23.2,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -64.8,
-  "headPeak": -53.1,
-  "tailRms": -57.2,
-  "tailPeak": -42.1,
-  "heard": "1 sixth would be one of six equal pieces, and that is only one square of this bar. Each of your pieces is two squares.",
-  "match": 1
+  "headRms": -57.6,
+  "headPeak": -39.5,
+  "tailRms": -64.5,
+  "tailPeak": -48.7,
+  "heard": "One-sixth would be one of six equal pieces, and that is only one square of this bar. Each of your pieces is two squares.",
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.call.half": {
   "id": "ep.share.call.half",
   "voice": "coach",
   "text": "One half would be 1 of 2 equal pieces, and that is 3 squares of this bar. Each of your pieces is 2 squares.",
-  "ms": 7673,
-  "lufs": -19.9,
-  "tp": -1.8,
+  "ms": 7728,
+  "lufs": -22.3,
+  "tp": -2.8,
   "fullScale": 0,
-  "headRms": -39.3,
-  "headPeak": -25.2,
-  "tailRms": -56.1,
-  "tailPeak": -38.9,
+  "headRms": -64.7,
+  "headPeak": -48.9,
+  "tailRms": -61.4,
+  "tailPeak": -43.8,
   "heard": "One half would be one of two equal pieces, and that is three squares of this bar. Each of your pieces is two squares.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.927,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 78 Hz; the clip's pitch 183 Hz)"
+   }
+  ]
  },
  "ep.share.call.why": {
   "id": "ep.share.call.why",
   "voice": "coach",
   "text": "The number on the bottom counts the equal pieces the bar was cut into, not its squares. This bar was cut into 3 equal pieces, so each piece is one third, written 1/3.",
-  "ms": 9638,
-  "lufs": -20,
-  "tp": -2.1,
+  "ms": 10312,
+  "lufs": -22.1,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -50.2,
-  "headPeak": -32.2,
-  "tailRms": -62.8,
-  "tailPeak": -49.5,
-  "heard": "The number on the bottom counts the equal pieces the bar was cut into, not its squares. This bar was cut into three equal pieces, so each piece is one-third.",
-  "match": 1
+  "headRms": -69.2,
+  "headPeak": -58.1,
+  "tailRms": -69.4,
+  "tailPeak": -59.7,
+  "heard": "The number on the bottom counts the equal pieces the bar was cut into, not its squares. This bar was cut into three equal pieces, so each piece is one third.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.366,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 147 Hz)"
+   },
+   {
+    "t": 3.223,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 147 Hz)"
+   }
+  ]
  },
  "ep.share.call.yes": {
   "id": "ep.share.call.yes",
   "voice": "coach",
   "text": "Yes. The bar was cut into 3 equal pieces, so each piece is one third, written 1/3. The 3 on the bottom counts the 3 pieces, not the 6 squares.",
-  "ms": 9026,
-  "lufs": -20,
+  "ms": 9948,
+  "lufs": -21.1,
   "tp": -1.5,
   "fullScale": 0,
-  "headRms": -52.5,
-  "headPeak": -36.6,
-  "tailRms": -60,
-  "tailPeak": -42.7,
-  "heard": "Yes, the bar was cut into three equal pieces, so each piece is one-third. The three on the bottom counts the three pieces, not the six squares.",
-  "match": 1
+  "headRms": -67.5,
+  "headPeak": -53.1,
+  "tailRms": -64.5,
+  "tailPeak": -50.6,
+  "heard": "Yes! The bar was cut into three equal pieces, so each piece is one third. The three on the bottom counts the three pieces, not the six squares.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.74,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 184 Hz)"
+   },
+   {
+    "t": 7.037,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 184 Hz)"
+   }
+  ]
  },
  "ep.share.try.give": {
   "id": "ep.share.try.give",
   "voice": "coach",
   "text": "Pebble isn't hungry yet, so Pebble gives its piece to you. Watch: it goes on top of your piece, on your plate.",
-  "ms": 6755,
-  "lufs": -20.5,
-  "tp": -1.5,
+  "ms": 7523,
+  "lufs": -22.2,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -63.5,
-  "headPeak": -52.4,
-  "tailRms": -63.2,
-  "tailPeak": -48.4,
-  "heard": "Pebble isn't hungry yet, so Pebble gives its piece to you. Watch! It goes on top of your piece, on your plate.",
-  "match": 1
+  "headRms": -59,
+  "headPeak": -43.7,
+  "tailRms": -69.1,
+  "tailPeak": -58.7,
+  "heard": "Pebble isn't hungry yet, so Pebble gives its piece to you. Watch. It goes on top of your piece, on your plate.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.147,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 189 Hz)"
+   },
+   {
+    "t": 2.395,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 189 Hz)"
+   },
+   {
+    "t": 3.124,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 101 Hz; the clip's pitch 189 Hz)"
+   },
+   {
+    "t": 6.204,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 89 Hz; the clip's pitch 189 Hz)"
+   }
+  ]
  },
  "ep.share.two.have": {
   "id": "ep.share.two.have",
   "voice": "coach",
   "text": "Now there are 2 pieces on your plate, and each one is one third of the bar. Remember, in 1/3 the 1 on top says we mean 1 of the 3 equal pieces.",
-  "ms": 11200,
-  "lufs": -20.1,
-  "tp": -3.2,
+  "ms": 11125,
+  "lufs": -20.4,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -48.4,
-  "headPeak": -29.6,
-  "tailRms": -59.7,
-  "tailPeak": -44,
+  "headRms": -59.9,
+  "headPeak": -44.6,
+  "tailRms": -64,
+  "tailPeak": -50.2,
   "heard": "Now there are two pieces on your plate, and each one is one-third of the bar. Remember, when we write one-third, the one on top says we mean one of the three equal pieces.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.936,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 147 Hz)"
+   },
+   {
+    "t": 2.222,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 147 Hz)"
+   }
+  ]
  },
  "ep.share.two.ask": {
   "id": "ep.share.two.ask",
   "voice": "coach",
   "text": "So how much of the bar is on your plate?",
-  "ms": 2115,
-  "lufs": -20,
-  "tp": -4.5,
+  "ms": 2784,
+  "lufs": -20.1,
+  "tp": -2.2,
   "fullScale": 0,
-  "headRms": -65.4,
-  "headPeak": -54.8,
-  "tailRms": -60,
-  "tailPeak": -44.6,
-  "heard": "So how much of the bar is on your plate?",
-  "match": 1
+  "headRms": -44,
+  "headPeak": -27.2,
+  "tailRms": -65.4,
+  "tailPeak": -51.1,
+  "heard": "So, how much of the bar is on your plate?",
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.try.six": {
   "id": "ep.share.try.six",
   "voice": "coach",
   "text": "Let's see what 2/6 of this bar would be. Here is a bar just like it, cut into 6 equal pieces, and 2 of those pieces stand next to your plate.",
-  "ms": 10087,
-  "lufs": -20.2,
+  "ms": 9823,
+  "lufs": -23.6,
   "tp": -1.6,
   "fullScale": 0,
   "headRms": -64.1,
-  "headPeak": -53.5,
-  "tailRms": -60.8,
-  "tailPeak": -43.7,
-  "heard": "Let's see what 2 sixths of this bar would be. Here is a bar just like it, cut into six equal pieces, and two of those pieces stand next to your plate.",
-  "match": 1
+  "headPeak": -48.2,
+  "tailRms": -64.4,
+  "tailPeak": -50.3,
+  "heard": "Let's see what two-sixths of this bar would be. Here is a bar just like it, cut into six equal pieces, and two of those pieces stand next to your plate.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.616,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 170 Hz)"
+   },
+   {
+    "t": 5.281,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 170 Hz)"
+   },
+   {
+    "t": 7.356,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 170 Hz)"
+   }
+  ]
  },
  "ep.share.six.show": {
   "id": "ep.share.six.show",
   "voice": "coach",
   "text": "2/6 of the bar is only these 2 squares. Your plate has 4 squares, twice as much, so the chocolate on your plate is more than 2/6.",
-  "ms": 8990,
-  "lufs": -19.9,
-  "tp": -2.2,
+  "ms": 9149,
+  "lufs": -21.5,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -63.7,
-  "headPeak": -54.1,
-  "tailRms": -60.4,
-  "tailPeak": -46.5,
+  "headRms": -67,
+  "headPeak": -57.2,
+  "tailRms": -59.5,
+  "tailPeak": -42.3,
   "heard": "Two-sixths of the bar is only these two squares. Your plate has four squares, twice as much, so the chocolate on your plate is more than two-sixths.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.521,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 185 Hz)"
+   }
+  ]
  },
  "ep.share.try.two": {
   "id": "ep.share.try.two",
   "voice": "coach",
   "text": "Let's check. Each piece gets its name, and then we count the thirds on your plate.",
-  "ms": 4799,
-  "lufs": -20.9,
-  "tp": -1.5,
+  "ms": 5383,
+  "lufs": -20.1,
+  "tp": -1.9,
   "fullScale": 0,
-  "headRms": -67,
-  "headPeak": -55.4,
-  "tailRms": -67,
-  "tailPeak": -54.1,
-  "heard": "Let's check. Each piece gets its name, and then we count the thirds on your plate.",
-  "match": 1
+  "headRms": -60.6,
+  "headPeak": -43.5,
+  "tailRms": -66.1,
+  "tailPeak": -54.7,
+  "heard": "Let's check. Each piece gets its name and then we count the thirds on your plate.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.681,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 155 Hz)"
+   }
+  ]
  },
  "ep.share.try.two.together": {
   "id": "ep.share.try.two.together",
   "voice": "coach",
   "text": "Let's work it out together. Each piece gets its name, and then we count the thirds on your plate.",
-  "ms": 5817,
-  "lufs": -20,
-  "tp": -3,
+  "ms": 5677,
+  "lufs": -20.2,
+  "tp": -1.9,
   "fullScale": 0,
-  "headRms": -61.9,
-  "headPeak": -48,
-  "tailRms": -62.9,
-  "tailPeak": -46.8,
-  "heard": "Let's work it out together. Each piece gets its name, and then we count the thirds on your plate.",
-  "match": 1
+  "headRms": -64.2,
+  "headPeak": -50,
+  "tailRms": -67.5,
+  "tailPeak": -51.2,
+  "heard": "Let's work it out together. Each piece gets its name and then we count the thirds on your plate.",
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.two.yes": {
   "id": "ep.share.two.yes",
   "voice": "coach",
   "text": "Yes, two thirds, written 2/3. Each piece is one third, and you have 2 of them. The 2 on top counts the thirds you have.",
-  "ms": 6986,
-  "lufs": -20.1,
-  "tp": -3.3,
+  "ms": 7754,
+  "lufs": -20.6,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -54.4,
-  "headPeak": -35.3,
-  "tailRms": -65.4,
-  "tailPeak": -51.8,
-  "heard": "Yes, two-thirds. Each piece is one-third, and you have two of them. The two on top counts the thirds you have.",
-  "match": 1
+  "headRms": -57.4,
+  "headPeak": -38.8,
+  "tailRms": -68.1,
+  "tailPeak": -53.4,
+  "heard": "Yes, two-thirds. Each piece is one-third and you have two of them. The two on top counts the thirds you have.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.856,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 115 Hz; the clip's pitch 212 Hz)"
+   },
+   {
+    "t": 6.361,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 212 Hz)"
+   }
+  ]
  },
  "ep.share.two.one": {
   "id": "ep.share.two.one",
   "voice": "coach",
   "text": "One third is only one piece. Your plate has 2 pieces, and each one is one third.",
-  "ms": 5354,
-  "lufs": -20.1,
-  "tp": -3.9,
+  "ms": 5922,
+  "lufs": -21.4,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -54.7,
-  "headPeak": -42.6,
-  "tailRms": -68.1,
-  "tailPeak": -55,
-  "heard": "One third is only one piece. Your plate has two pieces and each one is one third.",
-  "match": 1
+  "headRms": -68.2,
+  "headPeak": -55.1,
+  "tailRms": -65.7,
+  "tailPeak": -48.9,
+  "heard": "One third is only one piece. Your plate has two pieces, and each one is one third.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.746,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 156 Hz)"
+   },
+   {
+    "t": 4.223,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 156 Hz)"
+   }
+  ]
  },
  "ep.share.two.six": {
   "id": "ep.share.two.six",
   "voice": "coach",
   "text": "The number on the bottom says how many equal pieces the bar was cut into. Yours was cut into 3, not 6, so each piece is one third.",
-  "ms": 9050,
-  "lufs": -20.1,
-  "tp": -2.8,
+  "ms": 9002,
+  "lufs": -21.5,
+  "tp": -2.9,
   "fullScale": 0,
-  "headRms": -54.3,
-  "headPeak": -40.4,
-  "tailRms": -66.1,
-  "tailPeak": -53,
+  "headRms": -68.6,
+  "headPeak": -50.7,
+  "tailRms": -64.8,
+  "tailPeak": -55.4,
   "heard": "The number on the bottom says how many equal pieces the bar was cut into. Yours was cut into three, not six, so each piece is one-third.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.841,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 77 Hz; the clip's pitch 170 Hz)"
+   },
+   {
+    "t": 3.06,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 170 Hz)"
+   }
+  ]
  },
  "ep.share.two.top": {
   "id": "ep.share.two.top",
   "voice": "coach",
   "text": "The number on top counts the pieces you have. You have 2 thirds, so the top number is 2: two thirds, written 2/3.",
-  "ms": 6012,
-  "lufs": -20.1,
-  "tp": -2.3,
+  "ms": 6091,
+  "lufs": -24,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -51.2,
-  "headPeak": -39,
-  "tailRms": -56,
-  "tailPeak": -40.7,
+  "headRms": -69.8,
+  "headPeak": -59.9,
+  "tailRms": -65.6,
+  "tailPeak": -55,
   "heard": "The number on top counts the pieces you have. You have two thirds, so the top number is two.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.105,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 209 Hz)"
+   }
+  ]
  },
  "ep.share.own.ask": {
   "id": "ep.share.own.ask",
   "voice": "coach",
   "text": "Your buddy is about to eat its piece. How much of the bar is your buddy's piece?",
-  "ms": 4415,
-  "lufs": -19.9,
-  "tp": -4.7,
+  "ms": 4914,
+  "lufs": -22.3,
+  "tp": -2.4,
   "fullScale": 0,
-  "headRms": -38.5,
-  "headPeak": -21.6,
-  "tailRms": -62.5,
-  "tailPeak": -45.5,
+  "headRms": -57.5,
+  "headPeak": -37.5,
+  "tailRms": -67.5,
+  "tailPeak": -53.9,
   "heard": "Your buddy is about to eat its piece. How much of the bar is your buddy's piece?",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.own.yes": {
   "id": "ep.share.own.yes",
   "voice": "coach",
   "text": "Yes, one third. The bar was cut into 3 equal pieces, and your buddy has 1 of them.",
-  "ms": 5298,
-  "lufs": -20.1,
-  "tp": -3,
+  "ms": 6406,
+  "lufs": -20.4,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -56.6,
-  "headPeak": -41,
-  "tailRms": -56.1,
-  "tailPeak": -41.8,
-  "heard": "Yes, one-third. The bar was cut into three equal pieces, and your buddy has one of them.",
-  "match": 1
+  "headRms": -62.5,
+  "headPeak": -47.9,
+  "tailRms": -62.9,
+  "tailPeak": -54,
+  "heard": "Yes, one third. The bar was cut into three equal pieces and your buddy has one of them.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.806,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 205 Hz)"
+   },
+   {
+    "t": 4.776,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 106 Hz; the clip's pitch 205 Hz)"
+   }
+  ]
  },
  "ep.share.own.no": {
   "id": "ep.share.own.no",
   "voice": "coach",
   "text": "Your buddy has 1 of the 3 equal pieces of the bar, so its piece is one third, written 1/3.",
-  "ms": 5503,
-  "lufs": -20,
-  "tp": -2.8,
+  "ms": 5318,
+  "lufs": -20.1,
+  "tp": -2.6,
   "fullScale": 0,
-  "headRms": -53.6,
-  "headPeak": -40,
-  "tailRms": -63.3,
-  "tailPeak": -49.7,
+  "headRms": -64.9,
+  "headPeak": -48.5,
+  "tailRms": -59.6,
+  "tailPeak": -43.8,
   "heard": "Your buddy has one of the three equal pieces of the bar, so its piece is one-third.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.12,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 148 Hz)"
+   }
+  ]
  },
  "ep.share.eat": {
   "id": "ep.share.eat",
   "voice": "coach",
   "text": "Now your buddy eats its third of the bar. Your two thirds stay on your plate: 2 pieces, each one the same size as your buddy's piece.",
-  "ms": 8945,
-  "lufs": -20,
-  "tp": -2.8,
+  "ms": 8606,
+  "lufs": -21.4,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -55.7,
-  "headPeak": -41.1,
-  "tailRms": -65.3,
-  "tailPeak": -51.8,
+  "headRms": -65.8,
+  "headPeak": -51.4,
+  "tailRms": -65.9,
+  "tailPeak": -49.6,
   "heard": "Now your buddy eats its third of the bar. Your two-thirds stay on your plate. Two pieces, each one the same size as your buddy's piece.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.share.check": {
   "id": "ep.share.check",
   "voice": "coach",
   "text": "Here's a bar with 12 squares, and 4 friends will share it. Cut it so every friend gets a piece the same size.",
-  "ms": 7728,
-  "lufs": -19.9,
-  "tp": -2.1,
+  "ms": 7563,
+  "lufs": -20.7,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -56.9,
-  "headPeak": -42.4,
-  "tailRms": -66.3,
-  "tailPeak": -53.6,
+  "headRms": -64.3,
+  "headPeak": -49.9,
+  "tailRms": -64.4,
+  "tailPeak": -51.7,
   "heard": "Here's a bar with 12 squares and four friends will share it. Cut it so every friend gets a piece the same size.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.283,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 159 Hz)"
+   },
+   {
+    "t": 4.398,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 159 Hz)"
+   },
+   {
+    "t": 5.128,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 159 Hz)"
+   }
+  ]
  },
  "ep.share.check.call": {
   "id": "ep.share.check.call",
   "voice": "coach",
   "text": "Each friend has one piece now. What is each piece called?",
-  "ms": 3722,
-  "lufs": -20.2,
-  "tp": -2.9,
+  "ms": 3996,
+  "lufs": -20.1,
+  "tp": -3.9,
   "fullScale": 0,
-  "headRms": -51.4,
-  "headPeak": -37.8,
-  "tailRms": -61,
-  "tailPeak": -44.9,
+  "headRms": -56.1,
+  "headPeak": -39.2,
+  "tailRms": -65.7,
+  "tailPeak": -51.8,
   "heard": "Each friend has one piece now. What is each piece called?",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.339,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 221 Hz)"
+   },
+   {
+    "t": 3.42,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 221 Hz)"
+   }
+  ]
  },
  "ep.share.check.call.yes": {
   "id": "ep.share.check.call.yes",
   "voice": "coach",
   "text": "Yes. The bar was cut into 4 equal pieces, so each one is one fourth, written 1/4, even though this bar has 12 squares.",
-  "ms": 7089,
-  "lufs": -20,
-  "tp": -3.1,
+  "ms": 8042,
+  "lufs": -20.7,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -40.4,
-  "headPeak": -25.4,
-  "tailRms": -58.7,
-  "tailPeak": -42.9,
-  "heard": "Yes. The bar was cut into four equal pieces, so each one is one-fourth, even though this bar has 12 squares.",
-  "match": 1
+  "headRms": -60.8,
+  "headPeak": -43.5,
+  "tailRms": -67.9,
+  "tailPeak": -58,
+  "heard": "Yes! The bar was cut into four equal pieces, so each one is one-fourth, even though this bar has 12 squares.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.786,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 173 Hz)"
+   },
+   {
+    "t": 7.016,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 173 Hz)"
+   }
+  ]
  },
  "ep.share.check.call.no": {
   "id": "ep.share.check.call.no",
   "voice": "coach",
   "text": "Each piece is one of 4 equal pieces of the bar, so it is one fourth, written 1/4. The 4 on the bottom counts the 4 pieces, not the 12 squares.",
-  "ms": 9194,
-  "lufs": -20.1,
-  "tp": -3.1,
+  "ms": 9184,
+  "lufs": -21,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -59.9,
-  "headPeak": -35.3,
-  "tailRms": -60.6,
-  "tailPeak": -42,
+  "headRms": -53.1,
+  "headPeak": -33.9,
+  "tailRms": -65,
+  "tailPeak": -56.7,
   "heard": "Each piece is one of four equal pieces of the bar, so it is one-fourth. The four on the bottom counts the four pieces, not the twelve squares.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.055,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 144 Hz)"
+   },
+   {
+    "t": 6.204,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 144 Hz)"
+   }
+  ]
  },
  "ep.count.intro": {
   "id": "ep.count.intro",
@@ -14153,46 +14900,84 @@
   "id": "ep.share.unfair.again",
   "voice": "coach",
   "text": "Count the squares again: the smallest piece has {n} and the biggest has {m}. So one friend would still get less chocolate, and that isn't fair yet.",
-  "ms": 8970,
-  "lufs": -19.9,
-  "tp": -2.9,
+  "ms": 8900,
+  "lufs": -22.7,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -39.7,
-  "headPeak": -20.8,
-  "tailRms": -61.6,
-  "tailPeak": -45.9,
-  "heard": "Count the squares again. The smallest piece has fewer than the biggest. So one friend would still get less chocolate, and that isn't fair yet.",
-  "match": 1
+  "headRms": -67.3,
+  "headPeak": -59.6,
+  "tailRms": -66.9,
+  "tailPeak": -57.7,
+  "heard": "Count the squares again. The smallest piece has fewer than the biggest, so one friend would still get less chocolate, and that isn't fair yet.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.963,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 91 Hz; the clip's pitch 186 Hz)"
+   }
+  ]
  },
  "ep.share.hint.again": {
   "id": "ep.share.hint.again",
   "voice": "coach",
   "text": "The pieces go back together. Remember, 2 and 2 and 2 make 6, so try a cut after every 2 squares.",
-  "ms": 7094,
-  "lufs": -20,
-  "tp": -2.8,
+  "ms": 7832,
+  "lufs": -21.1,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -54.2,
-  "headPeak": -40,
-  "tailRms": -57.6,
-  "tailPeak": -37.8,
-  "heard": "The pieces go back together. Remember, 2 and 2 and 2 make 6, so try a cut after every 2 squares.",
-  "match": 1
+  "headRms": -64.2,
+  "headPeak": -50.6,
+  "tailRms": -60.5,
+  "tailPeak": -46.9,
+  "heard": "The pieces go back together. Remember, two and two and two make six. So try a cut after every two squares.",
+  "match": 1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.231,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 163 Hz)"
+   },
+   {
+    "t": 0.68,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 89 Hz; the clip's pitch 163 Hz)"
+   },
+   {
+    "t": 5.593,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 163 Hz)"
+   },
+   {
+    "t": 5.974,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 84 Hz; the clip's pitch 163 Hz)"
+   }
+  ]
  },
  "ep.share.fair.again": {
   "id": "ep.share.fair.again",
   "voice": "coach",
   "text": "Your {m} pieces are all the same size, {n} squares each, so this share is fair too.",
-  "ms": 3876,
-  "lufs": -20.2,
-  "tp": -4.8,
+  "ms": 4171,
+  "lufs": -20.1,
+  "tp": -2.8,
   "fullScale": 0,
-  "headRms": -68.6,
-  "headPeak": -53.8,
-  "tailRms": -63.4,
-  "tailPeak": -49.4,
+  "headRms": -61.4,
+  "headPeak": -43.8,
+  "tailRms": -63,
+  "tailPeak": -50,
   "heard": "Your pieces are all the same size, so this share is fair too.",
-  "match": 1
+  "match": 1,
+  "blips": [],
+  "warns": []
  },
  "ep.ten.intro": {
   "id": "ep.ten.intro",
@@ -15009,21 +15794,21 @@
   "id": "ep.teen.intro",
   "voice": "coach",
   "text": "Sprout Bunny has baked so many buns for the party that one tray is not enough. Here is a full tray, and here are more buns on a second tray.",
-  "ms": 8391,
-  "lufs": -20.1,
-  "tp": -2.4,
+  "ms": 8880,
+  "lufs": -20,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -55.1,
-  "headPeak": -35.7,
-  "tailRms": -51.8,
-  "tailPeak": -38.4,
+  "headRms": -68,
+  "headPeak": -54.4,
+  "tailRms": -65.6,
+  "tailPeak": -57.8,
   "blips": [],
   "warns": [
    {
-    "t": 3.726,
+    "t": 6.546,
     "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 70 Hz; the clip's pitch 182 Hz)"
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 70 Hz; the clip's pitch 172 Hz)"
    }
   ],
   "heard": "Sprout Bunny has baked so many buns for the party that one tray is not enough. Here is a full tray, and here are more buns on a second tray.",
@@ -15033,106 +15818,132 @@
   "id": "ep.teen.need",
   "voice": "coach",
   "text": "Every bun gets a marshmallow on top. So Sprout Bunny needs to know how many buns there are.",
-  "ms": 5503,
-  "lufs": -20.1,
-  "tp": -3.1,
+  "ms": 5792,
+  "lufs": -23.2,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -32.2,
-  "headPeak": -16.7,
-  "tailRms": -66.5,
-  "tailPeak": -52.7,
+  "headRms": -67.3,
+  "headPeak": -50.6,
+  "tailRms": -67,
+  "tailPeak": -53.9,
   "blips": [],
   "warns": [],
-  "heard": "Every bun gets a marshmallow on top. So Sprout Bunny needs to know how many buns there are.",
+  "heard": "Every bun gets a marshmallow on top, so Sprout Bunny needs to know how many buns there are.",
   "match": 1
  },
  "ep.teen.demo": {
   "id": "ep.teen.demo",
   "voice": "coach",
   "text": "Watch first. We do not have to count every bun. A full tray always has 10 buns.",
-  "ms": 4999,
+  "ms": 7329,
   "lufs": -20,
-  "tp": -3.2,
+  "tp": -2.2,
   "fullScale": 0,
-  "headRms": -45.9,
-  "headPeak": -25.5,
-  "tailRms": -56.1,
-  "tailPeak": -38.8,
+  "headRms": -50.7,
+  "headPeak": -36.7,
+  "tailRms": -60.9,
+  "tailPeak": -45.4,
   "blips": [],
   "warns": [
    {
-    "t": 1.993,
-    "kind": "lone burst",
-    "size": -30.916788099447356,
-    "why": "17 ms of sound (10 ms within 12 dB of its peak, -31 dBFS) alone between 18 ms and 118 ms of near silence"
+    "t": 2.381,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 133 Hz)"
+   },
+   {
+    "t": 3.311,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 133 Hz)"
+   },
+   {
+    "t": 4.665,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 133 Hz)"
    }
   ],
-  "heard": "Watch first. We do not have to count every bun. A full tray always has 10 buns.",
+  "heard": "Watch first. We do not have to count every bun. A full tray always has ten buns.",
   "match": 1
  },
  "ep.teen.demo.count": {
   "id": "ep.teen.demo.count",
   "voice": "coach",
-  "text": "So we start at 10 and count on: 11, 12, 13.",
-  "ms": 3976,
-  "lufs": -20.2,
-  "tp": -3.9,
+  "text": "So we start at 10 and count on from there: 11, 12, 13.",
+  "ms": 7443,
+  "lufs": -20.1,
+  "tp": -2,
   "fullScale": 0,
-  "headRms": -62.8,
-  "headPeak": -48.6,
-  "tailRms": -66,
-  "tailPeak": -54.7,
+  "headRms": -67.5,
+  "headPeak": -57.9,
+  "tailRms": -63.4,
+  "tailPeak": -52.4,
   "blips": [],
-  "warns": [],
-  "heard": "So we start at 10 and count on 11, 12, 13.",
+  "warns": [
+   {
+    "t": 2.266,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 130 Hz)"
+   }
+  ],
+  "heard": "So we start at 10 and count on from there. 11, 12, 13.",
   "match": 1
  },
  "ep.teen.demo.full": {
   "id": "ep.teen.demo.full",
   "voice": "coach",
   "text": "10 buns and 3 more buns make 13. So Sprout Bunny gets 13 marshmallows, one for each bun.",
-  "ms": 7269,
-  "lufs": -20,
-  "tp": -2.6,
+  "ms": 7533,
+  "lufs": -21.8,
+  "tp": -2.2,
   "fullScale": 0,
-  "headRms": -55.7,
-  "headPeak": -44.1,
-  "tailRms": -61.1,
-  "tailPeak": -49.2,
+  "headRms": -50,
+  "headPeak": -31,
+  "tailRms": -64.4,
+  "tailPeak": -54.6,
   "blips": [],
-  "warns": [],
-  "heard": "Ten buns and three more buns make 13. So Sprout Bunny gets the 13 marshmallows, one for each bun.",
-  "match": 0.963
+  "warns": [
+   {
+    "t": 6.274,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 94 Hz; the clip's pitch 179 Hz)"
+   }
+  ],
+  "heard": "10 buns and 3 more buns make 13. So Sprout Bunny gets 13 marshmallows, one for each bun.",
+  "match": 1
  },
  "ep.teen.turn": {
   "id": "ep.teen.turn",
   "voice": "coach",
   "text": "Now it is your turn. Here are new trays: a full tray, and some more buns.",
-  "ms": 4600,
-  "lufs": -19.9,
-  "tp": -1.9,
+  "ms": 5518,
+  "lufs": -21.9,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -59.9,
-  "headPeak": -42.6,
-  "tailRms": -50.4,
-  "tailPeak": -29.9,
+  "headRms": -61.3,
+  "headPeak": -41.3,
+  "tailRms": -64,
+  "tailPeak": -47.3,
   "blips": [],
   "warns": [],
-  "heard": "Now it is your turn. Here are new trays, a full tray, and some more buns.",
+  "heard": "Now it is your turn. Here are new trays, a full tray and some more buns.",
   "match": 1
  },
  "ep.teen.how": {
   "id": "ep.teen.how",
   "voice": "coach",
   "text": "How many buns are there in all?",
-  "ms": 1342,
-  "lufs": -20.1,
-  "tp": -5.5,
+  "ms": 2031,
+  "lufs": -19.9,
+  "tp": -6.8,
   "fullScale": 0,
-  "headRms": -57.2,
-  "headPeak": -34.1,
-  "tailRms": -51.3,
-  "tailPeak": -36.8,
+  "headRms": -43.1,
+  "headPeak": -23.2,
+  "tailRms": -63.1,
+  "tailPeak": -50.7,
   "blips": [],
   "warns": [],
   "heard": "How many buns are there in all?",
@@ -15142,23 +15953,16 @@
   "id": "ep.teen.try.you",
   "voice": "coach",
   "text": "You said {n}. Let's put that many marshmallows on the buns, one on each, and see.",
-  "ms": 4700,
+  "ms": 4869,
   "lufs": -20.2,
-  "tp": -3.5,
+  "tp": -3,
   "fullScale": 0,
-  "headRms": -64.3,
-  "headPeak": -54.2,
-  "tailRms": -46.3,
-  "tailPeak": -33.8,
+  "headRms": -62.9,
+  "headPeak": -47,
+  "tailRms": -66.1,
+  "tailPeak": -55.2,
   "blips": [],
-  "warns": [
-   {
-    "t": 1.911,
-    "kind": "creaky start",
-    "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 93 Hz; the clip's pitch 176 Hz)"
-   }
-  ],
+  "warns": [],
   "heard": "Let's put as many marshmallows on the buns as you said, one on each, and see.",
   "match": 1
  },
@@ -15166,72 +15970,85 @@
   "id": "ep.teen.right",
   "voice": "coach",
   "text": "Every bun has a marshmallow, and no marshmallow is left over. So {n} is right.",
-  "ms": 5772,
+  "ms": 6032,
   "lufs": -20,
-  "tp": -3.8,
+  "tp": -4,
   "fullScale": 0,
-  "headRms": -57.2,
-  "headPeak": -43,
-  "tailRms": -63.2,
-  "tailPeak": -49.8,
+  "headRms": -53.8,
+  "headPeak": -36.9,
+  "tailRms": -65.1,
+  "tailPeak": -49.9,
   "blips": [],
-  "warns": [],
-  "heard": "Every bun has a marshmallow, and no marshmallow is left over. So your number is right.",
+  "warns": [
+   {
+    "t": 2.081,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 208 Hz)"
+   },
+   {
+    "t": 3.772,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 208 Hz)"
+   }
+  ],
+  "heard": "Every bun has a marshmallow and no marshmallow is left over. So your number is right.",
   "match": 1
  },
  "ep.teen.few": {
   "id": "ep.teen.few",
   "voice": "coach",
   "text": "Look, not every bun got a marshmallow. So there are more than {n} buns.",
-  "ms": 4924,
-  "lufs": -20.1,
-  "tp": -4.1,
+  "ms": 5054,
+  "lufs": -21,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -55.7,
-  "headPeak": -42.5,
-  "tailRms": -60.9,
-  "tailPeak": -44.3,
+  "headRms": -63.1,
+  "headPeak": -45.2,
+  "tailRms": -66.9,
+  "tailPeak": -58.8,
   "blips": [],
   "warns": [],
-  "heard": "Look, not every bun got a marshmallow. So there are more buns than you said.",
+  "heard": "Look, not every bun got a marshmallow, so there are more buns than you said.",
   "match": 1
  },
  "ep.teen.over": {
   "id": "ep.teen.over",
   "voice": "coach",
   "text": "Look, not every marshmallow found a bun. So there are fewer than {n} buns.",
-  "ms": 4615,
-  "lufs": -20,
-  "tp": -4.8,
+  "ms": 5320,
+  "lufs": -20.1,
+  "tp": -2.7,
   "fullScale": 0,
-  "headRms": -52.7,
-  "headPeak": -35.7,
-  "tailRms": -57.6,
-  "tailPeak": -45,
+  "headRms": -64.8,
+  "headPeak": -48.1,
+  "tailRms": -62.8,
+  "tailPeak": -55.9,
   "blips": [],
   "warns": [
    {
-    "t": 0.787,
+    "t": 0.448,
     "kind": "creaky start",
     "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 186 Hz)"
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 165 Hz)"
    }
   ],
-  "heard": "Look, not every marshmallow found a bun. So there are fewer buns than you said.",
+  "heard": "Look, not every marshmallow found a bun, so there are fewer buns than you said.",
   "match": 1
  },
  "ep.teen.try.zero": {
   "id": "ep.teen.try.zero",
   "voice": "coach",
   "text": "You said 0. Zero means no marshmallows come at all.",
-  "ms": 3587,
-  "lufs": -20.1,
-  "tp": -4.5,
+  "ms": 4285,
+  "lufs": -20.2,
+  "tp": -4.8,
   "fullScale": 0,
-  "headRms": -61.9,
-  "headPeak": -46.9,
-  "tailRms": -54.2,
-  "tailPeak": -40.5,
+  "headRms": -66.3,
+  "headPeak": -49.7,
+  "tailRms": -63.6,
+  "tailPeak": -52.3,
   "blips": [],
   "warns": [],
   "heard": "You said zero. Zero means no marshmallows come at all.",
@@ -15241,91 +16058,136 @@
   "id": "ep.teen.zero",
   "voice": "coach",
   "text": "But look, every bun is waiting for a marshmallow. So there are more than 0 buns.",
-  "ms": 5064,
-  "lufs": -20.2,
-  "tp": -5.2,
+  "ms": 5662,
+  "lufs": -20.1,
+  "tp": -2.2,
   "fullScale": 0,
-  "headRms": -46.9,
-  "headPeak": -30.3,
-  "tailRms": -60.5,
-  "tailPeak": -44.4,
+  "headRms": -64.8,
+  "headPeak": -49.6,
+  "tailRms": -59.8,
+  "tailPeak": -40.5,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 1.129,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 147 Hz)"
+   }
+  ],
   "heard": "But look, every bun is waiting for a marshmallow. So there are more than zero buns.",
   "match": 1
  },
  "ep.teen.p15.show": {
   "id": "ep.teen.p15.show",
   "voice": "coach",
-  "text": "Let's count them together. The full tray is 10, so we start at 10 and count on: 11, 12, 13, 14, 15. There are 15 buns.",
-  "ms": 10122,
-  "lufs": -20,
-  "tp": -2.2,
+  "text": "Let's count them together. The full tray is 10, so we start at 10 and count on from there: 11, 12, 13, 14, 15. There are 15 buns.",
+  "ms": 14128,
+  "lufs": -21.6,
+  "tp": -2.5,
   "fullScale": 0,
-  "headRms": -52,
-  "headPeak": -39.7,
-  "tailRms": -58.8,
-  "tailPeak": -38.9,
+  "headRms": -62.9,
+  "headPeak": -46.2,
+  "tailRms": -69.1,
+  "tailPeak": -61.3,
   "blips": [],
-  "warns": [],
-  "heard": "Let's count them together. The full tray is 10, so we start at 10 and count on. 11, 12, 13, 14, 15, there are 15 buns.",
+  "warns": [
+   {
+    "t": 0.35,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 161 Hz)"
+   },
+   {
+    "t": 4.539,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 161 Hz)"
+   }
+  ],
+  "heard": "Let's count them together. The full tray is 10, so we start at 10 and count on from there. 11, 12, 13, 14, 15. There are 15 buns.",
   "match": 1
  },
  "ep.teen.p18.show": {
   "id": "ep.teen.p18.show",
   "voice": "coach",
-  "text": "Let's count them together. The full tray is 10, so we start at 10 and count on: 11, 12, 13, 14, 15, 16, 17, 18. There are 18 buns.",
-  "ms": 12578,
-  "lufs": -20,
-  "tp": -2.7,
+  "text": "Let's count them together. The full tray is 10, so we start at 10 and count on from there: 11, 12, 13, 14, 15, 16, 17, 18. There are 18 buns.",
+  "ms": 16044,
+  "lufs": -21.8,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -54.3,
-  "headPeak": -41.5,
-  "tailRms": -56.6,
-  "tailPeak": -39.5,
+  "headRms": -43.5,
+  "headPeak": -28.6,
+  "tailRms": -64.5,
+  "tailPeak": -49.6,
   "blips": [],
-  "warns": [],
-  "heard": "Let's count them together. The full tray is 10, so we start at 10 and count on. 11, 12, 13, 14, 15, 16, 17, 18. There are 18 buns.",
+  "warns": [
+   {
+    "t": 0.444,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 127 Hz)"
+   },
+   {
+    "t": 2.353,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 127 Hz)"
+   },
+   {
+    "t": 5.151,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 127 Hz)"
+   }
+  ],
+  "heard": "Let's count them together. The full tray is 10, so we start at 10 and count on from there. 11, 12, 13, 14, 15, 16, 17, 18. There are 18 buns.",
   "match": 1
  },
  "ep.teen.buddy.in": {
   "id": "ep.teen.buddy.in",
   "voice": "coach",
   "text": "Here are new trays: a full tray, and 4 more buns.",
-  "ms": 3298,
-  "lufs": -20.1,
-  "tp": -5.7,
+  "ms": 4082,
+  "lufs": -22.2,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -63.2,
-  "headPeak": -48.1,
-  "tailRms": -59.6,
-  "tailPeak": -44.2,
+  "headRms": -69.5,
+  "headPeak": -57.6,
+  "tailRms": -62.3,
+  "tailPeak": -44.6,
   "blips": [],
-  "warns": [],
-  "heard": "Here are new trays. A full tray and four more buns.",
+  "warns": [
+   {
+    "t": 1.649,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 93 Hz; the clip's pitch 170 Hz)"
+   },
+   {
+    "t": 2.666,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 170 Hz)"
+   }
+  ],
+  "heard": "Here are new trays, a full tray and four more buns.",
   "match": 1
  },
  "ep.teen.try.buddy": {
   "id": "ep.teen.try.buddy",
   "voice": "coach",
   "text": "Your buddy sees 1 full tray and 4 more buns, and thinks 1 and 4 make 5. Let's try your buddy's 5 marshmallows.",
-  "ms": 8522,
-  "lufs": -20,
-  "tp": -3.2,
+  "ms": 7927,
+  "lufs": -21.9,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -52.6,
-  "headPeak": -39.2,
-  "tailRms": -62.3,
-  "tailPeak": -47.9,
+  "headRms": -65.1,
+  "headPeak": -48.4,
+  "tailRms": -67.4,
+  "tailPeak": -52.1,
   "blips": [],
-  "warns": [
-   {
-    "t": 0.163,
-    "kind": "lone burst",
-    "size": -43.387389012747576,
-    "why": "12 ms of sound (12 ms within 12 dB of its peak, -43 dBFS) alone between 93 ms and 21 ms of near silence"
-   }
-  ],
+  "warns": [],
   "heard": "Your buddy sees one full tray and four more buns and thinks one and four make five. Let's try your buddy's five marshmallows.",
   "match": 1
  },
@@ -15333,16 +16195,23 @@
   "id": "ep.teen.buddy.ask",
   "voice": "coach",
   "text": "Does every bun have a marshmallow now? Tap a bun that still needs one.",
-  "ms": 4515,
+  "ms": 4400,
   "lufs": -20.2,
-  "tp": -3.6,
+  "tp": -2.9,
   "fullScale": 0,
-  "headRms": -61,
-  "headPeak": -46.8,
-  "tailRms": -48.4,
-  "tailPeak": -34.7,
+  "headRms": -57.2,
+  "headPeak": -38,
+  "tailRms": -60,
+  "tailPeak": -47.8,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 0.331,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 100 Hz; the clip's pitch 184 Hz)"
+   }
+  ],
   "heard": "Does every bun have a marshmallow now? Tap a bun that still needs one.",
   "match": 1
  },
@@ -15350,14 +16219,14 @@
   "id": "ep.teen.buddy.found",
   "voice": "coach",
   "text": "Yes, that bun has none. Look, 9 buns have no marshmallow, so 5 is too few.",
-  "ms": 5193,
+  "ms": 6825,
   "lufs": -20,
-  "tp": -3.4,
+  "tp": -1.8,
   "fullScale": 0,
-  "headRms": -62.4,
-  "headPeak": -49.9,
-  "tailRms": -55.9,
-  "tailPeak": -43,
+  "headRms": -53.6,
+  "headPeak": -36,
+  "tailRms": -64.3,
+  "tailPeak": -48.9,
   "blips": [],
   "warns": [],
   "heard": "Yes, that bun has none. Look, nine buns have no marshmallow, so five is too few.",
@@ -15367,84 +16236,123 @@
   "id": "ep.teen.buddy.why",
   "voice": "coach",
   "text": "Your buddy counted the full tray as 1. But a full tray has 10 buns on it, so it counts as 10.",
-  "ms": 6081,
-  "lufs": -20.1,
-  "tp": -3.9,
+  "ms": 6645,
+  "lufs": -22,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -56.9,
-  "headPeak": -49.1,
-  "tailRms": -58.6,
-  "tailPeak": -45.1,
+  "headRms": -69,
+  "headPeak": -51.5,
+  "tailRms": -64.7,
+  "tailPeak": -54.8,
   "blips": [],
   "warns": [],
-  "heard": "Your buddy counted the full tray as one. But a full tray has 10 buns on it, so it counts as 10.",
+  "heard": "Your buddy counted the full tray as one, but a full tray has ten buns on it, so it counts as ten.",
   "match": 1
  },
  "ep.teen.buddy.so": {
   "id": "ep.teen.buddy.so",
   "voice": "coach",
   "text": "10, and 4 more: 11, 12, 13, 14. There are 14 buns.",
-  "ms": 5508,
-  "lufs": -20,
-  "tp": -4.1,
+  "ms": 7199,
+  "lufs": -20.2,
+  "tp": -2.3,
   "fullScale": 0,
-  "headRms": -59.5,
-  "headPeak": -46.8,
-  "tailRms": -59.9,
-  "tailPeak": -42.6,
+  "headRms": -54.6,
+  "headPeak": -34.9,
+  "tailRms": -62,
+  "tailPeak": -49.7,
   "blips": [],
   "warns": [],
-  "heard": "10, and 4 more. 11, 12, 13, 14. There are 14 buns.",
+  "heard": "Ten and four more. Eleven, twelve, thirteen, fourteen. There are fourteen buns.",
   "match": 1
  },
  "ep.teen.pal.in": {
   "id": "ep.teen.pal.in",
   "voice": "coach",
-  "text": "Here are new trays. Sprout Bunny starts at 10 and counts on: 11, 12, 13, 14, 15, 16.",
-  "ms": 7802,
-  "lufs": -20.1,
-  "tp": -2.9,
+  "text": "Here are new trays. Sprout Bunny starts at 10 and counts on from there: 11, 12, 13, 14, 15, 16.",
+  "ms": 11339,
+  "lufs": -23.1,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -56,
-  "headPeak": -44,
-  "tailRms": -55.3,
-  "tailPeak": -42.2,
+  "headRms": -70.2,
+  "headPeak": -59.9,
+  "tailRms": -67.2,
+  "tailPeak": -56.1,
   "blips": [],
-  "warns": [],
-  "heard": "Here are new trays. Sprout Bunny starts at 10 and counts on 11, 12, 13, 14, 15, 16.",
+  "warns": [
+   {
+    "t": 2.198,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 164 Hz)"
+   },
+   {
+    "t": 3.802,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 164 Hz)"
+   },
+   {
+    "t": 6.475,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 164 Hz)"
+   }
+  ],
+  "heard": "Here are new trays. Sprout Bunny starts at 10 and counts on from there. 11, 12, 13, 14, 15, 16.",
   "match": 1
  },
  "ep.teen.try.pal": {
   "id": "ep.teen.try.pal",
   "voice": "coach",
   "text": "16 is right. But Sprout Bunny hears the six in sixteen first, and writes 6 and then 1. That says 61. Let's try 61 marshmallows.",
-  "ms": 10446,
-  "lufs": -20.1,
-  "tp": -1.9,
+  "ms": 11544,
+  "lufs": -21.2,
+  "tp": -1.7,
   "fullScale": 0,
-  "headRms": -55.3,
-  "headPeak": -41.5,
-  "tailRms": -54.4,
-  "tailPeak": -39.3,
+  "headRms": -65.9,
+  "headPeak": -49.4,
+  "tailRms": -65.5,
+  "tailPeak": -57.6,
   "blips": [],
-  "warns": [],
-  "heard": "16 is right, but Sprout Bunny hears the 6 in 16 first and writes a 6 and then a 1. That says 61. Let's try 61 marshmallows.",
+  "warns": [
+   {
+    "t": 7.631,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 153 Hz)"
+   }
+  ],
+  "heard": "16 is right. But Sprout Bunny hears the 6 in 16 first and writes a 6 and then a 1. That says 61. Let's try 61 marshmallows.",
   "match": 1
  },
  "ep.teen.pal.ask": {
   "id": "ep.teen.pal.ask",
   "voice": "coach",
   "text": "Look at the trays. Did every marshmallow find a bun?",
-  "ms": 3417,
-  "lufs": -20.1,
-  "tp": -4,
+  "ms": 3532,
+  "lufs": -20.6,
+  "tp": -1.9,
   "fullScale": 0,
-  "headRms": -50.9,
-  "headPeak": -38.1,
-  "tailRms": -52.7,
-  "tailPeak": -38.3,
+  "headRms": -62.9,
+  "headPeak": -44.5,
+  "tailRms": -63.8,
+  "tailPeak": -50.8,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 1.816,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 102 Hz; the clip's pitch 192 Hz)"
+   },
+   {
+    "t": 3.119,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 77 Hz; the clip's pitch 192 Hz)"
+   }
+  ],
   "heard": "Look at the trays. Did every marshmallow find a bun?",
   "match": 1
  },
@@ -15452,16 +16360,23 @@
   "id": "ep.teen.pal.no",
   "voice": "coach",
   "text": "No. Look how many marshmallows have no bun. 61 is far too many for these buns.",
-  "ms": 4789,
+  "ms": 6316,
   "lufs": -20,
-  "tp": -3.3,
+  "tp": -2.7,
   "fullScale": 0,
-  "headRms": -58.4,
-  "headPeak": -43.8,
-  "tailRms": -57,
-  "tailPeak": -41,
+  "headRms": -67.5,
+  "headPeak": -53.5,
+  "tailRms": -63.7,
+  "tailPeak": -47.8,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 1.284,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 148 Hz)"
+   }
+  ],
   "heard": "No, look how many marshmallows have no bun. 61 is far too many for these buns.",
   "match": 1
  },
@@ -15469,16 +16384,23 @@
   "id": "ep.teen.pal.yes",
   "voice": "coach",
   "text": "Look again. So many marshmallows have no bun. 61 is far too many for these buns.",
-  "ms": 5448,
-  "lufs": -20,
-  "tp": -3.6,
+  "ms": 6570,
+  "lufs": -20.1,
+  "tp": -2,
   "fullScale": 0,
-  "headRms": -44.8,
-  "headPeak": -26.7,
-  "tailRms": -64.2,
-  "tailPeak": -49.1,
+  "headRms": -62.7,
+  "headPeak": -40.6,
+  "tailRms": -63.9,
+  "tailPeak": -54.6,
   "blips": [],
-  "warns": [],
+  "warns": [
+   {
+    "t": 6.062,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 179 Hz)"
+   }
+  ],
   "heard": "Look again. So many marshmallows have no bun. 61 is far too many for these buns.",
   "match": 1
  },
@@ -15486,67 +16408,62 @@
   "id": "ep.teen.pal.so",
   "voice": "coach",
   "text": "Sixteen is 10 and 6 more. We say the six first, but we write the 1 first, for the full tray of 10, and then the 6: 16.",
-  "ms": 8601,
-  "lufs": -20,
-  "tp": -3.7,
+  "ms": 10831,
+  "lufs": -21.6,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -58,
-  "headPeak": -43.3,
-  "tailRms": -50.9,
-  "tailPeak": -33.2,
+  "headRms": -64.6,
+  "headPeak": -51.3,
+  "tailRms": -62.7,
+  "tailPeak": -48.5,
   "blips": [],
   "warns": [
    {
-    "t": 3.471,
-    "kind": "lone burst",
-    "size": -29.606476529125068,
-    "why": "18 ms of sound (8 ms within 12 dB of its peak, -30 dBFS) alone between 54 ms and 243 ms of near silence"
-   },
-   {
-    "t": 3.733,
+    "t": 7.973,
     "kind": "creaky start",
     "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 195 Hz)"
-   },
-   {
-    "t": 4.884,
-    "kind": "lone burst",
-    "size": -33.82210451283389,
-    "why": "12 ms of sound (6 ms within 12 dB of its peak, -34 dBFS) alone between 56 ms and 248 ms of near silence"
+    "why": "30 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 176 Hz)"
    }
   ],
-  "heard": "16 is 10 and 6 more. We say the 6 first, but we write the 1 first, for the full tray of 10, and then the 6. 1 6.",
+  "heard": "Sixteen is ten and six more. We say the six first, but we write the one first, for the full tray of ten, and then the six. One, six.",
   "match": 1
  },
  "ep.teen.alone": {
   "id": "ep.teen.alone",
   "voice": "coach",
   "text": "Here are new trays, just for you. The full tray is 10. Tap the pink buns one by one, and count on from 10.",
-  "ms": 6366,
-  "lufs": -20.1,
-  "tp": -2.2,
+  "ms": 8241,
+  "lufs": -23.3,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -62.5,
-  "headPeak": -48.7,
-  "tailRms": -54.7,
-  "tailPeak": -41.9,
+  "headRms": -66.3,
+  "headPeak": -52.3,
+  "tailRms": -66,
+  "tailPeak": -56,
   "blips": [],
-  "warns": [],
-  "heard": "Here are new trays, just for you. The full tray is 10. Tap the pink buns one by one, and count on from 10.",
+  "warns": [
+   {
+    "t": 6.934,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 185 Hz)"
+   }
+  ],
+  "heard": "Here are new trays, just for you. The full tray is 10. Tap the pink buns one by one and count on from 10.",
   "match": 1
  },
  "ep.teen.alone.how": {
   "id": "ep.teen.alone.how",
   "voice": "coach",
   "text": "How many buns is that in all?",
-  "ms": 1701,
-  "lufs": -20.1,
-  "tp": -4.7,
+  "ms": 1936,
+  "lufs": -20,
+  "tp": -5.7,
   "fullScale": 0,
-  "headRms": -56.2,
-  "headPeak": -43.2,
-  "tailRms": -66.8,
-  "tailPeak": -54.9,
+  "headRms": -48.1,
+  "headPeak": -24.9,
+  "tailRms": -64.9,
+  "tailPeak": -50.5,
   "blips": [],
   "warns": [],
   "heard": "How many buns is that in all?",
@@ -15556,120 +16473,195 @@
   "id": "ep.teen.alone.right",
   "voice": "coach",
   "text": "You started at 10 and counted on all by yourself, and you found all {n} buns.",
-  "ms": 4246,
-  "lufs": -20.2,
-  "tp": -5.2,
+  "ms": 5513,
+  "lufs": -20,
+  "tp": -3.7,
   "fullScale": 0,
-  "headRms": -57.1,
-  "headPeak": -40.1,
-  "tailRms": -54.9,
-  "tailPeak": -42.1,
+  "headRms": -56.1,
+  "headPeak": -38.5,
+  "tailRms": -62.8,
+  "tailPeak": -50.8,
   "blips": [],
   "warns": [
    {
-    "t": 3.564,
+    "t": 0.429,
     "kind": "creaky start",
     "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 83 Hz; the clip's pitch 185 Hz)"
+    "why": "30 ms of creak in the first 80 ms of a word (down to 115 Hz; the clip's pitch 230 Hz)"
+   },
+   {
+    "t": 1.569,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 230 Hz)"
+   },
+   {
+    "t": 3.616,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 88 Hz; the clip's pitch 230 Hz)"
+   },
+   {
+    "t": 4.576,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 125 Hz; the clip's pitch 230 Hz)"
    }
   ],
-  "heard": "You started at 10 and counted on all by yourself, and you found every bun.",
+  "heard": "You started at ten and counted on all by yourself. And you found every bun.",
   "match": 1
  },
  "ep.teen.alone.so": {
   "id": "ep.teen.alone.so",
   "voice": "coach",
   "text": "You counted on from 10 all by yourself, and the last bun was seventeen. Seventeen is written with the 1 first, for the full tray, and then the 7: 17.",
-  "ms": 11255,
-  "lufs": -20,
-  "tp": -2.2,
+  "ms": 11993,
+  "lufs": -21.7,
+  "tp": -2.8,
   "fullScale": 0,
-  "headRms": -53.3,
-  "headPeak": -39.7,
-  "tailRms": -52.5,
-  "tailPeak": -39.5,
+  "headRms": -47.1,
+  "headPeak": -28.9,
+  "tailRms": -66.6,
+  "tailPeak": -55.3,
   "blips": [],
-  "warns": [],
-  "heard": "You counted on from 10 all by yourself, and the last bun was 17. 17 is written with the one first, for the full tray, and then the 7. 1. 7.",
+  "warns": [
+   {
+    "t": 0.287,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 151 Hz)"
+   },
+   {
+    "t": 1.633,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 151 Hz)"
+   },
+   {
+    "t": 3.777,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 151 Hz)"
+   },
+   {
+    "t": 9.254,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 72 Hz; the clip's pitch 151 Hz)"
+   }
+  ],
+  "heard": "You counted on from ten all by yourself, and the last bun was seventeen. Seventeen is written with the one first, for the full tray, and then the seven. One, seven.",
   "match": 1
  },
  "ep.teen.sum.16": {
   "id": "ep.teen.sum.16",
   "voice": "coach",
   "text": "Now we write it down: 10 + 6 = 16. 10 blue buns and 6 pink buns make 16 buns.",
-  "ms": 4500,
-  "lufs": -20.1,
-  "tp": -3.7,
+  "ms": 9643,
+  "lufs": -20.4,
+  "tp": -1.8,
   "fullScale": 0,
-  "headRms": -49.3,
-  "headPeak": -34.8,
-  "tailRms": -57.9,
-  "tailPeak": -40.1,
+  "headRms": -67.8,
+  "headPeak": -60.5,
+  "tailRms": -60.6,
+  "tailPeak": -43.7,
   "blips": [],
-  "warns": [],
-  "heard": "Now we write it down. 10 blue buns and 6 pink buns make 16 buns.",
+  "warns": [
+   {
+    "t": 2.499,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 133 Hz)"
+   },
+   {
+    "t": 5.446,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 133 Hz)"
+   },
+   {
+    "t": 7.553,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 133 Hz)"
+   }
+  ],
+  "heard": "Now we write it down. Ten plus six makes sixteen. Ten blue buns and six pink buns make sixteen buns.",
   "match": 1
  },
  "ep.teen.sum.17": {
   "id": "ep.teen.sum.17",
   "voice": "coach",
   "text": "Now we write it down: 10 + 7 = 17. 10 blue buns and 7 pink buns make 17 buns.",
-  "ms": 4764,
-  "lufs": -20.1,
-  "tp": -4.5,
+  "ms": 10005,
+  "lufs": -22.2,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -62.7,
-  "headPeak": -47.7,
-  "tailRms": -53.2,
-  "tailPeak": -35.6,
+  "headRms": -64.1,
+  "headPeak": -55.5,
+  "tailRms": -63.7,
+  "tailPeak": -56.3,
   "blips": [],
-  "warns": [],
-  "heard": "Now we write it down. 10 blue buns and 7 pink buns make 17 buns.",
+  "warns": [
+   {
+    "t": 5.667,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 136 Hz)"
+   }
+  ],
+  "heard": "Now we write it down. Ten plus seven makes seventeen. Ten blue buns and seven pink buns make seventeen buns.",
   "match": 1
  },
  "ep.teen.off": {
   "id": "ep.teen.off",
   "voice": "coach",
   "text": "Now Sprout Bunny knows how many marshmallows to get: one for each bun. Off to the party they go!",
-  "ms": 6436,
-  "lufs": -20.1,
-  "tp": -3.2,
+  "ms": 6276,
+  "lufs": -20,
+  "tp": -2.8,
   "fullScale": 0,
-  "headRms": -55,
-  "headPeak": -42.9,
-  "tailRms": -63.4,
-  "tailPeak": -47.7,
+  "headRms": -67.1,
+  "headPeak": -54,
+  "tailRms": -59.9,
+  "tailPeak": -47.1,
   "blips": [],
   "warns": [
    {
-    "t": 0.552,
-    "kind": "lone burst",
-    "size": -43.098765687673016,
-    "why": "17 ms of sound (17 ms within 12 dB of its peak, -43 dBFS) alone between 54 ms and 46 ms of near silence"
+    "t": 4.817,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 120 Hz; the clip's pitch 224 Hz)"
    }
   ],
-  "heard": "Now Sprout Bunny knows how many marshmallows to get, one for each bun. Off to the party they go.",
+  "heard": "Now Sprout Bunny knows how many marshmallows to get. One for each bun. Off to the party they go.",
   "match": 1
  },
  "ep.teen.check": {
   "id": "ep.teen.check",
   "voice": "coach",
   "text": "Sprout Bunny is baking for another party. Here is a full tray, and some more buns.",
-  "ms": 5478,
-  "lufs": -20,
-  "tp": -3,
+  "ms": 5518,
+  "lufs": -21.6,
+  "tp": -1.6,
   "fullScale": 0,
-  "headRms": -57.5,
-  "headPeak": -44.7,
-  "tailRms": -63.9,
-  "tailPeak": -47.8,
+  "headRms": -61.6,
+  "headPeak": -44.1,
+  "tailRms": -63.3,
+  "tailPeak": -50.1,
   "blips": [],
   "warns": [
    {
-    "t": 4.412,
+    "t": 0.599,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 96 Hz; the clip's pitch 185 Hz)"
+   },
+   {
+    "t": 1.984,
     "kind": "creaky start",
     "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 189 Hz)"
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 185 Hz)"
    }
   ],
   "heard": "Sprout Bunny is baking for another party. Here is a full tray and some more buns.",
