@@ -1717,7 +1717,7 @@
   },
   "ep.count.find.no.two": {
     "voice": "coach",
-    "ms": 4814
+    "ms": 4789
   },
   "ep.count.pal.found": {
     "voice": "coach",
@@ -1757,7 +1757,7 @@
   },
   "ep.count.how2": {
     "voice": "coach",
-    "ms": 5847
+    "ms": 5912
   },
   "ep.count.b7.why": {
     "voice": "coach",
@@ -1765,7 +1765,7 @@
   },
   "ep.count.b7.show": {
     "voice": "coach",
-    "ms": 18004
+    "ms": 17480
   },
   "ep.count.try.b7": {
     "voice": "coach",
@@ -1917,7 +1917,7 @@
   },
   "ep.ten.try.fix": {
     "voice": "coach",
-    "ms": 3437
+    "ms": 3542
   },
   "ep.ten.fit": {
     "voice": "coach",
@@ -1941,7 +1941,7 @@
   },
   "ep.ten.buddy.yes": {
     "voice": "coach",
-    "ms": 7862
+    "ms": 7738
   },
   "ep.ten.buddy.so": {
     "voice": "coach",

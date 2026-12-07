@@ -75,36 +75,40 @@ export interface CountWorld extends World {
  *  seconds read again. */
 const AT = {
   /** "baked cookies"; "its own plate" */
-  intro: { cookies: 2.8, plate: 5.3 },
+  intro: { cookies: 2.7, plate: 5.8 },
   /** "how many cookies there are"; "So let's count them" */
-  need: { ask: 2.6, back: 4.8 },
+  need: { ask: 2.8, back: 4.4 },
   /** the cookies before leave from the first word and the new ones take this long to land, the last at "all over
    *  the tray"; "hard to remember which ones you've counted" */
-  mixed: { cookies: 3.9, unsure: 5.8 },
+  mixed: { cookies: 3.4, unsure: 5.2 },
   /** "here it is, with the red ring", in each friend's line */
-  ring: { pal: 1.0, buddy: 1.45 },
+  ring: { pal: 1.6, buddy: 1.6 },
   /** "skip one"; "count the same one twice" */
-  why: { skip: 3.1, twice: 4.0 },
-  /** each number of the count said in a batch's "let's look at the numbers together" line */
+  why: { skip: 3.0, twice: 4.1 },
+  /** "One. Two. Three.", the count at the start of the shown count's last line: where each count word's sound
+   *  begins (ffmpeg silencedetect on the clip; Whisper's word times are up to 0.7 s early on these) */
+  demo: [0, 1.37, 2.46],
   // A movement begins at the words that name it and ends about as they do (rule 45): [the second of the line it
   // begins at, how many seconds it takes]. The kit never moves quicker than usual, only slower.
   /** "with more cookies": the cookies before leave from the first word, and the new ones take this long to land */
   turn: { cookies: 1.5 },
   /** "Let's get as many plates as you said, and put one cookie on each plate" */
-  you: [0.6, 3.5],
+  you: [0.3, 3.8],
   /** "get out five plates, one for each cookie", in each batch's line */
-  lay: { b4: [0.6, 2.2], b5: [0.4, 2.3], b6: [0.4, 2], b7: [0.7, 2.3] } as Record<Batch, [number, number]>,
+  lay: { b4: [0.5, 2.3], b5: [0.5, 2.5], b6: [0.5, 2.4], b7: [0.7, 2.4] } as Record<Batch, [number, number]>,
   /** "bumps the table. Watch what happens to the cookies" */
-  bump: [1.3, 2.5],
-  /** "Those cookies are put away"; "found a few more cookies in the oven" */
-  extra: { away: [0, 1.3], more: [2.5, 1.6] },
+  bump: [1.6, 2.6],
+  /** "Those cookies are moved out of the way"; "found a few more cookies in the oven" */
+  extra: { away: [0, 2], more: [3.5, 1.9] },
   /** "gets out seven plates, one for each cookie" (the line goes on: "to take them to the party") */
-  party: [2.9, 3],
+  party: [2.6, 3],
   /** "Sprout Bunny is off to the party!", in each ending's line */
-  off: [5.3, 1.9], offExtra: [4.9, 2.3],
+  off: [5.5, 1.9], offExtra: [4.4, 2.1],
   /** "Here are some new cookies for Sprout Bunny's party, all over the tray" */
-  check: [0.3, 3.3],
-  show: { b4: [3.8, 4.55, 5, 5.35], b5: [3.25, 4, 4.4, 4.9, 5.5], b6: [4.05, 4.75, 5.25, 5.7, 6.1, 6.55], b7: [4.2, 4.8, 5.55, 6.2, 6.9, 7.3, 7.65] } as Record<Batch, number[]>,
+  check: [0.3, 3.7],
+  /** each number of the count said in a batch's "let's look at the numbers together" line, where its sound begins
+   *  (ffmpeg silencedetect on the clip) */
+  show: { b4: [4.26, 5.2, 6.03, 6.97], b5: [4.27, 5.28, 6.17, 7.13, 8.11], b6: [4.26, 5.26, 6.11, 7.06, 8.03, 9.04], b7: [5.34, 6.33, 7.26, 8.26, 9.26, 10.25, 11.22] } as Record<Batch, number[]>,
 };
 
 /** the words a run of the lesson can say, all of them */
@@ -196,9 +200,8 @@ async function play(t: Teller, w: CountWorld): Promise<Notes> {
   t.beat(1);
   await t.say('ep.count.try.demo');
   await w.demoCount();
-  const lit = w.pointCount();
-  await t.say('ep.count.demo.last');
-  await lit;
+  // (the light goes to each cookie as the narrator says its number: "One. Two. Three.")
+  await t.sayWith('ep.count.demo.last', AT.demo.map((at, i): Cue => [at, () => w.pointAt(i + 1)]));
   await t.go('Next');
   // (no plates for the shown count: the child's own number is the first acted out, and its lines say what
   // the plates mean, which keeps the lesson short for Kindergarten)
