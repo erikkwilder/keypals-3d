@@ -191,9 +191,9 @@ describe('the lesson, played by every kind of child', () => {
       expect(said.includes('ep.count.recount.why')).toBe(moved !== 7);
       expect(said.includes('ep.count.moved.right')).toBe(moved === 7);
     }
-    expect(BEAT_LINES.find(l => l.id === 'ep.count.moved.right')!.text).toMatch(/doesn't add any or take any away/);
+    expect(BEAT_LINES.find(l => l.id === 'ep.count.moved.right')!.text).toMatch(/doesn't add a cookie or take one off the tray/);
     const why = BEAT_LINES.find(l => l.id === 'ep.count.recount.why')!.text;
-    expect(why).toMatch(/doesn't add any or take any away/);
+    expect(why).toMatch(/doesn't add a cookie or take one off the tray/);
   });
   it('a child wrong every time still counts one batch right by themselves before the end, and one who got one right does not', async () => {
     const wrong = await play({ nums: [4, 8, 6, 4] });

@@ -269,7 +269,7 @@ async function play(t: Teller, w: CountWorld): Promise<Notes> {
   let extra = false;
   if (first !== MINE && second !== MIXED && moved !== MIXED) {
     extra = true;
-    // (the cookies slide away while the narrator says they're put away, and the new ones land at "found a few more")
+    // (the cookies slide away while the narrator says they're moved out of the way, and the new ones land at "found a few more")
     await t.sayWith('ep.count.extra', [[AT.extra.away[0], () => w.trayOut(AT.extra.away[1])], [AT.extra.more[0], () => w.trayIn(EXTRA, { over: AT.extra.more[1] })]]);
     await t.hands('Tap each cookie', () => w.tapCount(), () => w.finish());
     await howMany(t, w, EXTRA, 'b4', 'ep.count.how.last', true);
