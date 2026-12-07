@@ -82,72 +82,76 @@ export interface FromtenWorld extends World {
 // When each picture comes, in seconds into its line. A picture: the second its words begin; a movement: [the
 // second it begins, how many seconds it takes], so that it ends with its words or with the line. A known number
 // stands at a fixed place by its tray, so it comes when the trays have come to rest.
-// TODO retime after recording: every second here is an estimate, 2.6 words a second after 0.3 s.
+// Each second is read off its clip's word times.
 const AT = {
-  /** "baked a full tray"; "ten blue"; "two pink"; "Nine go next"; "a cherry" */
-  intro: { trays: [0.2, 1.4], a: 3.0, b: 4.5, act: 6.8, cherry: [10.3, 0.8] },
-  /** "the full tray" */
-  demo: { first: 5.7 },
-  /** "Nine and one"; "so when nine"; "one stays"; "the two on"; "make three" */
-  demoGo: { pair: 0.3, off: [2.2, 1.2], first: 5.3, second: 6.8, all: [9.1, 0.8] },
-  /** "Your turn", at rest by "tray of ten"; "four on the" */
-  turn: { trays: [0.2, 1.4], a: 1.8, b: 3.4 },
-  /** try.you: "send the nine buns"; "your cherries", the last landing with the line */
-  you: { off: [0.7, 1.2], top: [3.8, 3.0] },
-  /** try.zero: "send the nine buns"; no cherry comes as the line ends */
-  zero: { off: [3.4, 1.2], top: [6.2, 0] },
-  /** the words that point at what is left over: zero's "Look", few's and few.one's "not every bun", over's "some
+  /** "baked a full tray", at rest by "ten blue"; "ten blue"; "two pink"; "Nine go next"; "a cherry" */
+  intro: { trays: [0.8, 1.3], a: 2.2, b: 3.8, act: 5.8, cherry: [8.9, 0.8] },
+  /** "The full tray" */
+  demo: { first: 5.0 },
+  /** "Nine and one"; "nine go from the full tray", gone by "one stays"; "one stays"; "the two on"; "make three",
+   *  landing with the line */
+  demoGo: { pair: 0.1, off: [2.5, 1.5], first: 4.4, second: 6.2, all: [7.4, 0.7] },
+  /** "Your turn", at rest by "tray of ten"; "ten"; "four on the" */
+  turn: { trays: [0.2, 1.4], a: 2.0, b: 2.9 },
+  /** try.you: "send the nine buns", gone by "door"; "your cherries", the last landing with the line */
+  you: { off: [0.4, 1.4], top: [2.5, 2.7] },
+  /** try.zero: "send the nine buns", gone by "door"; no cherry comes, on "look" */
+  zero: { off: [3.5, 1.4], top: [5.2, 0] },
+  /** the words that point at what is left over: zero's "Look", few's and few.one's "Not every bun", over's "Some
    *  cherries have" */
-  left: { zero: 0.3, few: 1.8, 'few.one': 2.2, over: 2.6 },
-  /** first.why: the buns come back at once; "nine and one" */
+  left: { zero: 0.1, few: 2.0, 'few.one': 2.4, over: 2.3 },
+  /** first.why: the buns come back at once; "Nine and one" */
   firstWhy: { again: [0, 1.0], pair: 1.5 },
   /** first.left: "One and"; "the four on"; "make five" */
-  firstLeft: { first: 0.3, second: 1.1, all: 3.4 },
+  firstLeft: { first: 0.1, second: 0.6, all: 2.1 },
   /** palboth.why: "one stays there"; "the four on" */
-  palbothWhy: { first: 4.1, second: 5.7 },
+  palbothWhy: { first: 3.2, second: 4.9 },
   /** both.buddy: "Your buddy thinks"; "Maybe you both" */
-  bothBuddy: { thinks: 0.3, maybe: 2.6 },
-  /** try.buddy: "Here are", at rest by "ten and"; "six more"; "Your buddy thinks"; "send nine off" */
-  buddy: { trays: [0.2, 1.4], a: 1.1, b: 1.8, thinks: 3.4, off: [11.5, 1.1] },
-  /** buddy.cherries: "go on the six pink buns"; "this bun has none" */
-  buddyTop: { top: [1.8, 2.2], left: 4.5 },
-  /** pal.few: "Sprout Bunny's one cherry" */
-  few: 0.3,
+  bothBuddy: { thinks: 0.1, maybe: 2.1 },
+  /** try.buddy: "Here are ten", at rest by "and"; "and" (just after "ten"); "six more"; "Your buddy thinks"; "send
+   *  nine off", gone with the line */
+  buddy: { trays: [0.0, 0.9], a: 0.9, b: 1.2, thinks: 3.9, off: [10.7, 0.7] },
+  /** buddy.cherries: "go on the six pink buns", the last landing by "and"; "this bun has none" */
+  buddyTop: { top: [1.6, 1.8], left: 3.6 },
+  /** pal.few: "Not every bun" */
+  few: 2.9,
   /** stay.found: "one stays" */
-  stayFound: { a: 4.9 },
+  stayFound: { a: 4.8 },
   /** stay.look: "one bun stays" */
-  stayLook: { a: 6.5 },
+  stayLook: { a: 5.4 },
   /** buddy.fix: "this bun never"; "the six pink"; "make seven" */
-  buddyFix: { first: 3.4, second: 5.7, all: 6.8 },
-  /** try.pal: "Here are", at rest by "ten and"; "seven more"; "Sprout Bunny sends"; "and thinks"; "Let's try" */
-  pal: { trays: [0.2, 1.4], a: 1.1, b: 1.8, off: [2.6, 1.2], thinks: 6.1, top: [8.0, 0.8] },
+  buddyFix: { first: 3.1, second: 5.5, all: 6.1 },
+  /** try.pal: "Here are ten", at rest by "and"; "and" (just after "ten"); "seven more"; "sends nine off from the full
+   *  tray"; "and thinks"; "try her one cherry" */
+  pal: { trays: [0.0, 0.9], a: 0.9, b: 1.4, off: [3.6, 1.6], thinks: 5.5, top: [7.9, 0.9] },
   /** pal.ask: "the bun that"; "Are the seven" */
-  palAsk: { first: 2.2, none: 5.3 },
+  palAsk: { first: 1.8, none: 4.2 },
   /** pal.yes: "the seven pink"; "One and seven" */
-  palYes: { second: 3.8, all: 5.7 },
+  palYes: { second: 3.2, all: 5.4 },
   /** pal.no: "One and seven" */
-  palNo: { all: 6.8 },
-  /** alone: "These trays", at rest by "tray of ten"; "three on the" */
-  alone: { trays: [0.2, 1.4], a: 3.4, b: 4.9 },
-  /** more: "Here are new trays", at rest by "tray of ten"; "one on the" */
-  more: { trays: [0.2, 1.4], a: 3.8, b: 5.3 },
+  palNo: { all: 6.0 },
+  /** alone: "These trays", at rest by "tray of ten"; "ten"; "three on the" */
+  alone: { trays: [0.3, 1.4], a: 2.9, b: 3.6 },
+  /** more: "new trays", at rest by "tray of ten"; "ten"; "one on the" */
+  more: { trays: [0.4, 1.4], a: 3.4, b: 4.2 },
   /** try.top: "your cherries", the last landing with the line */
-  tryTop: [0.7, 3.5],
+  tryTop: [0.3, 3.2],
   /** alone.why: "one stayed"; "the three on"; "make four" */
-  aloneWhy: { first: 2.6, second: 5.7, all: 8.0 },
-  /** more.why: "one stays"; "the one on"; "make two" */
-  moreWhy: { first: 2.6, second: 6.1, all: 8.4 },
-  /** sum.14: "Your first trays", at rest by "in numbers"; "fourteen take away"; "take away"; "Nine went from",
-   *  the 9 going as it is said; "so one stayed"; "One and four" */
-  sum14: { trays: [0.2, 1.2], write: 4.5, sign: 4.9, off: [6.8, 1.2], under1: 9.1, under2: 10.3 },
+  aloneWhy: { first: 2.2, second: 4.9, all: 6.1 },
+  /** more.why: "one stays"; "the one on" (the other tray's); "make two" */
+  moreWhy: { first: 2.4, second: 5.4, all: 6.6 },
+  /** sum.14: "Your first trays", at rest by "in numbers"; "fourteen take away"; "take away"; "Nine went from the full
+   *  tray", the 9 gone by its end; "so one stayed"; "One and four" */
+  sum14: { trays: [0.1, 1.2], write: 5.0, sign: 5.4, off: [7.8, 1.6], under1: 9.6, under2: 11.3 },
   /** sum.13 and sum.11: "thirteen take away" (or eleven); "take away"; "so one stayed"; "One and three" (or one) */
-  sum: { write: 5.3, sign: 5.7, under1: 9.9, under2: 11.1 },
+  sum: { write: 4.9, sign: 5.4, under1: 9.6, under2: 11.2 },
   /** off and off.shown: "Every bun that", the last cherry landing with the line */
-  off: [4.1, 2.4],
-  /** check: "Here are new buns", at rest by "tray of ten"; "five on the" */
-  check: { trays: [0.3, 1.6], a: 2.6, b: 4.1 },
-  /** next.show: the buns come back at once; "Nine and one"; "so when nine"; "the five on"; "make six" */
-  nextShow: { again: [0, 1.0], pair: 1.5, off: [3.4, 1.2], second: 8.0, all: 10.3 },
+  off: [3.7, 2.1],
+  /** check: "Here are new buns", at rest by "tray of ten"; "ten"; "five on the" */
+  check: { trays: [0.3, 1.6], a: 2.4, b: 3.1 },
+  /** next.show: the buns come back at once; "Nine and one"; "nine go from the full tray", gone by its end; "the five
+   *  on"; "make six" */
+  nextShow: { again: [0, 1.0], pair: 1.6, off: [3.9, 1.5], second: 7.7, all: 9.0 },
 };
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the two the kit asks for when a tap
