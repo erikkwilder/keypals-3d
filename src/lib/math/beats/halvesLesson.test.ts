@@ -18,13 +18,15 @@ const MOVES: Record<string, number> = { thingIn: 1, cutAt: 2, serve: 0, lay: 0, 
 const TRY = /^(lay|quarterOnHalf)\(/;
 const H = (k: string) => `ep.halves.${k}`;
 /** the lines that show the working */
-const WORKING = ['why.right', 'why.wrong', 'why.so', 'four.why', 'four.fix', 'four.so', 'alone.miss', 'alone.right', 'one.miss', 'one.shown', 'one.right', 'one.right.marked'].map(H);
+const WORKING = ['why.right', 'why.wrong', 'why.so', 'four.why', 'four.redo.down', 'four.redo.side', 'four.fix', 'four.so', 'alone.miss', 'alone.so', 'alone.right', 'one.miss', 'one.shown', 'one.right', 'one.right.marked'].map(H);
 type Open = { dir: string; lit: unknown; over: boolean; dot: boolean; cuts: number; knife: unknown; line: string };
 
 function pretend(child: Child) {
   const log: string[] = [], apart: string[] = [], said: string[] = [], film: string[] = [], opened: Open[] = [], problems: string[] = [];
   let cue: number | null = null;
   let st = { lit: null as unknown, over: false, dot: false, cuts: 0, knife: null as unknown, matched: false };
+  /** where the parts are: together on the table, one on each plate, or in a pile */
+  let where: 'table' | 'plates' | 'pile' = 'table';
   const text = (id: string) => BEAT_LINES.find(l => l.id === id)?.text ?? id;
   const way = (d: string) => (d === 'down' ? 'up and down' : 'side to side');
   const world = new Proxy({} as HalvesWorld, {
@@ -51,6 +53,11 @@ function pretend(child: Child) {
         if (['serve', 'lay', 'unlay', 'join', 'cutAt', 'uncut', 'quarterOnHalf'].includes(k)) st.over = false;
         if (['lay', 'unlay', 'join'].includes(k)) st.matched = false;
         if (k === 'match') st.matched = !!a[0];
+        if (k === 'thingIn' || k === 'join' || k === 'quarterOnHalf') where = 'table';
+        if (k === 'serve' && where === 'table') where = 'plates';
+        if (k === 'lay') where = 'pile';
+        if (k === 'unlay' && where === 'pile') where = 'plates';
+        if (k === 'label' && a[0] && where !== 'table') problems.push(`a name on parts that are apart, in ${said.at(-1)}`);
         if (k === 'showOver') { st.over = !!a[0]; if (a[0] && st.matched) problems.push(`a ring on a match, in ${said.at(-1)}`); }
         if (cue == null && k in MOVES) apart.push(l);
         log.push(cue == null || TRY.test(l) ? l : `show ${l}`);
@@ -62,14 +69,20 @@ function pretend(child: Child) {
   const speak = (id: string) => { said.push(id); log.push(`say ${id}`); film.push(`SAID: ${text(id)}`); };
   const teller: Teller = {
     say: async id => { speak(id); },
-    sayWith: async (id, cues) => { speak(id); log.push('(with pictures)'); for (const [s, act] of [...cues].sort((x, y) => x[0] - y[0])) { cue = s; await act(); } cue = null; },
+    sayWith: async (id, cues) => {
+      speak(id); log.push('(with pictures)'); for (const [s, act] of [...cues].sort((x, y) => x[0] - y[0])) { cue = s; await act(); } cue = null;
+      if (/each friend gets/i.test(text(id)) && where === 'pile') problems.push(`each friend gets a part, but they are still in a pile, in ${id}`);
+    },
     num: async () => { throw new Error('this lesson has no number questions'); },
     pick: async (q, choices, id) => { if (id) speak(id); const p = child.picks.shift() ?? choices[0].id; if (!choices.some(c => c.id === p)) throw new Error(`no choice ${p}`); log.push(`pick ${p}`); film.push(`(asked "${q}" with the choices ${choices.map(c => c.text).join(' / ')}: the child picks ${choices.find(c => c.id === p)!.text})`); return p as never; },
     hands: async (words, job) => { film.push(`(the child's hands: ${words})`); await job(); },
     go: async l => { log.push(`go ${l}`); film.push(`(the child taps ${l})`); },
     wait: async ms => { film.push(`(nothing moves and nothing is said for ${ms / 1000} s)`); },
-    buddy: () => {}, pal: () => {}, myBet: () => {}, beat: () => {},
-    thought: (w, t) => { if (t) { log.push(`${w} thinks ${t}`); film.push(`(a thought over ${w === 'pal' ? "Sprout Bunny's" : "the buddy's"} head: ${t})`); } },
+    buddy: () => {}, pal: m => { log.push(`pal ${m}`); }, myBet: () => {}, beat: () => {},
+    thought: (w, t) => {
+      if (t) { log.push(`${w} thinks ${t}`); film.push(`(a thought over ${w === 'pal' ? "Sprout Bunny's" : "the buddy's"} head: ${t})`); }
+      else if (cue != null) { log.push(`${w} thinks nothing`); film.push(`   (${cue} s into that line, the thought over ${w === 'pal' ? "Sprout Bunny's" : "the buddy's"} head goes)`); }
+    },
   };
   return { log, said, world, teller, film, apart, opened, problems };
 }
@@ -131,8 +144,12 @@ const KIDS: Record<string, Child> = {
   'one who taps Show me in every job': { cuts: ['shown', 'shown', 'shown', 'shown', 'shown', 'shown', 3], picks: ['no', 'half'] },
   'Show me on the last sandwich, then two misses': { cuts: [2, 2, 4, 1, 5, 'shown', 4, 2, 3], picks: ['yes', 'quarter'] },
   'one who misses the last sandwich five times': misses(5),
+  'Show me on the up and down cut, then a side to side miss, then right alone': { cuts: [3, 'shown', 4, 3, 3], picks: ['no', 'half'] },
+  'a miss up and down, then Show me side to side; alone the other way round': { cuts: [3, 2, 'shown', 'shown', 4, 3], picks: ['no', 'half'] },
+  'Show me on the first pancake, then right on 4 parts': { cuts: ['shown', 3, 3], picks: ['no', 'half'] },
 };
-const NEXT_DAY: Child[] = [{ cuts: [3, 3], picks: ['quarter'] }, { cuts: [2, 2], picks: ['half'] }, { cuts: [3, 4], picks: ['quarter'] }, { cuts: ['shown', 'shown'], picks: ['half'] }];
+const NEXT_DAY: Child[] = [{ cuts: [3, 3], picks: ['quarter'] }, { cuts: [2, 2], picks: ['half'] }, { cuts: [3, 4], picks: ['quarter'] }, { cuts: ['shown', 'shown'], picks: ['half'] },
+  { cuts: ['shown', 4], picks: ['quarter'] }];
 const run = async (c: Child) => { const p = pretend({ cuts: [...c.cuts], picks: [...c.picks] }); const notes = await HALVES_LESSON.play(p.teller, p.world); return { ...p, notes }; };
 const day2 = async (c: Child) => { const p = pretend({ cuts: [...c.cuts], picks: [...c.picks] }); await HALVES_LESSON.check(p.teller, p.world, { first: 3 }); return p; };
 
@@ -207,7 +224,8 @@ describe('the last sandwich', () => {
     expect(p.said).toContain(H('one.right.marked'));
     const after = p.said.slice(p.said.indexOf(H('one.marked')));
     for (const id of after) expect(said(id), id).not.toMatch(/by yourself/i);
-    expect(p.said).toContain(H('off.last'));
+    expect(p.said).toContain(H('off.shown'));
+    expect(p.said).not.toContain(H('off.last'));
   });
   it('its goes are the ones the arithmetic counts', async () => {
     for (const kid of [misses(1), misses(5), KIDS['Show me on the last sandwich, then two misses']]) {
@@ -227,6 +245,21 @@ describe('the closing and the end', () => {
     expect((await run(WRONG)).said).toContain(H('off.last'));
     expect((await run(KIDS['right, then wrong on 4 parts, then right alone'])).said).toContain(H('off.last'));
   });
+  it('never says the child chose where to cut each time when Show me cut one', async () => {
+    expect((await run(KIDS['Show me on the first pancake, then right on 4 parts'])).said).toContain(H('off.pancake.shown'));
+    expect((await run(KIDS['Show me on the up and down cut, then a side to side miss, then right alone'])).said).toContain(H('off.shown.four'));
+    expect((await run(KIDS['a miss up and down, then Show me side to side; alone the other way round'])).said).toContain(H('off.shown'));
+    for (const kid of Object.values(KIDS)) {
+      const { said: ids } = await run(kid);
+      if (kid.cuts.includes('shown')) for (const id of ids) expect(said(id), id).not.toMatch(/you chose|each time/i);
+    }
+  });
+  it('a child who went on to the sandwiches sees the last pancake come whole and be cut through the middle both ways', async () => {
+    const { log } = await run(WRONG), i = log.indexOf(`say ${H('words.cut')}`);
+    expect(i).toBeGreaterThan(0);
+    expect(log.slice(i, log.indexOf(`say ${H('words')}`))).toEqual(expect.arrayContaining(['show thingIn("circle")', 'show cutAt("down",3)', 'show cutAt("side",3)']));
+    expect((await run(RIGHT)).said).not.toContain(H('words.cut'));
+  });
   it('ends with every friend eating, after the closing line, with the parts served to 4 plates', async () => {
     for (const kid of Object.values(KIDS)) {
       const { log } = await run(kid);
@@ -234,6 +267,52 @@ describe('the closing and the end', () => {
       expect(log.filter(l => l.startsWith('say ')).at(-1)).toMatch(/^say ep\.halves\.off/);
       expect(log).toContain('show plates(4,["buddy","pal","friend","friend"])');
     }
+  });
+});
+
+describe('Show me cut one way and the child missed the other', () => {
+  it('Show me\'s cut is named as Show me\'s, only the child\'s cut closes, and the knife makes it again', async () => {
+    for (const [kid, shownWay, missed] of [[KIDS['Show me on the up and down cut, then a side to side miss, then right alone'], 'down', 'side'],
+      [KIDS['a miss up and down, then Show me side to side; alone the other way round'], 'side', 'down']] as const) {
+      const { said: ids, log } = await run(kid);
+      expect(ids).toContain(H(`four.shown.${shownWay}`));
+      const i = log.indexOf(`say ${H(`four.redo.${missed}`)}`);
+      expect(i).toBeGreaterThan(0);
+      expect(log.slice(i, i + 8)).toEqual(expect.arrayContaining([`show uncut("${missed}")`, `show cutAt("${missed}",3)`]));
+      expect(ids.slice(0, ids.indexOf(H('four.name')))).not.toContain(H('four.wrong'));
+      expect(ids).not.toContain(H('four.fix'));
+    }
+    // alone too: never alone.miss for it
+    const { said: ids } = await run(KIDS['a miss up and down, then Show me side to side; alone the other way round']);
+    expect(ids).toContain(H('four.shown.down')); expect(ids).toContain(H('four.redo.side')); expect(ids).not.toContain(H('alone.miss'));
+    const next = await day2(NEXT_DAY[4]);
+    expect(next.said).toContain(H('four.shown.down')); expect(next.said).toContain(H('four.redo.side')); expect(next.said).not.toContain(H('four.wrong'));
+  });
+});
+
+describe('Sprout Bunny\'s idea', () => {
+  it('is never cheered at a child who picked it: the idea goes as the narrator says the half is bigger', async () => {
+    for (const pick of ['quarter', 'same'] as const) {
+      const { log } = await run({ cuts: [3, 3, 3], picks: ['no', pick] });
+      const from = log.indexOf(`pick ${pick}`), to = log.indexOf('go Next', from), line = log.slice(from, to);
+      expect(line).not.toContain('pal happy');
+      expect(line).toContain('pal thinks nothing');
+    }
+    const { log } = await run(RIGHT);
+    expect(log.slice(log.indexOf('pick half'), log.indexOf('go Next', log.indexOf('pick half')))).toContain('pal happy');
+  });
+  it('comes into its head on "because four is more than two", after the parts were put together behind the Next tap', async () => {
+    const { log } = await run(RIGHT), i = log.indexOf(`say ${H('try.pal')}`), j = log.indexOf('pal thinks 4 is more than 2!');
+    expect(j).toBeGreaterThan(i);
+    expect(log.slice(i, j).filter(l => /^show (unlay|join)\(/.test(l))).toEqual([]);
+    expect(log.slice(log.indexOf(`say ${H('four.name')}`), i)).toContain('show join()');
+  });
+});
+
+describe('the right child\'s path', () => {
+  it('is at most 400 words', async () => {
+    const { said: ids } = await run(RIGHT);
+    expect(ids.reduce((n, id) => n + wordsOf(id), 0)).toBeLessThanOrEqual(400);
   });
 });
 
@@ -263,7 +342,7 @@ describe('the words', () => {
   const ours = BEAT_LINES.filter(l => l.id.startsWith('ep.halves.'));
   it('every line the lesson uses exists, and nothing else is written for it', () => {
     expect(ours.map(l => l.id).sort()).toEqual([...HALVES_LINES].sort());
-    expect(HALVES_LINES).toHaveLength(54);
+    expect(HALVES_LINES).toHaveLength(63);
     for (const id of HALVES_LINES) expect(LEARN_LINES.some(l => l.id === id), id).toBe(true);
     expect(HALVES_LINES).toContain(HALVES_SLIPS.off);
   });
@@ -280,7 +359,8 @@ describe('the words', () => {
     const out = process.env.COLD_READ;
     if (!out) return;
     const parts: string[] = [];
-    for (const [who, kid] of [['A CHILD WHO IS WRONG EVERY TIME', WRONG], ['A CHILD WHO IS RIGHT EVERY TIME', RIGHT], ['A CHILD WHO USES SHOW ME ON THE LAST SANDWICH, THEN MISSES TWICE', KIDS['Show me on the last sandwich, then two misses']]] as const) {
+    for (const [who, kid] of [['A CHILD WHO IS WRONG EVERY TIME', WRONG], ['A CHILD WHO IS RIGHT EVERY TIME', RIGHT], ['A CHILD WHO USES SHOW ME ON THE LAST SANDWICH, THEN MISSES TWICE', KIDS['Show me on the last sandwich, then two misses']],
+      ['A CHILD WHO MISSES ONE CUT WHERE SHOW ME MADE THE OTHER', KIDS['a miss up and down, then Show me side to side; alone the other way round']]] as const) {
       const p = await run(kid);
       parts.push(who, '', ...p.film, '', '');
     }
