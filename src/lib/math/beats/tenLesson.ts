@@ -88,7 +88,7 @@ const AT = {
   /** each number of the count said after "so we count the empty places": where each count word's sound begins (ffmpeg
    *  silencedetect on the clip; Whisper's word times agree to within 0.2 s) */
   show: { p3: [6.31, 7.29, 8.13], p6: [6.19, 7.13, 7.94, 8.8, 9.68, 10.54] } as Record<Shown, number[]>,
-  /** "put one pink bun in each empty place" */
+  /** "fill each empty place with a pink bun": the pink buns go in from "fill" to "bun" */
   fix: [0.6, 2.5],
   /** "Here is another tray, with six blue buns on it" */
   buddyIn: [0.1, 2.9],
