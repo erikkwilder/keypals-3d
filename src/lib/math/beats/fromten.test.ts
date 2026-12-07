@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DAY_ONE, TEN, TRAYS, bare, idea, left, meaning, start, stays, tenOnly, wholeTen, type Tray } from './fromten';
+import { DAY_ONE, OWN, TEN, TRAYS, bare, idea, left, meaning, start, stays, tenOnly, wholeTen, type Tray } from './fromten';
 
 const all = Object.values(TRAYS) as Tray[];
 const asked = [TRAYS.first, TRAYS.alone, TRAYS.more, TRAYS.nextDay];
@@ -8,19 +8,19 @@ describe('Take from Ten in numbers', () => {
   it('takes the buns from the full tray: its ten pair stays, and the ones are added to it', () => {
     expect(left(TRAYS.first)).toBe(5);
     expect(stays(TRAYS.first)).toBe(1);
-    expect(left(TRAYS.nextDay)).toBe(7);
-    expect(stays(TRAYS.nextDay)).toBe(2);
+    expect(left(TRAYS.nextDay)).toBe(6);
+    expect(stays(TRAYS.nextDay)).toBe(1);
     for (const t of all) {
       expect(left(t)).toBe(start(t) - t.away);
       expect(stays(t) + t.away).toBe(TEN);
     }
   });
 
-  it('every tray is a teen number, takes away 9 or 8, and has fewer ones than go, so they cannot all come from the other tray', () => {
+  it('every tray is a teen number, takes away 9, and has fewer ones than go, so they cannot all come from the other tray', () => {
     for (const t of all) {
       expect(start(t)).toBeGreaterThan(TEN);
       expect(start(t)).toBeLessThan(20);
-      expect([8, 9]).toContain(t.away);
+      expect(t.away).toBe(9);
       expect(t.ones).toBeLessThan(t.away);
     }
   });
@@ -56,6 +56,19 @@ describe('Take from Ten in numbers', () => {
       if (k === 'buddy') heard.push(wholeTen(t));
       if (k === 'pal') heard.push(tenOnly(t));
     }
+  });
+
+  it("the next day's tray: the buddy's way gives 5, Sprout Bunny's 1, the right number 6", () => {
+    expect(start(TRAYS.nextDay)).toBe(15);
+    expect(idea(6, TRAYS.nextDay)).toBe('right');
+    expect(idea(5, TRAYS.nextDay)).toBe('wholeTen');
+    expect(idea(1, TRAYS.nextDay)).toBe('tenOnly');
+  });
+
+  it("the child's own trays come after the friends' and have different right numbers", () => {
+    expect(DAY_ONE.indexOf(OWN[0])).toBeGreaterThan(DAY_ONE.indexOf('pal'));
+    expect(DAY_ONE.indexOf(OWN[1])).toBeGreaterThan(DAY_ONE.indexOf(OWN[0]));
+    expect(left(TRAYS[OWN[0]])).not.toBe(left(TRAYS[OWN[1]]));
   });
 
   it('no asked tray has the number that goes for its answer', () => {

@@ -1,9 +1,9 @@
-// Take from Ten, in numbers, with no pictures in it: what happens when 9 (or 8) buns go from a full tray of 10
+// Take from Ten, in numbers, with no pictures in it: what happens when 9 buns go from a full tray of 10
 // and a few more on another tray, what any number a child gives means when that many cherries are put one on
 // each bun that stays, and the two ways children really go wrong, each as a function, so the world can act them
 // out and the test can check them without a screen.
 //
-// The idea (standard 1.OA.C.6): to take a number close to 10 from a teen number, take it from the ten. A ten pair
+// The idea (standard 1.OA.C.6): to take 9 from a teen number, take it from the ten. A ten pair
 // run backwards says what stays on the ten (9 and 1 make 10, so when 9 go from 10, 1 stays), and the ones on the
 // other tray never moved, so they stay as well: 14 take away 9 is 1 and 4, which is 5.
 //
@@ -16,12 +16,13 @@
 /** the full tray always has 10 buns */
 export const TEN = 10;
 
-/** two trays: a full tray of 10 blue buns, `ones` pink buns on the other tray, and how many buns go (`away`, 8 or
- *  9). The buns that go are taken from the full tray, from its last place back. */
+/** two trays: a full tray of 10 blue buns, `ones` pink buns on the other tray, and how many buns go (`away`,
+ *  always 9 here). The buns that go are taken from the full tray, from its last place back. */
 export type Tray = { readonly ones: number; readonly away: number };
 
-/** the lesson's trays. `demo` is the narrator's; `first`, `alone`, `more` and `nextDay` are asked; `more` is only
- *  for a child whose number on `alone` was wrong. Every tray starts from a different number, and the buddy's and
+/** the lesson's trays. `demo` is the narrator's; `first`, `alone`, `more` and `nextDay` are asked. `alone` and
+ *  `more` are the child's own trays: asked cold, the number first, then the child sends the buns. `more` is only for
+ *  a child whose number on `alone` was wrong, so that a child wrong every time still gets one right alone. Every tray starts from a different number, and the buddy's and
  *  Sprout Bunny's numbers are no tray's right number. */
 export const TRAYS = {
   demo: { ones: 2, away: 9 },
@@ -30,8 +31,11 @@ export const TRAYS = {
   pal: { ones: 7, away: 9 },
   alone: { ones: 3, away: 9 },
   more: { ones: 1, away: 9 },
-  nextDay: { ones: 5, away: 8 },
+  nextDay: { ones: 5, away: 9 },
 } as const satisfies Record<string, Tray>;
+
+/** the trays where the child sends the buns themselves, in order */
+export const OWN = ['alone', 'more'] as const;
 
 /** the first day's trays in the order they are met */
 export const DAY_ONE = ['demo', 'first', 'buddy', 'pal', 'alone', 'more'] as const;
