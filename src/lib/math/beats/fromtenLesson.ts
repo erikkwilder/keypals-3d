@@ -10,8 +10,8 @@
 // answers 14 take away 9: the 9 go and that many cherries go on, one on each bun that stays, so a number too small
 // leaves buns bare and one too big leaves cherries with no bun. Right or wrong, the working follows, and the
 // child's own tap on the full tray sends the 9 (a tap on the other tray shakes it: it has fewer than 9). The
-// buddy's idea takes the whole full tray (16 take away 9 is 6): 6 cherries leave a pink bun bare, and the child
-// taps the bun that idea lost, the one still on the full tray. Sprout Bunny's idea keeps only what stays on the full
+// buddy's idea takes the whole full tray (16 take away 9 is 6): the 9 go, the child taps the bun that idea lost, the
+// one still on the full tray, and then the buddy's 6 cherries go on the pink buns and leave that bun bare. Sprout Bunny's idea keeps only what stays on the full
 // tray (17 take away 9 is 1): 1 cherry leaves the 7 pink bare, and the child says whether the 7 pink are left as
 // well. A child not right at first gets trays of their own, asked cold, and sends the 9 with no hint; wrong there
 // too, one more of the same, so every child gets one right by their own hand. The take-away is written last, its
@@ -82,77 +82,82 @@ export interface FromtenWorld extends World {
 // When each picture comes, in seconds into its line. A picture: the second its words begin; a movement: [the
 // second it begins, how many seconds it takes], so that it ends with its words or with the line. A known number
 // stands at a fixed place by its tray, so it comes when the trays have come to rest.
-// TODO retime after recording: every second here is an estimate, 2.6 words a second after 0.3 s.
+// Each second is read off its clip's word times.
 const AT = {
-  /** "baked a full tray"; "ten blue"; "two pink"; "Nine go next"; "a cherry"; "how many will" */
-  intro: { trays: [0.2, 1.4], a: 3.0, b: 4.5, act: 6.8, cherry: [10.3, 0.8], all: 11.5 },
-  /** "the full tray" */
-  demo: { first: 6.1 },
-  /** "Nine and one"; "so when nine"; "one stays"; "the two on"; "make three" */
-  demoGo: { pair: 0.3, off: [2.2, 1.2], first: 5.3, second: 6.8, all: [9.1, 0.8] },
-  /** "Your turn", at rest by "tray of ten"; "four on the" */
-  turn: { trays: [0.2, 1.4], a: 1.8, b: 3.4 },
-  /** try.you: "send those buns"; "your cherries", the last landing with the line */
-  you: { off: [0.7, 1.2], top: [3.4, 3.0] },
-  /** try.zero: "send those buns"; no cherry comes as the line ends */
-  zero: { off: [3.4, 1.2], top: [5.8, 0] },
-  /** the words that point at what is left over: zero's "Look", few's and few.one's "not every bun", over's "some
+  /** "baked a full tray", at rest by "ten blue"; "ten blue"; "two pink"; "Nine go next"; "a cherry" */
+  intro: { trays: [0.8, 1.3], a: 2.2, b: 3.8, act: 5.8, cherry: [8.9, 0.8] },
+  /** "The full tray" */
+  demo: { first: 5.0 },
+  /** "Nine and one"; "nine go from the full tray", gone by "one stays"; "one stays"; "the two on"; "make three",
+   *  landing with the line */
+  demoGo: { pair: 0.1, off: [2.5, 1.5], first: 4.4, second: 6.2, all: [7.4, 0.7] },
+  /** "Your turn", at rest by "tray of ten"; "ten"; "four on the" */
+  turn: { trays: [0.2, 1.4], a: 2.0, b: 2.9 },
+  /** try.you: "send the nine buns", gone by "door"; "your cherries", the last landing with the line */
+  you: { off: [0.4, 1.4], top: [2.5, 2.7] },
+  /** try.zero: "send the nine buns", gone by "door"; no cherry comes, on "look" */
+  zero: { off: [3.5, 1.4], top: [5.2, 0] },
+  /** the words that point at what is left over: zero's "Look", few's and few.one's "Not every bun", over's "Some
    *  cherries have" */
-  left: { zero: 0.3, few: 1.8, 'few.one': 2.2, over: 2.6 },
-  /** first.why: the buns come back at once; "nine and one" */
+  left: { zero: 0.1, few: 2.0, 'few.one': 2.4, over: 2.3 },
+  /** first.why: the buns come back at once; "Nine and one" */
   firstWhy: { again: [0, 1.0], pair: 1.5 },
   /** first.left: "One and"; "the four on"; "make five" */
-  firstLeft: { first: 0.3, second: 1.1, all: 3.4 },
+  firstLeft: { first: 0.1, second: 0.6, all: 2.1 },
   /** palboth.why: "one stays there"; "the four on" */
-  palbothWhy: { first: 4.1, second: 5.7 },
-  /** both.buddy: "Your buddy thinks" */
-  bothBuddy: { thinks: 0.3 },
-  /** try.buddy: "Here are", at rest by "ten and"; "six more"; "Your buddy thinks"; "send nine off"; "try your
-   *  buddy's", the last landing with the line */
-  buddy: { trays: [0.2, 1.4], a: 1.1, b: 1.8, thinks: 3.4, off: [11.5, 1.2], top: [13.0, 1.8] },
-  /** buddy.few and pal.few: "Your buddy's six cherries", "Sprout Bunny's one cherry" */
-  few: 0.3,
+  palbothWhy: { first: 3.2, second: 4.9 },
+  /** both.buddy: "Your buddy thinks"; "Maybe you both" */
+  bothBuddy: { thinks: 0.1, maybe: 2.1 },
+  /** try.buddy: "Here are ten", at rest by "and"; "and" (just after "ten"); "six more"; "Your buddy thinks"; "send
+   *  nine off", gone with the line */
+  buddy: { trays: [0.0, 0.9], a: 0.9, b: 1.2, thinks: 3.9, off: [10.7, 0.7] },
+  /** buddy.cherries: "go on the six pink buns", the last landing by "and"; "this bun has none" */
+  buddyTop: { top: [1.6, 1.8], left: 3.6 },
+  /** pal.few: "Not every bun" */
+  few: 2.9,
   /** stay.found: "one stays" */
-  stayFound: { a: 4.9 },
+  stayFound: { a: 4.8 },
   /** stay.look: "one bun stays" */
-  stayLook: { a: 6.5 },
+  stayLook: { a: 5.4 },
   /** buddy.fix: "this bun never"; "the six pink"; "make seven" */
-  buddyFix: { first: 3.4, second: 5.7, all: 6.8 },
-  /** try.pal: "Here are", at rest by "ten and"; "seven more"; "Sprout Bunny sends"; "and thinks"; "Let's try" */
-  pal: { trays: [0.2, 1.4], a: 1.1, b: 1.8, off: [2.6, 1.2], thinks: 6.1, top: [8.0, 0.8] },
+  buddyFix: { first: 3.1, second: 5.5, all: 6.1 },
+  /** try.pal: "Here are ten", at rest by "and"; "and" (just after "ten"); "seven more"; "sends nine off from the full
+   *  tray"; "and thinks"; "try her one cherry" */
+  pal: { trays: [0.0, 0.9], a: 0.9, b: 1.4, off: [3.6, 1.6], thinks: 5.5, top: [7.9, 0.9] },
   /** pal.ask: "the bun that"; "Are the seven" */
-  palAsk: { first: 2.2, none: 5.3 },
+  palAsk: { first: 1.8, none: 4.2 },
   /** pal.yes: "the seven pink"; "One and seven" */
-  palYes: { second: 3.8, all: 5.7 },
+  palYes: { second: 3.2, all: 5.4 },
   /** pal.no: "One and seven" */
-  palNo: { all: 6.8 },
-  /** alone: "These trays", at rest by "tray of ten"; "three on the" */
-  alone: { trays: [0.2, 1.4], a: 3.4, b: 4.9 },
-  /** more: "Here is one more", at rest by "tray of ten"; "one on the" */
-  more: { trays: [0.2, 1.4], a: 3.8, b: 5.3 },
+  palNo: { all: 6.0 },
+  /** alone: "These trays", at rest by "tray of ten"; "ten"; "three on the" */
+  alone: { trays: [0.3, 1.4], a: 2.9, b: 3.6 },
+  /** more: "new trays", at rest by "tray of ten"; "ten"; "one on the" */
+  more: { trays: [0.4, 1.4], a: 3.4, b: 4.2 },
   /** try.top: "your cherries", the last landing with the line */
-  tryTop: [0.7, 3.5],
+  tryTop: [0.3, 3.2],
   /** alone.why: "one stayed"; "the three on"; "make four" */
-  aloneWhy: { first: 2.6, second: 5.7, all: 8.0 },
-  /** more.why: "one stays"; "the one on"; "make two" */
-  moreWhy: { first: 2.6, second: 6.1, all: 8.4 },
-  /** sum.14: "Here are your first trays", at rest by "in numbers"; "in numbers"; "take away"; "Nine went from";
-   *  "One and four" */
-  sum14: { trays: [0.2, 1.2], write: 2.2, sign: 3.4, under1: 5.3, off: 1.2, under2: 8.8 },
-  /** sum.13 and sum.11: "write these trays"; "take away"; "Nine went from"; "One and three" (or one) */
-  sum: { write: 1.1, sign: 3.4, under1: 5.3, under2: 8.8 },
+  aloneWhy: { first: 2.2, second: 4.9, all: 6.1 },
+  /** more.why: "one stays"; "the one on" (the other tray's); "make two" */
+  moreWhy: { first: 2.4, second: 5.4, all: 6.6 },
+  /** sum.14: "Your first trays", at rest by "in numbers"; "fourteen take away"; "take away"; "Nine went from the full
+   *  tray", the 9 gone by its end; "so one stayed"; "One and four" */
+  sum14: { trays: [0.1, 1.2], write: 5.0, sign: 5.4, off: [7.8, 1.6], under1: 9.6, under2: 11.3 },
+  /** sum.13 and sum.11: "thirteen take away" (or eleven); "take away"; "so one stayed"; "One and three" (or one) */
+  sum: { write: 4.9, sign: 5.4, under1: 9.6, under2: 11.2 },
   /** off and off.shown: "Every bun that", the last cherry landing with the line */
-  off: [4.1, 2.4],
-  /** check: "Here are new buns", at rest by "tray of ten"; "five on the" */
-  check: { trays: [0.3, 1.6], a: 2.6, b: 4.1 },
-  /** next.show: the buns come back at once; "Nine and one"; "so when nine"; "the five on"; "make six" */
-  nextShow: { again: [0, 1.0], pair: 1.5, off: [3.4, 1.2], second: 8.0, all: 10.3 },
+  off: [3.7, 2.1],
+  /** check: "Here are new buns", at rest by "tray of ten"; "ten"; "five on the" */
+  check: { trays: [0.3, 1.6], a: 2.4, b: 3.1 },
+  /** next.show: the buns come back at once; "Nine and one"; "nine go from the full tray", gone by its end; "the five
+   *  on"; "make six" */
+  nextShow: { again: [0, 1.0], pair: 1.6, off: [3.9, 1.5], second: 7.7, all: 9.0 },
 };
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the two the kit asks for when a tap
  *  goes to the other tray while the buns are to be sent from the full tray (FROMTEN_SLIPS) */
 export const FROMTEN_LINES = ['intro', 'demo', 'demo.go', 'turn', 'how', 'try.you', 'try.zero', 'zero', 'right', 'few', 'few.one', 'over', 'first.why', 'first.left',
-  'palboth.why', 'both.buddy', 'try.buddy', 'buddy.few', 'stay.ask', 'stay.hint', 'stay.found', 'stay.look', 'buddy.fix', 'try.pal', 'pal.few', 'pal.ask', 'pal.yes',
+  'palboth.why', 'both.buddy', 'try.buddy', 'stay.ask', 'stay.hint', 'stay.found', 'stay.look', 'buddy.cherries', 'buddy.fix', 'try.pal', 'pal.few', 'pal.ask', 'pal.yes',
   'pal.no', 'alone', 'try.send', 'try.top', 'alone.right', 'alone.why', 'more', 'more.why', 'sum.14', 'sum.13', 'sum.11', 'off', 'off.shown', 'check', 'next.show',
   'slip.small', 'slip.again'].map(k => `ep.fromten.${k}`);
 
@@ -187,18 +192,20 @@ async function tryIt(t: Teller, w: FromtenWorld, n: number, tray: Tray): Promise
     return false;
   }
   await say(t, 'try.you', [[AT.you.off[0], () => w.takeOff(tray.away, AT.you.off[1])], [AT.you.top[0], () => w.top(n, AT.you.top[1])]], n);
-  // (a stop kept on purpose: the try stands a moment, and its result is marked in the next line)
-  return result(t, w, n, tray, 'right');
+  // (a stop kept on purpose: the try stands a moment, and its result is marked in the next line. The buddy's number
+  // on the first trays leaves a pink bun bare, while the bun that idea lost is on the full tray: that child finds it
+  // next, so nothing is ringed red here)
+  return result(t, w, n, tray, 'right', !(tray === FIRST && n === wholeTen(FIRST)));
 }
 
 /** what a try of `n` showed, said with what is left over ringed at the words that point to it (zero: the buns
- *  that stay have no cherry). True when it was right */
-async function result(t: Teller, w: FromtenWorld, n: number, tray: Tray, right: 'right' | 'alone.right'): Promise<boolean> {
+ *  that stay have no cherry; `ring` false: no ring). True when it was right */
+async function result(t: Teller, w: FromtenWorld, n: number, tray: Tray, right: 'right' | 'alone.right', ring = true): Promise<boolean> {
   const m = meaning(n, left(tray));
   if (m.kind === 'right') { t.buddy('cheer'); t.pal('happy'); await t.say(id(right), n); return true; }
   t.buddy(m.kind === 'few' ? 'shrug' : 'oops'); t.pal('sad');
   const line = n === 0 ? 'zero' : m.kind === 'few' && n === 1 ? 'few.one' : m.kind;
-  await say(t, line, [[AT.left[line], () => w.showLeft()]], n);
+  await say(t, line, ring ? [[AT.left[line], () => w.showLeft()]] : [], n);
   return false;
 }
 
@@ -223,10 +230,11 @@ async function findStay(t: Teller, w: FromtenWorld): Promise<Stay> {
   return (await tap()) === 'found' ? 'found' : 'shown';
 }
 
-/** The bun on the full tray that taking the whole tray lost: the cherries lift, the child taps it, and it is named
- *  with its number. On the buddy's trays or on a child's own first trays when the child had the buddy's idea */
+/** The bun on the full tray that taking the whole tray lost, asked for with no cherry and no ring on the table: the
+ *  child taps it, and it is named with its number. On the buddy's trays or on a child's own first trays when the
+ *  child had the buddy's idea */
 async function stayFound(t: Teller, w: FromtenWorld) {
-  await say(t, 'stay.ask', [[0, () => w.topOff()]]);
+  await say(t, 'stay.ask', []);
   const how = await findStay(t, w);
   t.buddy('oops');
   if (how === 'found') await say(t, 'stay.found', [[0, () => t.thought('buddy', null)], [AT.stayFound.a, () => w.known('a', stays(FIRST))]]);
@@ -244,7 +252,7 @@ const firstLeft = (w: FromtenWorld): Cue[] => [[AT.firstLeft.first, () => w.ligh
 async function firstWorking(t: Teller, w: FromtenWorld, n: number): Promise<Take | null> {
   if (n === wholeTen(FIRST)) {
     t.buddy('think');
-    await say(t, 'both.buddy', [[0, () => w.topOff()], [AT.bothBuddy.thinks, () => t.thought('buddy', `The whole tray goes, so ${wholeTen(FIRST)} are left`)]]);
+    await say(t, 'both.buddy', [[AT.bothBuddy.thinks, () => t.thought('buddy', `The whole tray goes, so ${wholeTen(FIRST)} are left`)], [AT.bothBuddy.maybe, () => w.topOff()]]);
     await stayFound(t, w);
     await say(t, 'first.left', firstLeft(w));
     return null;
@@ -288,7 +296,7 @@ async function play(t: Teller, w: FromtenWorld): Promise<Notes> {
   await t.wait(700);
   t.pal('hop');
   await say(t, 'intro', [...trayCues(w, DEMO, { trays: AT.intro.trays, a: AT.intro.a, b: AT.intro.b }), [AT.intro.act, () => t.pal('act')],
-    [AT.intro.cherry[0], () => w.dress(1, AT.intro.cherry[1], 'b')], [AT.intro.all, () => w.light('ab')]]);
+    [AT.intro.cherry[0], () => w.dress(1, AT.intro.cherry[1], 'b')]]);
 
   // Shown once: counting back one at a time is the long way and the full tray is quicker (rule 54), then the ten
   // pair named on it as the 9 go together, and what stays on each tray lit as it is said.
@@ -310,32 +318,32 @@ async function play(t: Teller, w: FromtenWorld): Promise<Notes> {
   t.myBet(null);
   await t.go('Next');
 
-  // The buddy's idea: the whole full tray taken (16 take away 9 is 6). It is tried as it really happens: 9 go, his 6
-  // cherries go on in place order, the full tray's bun first, so the bare bun is pink and not the one the child is
-  // then asked to find. A child who said 4 found it on their own trays.
+  // The buddy's idea: the whole full tray taken (16 take away 9 is 6). The 9 go, and the child is asked for the bun
+  // that idea lost on a table with no cherry and no ring. Then his 6 cherries go on, the pink buns first, and the bun
+  // left bare is the one the child found. A child who said 4 found it on their own trays.
   if (first !== wholeTen(FIRST)) {
     t.beat(3);
     t.buddy('think');
     await say(t, 'try.buddy', [...trayCues(w, BUDDY, AT.buddy), [AT.buddy.thinks, () => { t.thought('buddy', `The whole tray goes, so ${wholeTen(BUDDY)} are left`); t.buddy('think'); }],
-      [AT.buddy.off[0], () => w.takeOff(BUDDY.away, AT.buddy.off[1])], [AT.buddy.top[0], () => w.top(wholeTen(BUDDY), AT.buddy.top[1])]]);
-    t.buddy('shrug');
-    await say(t, 'buddy.few', [[AT.few, () => w.showLeft()]]);
+      [AT.buddy.off[0], () => w.takeOff(BUDDY.away, AT.buddy.off[1])]]);
     await stayFound(t, w);
+    t.buddy('shrug');
+    await say(t, 'buddy.cherries', [[AT.buddyTop.top[0], () => w.dress(wholeTen(BUDDY), AT.buddyTop.top[1], 'b')], [AT.buddyTop.left, () => w.showLeft()]]);
     t.buddy('nod');
     await say(t, 'buddy.fix', [[AT.buddyFix.first, () => w.light('first')], [AT.buddyFix.second, () => w.light('second')], [AT.buddyFix.all, () => w.light('ab')]]);
     await t.go('Next');
   }
 
   // Sprout Bunny's idea: the 9 sent from the full tray rightly, and what stays there called all (17 take away 9 is
-  // 1). Her 1 cherry goes on the bun that stayed, and the 7 pink are bare. The cherry lifts, and the child says
-  // whether the 7 pink are left as well. A child who said 1 heard the reason on their own trays.
+  // 1). Her 1 cherry goes on the bun that stayed, and the 7 pink are bare. The cherry stays while that bun is ringed,
+  // lifts as the 7 pink are named, and the child says whether they are left as well. A child who said 1 heard the reason on their own trays.
   if (first !== tenOnly(FIRST)) {
     t.beat(4);
     await say(t, 'try.pal', [...trayCues(w, PAL, AT.pal), [AT.pal.off[0], () => { t.pal('act'); return w.takeOff(PAL.away, AT.pal.off[1]); }],
       [AT.pal.thinks, () => t.thought('pal', `${stays(PAL)} stays on the full tray, so ${tenOnly(PAL)} is left`)], [AT.pal.top[0], () => w.top(tenOnly(PAL), AT.pal.top[1])]]);
     t.buddy('gasp');
     await say(t, 'pal.few', [[AT.few, () => w.showLeft()]]);
-    await say(t, 'pal.ask', [[0, () => w.topOff()], [AT.palAsk.first, () => w.light('first')], [AT.palAsk.none, () => w.light(null)]]);
+    await say(t, 'pal.ask', [[AT.palAsk.first, () => w.light('first')], [AT.palAsk.none, () => { w.light(null); return w.topOff(); }]]);
     // (a stop kept on purpose: a question, asked in the line just said)
     const pick = await t.pick(`Are the ${PAL.ones} pink buns left too?`, [{ id: 'yes', text: 'Yes, they stay' }, { id: 'no', text: 'No, they went' }]);
     if (pick === 'yes') { t.buddy('nod'); t.pal('happy'); await say(t, 'pal.yes', [[0, () => t.thought('pal', null)], [AT.palYes.second, () => w.light('second')], [AT.palYes.all, () => w.light('ab')]]); }
@@ -357,14 +365,14 @@ async function play(t: Teller, w: FromtenWorld): Promise<Notes> {
     }
   }
 
-  // The written form comes last, led in by words on every path: the take-away, then its two rows under it, each
-  // written and lit as it is said. The right child's first trays come back and the 9 go again as it is said. It
-  // stays until the child moves on.
+  // The written form comes last, led in by words on every path: what the trays make, the take-away, then its two rows
+  // under it, each written and lit as it is said. The right child's first trays come back and the 9 go again as it
+  // is said. It stays until the child moves on.
   t.beat(6);
   if (last === FIRST) {
     const s = AT.sum14;
     await say(t, `sum.${start(FIRST)}`, [[s.trays[0], () => w.trays(TEN, FIRST.ones, s.trays[1])], [s.write, () => take(w, FIRST)], [s.sign, () => w.light('sign')],
-      [s.under1, () => { const p = w.takeOff(FIRST.away, s.off); w.light('under1'); return p; }], [s.under2, () => w.light('under2')]]);
+      [s.off[0], () => w.takeOff(FIRST.away, s.off[1])], [s.under1, () => w.light('under1')], [s.under2, () => w.light('under2')]]);
   } else {
     const s = AT.sum;
     await say(t, `sum.${start(last)}`, [[s.write, () => take(w, last)], [s.sign, () => w.light('sign')], [s.under1, () => w.light('under1')], [s.under2, () => w.light('under2')]]);
