@@ -115,7 +115,7 @@ const AT: Record<string, number[]> = {
   // a later test, the weights off the other side, one bag off: as the line begins
   'ep.eq.try.you': [5.9], 'ep.eq.try.again': [0.3], 'ep.eq.try.other': [0.4], 'ep.eq.try.share': [0.5],
   // "so the other side has to lose 3 too": it loses them as that is said
-  'ep.eq.other.few': [6.9], 'ep.eq.other.many': [7.0],
+  'ep.eq.other.few': [7.4], 'ep.eq.other.many': [7.0],
   // a right number: "it stayed level", each bag's number as it is said, the loose weights' number, what they make
   'ep.eq.lucky': [2.2, 3.5, 4.0, 4.5, 4.8], 'ep.eq.b.right': [2.2, 3.6, 4.1, 4.7, 5.1, 5.5], 'ep.eq.check.right': [2.3, 3.6, 4.2, 4.7, 5.1], 'ep.eq.d.own': [2.2, 3.5, 4.1, 4.6, 5.1, 5.4],
   // a new balance set out: "new bags", "loose weights", the other side ("together", "as much as")
@@ -141,7 +141,7 @@ const AT: Record<string, number[]> = {
   // "each pile has", "one bag", "one pile" (the check: "weighs 6 weights")
   'ep.eq.b.piles': [0.2, 2.3, 3.9], 'ep.eq.check.piles': [0.2, 2.2, 3.2], 'ep.eq.d.piles': [0.2, 2.2, 3.8],
   // "how heavy", "writes each number on its tag", "the x on each bag"
-  'ep.eq.end': [0.9, 3.1, 5.7], 'ep.eq.end.we': [0.9, 3.9, 6.2],
+  'ep.eq.end': [0.8, 3.2, 5.5], 'ep.eq.end.we': [0.9, 3.9, 6.2],
   // the next day: the bags, "5 loose weights", "as much as 17 weights", "how heavy is one bag"
   'ep.eq.check': [0.1, 1.2, 2.7, 5.0],
 };
