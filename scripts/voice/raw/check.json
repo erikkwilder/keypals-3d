@@ -15314,21 +15314,33 @@
   "id": "ep.teen.p18.show",
   "voice": "coach",
   "text": "Let's count them together. The full tray is 10, so we start at 10 and count on from there: 11, 12, 13, 14, 15, 16, 17, 18. There are 18 buns.",
-  "ms": 17276,
-  "lufs": -22.3,
+  "ms": 16044,
+  "lufs": -21.8,
   "tp": -1.6,
   "fullScale": 0,
-  "headRms": -66.3,
-  "headPeak": -48.8,
-  "tailRms": -65,
-  "tailPeak": -48.9,
+  "headRms": -43.5,
+  "headPeak": -28.6,
+  "tailRms": -64.5,
+  "tailPeak": -49.6,
   "blips": [],
   "warns": [
    {
-    "t": 0.377,
+    "t": 0.444,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 127 Hz)"
+   },
+   {
+    "t": 2.353,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 127 Hz)"
+   },
+   {
+    "t": 5.151,
     "kind": "creaky start",
     "size": 40,
-    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 160 Hz)"
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 127 Hz)"
    }
   ],
   "heard": "Let's count them together. The full tray is 10, so we start at 10 and count on from there. 11, 12, 13, 14, 15, 16, 17, 18. There are 18 buns.",
@@ -15443,17 +15455,17 @@
   "id": "ep.teen.buddy.so",
   "voice": "coach",
   "text": "10, and 4 more: 11, 12, 13, 14. There are 14 buns.",
-  "ms": 8346,
+  "ms": 7199,
   "lufs": -20.2,
-  "tp": -1.6,
+  "tp": -2.3,
   "fullScale": 0,
-  "headRms": -50.3,
-  "headPeak": -29.9,
-  "tailRms": -63.2,
-  "tailPeak": -46.7,
+  "headRms": -54.6,
+  "headPeak": -34.9,
+  "tailRms": -62,
+  "tailPeak": -49.7,
   "blips": [],
   "warns": [],
-  "heard": "ten and four more eleven twelve thirteen fourteen there are fourteen buns",
+  "heard": "Ten and four more. Eleven, twelve, thirteen, fourteen. There are fourteen buns.",
   "match": 1
  },
  "ep.teen.pal.in": {
