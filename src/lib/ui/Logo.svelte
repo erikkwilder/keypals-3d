@@ -28,7 +28,7 @@
 <style>
   .logo { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--sz) * .35); margin: 0; font: 700 var(--sz)/1 'Fredoka', var(--font-ui); }
   :global([data-look='ink']) .logo { font-family: 'Bagel Fat One', 'Fredoka'; font-weight: 400; }
-  :global([data-look='paper']) .logo { font-family: 'Fraunces', serif; }
+  :global([data-look='paper']) .logo { font-family: 'Sultana', serif; }
   :global([data-look='geo']) .logo { font-family: 'Lexend', sans-serif; }
   .word { display: flex; gap: calc(var(--sz) * .08); }
   .cap {

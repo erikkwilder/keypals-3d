@@ -1,3 +1,18 @@
+/* Sultana (a Fraunces derivative, variable weight 400-900): the Paper Craft look's display face. Self-hosted. */
+@font-face {
+  font-family: 'Sultana';
+  src: url('./fonts/sultana-VF.woff2') format('woff2-variations'), url('./fonts/sultana-VF.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sultana';
+  src: url('./fonts/sultana-Italic-VF.woff2') format('woff2-variations'), url('./fonts/sultana-Italic-VF.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
 /* Soft Squish is the default look. Other looks restyle chrome through [data-look]. */
 :root {
   --bg: #fbf8ff;
@@ -45,7 +60,7 @@
 :root[data-look='paper'] {
   --bg: #f4eee2; --bg2: #ebe3d2; --ink: #3a3346; --muted: #7b7285; --line: #e2d8c6; --card: #fffdf7;
   --primary: #8a7bc0; --primary-hi: #a294d4; --primary-edge: #6a5c9e;
-  --font-ui: 'Fraunces', Georgia, serif;
+  --font-ui: 'Sultana', Georgia, serif;
   --btn-radius: 8px; --radius: 10px; --btn-shadow-color: #d9cdb6;
   --shadow: 0 4px 8px rgba(70, 55, 35, .22); --shadow-sm: 0 2px 4px rgba(70, 55, 35, .22);
 }
