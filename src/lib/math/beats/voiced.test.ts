@@ -1,13 +1,14 @@
 // Every line the beat lessons speak has its clip, and every clip fits the time the player gives its line.
-// The player (BeatEpisode.svelte) holds a line for at most 2.5 s + 95 ms a letter of the words shown, then
-// moves on, and the next line stops a clip still playing: a clip longer than that is cut off mid-sentence.
+// The player (BeatEpisode.svelte) waits for a line's clip at most `lineHold` (hold.ts), then moves on, and the
+// next line stops a clip still playing: a clip longer than that is cut off mid-sentence.
 import { describe, expect, it } from 'vitest';
 import { BEAT_LINES, COUNT_WORDS, EQ_LINES, OLD_COUNT_WORDS } from '../../content/voice';
 import manifest from '../../content/voice-manifest.json';
+import { lineHold } from './hold';
 
 const made = manifest as Record<string, { voice: string; ms: number }>;
 /** the shortest the player can hold a line: each {n}, {m} or {k} shown as a one-digit number */
-const hold = (text: string) => 2500 + text.replace(/\{[nmk]\}/g, '7').length * 95;
+const hold = (text: string) => lineHold(text.replace(/\{[nmk]\}/g, '7'));
 const LESSONS = /^ep\.(crate|count|share|eq|ten|teen|sort|counton|twin|nine|bridge|bars|back|dback)\./;
 const lines = [...BEAT_LINES, ...EQ_LINES].filter(l => LESSONS.test(l.id));
 
