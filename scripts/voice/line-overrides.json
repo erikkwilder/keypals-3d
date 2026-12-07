@@ -78,6 +78,18 @@
     "text": "[quickly] nineteen",
     "why": "George says the teens slowly (about 900 to 960 ms on five seeds); a count word has to end within 850 ms, so this one is asked for quickly"
   },
+  "ep.crate.intro": {
+    "seed": 101,
+    "why": "George, 2026-12-07: \"Sky Ferry\" was heard as \"Sky Fairy\""
+  },
+  "ep.crate.shut": {
+    "seed": 101,
+    "why": "George, 2026-12-07: \"Here's Prism's\" was heard as \"Here's prison's\""
+  },
+  "ep.eq.end": {
+    "seed": 101,
+    "why": "George, 2026-12-07: \"You found\" was heard as \"You've found\""
+  },
   "ep.eq.b.ask": {
     "seed": 202,
     "why": "voice B, 2026-11-24: the first two takes paused after \"way\" and were heard as \"buddies weigh? Keep it level\""

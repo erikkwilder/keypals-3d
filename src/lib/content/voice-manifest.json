@@ -1377,7 +1377,7 @@
   },
   "ep.crate.intro": {
     "voice": "coach",
-    "ms": 7353
+    "ms": 7493
   },
   "ep.crate.watch": {
     "voice": "coach",
@@ -1497,7 +1497,7 @@
   },
   "ep.crate.shut": {
     "voice": "coach",
-    "ms": 12422
+    "ms": 12836
   },
   "ep.crate.try.seen": {
     "voice": "coach",
@@ -3657,7 +3657,7 @@
   },
   "ep.eq.other.few": {
     "voice": "coach",
-    "ms": 9266
+    "ms": 9384
   },
   "ep.eq.other.many": {
     "voice": "coach",
@@ -3805,7 +3805,7 @@
   },
   "ep.eq.end": {
     "voice": "coach",
-    "ms": 9918
+    "ms": 9683
   },
   "ep.eq.end.we": {
     "voice": "coach",
