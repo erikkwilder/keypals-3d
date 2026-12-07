@@ -7,7 +7,8 @@
 // one in each paper case: the first tray's ten cases, then the first three of the other tray. 5 blue buns are
 // baked. The pink buns still to bake are found by filling the first tray first: 5 and 5 make 10, and 13 is 10
 // and 3, so 3 more. 5 and 3 make 8, so 5 and 8 make 13. When the 5 blue buns go, the 8 pink buns are left:
-// 13 take away 5 is 8.
+// 13 take away 5 is 8. So when you need 13 take away 5, you can ask: 5 and how many more make 13? The next day
+// the take-away is shown first, 13 − 6 = ?, and the child finds it by the adding.
 //
 // The two wrong ideas, as they are met in classrooms:
 //   only the last step (the buddy): the ten is filled in the head and then forgotten, and only the buns past 10
@@ -56,6 +57,10 @@ export function lands(buns: number, p: Party, order: 'first' | 'other' = 'first'
   const places = here.slice(0, Math.max(0, buns));
   return { places, stillEmpty: free.filter(q => !places.includes(q)), front: Math.max(0, buns - free.length) };
 }
+
+/** the take-away a party asks, as the next day shows it over the trays before the number keys open, so the child
+ *  meets "13 − 6" and answers it by the adding: 6 and how many more make 13? */
+export const asked = ([whole, made]: Party) => `${whole} − ${made} = ?`;
 
 /** the sum the full trays write, and the take-away the blue buns going leaves */
 export const written = (p: Party) => ({ sum: [p[1], toBake(p), p[0]] as const, take: [p[0], p[1], toBake(p)] as const });

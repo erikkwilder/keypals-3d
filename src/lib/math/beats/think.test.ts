@@ -2,7 +2,7 @@
 // of pink buns means on the trays.
 import { describe, it, expect } from 'vitest';
 import { minusGroup } from '../course';
-import { PARTIES, TRAY, FRONT, cases, empty, toBake, fillTen, past, lastStepOnly, bothAdded, meaning, lands, written, type Party } from './think';
+import { PARTIES, TRAY, FRONT, cases, empty, toBake, fillTen, past, lastStepOnly, bothAdded, meaning, lands, written, asked, type Party } from './think';
 
 const all = Object.entries(PARTIES) as [keyof typeof PARTIES, Party][];
 
@@ -19,6 +19,17 @@ describe('a take-away found by adding on through 10', () => {
     }
     expect(written(PARTIES.first)).toEqual({ sum: [5, 8, 13], take: [13, 5, 8] });
     expect(written(PARTIES.alone)).toEqual({ sum: [8, 6, 14], take: [14, 8, 6] });
+  });
+  it('shows the next day\'s take-away before the keys open, and its answer is the buns to bake', () => {
+    expect(asked(PARTIES.nextDay)).toBe('13 − 6 = ?');
+    for (const [k, p] of all) expect(written(p).take, k).toEqual([p[0], p[1], toBake(p)]);
+  });
+  it('leaves only the other tray\'s cases empty when the first trays get just the buns that fill the first tray', () => {
+    const p = PARTIES.first, l = lands(fillTen(p), p);
+    expect(fillTen(p)).toBe(5);
+    expect(l.stillEmpty).toEqual(empty(p).filter(q => q >= TRAY));
+    expect(l.stillEmpty.length).toBe(past(p));
+    expect([lastStepOnly(p), bothAdded(p), toBake(p)]).not.toContain(fillTen(p));
   });
   it('uses only facts of the path lesson\'s own group', () => {
     for (const [k, [a, b]] of all) expect(minusGroup({ a, b, op: '-' }), k).toBe('-b');
