@@ -1664,6 +1664,58 @@ export const BEAT_LINES: Line[] = [
   ep('ep.dback.next.show', "Let's look together. Each blue bun has a pink partner, so the trays match. 8 and 8 make 16.", "[clearly] Let's look together. Each blue bun has a pink partner, so the trays match. Eight and eight make sixteen."),
   ep('ep.dback.next.left', 'The pink tray goes: 8 go, and 8 are left. 16 take away 8 is 8.', '[clearly] The pink tray goes. Eight go, and eight are left. Sixteen take away eight is eight.'),
   ep('ep.dback.slip.blue', 'The blue tray stays here. It is the pink tray that goes to the picnic.', '[lightly, kindly] The blue tray stays here. It is the pink tray that goes to the picnic.'),
+  // Think Addition (math/beats/think.ts): grade 1, the last taking-away trick. A party needs some buns, one in each
+  // paper case on two trays (the first tray's ten, then the other tray's first few), and some blue buns are baked.
+  // The buns still to bake are found by filling the first tray to 10 and then adding the cases past 10. A number is
+  // tried as that many pink buns, one into each empty case: too few leaves a case empty, too many leaves a bun with
+  // no case. At the end the blue buns go first, and the pink buns that are left are the take-away's answer.
+  // The voice key is think: the first version's lines are ep.think-plus.* and stay apart.
+  ep('ep.think.intro', 'Sprout Bunny is baking for a party. Each bun sits in a paper case, and the party needs 12 buns. 7 are baked. How many more should Sprout Bunny bake?', '[calm, warm] Sprout Bunny is baking for a party. Each bun sits in a paper case, and the party needs twelve buns. Seven are baked. How many more should Sprout Bunny bake?'),
+  ep('ep.think.demo', 'We ask: 7 and how many more make 12? 10 is easy to add to, so we fill the first tray to 10 first.', '[clearly] We ask, seven and how many more make twelve? Ten is easy to add to, so we fill the first tray to ten first.'),
+  ep('ep.think.demo.ten', '7 and 3 make 10, so 3 pink buns fill the first tray. 12 is 10 and 2, so 2 more go on the other tray. 3 and 2 make 5 more buns.', '[clearly] Seven and three make ten, so three pink buns fill the first tray. Twelve is ten and two, so two more go on the other tray. Three and two make five more buns.'),
+  ep('ep.think.turn', "Now it's your turn. This party needs 13 buns, and 5 are baked.", "[warm] Now it's your turn. This party needs thirteen buns, and five are baked."),
+  ep('ep.think.how', 'How many more buns should Sprout Bunny bake?', '[curious] How many more buns should Sprout Bunny bake?'),
+  ep('ep.think.try.you', "You said {n}. Let's bring {n} pink buns, one for each empty case.", "[warm] Let's bring as many pink buns as you said, one for each empty case."),
+  ep('ep.think.right', 'Your {n} buns fill every empty case, and none is left over.', '[happy, proud] Your buns fill every empty case, and none is left over.'),
+  ep('ep.think.few', "Your {n} buns weren't enough. Look, some cases are still empty, so Sprout Bunny must bake more than that.", "[lightly, kindly] Your buns weren't enough. Look, some cases are still empty, so Sprout Bunny must bake more than that."),
+  ep('ep.think.over', 'Your {n} buns were too many. Look, some buns have no case, so Sprout Bunny must bake fewer than that.', '[lightly, kindly] Your buns were too many. Look, some buns have no case, so Sprout Bunny must bake fewer than that.'),
+  ep('ep.think.try.zero', "You said 0, so no buns come from the oven. Let's look at the cases.", "[lightly] You said zero, so no buns come from the oven. Let's look at the cases."),
+  ep('ep.think.zero', 'With no new buns, the empty cases stay empty. The party needs more buns than that.', '[lightly, kindly] With no new buns, the empty cases stay empty. The party needs more buns than that.'),
+  ep('ep.think.try.rest', "You said 3. Let's bring 3 pink buns for the cases on the other tray.", "[warm] You said three. Let's bring three pink buns for the cases on the other tray."),
+  ep('ep.think.rest', 'Your 3 buns are right for the other tray. But look, the first tray still has empty cases, and they need buns too.', '[lightly, kindly] Your three buns are right for the other tray. But look, the first tray still has empty cases, and they need buns too.'),
+  ep('ep.think.both.why', '13 is every bun the party needs, and the 5 baked buns are part of the 13. So we bake only for the empty cases.', '[lightly, kindly] Thirteen is every bun the party needs, and the five baked buns are part of the thirteen. So we bake only for the empty cases.'),
+  ep('ep.think.fill', "Let's look together. Fill the first tray to make 10: tap each empty case on it.", "[clearly] Let's look together. Fill the first tray to make ten. Tap each empty case on it."),
+  ep('ep.think.ten', '5 pink buns filled it, because 5 and 5 make 10. 13 is 10 and 3, so 3 more go on the other tray.', '[clearly] Five pink buns filled it, because five and five make ten. Thirteen is ten and three, so three more go on the other tray.'),
+  ep('ep.think.eight', '5 and 3 make 8, so the party needed 8 more buns.', '[clearly] Five and three make eight, so the party needed eight more buns.'),
+  ep('ep.think.try.buddy', "This party needs 12, and 5 are baked. Your buddy thinks: 5 and 5 make 10, then 2 more, so 2. Let's try 2.", "[warm] This party needs twelve, and five are baked. Your buddy thinks, five and five make ten, then two more, so two. Let's try two."),
+  ep('ep.think.buddy.few', "Your buddy's 2 buns fill the other tray. But not every case has a bun.", "[lightly, kindly] Your buddy's two buns fill the other tray. But not every case has a bun."),
+  ep('ep.think.buddy.ask', 'Your buddy said 5 and 5 make 10, then forgot those 5. Tap a case where one should go.', '[curious] Your buddy said five and five make ten, then forgot those five. Tap a case where one should go.'),
+  ep('ep.think.gap.hint', 'That one has a bun in it. Look for a case with nothing in it.', '[lightly, kindly] That one has a bun in it. Look for a case with nothing in it.'),
+  ep('ep.think.buddy.found', "Yes. Here come the 5 that make 10. With your buddy's 2, that's 7 more buns.", "[warm] Yes. Here come the five that make ten. With your buddy's two, that's seven more buns."),
+  ep('ep.think.buddy.look', "Here they are: 5 empty cases on the first tray. Here come the 5 that make 10. With your buddy's 2, that's 7 more buns.", "[lightly, kindly] Here they are, five empty cases on the first tray. Here come the five that make ten. With your buddy's two, that's seven more buns."),
+  ep('ep.think.try.pal', "This party needs 11, and 3 are baked. Sprout Bunny adds them: 11 and 3 make 14. Let's try 14.", "[warm] This party needs eleven, and three are baked. Sprout Bunny adds them. Eleven and three make fourteen. Let's try fourteen."),
+  ep('ep.think.pal.over', '14 buns are too many. Look, lots of buns have no case.', '[lightly, kindly] Fourteen buns are too many. Look, lots of buns have no case.'),
+  ep('ep.think.pal.ask', 'Sprout Bunny added the 3 baked buns to the 11. Are they part of the 11 already?', '[curious] Sprout Bunny added the three baked buns to the eleven. Are they part of the eleven already?'),
+  ep('ep.think.pal.yes', 'Yes. 11 is every bun the party needs, the baked ones too. So adding the 3 again makes too many.', '[warm] Yes. Eleven is every bun the party needs, the baked ones too. So adding the three again makes too many.'),
+  ep('ep.think.pal.no', 'Look again. Each baked bun sits in one of the 11 cases, so the 3 are part of the 11 already. Adding them again makes too many.', '[lightly, kindly] Look again. Each baked bun sits in one of the eleven cases, so the three are part of the eleven already. Adding them again makes too many.'),
+  ep('ep.think.alone', 'These trays are just for you. This party needs 14 buns, and 8 are baked.', '[warm] These trays are just for you. This party needs fourteen buns, and eight are baked.'),
+  ep('ep.think.alone.right', 'Your {n} buns fill every empty case, and you found it all by yourself!', '[happy, proud] Your buns fill every empty case, and you found it all by yourself!'),
+  ep('ep.think.alone.again', 'Those buns go back. Try once more: how many more buns should Sprout Bunny bake?', '[warm] Those buns go back. Try once more. How many more buns should Sprout Bunny bake?'),
+  ep('ep.think.alone.then', 'Your {n} buns fill every case this time, and you found it by yourself!', '[happy, proud] Your buns fill every case this time, and you found it by yourself!'),
+  ep('ep.think.alone.why', "Here is how the trays show it. 8 and 2 make 10, so 2 fill the first tray. 14 is 10 and 4, so 4 more. 2 and 4 make 6.", '[clearly] Here is how the trays show it. Eight and two make ten, so two fill the first tray. Fourteen is ten and four, so four more. Two and four make six.'),
+  ep('ep.think.sum.13', 'We can write this with numbers. 5 blue buns and 8 pink buns make 13.', '[clearly] We can write this with numbers. Five blue buns and eight pink buns make thirteen.'),
+  ep('ep.think.sum.14', 'We can write this with numbers. 8 blue buns and 6 pink buns make 14.', '[clearly] We can write this with numbers. Eight blue buns and six pink buns make fourteen.'),
+  ep('ep.think.send', 'The blue buns were baked first, so they go first. Tap a blue bun to send them.', '[warm] The blue buns were baked first, so they go first. Tap a blue bun to send them.'),
+  ep('ep.think.take.13', '13 take away the 5 blue buns leaves the 8 we added. So 13 − 5 = 8.', '[slowly, clearly] Thirteen take away the five blue buns leaves the eight we added. So thirteen take away five is eight.'),
+  ep('ep.think.take.14', '14 take away the 8 blue buns leaves the 6 we added. So 14 − 8 = 6.', '[slowly, clearly] Fourteen take away the eight blue buns leaves the six we added. So fourteen take away eight is six.'),
+  ep('ep.think.off', 'You filled a tray to make 10, and the buns we added were the answer. Now they go to the party!', '[happy, proud] You filled a tray to make ten, and the buns we added were the answer. Now they go to the party!'),
+  ep('ep.think.off.we', 'We filled a tray to make 10, and the buns we added were the answer. Now they go to the party!', '[calm, warm] We filled a tray to make ten, and the buns we added were the answer. Now they go to the party!'),
+  ep('ep.think.check', 'Sprout Bunny is baking for another party. It needs 13 buns, and 6 are baked.', '[calm, warm] Sprout Bunny is baking for another party. It needs thirteen buns, and six are baked.'),
+  ep('ep.think.next.show', "Let's look together. 6 and 4 make 10, so 4 fill the first tray. 13 is 10 and 3, so 3 more. 4 and 3 make 7.", "[clearly] Let's look together. Six and four make ten, so four fill the first tray. Thirteen is ten and three, so three more. Four and three make seven."),
+  ep('ep.think.next.take', 'So 6 and 7 make 13, and 13 − 6 = 7.', '[slowly, clearly] So six and seven make thirteen, and thirteen take away six is seven.'),
+  ep('ep.think.slip.other', 'That case is on the other tray. We fill the first tray first, to make 10.', '[lightly, kindly] That case is on the other tray. We fill the first tray first, to make ten.'),
+  ep('ep.think.slip.bun', 'That case has a bun in it already. Tap an empty case.', '[lightly, kindly] That case has a bun in it already. Tap an empty case.'),
+  ep('ep.think.slip.pink', 'The pink buns wait here for now. The blue buns go first.', '[lightly, kindly] The pink buns wait here for now. The blue buns go first.'),
 ];
 
 /** The count words, one, two, three: heard as each thing is touched and counted (the counting lesson's cookies).
@@ -1678,7 +1730,7 @@ export const countWord = (n: number) => `n.${n}`;
  *  lines are not in the new voice yet hears the count words kept from the earlier voice (nb.1, nb.2 ...).
  *  A lesson's voice key goes in NEW_VOICE when its lines are recorded again. When every beat lesson is there,
  *  the nb.* clips, this set, OLD_COUNT_WORDS and countWordFor all go. */
-export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton', 'twin', 'nine', 'bridge', 'bars', 'back', 'dback']);
+export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton', 'twin', 'nine', 'bridge', 'bars', 'back', 'dback', 'think']);
 export const OLD_COUNT_WORDS: Line[] = COUNT_WORDS.map((l): Line => ({ ...l, id: l.id.replace('n.', 'nb.') }));
 /** the count word a lesson hears when its world asks for one (`key`: the lesson's voice key) */
 export const countWordFor = (key: string, id: string) => (NEW_VOICE.has(key) ? id : id.replace(/^n\.(\d+)$/, 'nb.$1'));
