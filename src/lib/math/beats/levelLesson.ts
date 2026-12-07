@@ -40,12 +40,10 @@ export interface LevelWorld extends World {
   reset(to: 'start'): Promise<void>;
   /** do the rest of the hand's job ("Show me") */
   finish(): void;
-  /** the narrator's box: one loose weight off each side at the same moment, `n` times, and it stays level */
+  /** one loose weight off each side at the same moment, `n` times, and it stays level (every working the words call level) */
   offPairs(n: number, over?: number): Promise<void>;
   /** the Comet Cat's idea: the loose weights lift off the side with the box by themselves, nothing off the other */
   looseOff(over?: number): Promise<void>;
-  /** the loose weights come off the side with the box, then as many off the other side */
-  offBoth(): Promise<void>;
   // ---- the pictures that go with a line (Teller.sayWith) ----
   /** what the words are about lights for a moment: the box, the loose weights, a side, the weights where the box was, a pile */
   light(what: 'bag' | 'bags' | 'loose' | 'left' | 'right' | 'guess' | 'pileL' | 'pileR', i?: number): Promise<void>;
@@ -65,11 +63,15 @@ export interface LevelWorld extends World {
 }
 
 const L = 'ep.level.';
+/** the balances a child answers, each with its own few.* and over.* lines (its numbers said) */
+const BOXES = ['first', 'alone', 'one', 'check'] as const;
+type Box = typeof BOXES[number];
 /** the words a run of the lesson can say, all of them */
-export const LEVEL_LINES = ['intro', 'demo.load', 'demo.off', 'demo.left', 'turn', 'try.you', 'try.again', 'try.zero', 'right', 'few', 'over', 'zero',
-  'work.wrong', 'off.ask', 'off.up', 'other.ask', 'other.done', 'slip.box', 'slip.wait', 'slip.over',
+export const LEVEL_LINES = ['intro', 'demo.load', 'demo.off', 'demo.left', 'turn', 'try.you', 'try.again', 'try.zero', 'right',
+  ...BOXES.flatMap(b => [`few.${b}`, `over.${b}`]), 'zero',
+  'work.wrong', 'off.ask', 'off.up', 'other.ask', 'other.done', 'back', 'slip.box', 'slip.wait', 'slip.over',
   'try.buddy', 'try.buddy.you', 'buddy.ask', 'buddy.away', 'buddy.add', 'try.pal', 'try.pal.you', 'pal.ask', 'pal.lighter', 'pal.same',
-  'alone', 'alone.right', 'alone.show', 'alone.done', 'one', 'one.right', 'one.show', 'one.shown', 'write', 'end', 'check', 'check.right', 'check.show'].map(k => L + k);
+  'alone', 'alone.right', 'alone.show', 'alone.done', 'one', 'one.right', 'one.show', 'one.shown', 'another', 'write', 'end', 'check', 'check.right', 'check.show'].map(k => L + k);
 
 /** A balance in the balance kit's terms: one box, its loose weights, the other side. */
 const eqOf = (t: Tray): Eq => ({ p: 1, q: t.loose, r: t.other });
@@ -95,8 +97,8 @@ const AT: Record<string, number[]> = {
   zero: [2.3, 6.2], // TODO retime after recording
   // "Five", "three", "eight"
   right: [1.2, 1.9, 3.8], // TODO retime after recording
-  // "Your weights", "the loose", "the other side", "so that side"
-  few: [0.3, 1.2, 3.5, 4.6], over: [0.3, 1.2, 3.5, 4.6], // TODO retime after recording
+  // (every box's few.* and over.*) "Your weights", "three loose", "lighter than" (the total), "the eight", "so that side"
+  ...Object.fromEntries(BOXES.flatMap(b => [[`few.${b}`, [0.3, 1.5, 3.1, 3.8, 4.6]], [`over.${b}`, [0.3, 1.5, 3.1, 3.8, 4.6]]])), // TODO retime after recording
   // the weights go and the box comes back
   'work.wrong': [0], // TODO retime after recording
   // the box comes back (a right child's), "the box", "the three"
@@ -107,14 +109,16 @@ const AT: Record<string, number[]> = {
   'other.ask': [1.5], // TODO retime after recording
   // "both sides", "lost three", "The box", "five"
   'other.done': [1.2, 1.8, 2.7, 5.4], // TODO retime after recording
-  // the balance as it began, "Let's put eleven weights"
-  'try.buddy': [0, 3.5], 'try.buddy.you': [0, 5.8], // TODO retime after recording
-  // the box back, "The three and the box together", "eight", "eight take away three", "five"
-  'buddy.away': [0, 1.5, 5.0, 5.8, 7.7], // TODO retime after recording
+  // the balance as it began, from the first word
+  back: [0], // TODO retime after recording
+  // "thinks eleven" (the bubble), "Let's put eleven weights"
+  'try.buddy': [2.7, 3.5], 'try.buddy.you': [2.7, 5.8], // TODO retime after recording
+  // the 11 go and the box comes back at "the box", "together", "eight", "eight take away three", "five"
+  'buddy.away': [2.3, 3.5, 5.0, 5.8, 7.7], // TODO retime after recording
   // "The three and" (after "The eleven made it go down"), the box lit, "eight", "eight take", "five"
   'buddy.add': [2.3, 2.7, 5.8, 9.6, 11.5], // TODO retime after recording
-  // the balance as it began, the cat, "takes the three loose weights off one side only", "thinks eight"
-  'try.pal': [0, 0.8, 1.2, 5.0], 'try.pal.you': [0, 0.8, 1.2, 5.0], // TODO retime after recording
+  // the cat, "takes the three loose weights off one side only", "thinks eight"
+  'try.pal': [0.8, 1.2, 5.0], 'try.pal.you': [0.8, 1.2, 5.0], // TODO retime after recording
   // "that side went", "both sides" (pal.same: "went up", "both sides")
   'pal.lighter': [1.2, 5.0], 'pal.same': [1.9, 6.5], // TODO retime after recording
   // "It stays level!" (the box comes back), "With four off both sides", the number left
@@ -123,14 +127,16 @@ const AT: Record<string, number[]> = {
   'one.shown': [0.4, 1.2], // TODO retime after recording
   // the box comes back
   'alone.show': [0], // TODO retime after recording
-  // "Both sides lost four", "the box", "six"
-  'alone.done': [0.4, 3.8, 6.5], // TODO retime after recording
-  // the box comes back, "With four (three) off both sides", the number left, (one: the balance as it began, at the end)
-  'one.show': [0, 1.2, 7.3, 9.6], 'check.show': [0, 1.2, 7.3], // TODO retime after recording
-  // the balance as it began, "The box", "plus three", "level with eight", "With three off both sides", "the box hangs", "level with five"
-  write: [0, 2.7, 3.5, 4.6, 5.8, 7.7, 8.8], // TODO retime after recording
-  // today's boxes in a row, "the five", "every label", "Off they go"
-  end: [0, 1.2, 6.2, 8.5], // TODO retime after recording
+  // "both sides lost four", "the box", "six"
+  'alone.done': [1.2, 3.1, 5.8], // TODO retime after recording
+  // the box comes back, "With four (three) off both sides", the number left
+  'one.show': [0, 1.2, 7.3], 'check.show': [0, 1.2, 7.3], // TODO retime after recording
+  // the try's weights go and the box comes back (after Show me: the balance as it began), from the first word
+  another: [0], // TODO retime after recording
+  // "The box", "plus three", "level with eight", "With three off both sides", "the box hangs", "level with five"
+  write: [2.7, 3.5, 4.6, 5.8, 7.7, 8.8], // TODO retime after recording
+  // "five", "every label", "Off they go"
+  end: [1.5, 6.2, 8.5], // TODO retime after recording
 };
 const at = (id: string, k: number) => AT[id.slice(L.length)][k];
 /** A number with its word ("1 weight", "4 weights") to fill {n} or {m} in the words shown: the player writes
@@ -152,7 +158,8 @@ function setOut(t: Teller, w: LevelWorld, id: string, tray: Tray, extra: Cue[] =
 /** A number tried where the box was: the line says whose it is and the weights go in as it is said; the balance
  *  answers in quiet (a stop kept), then a miss is told with what that side came to and which way it went. A right
  *  number's own line is said by the caller. The weights stay until the next line, which puts the box back. */
-async function tryIt(t: Teller, w: LevelWorld, tray: Tray, n: number, line: 'try.you' | 'try.again'): Promise<Result> {
+async function tryIt(t: Teller, w: LevelWorld, box: Box, n: number, line: 'try.you' | 'try.again'): Promise<Result> {
+  const tray = TRAYS[box === 'check' ? 'nextDay' : box];
   const result = resultOf(tray, n);
   if (n === 0) {
     // (nothing is coming: the box lifts away and the empty place is watched in quiet)
@@ -164,23 +171,23 @@ async function tryIt(t: Teller, w: LevelWorld, tray: Tray, n: number, line: 'try
   await t.sayWith(L + line, [[at(L + line, 0), () => { t.pal('act'); return w.swapIn(n); }]], n, shownWeights(n));
   if (result === 'right') return result;
   t.buddy('shrug');
-  const id = `${L}${result}`, a = AT[result];
-  await t.sayWith(id, [[a[0], () => { w.total(n + tray.loose); return w.light('guess'); }], [a[1], () => w.light('loose')], [a[2], () => w.light('right')], [a[3], () => w.light('left')]],
-    shownWeights(n), tray.loose, tray.other);
+  const id = `${L}${result}.${box}`, a = AT[`${result}.${box}`];
+  await t.sayWith(id, [[a[0], () => w.light('guess')], [a[1], () => w.light('loose')], [a[2], () => w.total(n + tray.loose)], [a[3], () => w.light('right')], [a[4], () => w.light('left')]],
+    shownWeights(n));
   return result;
 }
 
 /** A right number on a later balance: "It stays level!" as the box comes back, then the loose weights off both
- *  sides from "With four off both sides", and what the box hangs level with by itself. */
-function rightLater(t: Teller, w: LevelWorld, id: string) {
+ *  sides in pairs from "With four off both sides" (so it stays level), and what the box hangs level with by itself. */
+function rightLater(t: Teller, w: LevelWorld, id: string, tray: Tray) {
   const q = turns(), a = AT[id.slice(L.length)];
   t.buddy('cheer'); t.pal('happy');
-  return t.sayWith(id, [[a[0], q(() => w.swapBack())], [a[1], q(() => w.offBoth())], [a[2], () => w.light('right')]]);
+  return t.sayWith(id, [[a[0], q(() => w.swapBack())], [a[1], q(() => w.offPairs(tray.loose))], [a[2], () => w.light('right')]]);
 }
-/** The working shown after a miss: the box comes back, the loose weights off both sides, what is left. */
-function shown(t: Teller, w: LevelWorld, id: string, then?: () => Promise<void>) {
+/** The working shown after a miss: the box comes back, the loose weights off both sides in pairs, what is left. */
+function shown(t: Teller, w: LevelWorld, id: string, tray: Tray) {
   const q = turns(), a = AT[id.slice(L.length)];
-  return t.sayWith(id, [[a[0], q(() => w.swapBack())], [a[1], q(() => w.offBoth())], [a[2], () => w.light('right')], ...(then ? [[a[3], q(then)] as Cue] : [])]);
+  return t.sayWith(id, [[a[0], q(() => w.swapBack())], [a[1], q(() => w.offPairs(tray.loose))], [a[2], () => w.light('right')]]);
 }
 
 async function play(t: Teller, w: LevelWorld): Promise<Notes> {
@@ -209,7 +216,7 @@ async function play(t: Teller, w: LevelWorld): Promise<Notes> {
   await setOut(t, w, `${L}turn`, first, [[AT.turn[4], () => w.levelLine(true)]]);
   const n = await t.num('How many weights are in the box?');
   t.myBet(String(n));
-  const got = await tryIt(t, w, first, n, 'try.you');
+  const got = await tryIt(t, w, 'first', n, 'try.you');
   if (got === 'right') {
     t.buddy('cheer'); t.pal('happy');
     a = AT.right;
@@ -235,14 +242,13 @@ async function play(t: Teller, w: LevelWorld): Promise<Notes> {
   await t.sayWith(`${L}other.done`, [[a[0], () => w.light('pileL')], [a[1], () => w.light('pileR')], [a[2], () => w.light('bag')], [a[3], () => w.light('right')]]);
   await t.go('Next');
 
-  // the friends' ideas, each tried on the child's balance as it began
+  // the friends' ideas, each tried on the child's balance as it began (set back on the Next tap, on its own line)
   t.beat(4);
+  await t.sayWith(`${L}back`, [[AT.back[0], () => w.reset('start')]]);
   const added = first.loose + first.other;
-  t.thought('buddy', `${first.loose} + ${first.other} = ${added}`); t.buddy('think');
   const bId = n === added ? `${L}try.buddy.you` : `${L}try.buddy`;
-  q = turns();
   a = AT[bId.slice(L.length)];
-  await t.sayWith(bId, [[a[0], q(() => w.reset('start'))], [a[1], q(() => w.swapIn(added))]]);
+  await t.sayWith(bId, [[a[0], () => { t.thought('buddy', `${first.loose} + ${first.other} = ${added}`); t.buddy('think'); }], [a[1], () => w.swapIn(added)]]);
   t.buddy('oops');
   // (the 11 stay down while the child chooses: the picture is the reason)
   const what = await t.pick(`What should your buddy do with the ${first.loose}?`, [{ id: 'add', text: `Add the ${first.loose}` }, { id: 'away', text: 'Take them away' }], `${L}buddy.ask`);
@@ -250,20 +256,20 @@ async function play(t: Teller, w: LevelWorld): Promise<Notes> {
   q = turns();
   if (what === 'away') {
     a = AT['buddy.away'];
-    await t.sayWith(`${L}buddy.away`, [[a[0], q(() => w.swapBack())], [a[1], () => Promise.all([w.light('loose'), w.light('bag')])], [a[2], () => w.light('right')], [a[3], q(() => w.offBoth())], [a[4], () => w.light('right')]]);
+    await t.sayWith(`${L}buddy.away`, [[a[0], q(() => w.swapBack())], [a[1], () => Promise.all([w.light('loose'), w.light('bag')])], [a[2], () => w.light('right')], [a[3], q(() => w.offPairs(first.loose))], [a[4], () => w.light('right')]]);
   } else {
     // (the 11 stay down until "The eleven made it go down" has been said)
     a = AT['buddy.add'];
-    await t.sayWith(`${L}buddy.add`, [[a[0], q(() => w.swapBack())], [a[1], () => Promise.all([w.light('loose'), w.light('bag')])], [a[2], () => w.light('right')], [a[3], q(() => w.offBoth())], [a[4], () => w.light('right')]]);
+    await t.sayWith(`${L}buddy.add`, [[a[0], q(() => w.swapBack())], [a[1], () => Promise.all([w.light('loose'), w.light('bag')])], [a[2], () => w.light('right')], [a[3], q(() => w.offPairs(first.loose))], [a[4], () => w.light('right')]]);
   }
   await t.go('Next');
 
   // (never 8 weights where the box was here: with the 3 off, 8 against 8 would hang level and seem to prove the cat right)
+  await t.sayWith(`${L}back`, [[AT.back[0], () => w.reset('start')]]);
   const pId = n === first.other ? `${L}try.pal.you` : `${L}try.pal`;
-  q = turns();
   a = AT[pId.slice(L.length)];
-  await t.sayWith(pId, [[a[0], q(() => w.reset('start'))], [a[1], () => t.pal('act')], [a[2], q(() => w.looseOff(2.0))],
-    [a[3], () => { t.thought('pal', String(first.other)); return w.light('right'); }]]);
+  await t.sayWith(pId, [[a[0], () => t.pal('act')], [a[1], () => w.looseOff(2.0)],
+    [a[2], () => { t.thought('pal', String(first.other)); return w.light('right'); }]]);
   // (nothing moves while the child chooses: the tipped balance is the answer's picture)
   const same = await t.pick(`Is the box lighter than the ${first.other}?`, [{ id: 'same', text: 'Just as heavy' }, { id: 'lighter', text: 'Lighter' }], `${L}pal.ask`);
   t.thought('pal', null);
@@ -278,9 +284,9 @@ async function play(t: Teller, w: LevelWorld): Promise<Notes> {
   await setOut(t, w, `${L}alone`, alone);
   const m = await t.num('How many weights are in the box?');
   t.myBet(String(m));
-  const own = (await tryIt(t, w, alone, m, 'try.again')) === 'right';
+  const own = (await tryIt(t, w, 'alone', m, 'try.again')) === 'right';
   t.myBet(null);
-  if (own) await rightLater(t, w, `${L}alone.right`);
+  if (own) await rightLater(t, w, `${L}alone.right`, alone);
   else {
     await t.sayWith(`${L}alone.show`, [[AT['alone.show'][0], () => w.swapBack()]]);
     await t.hands('Drag the loose weights off, then the same off the other side', () => w.takeOff('both'), () => w.finish());
@@ -290,7 +296,8 @@ async function play(t: Teller, w: LevelWorld): Promise<Notes> {
   await t.go('Next');
 
   // one more box, only after a miss on the child's own: asked until the right number comes (rule 12a). From the
-  // second miss, "Show me" plays the working by itself, and the keys open again on the balance as it began
+  // second miss, "Show me" plays the working by itself. After each miss what it showed stays until Next, and the
+  // balance goes back under "Try another number for this box." before the keys open again
   let extra = false, helped = false;
   if (!own) {
     extra = true;
@@ -300,47 +307,50 @@ async function play(t: Teller, w: LevelWorld): Promise<Notes> {
     for (;;) {
       const k = await t.num('How many weights are in the box?');
       t.myBet(String(k));
-      if ((await tryIt(t, w, one, k, 'try.again')) === 'right') break;
+      if ((await tryIt(t, w, 'one', k, 'try.again')) === 'right') break;
       misses++;
-      if (misses >= SHOW_ME_AFTER) { helped = true; await shown(t, w, `${L}one.show`, () => w.reset('start')); }
-      // (a stop kept: the keys open again on the same balance, with no words)
-      else await w.swapBack();
+      const showMe = misses >= SHOW_ME_AFTER;
+      if (showMe) { helped = true; await shown(t, w, `${L}one.show`, one); }
+      await t.go('Next');
+      await t.sayWith(`${L}another`, [[AT.another[0], () => (showMe ? w.reset('start') : w.swapBack())]]);
     }
     t.myBet(null);
     if (helped) {
       const s = AT['one.shown'], q2 = turns();
       t.buddy('cheer');
-      await t.sayWith(`${L}one.shown`, [[s[0], q2(() => w.swapBack())], [s[1], q2(() => w.offBoth())]]);
-    } else await rightLater(t, w, `${L}one.right`);
+      await t.sayWith(`${L}one.shown`, [[s[0], q2(() => w.swapBack())], [s[1], q2(() => w.offPairs(one.loose))]]);
+    } else await rightLater(t, w, `${L}one.right`, one);
     await t.go('Next');
   }
 
-  // the written form, from the child's hands' balance; "=" is read "hangs level with"
+  // the written form, from the child's hands' balance; "=" is read "hangs level with". The balance is set out as
+  // it began on the Next tap (a stop kept), so the line opens on a balance standing still
   t.beat(6);
+  await w.scaleOut(); await w.boxOn(eqOf(first)); await w.looseOn(); await w.fillRight(true);
   const box: Part = { t: '□', c: 'a' }, plus: Part = { t: '+' }, eq: Part = { t: '=' };
   const l0: Part[] = [box, plus, { t: String(first.loose), c: 'b' }, eq, { t: String(first.other), c: 'c' }], l1: Part[] = [box, eq, { t: String(inBox(first)), c: 'c' }];
   const why = [`The box and ${first.loose} hang level with ${first.other}`, `With ${first.loose} off both sides`];
   q = turns();
   a = AT.write;
   await t.sayWith(`${L}write`, [
-    // (the last balance goes and the child's first is set out as it began, quickly: its box, loose weights and the other side together)
-    [a[0], q(async () => { await w.scaleOut(); void w.boxOn(eqOf(first)); void w.looseOn(); await w.fillRight(true); })],
-    [a[1], q(() => { w.writeLine(0, l0.slice(0, 1), 0); return w.light('bag'); })],
-    [a[2], q(() => { w.writeLine(0, l0.slice(0, 3), 2); return w.light('loose'); })],
-    [a[3], q(() => { w.writeLine(0, l0, 4); w.levelLine(true); return w.light('right'); })],
-    [a[4], q(async () => { w.writeLine(0, l0); await w.offBoth(); })],
-    [a[5], q(() => { w.writeSteps([{ parts: l0, why: why[0] }, { parts: l1.slice(0, 1), why: why[1] }]); return w.light('bag'); })],
-    [a[6], q(() => { w.writeSteps([{ parts: l0, why: why[0] }, { parts: l1, why: why[1] }]); return w.light('right'); })]]);
+    [a[0], q(() => { w.writeLine(0, l0.slice(0, 1), 0); return w.light('bag'); })],
+    [a[1], q(() => { w.writeLine(0, l0.slice(0, 3), 2); return w.light('loose'); })],
+    [a[2], q(() => { w.writeLine(0, l0, 4); w.levelLine(true); return w.light('right'); })],
+    [a[3], q(async () => { w.writeLine(0, l0); await w.offPairs(first.loose); })],
+    [a[4], q(() => { w.writeSteps([{ parts: l0, why: why[0] }, { parts: l1.slice(0, 1), why: why[1] }]); return w.light('bag'); })],
+    [a[5], q(() => { w.writeSteps([{ parts: l0, why: why[0] }, { parts: l1, why: why[1] }]); return w.light('right'); })]]);
   await t.go('Next');
 
-  // the end: today's boxes in a row, the child's own gets its number first, then every other label
+  // the end: today's boxes come out in a row on the Next tap (a stop kept, so the 5 is written on "five"), the
+  // child's own gets its number first, then every other label
   const today = [TRAYS.demo, first, TRAYS.alone, ...(extra ? [TRAYS.one] : [])];
   const only = (k: number) => today.map((tr, i) => (i === k ? inBox(tr) : null));
+  w.clearSteps(); await w.scaleOut(); await w.boxesOut(today.length);
   t.pal('happy'); t.buddy('cheer');
   q = turns();
   a = AT.end;
-  await t.sayWith(`${L}end`, [[a[0], q(async () => { w.clearSteps(); await w.scaleOut(); await w.boxesOut(today.length); })], [a[1], q(() => w.labels(only(1)))],
-    [a[2], q(() => w.labels(today.map((tr, i) => (i === 1 ? null : inBox(tr)))))], [a[3], q(() => w.away())]]);
+  await t.sayWith(`${L}end`, [[a[0], q(() => w.labels(only(1)))],
+    [a[1], q(() => w.labels(today.map((tr, i) => (i === 1 ? null : inBox(tr)))))], [a[2], q(() => w.away())]]);
   await t.wait(600);
   return { first: n, own: own ? 1 : 0 };
 }
@@ -353,10 +363,10 @@ async function check(t: Teller, w: LevelWorld, notes: Notes | null) {
   t.myBet(null);
   const n = await t.num('How many weights are in the box?');
   t.myBet(String(n));
-  const right = (await tryIt(t, w, day, n, 'try.again')) === 'right';
+  const right = (await tryIt(t, w, 'check', n, 'try.again')) === 'right';
   t.myBet(null);
-  if (right) await rightLater(t, w, `${L}check.right`);
-  else await shown(t, w, `${L}check.show`);
+  if (right) await rightLater(t, w, `${L}check.right`, day);
+  else await shown(t, w, `${L}check.show`, day);
   await t.go('Next');
 }
 
