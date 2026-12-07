@@ -24177,5 +24177,1300 @@
   "warns": [],
   "heard": "That tray has fewer than nine.",
   "match": 1
+ },
+ "ep.think.intro": {
+  "id": "ep.think.intro",
+  "voice": "coach",
+  "text": "Sprout Bunny is baking for a party. Each bun sits in a paper case. The party needs 12 buns, so there are 12 cases. 7 are baked. How many more should Sprout Bunny bake?",
+  "ms": 13395,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -67.6,
+  "headPeak": -49.4,
+  "tailRms": -66.3,
+  "tailPeak": -54.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.249,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 97 Hz; the clip's pitch 181 Hz)"
+   },
+   {
+    "t": 3.323,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 181 Hz)"
+   },
+   {
+    "t": 6.829,
+    "kind": "creaky start",
+    "size": 80,
+    "why": "80 ms of creak in the first 80 ms of a word (down to 90 Hz; the clip's pitch 181 Hz)"
+   },
+   {
+    "t": 11.11,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 181 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny is baking for a party. Each bun sits in a paper case. The party needs 12 buns, so there are 12 cases. Seven are baked. How many more should Sprout Bunny bake?",
+  "match": 1
+ },
+ "ep.think.demo": {
+  "id": "ep.think.demo",
+  "voice": "coach",
+  "text": "7 and how many more make 12? 10 is easy to add to, so we fill the first tray to 10.",
+  "ms": 7448,
+  "lufs": -21.6,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -44.2,
+  "headPeak": -28.5,
+  "tailRms": -67,
+  "tailPeak": -58.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Seven. And how many more make twelve? Ten is easy to add to, so we fill the first tray to ten.",
+  "match": 1
+ },
+ "ep.think.demo.ten": {
+  "id": "ep.think.demo.ten",
+  "voice": "coach",
+  "text": "7 and 3 make 10, so 3 pink buns fill the first tray. 12 is 10 and 2, so 2 more. 3 and 2 make 5 more.",
+  "ms": 10037,
+  "lufs": -20.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -40.2,
+  "headPeak": -24.6,
+  "tailRms": -65.1,
+  "tailPeak": -54.9,
+  "blips": [],
+  "warns": [],
+  "heard": "Seven and three make ten, so three pink buns fill the first tray. Twelve is ten and two, so two more. Three and two make five more.",
+  "match": 1
+ },
+ "ep.think.turn": {
+  "id": "ep.think.turn",
+  "voice": "coach",
+  "text": "Now it's your turn. This party needs 13 buns, and 5 are baked.",
+  "ms": 5158,
+  "lufs": -21,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -59,
+  "headPeak": -44.2,
+  "tailRms": -63.2,
+  "tailPeak": -50,
+  "blips": [],
+  "warns": [],
+  "heard": "Now it's your turn. This party needs 13 buns and 5 are baked.",
+  "match": 1
+ },
+ "ep.think.how": {
+  "id": "ep.think.how",
+  "voice": "coach",
+  "text": "How many more buns should Sprout Bunny bake?",
+  "ms": 2714,
+  "lufs": -19.9,
+  "tp": -4.3,
+  "fullScale": 0,
+  "headRms": -61,
+  "headPeak": -43.5,
+  "tailRms": -61.8,
+  "tailPeak": -46.8,
+  "blips": [],
+  "warns": [],
+  "heard": "How many more buns should Sprout Bunny bake?",
+  "match": 1
+ },
+ "ep.think.try.you": {
+  "id": "ep.think.try.you",
+  "voice": "coach",
+  "text": "You said {n}. Let's bring {n} pink buns and see if they fill the empty cases.",
+  "ms": 4001,
+  "lufs": -20,
+  "tp": -3.3,
+  "fullScale": 0,
+  "headRms": -61.5,
+  "headPeak": -44.8,
+  "tailRms": -64.6,
+  "tailPeak": -51.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.567,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 159 Hz)"
+   }
+  ],
+  "heard": "Let's bring that many pink buns and see if they fill the empty cases.",
+  "match": 1
+ },
+ "ep.think.right": {
+  "id": "ep.think.right",
+  "voice": "coach",
+  "text": "Your {n} buns fill every empty case, and none is left over.",
+  "ms": 4091,
+  "lufs": -20.1,
+  "tp": -3.3,
+  "fullScale": 0,
+  "headRms": -66.4,
+  "headPeak": -49.7,
+  "tailRms": -64.4,
+  "tailPeak": -51.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.308,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 121 Hz; the clip's pitch 228 Hz)"
+   },
+   {
+    "t": 2.617,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 119 Hz; the clip's pitch 228 Hz)"
+   }
+  ],
+  "heard": "Your buns fill every empty case and none is left over.",
+  "match": 1
+ },
+ "ep.think.few": {
+  "id": "ep.think.few",
+  "voice": "coach",
+  "text": "Your {n} buns weren't enough. Look, some cases are still empty, so Sprout Bunny must bake more than that.",
+  "ms": 6685,
+  "lufs": -20.1,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -66.7,
+  "headPeak": -54.6,
+  "tailRms": -66.8,
+  "tailPeak": -53.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.996,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 65 Hz; the clip's pitch 170 Hz)"
+   },
+   {
+    "t": 5.582,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 170 Hz)"
+   }
+  ],
+  "heard": "Your buns weren't enough. Look, some cases are still empty, so Sprout Bunny must bake more than that.",
+  "match": 1
+ },
+ "ep.think.over": {
+  "id": "ep.think.over",
+  "voice": "coach",
+  "text": "Your {n} buns were too many. Look, some buns have no case, so Sprout Bunny must bake fewer than that.",
+  "ms": 6880,
+  "lufs": -20,
+  "tp": -3,
+  "fullScale": 0,
+  "headRms": -62.1,
+  "headPeak": -48.3,
+  "tailRms": -63.1,
+  "tailPeak": -50.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.479,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 181 Hz)"
+   },
+   {
+    "t": 3.855,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 181 Hz)"
+   },
+   {
+    "t": 5.24,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 181 Hz)"
+   }
+  ],
+  "heard": "Your buns were too many. Look, some buns have no case, so Sprout Bunny must bake fewer than that.",
+  "match": 1
+ },
+ "ep.think.try.zero": {
+  "id": "ep.think.try.zero",
+  "voice": "coach",
+  "text": "You said 0, so no buns come from the oven. Let's look at the cases.",
+  "ms": 4879,
+  "lufs": -20.1,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -64,
+  "headPeak": -48.7,
+  "tailRms": -63.8,
+  "tailPeak": -47.6,
+  "blips": [],
+  "warns": [],
+  "heard": "You said zero, so no buns come from the oven. Let's look at the cases.",
+  "match": 1
+ },
+ "ep.think.zero": {
+  "id": "ep.think.zero",
+  "voice": "coach",
+  "text": "With no new buns, the empty cases stay empty. The party needs more buns than that.",
+  "ms": 5583,
+  "lufs": -20.5,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -62.3,
+  "headPeak": -47.3,
+  "tailRms": -63.8,
+  "tailPeak": -53.4,
+  "blips": [],
+  "warns": [],
+  "heard": "With no new buns, the empty cases stay empty. The party needs more buns than that.",
+  "match": 1
+ },
+ "ep.think.try.rest": {
+  "id": "ep.think.try.rest",
+  "voice": "coach",
+  "text": "You said 3. Let's bring 3 pink buns for the cases on the other tray.",
+  "ms": 4685,
+  "lufs": -20.1,
+  "tp": -2.6,
+  "fullScale": 0,
+  "headRms": -46,
+  "headPeak": -25.8,
+  "tailRms": -64.6,
+  "tailPeak": -56.5,
+  "blips": [],
+  "warns": [],
+  "heard": "You said three. Let's bring three pink buns for the cases on the other tray.",
+  "match": 1
+ },
+ "ep.think.rest": {
+  "id": "ep.think.rest",
+  "voice": "coach",
+  "text": "Your 3 buns are right for the other tray. But look, the first tray still has empty cases, and they need buns too.",
+  "ms": 7229,
+  "lufs": -20.1,
+  "tp": -2.8,
+  "fullScale": 0,
+  "headRms": -66.5,
+  "headPeak": -50.8,
+  "tailRms": -65.5,
+  "tailPeak": -52.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Your three buns are right for the other tray. But look, the first tray still has empty cases, and they need buns too.",
+  "match": 1
+ },
+ "ep.think.ten.only": {
+  "id": "ep.think.ten.only",
+  "voice": "coach",
+  "text": "Your 5 buns fill the first tray to 10. But look, the other tray still has empty cases, and they need buns too.",
+  "ms": 7623,
+  "lufs": -24.3,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -69.2,
+  "headPeak": -53.1,
+  "tailRms": -66,
+  "tailPeak": -54.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.827,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 171 Hz)"
+   }
+  ],
+  "heard": "Your five buns fill the first tray to ten. But look, the other tray still has empty cases, and they need buns too.",
+  "match": 1
+ },
+ "ep.think.both.why": {
+  "id": "ep.think.both.why",
+  "voice": "coach",
+  "text": "13 is every bun the party needs, and the 5 baked buns are part of the 13, so Sprout Bunny bakes only for the empty cases.",
+  "ms": 8351,
+  "lufs": -22.7,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -66.9,
+  "headPeak": -51.1,
+  "tailRms": -65.9,
+  "tailPeak": -52.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.08,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 159 Hz)"
+   },
+   {
+    "t": 3.858,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 159 Hz)"
+   }
+  ],
+  "heard": "Thirteen is every bun the party needs, and the five baked buns are part of the thirteen, so Sprout Bunny bakes only for the empty cases.",
+  "match": 1
+ },
+ "ep.think.fill": {
+  "id": "ep.think.fill",
+  "voice": "coach",
+  "text": "Those buns go back. Let's look together. Fill the first tray to make 10. Tap each empty case on it.",
+  "ms": 7388,
+  "lufs": -21.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -40.4,
+  "headPeak": -25.7,
+  "tailRms": -68.5,
+  "tailPeak": -61.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.148,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 157 Hz)"
+   },
+   {
+    "t": 6.609,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 157 Hz)"
+   }
+  ],
+  "heard": "Those buns go back. Let's look together. Fill the first tray to make ten. Tap each empty case on it.",
+  "match": 1
+ },
+ "ep.think.fill.look": {
+  "id": "ep.think.fill.look",
+  "voice": "coach",
+  "text": "Let's look together. Fill the first tray to make 10. Tap each empty case on it.",
+  "ms": 5752,
+  "lufs": -22.1,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -54,
+  "headPeak": -34.4,
+  "tailRms": -69.5,
+  "tailPeak": -56.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.401,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 170 Hz)"
+   }
+  ],
+  "heard": "Let's look together. Fill the first tray to make 10. Tap each empty case on it.",
+  "match": 1
+ },
+ "ep.think.ten": {
+  "id": "ep.think.ten",
+  "voice": "coach",
+  "text": "5 and 5 make 10. 13 is 10 and 3, so 3 more.",
+  "ms": 5637,
+  "lufs": -21,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -55.3,
+  "headPeak": -38.4,
+  "tailRms": -64,
+  "tailPeak": -48.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Five and five make ten. Thirteen is ten and three, so three more.",
+  "match": 1
+ },
+ "ep.think.eight": {
+  "id": "ep.think.eight",
+  "voice": "coach",
+  "text": "5 and 3 make 8. Sprout Bunny bakes 8 more buns.",
+  "ms": 4685,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -57.1,
+  "headPeak": -40,
+  "tailRms": -64.2,
+  "tailPeak": -51.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.78,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 141 Hz)"
+   }
+  ],
+  "heard": "Five and three make eight. Sprout Bunny bakes eight more buns.",
+  "match": 1
+ },
+ "ep.think.try.buddy": {
+  "id": "ep.think.try.buddy",
+  "voice": "coach",
+  "text": "This party needs 12, and 5 are baked. Your buddy thinks, 5 and 5 make 10, and 2 more make 12, so 2. Let's try 2.",
+  "ms": 10298,
+  "lufs": -20,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -65,
+  "headPeak": -52.1,
+  "tailRms": -63.2,
+  "tailPeak": -49.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.484,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 86 Hz; the clip's pitch 176 Hz)"
+   }
+  ],
+  "heard": "This party needs 12 and 5 are baked. Your buddy thinks 5 and 5 make 10 and 2 more make 12. So, 2. Let's try 2.",
+  "match": 1
+ },
+ "ep.think.buddy.few": {
+  "id": "ep.think.buddy.few",
+  "voice": "coach",
+  "text": "Your buddy's 2 buns fill the other tray. But not every case has a bun.",
+  "ms": 4899,
+  "lufs": -20.2,
+  "tp": -3.1,
+  "fullScale": 0,
+  "headRms": -61.6,
+  "headPeak": -45.5,
+  "tailRms": -65.1,
+  "tailPeak": -52.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Your buddy's two buns fill the other tray, but not every case has a bun.",
+  "match": 1
+ },
+ "ep.think.buddy.ask": {
+  "id": "ep.think.buddy.ask",
+  "voice": "coach",
+  "text": "Your buddy thought, 5 and 5 make 10, but never brought the 5 buns that make 10. Tap a case where a bun should go.",
+  "ms": 8251,
+  "lufs": -21.4,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -49.4,
+  "headPeak": -30.3,
+  "tailRms": -60.9,
+  "tailPeak": -48.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.403,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 155 Hz)"
+   },
+   {
+    "t": 7.839,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 87 Hz; the clip's pitch 155 Hz)"
+   }
+  ],
+  "heard": "Your buddy thought five and five make ten, but never brought the five buns that make ten. Tap a case where a bun should go.",
+  "match": 1
+ },
+ "ep.think.gap.hint": {
+  "id": "ep.think.gap.hint",
+  "voice": "coach",
+  "text": "That case already has a bun. Look for a case with nothing in it.",
+  "ms": 4131,
+  "lufs": -20.3,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -63.1,
+  "headPeak": -46.5,
+  "tailRms": -64.2,
+  "tailPeak": -48.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.815,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 154 Hz)"
+   }
+  ],
+  "heard": "That case already has a bun. Look for a case with nothing in it.",
+  "match": 1
+ },
+ "ep.think.buddy.found": {
+  "id": "ep.think.buddy.found",
+  "voice": "coach",
+  "text": "Yes. Here come the 5 that make 10. With your buddy's 2, that's 7 more.",
+  "ms": 5647,
+  "lufs": -20.2,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -60.9,
+  "headPeak": -44.1,
+  "tailRms": -61.8,
+  "tailPeak": -50.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Yes. Here come the five that make ten. With your buddies too, that's seven more.",
+  "match": 0.948
+ },
+ "ep.think.buddy.look": {
+  "id": "ep.think.buddy.look",
+  "voice": "coach",
+  "text": "Here they are, 5 empty cases on the first tray. Here come the 5 that make 10. With your buddy's 2, that's 7 more.",
+  "ms": 7568,
+  "lufs": -21.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -68.9,
+  "headPeak": -55.2,
+  "tailRms": -63.5,
+  "tailPeak": -53,
+  "blips": [],
+  "warns": [],
+  "heard": "Here they are, five empty cases on the first tray. Here come the five that make ten. With your buddies too, that's seven more.",
+  "match": 0.967
+ },
+ "ep.think.try.pal": {
+  "id": "ep.think.try.pal",
+  "voice": "coach",
+  "text": "This party needs 11, and 3 are baked. Sprout Bunny adds them. 11 and 3 make 14. Let's try 14.",
+  "ms": 8775,
+  "lufs": -21,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.8,
+  "headPeak": -51.5,
+  "tailRms": -65.5,
+  "tailPeak": -52.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.363,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 182 Hz)"
+   }
+  ],
+  "heard": "This party needs eleven and three are baked. Sprout Bunny adds them. Eleven and three make fourteen. Let's try fourteen.",
+  "match": 1
+ },
+ "ep.think.pal.over": {
+  "id": "ep.think.pal.over",
+  "voice": "coach",
+  "text": "14 buns are too many. Look, 6 buns have no case.",
+  "ms": 4665,
+  "lufs": -20.3,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -63.3,
+  "headPeak": -49.4,
+  "tailRms": -63.8,
+  "tailPeak": -54.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.665,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 158 Hz)"
+   },
+   {
+    "t": 4.071,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 158 Hz)"
+   }
+  ],
+  "heard": "Fourteen buns are too many. Look, six buns have no case.",
+  "match": 1
+ },
+ "ep.think.pal.ask": {
+  "id": "ep.think.pal.ask",
+  "voice": "coach",
+  "text": "Sprout Bunny added the 3 baked buns. Are they part of the 11 already?",
+  "ms": 4850,
+  "lufs": -20.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -64.9,
+  "headPeak": -50.8,
+  "tailRms": -68.7,
+  "tailPeak": -54.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.878,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 89 Hz; the clip's pitch 181 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny added the three baked buns. Are they part of the eleven already?",
+  "match": 1
+ },
+ "ep.think.pal.yes": {
+  "id": "ep.think.pal.yes",
+  "voice": "coach",
+  "text": "Yes. 11 is every bun the party needs, the baked ones too, so Sprout Bunny bakes only for the empty cases.",
+  "ms": 7937,
+  "lufs": -20.9,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -61.5,
+  "headPeak": -45.6,
+  "tailRms": -62.8,
+  "tailPeak": -50.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.867,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 156 Hz)"
+   }
+  ],
+  "heard": "Yes. Eleven is every bun the party needs. The baked ones too. So Sprout Bunny bakes only for the empty cases.",
+  "match": 1
+ },
+ "ep.think.pal.no": {
+  "id": "ep.think.pal.no",
+  "voice": "coach",
+  "text": "Let's look. Each baked bun sits in one of the 11 cases, so the 3 are part of the 11 already. Adding them again makes too many, so Sprout Bunny bakes only for the empty cases.",
+  "ms": 12220,
+  "lufs": -21.7,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -66.2,
+  "headPeak": -50.7,
+  "tailRms": -66.2,
+  "tailPeak": -58.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 7.377,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 154 Hz)"
+   }
+  ],
+  "heard": "Let's look. Each baked bun sits in one of the 11 cases, so the three are part of the 11 already. Adding them again makes too many, so Sprout Bunny bakes only for the empty cases.",
+  "match": 1
+ },
+ "ep.think.alone": {
+  "id": "ep.think.alone",
+  "voice": "coach",
+  "text": "These trays are just for you. This party needs 14 buns, and 8 are baked. A cloth keeps the empty cases clean.",
+  "ms": 8127,
+  "lufs": -20.8,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -47.7,
+  "headPeak": -32.3,
+  "tailRms": -61.4,
+  "tailPeak": -47.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.284,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 135 Hz)"
+   }
+  ],
+  "heard": "These trays are just for you. This party needs 14 buns and 8 are baked. A cloth keeps the empty cases clean.",
+  "match": 1
+ },
+ "ep.think.alone.right": {
+  "id": "ep.think.alone.right",
+  "voice": "coach",
+  "text": "Your {n} buns fill every empty case, and you found it all by yourself!",
+  "ms": 4844,
+  "lufs": -20,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -52,
+  "headPeak": -33.3,
+  "tailRms": -62.1,
+  "tailPeak": -48.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.253,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 123 Hz; the clip's pitch 244 Hz)"
+   },
+   {
+    "t": 2.678,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 104 Hz; the clip's pitch 244 Hz)"
+   }
+  ],
+  "heard": "Your buns fill every empty case, and you found it all by yourself.",
+  "match": 1
+ },
+ "ep.think.alone.again": {
+  "id": "ep.think.alone.again",
+  "voice": "coach",
+  "text": "Those buns go back. Try once more. How many more buns should Sprout Bunny bake?",
+  "ms": 5625,
+  "lufs": -19.8,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -54.2,
+  "headPeak": -36.9,
+  "tailRms": -49.5,
+  "tailPeak": -43.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Those buns go back. Try once more. How many more buns should Sprout Bunny bake?",
+  "match": 1
+ },
+ "ep.think.alone.once": {
+  "id": "ep.think.alone.once",
+  "voice": "coach",
+  "text": "Try once more. How many more buns should Sprout Bunny bake?",
+  "ms": 4082,
+  "lufs": -20.2,
+  "tp": -2.8,
+  "fullScale": 0,
+  "headRms": -54.7,
+  "headPeak": -39.5,
+  "tailRms": -66.9,
+  "tailPeak": -51.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.284,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 172 Hz)"
+   }
+  ],
+  "heard": "Try once more. How many more buns should Sprout Bunny bake?",
+  "match": 1
+ },
+ "ep.think.alone.then": {
+  "id": "ep.think.alone.then",
+  "voice": "coach",
+  "text": "Your {n} buns fill every case this time, and you found it by yourself!",
+  "ms": 4466,
+  "lufs": -20.3,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -55,
+  "headPeak": -36.7,
+  "tailRms": -64.8,
+  "tailPeak": -49.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.215,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 127 Hz; the clip's pitch 244 Hz)"
+   },
+   {
+    "t": 2.773,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 117 Hz; the clip's pitch 244 Hz)"
+   }
+  ],
+  "heard": "Your buns fill every case this time, and you found it by yourself.",
+  "match": 1
+ },
+ "ep.think.alone.why": {
+  "id": "ep.think.alone.why",
+  "voice": "coach",
+  "text": "Here is how the trays show it. 8 and 2 make 10, so 2 fill the first tray. 14 is 10 and 4, so 4 more. 2 and 4 make 6.",
+  "ms": 11714,
+  "lufs": -22,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -50.9,
+  "headPeak": -30,
+  "tailRms": -66.9,
+  "tailPeak": -53.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Here is how the trays show it. 8 and 2 make 10, so 2 fill the first tray. 14 is 10 and 4, so 4 more. 2 and 4 make 6.",
+  "match": 1
+ },
+ "ep.think.more": {
+  "id": "ep.think.more",
+  "voice": "coach",
+  "text": "Here are two more trays just for you. This party needs 11 buns, and 6 are baked. A cloth keeps the empty cases clean.",
+  "ms": 8591,
+  "lufs": -20.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63.5,
+  "headPeak": -46,
+  "tailRms": -63.4,
+  "tailPeak": -49.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.407,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 141 Hz)"
+   }
+  ],
+  "heard": "Here are two more trays just for you. This party needs 11 buns and 6 are baked. A cloth keeps the empty cases clean.",
+  "match": 1
+ },
+ "ep.think.more.why": {
+  "id": "ep.think.more.why",
+  "voice": "coach",
+  "text": "Here is how the trays show it. 6 and 4 make 10, so 4 fill the first tray. 11 is 10 and 1, so 1 more. 4 and 1 make 5.",
+  "ms": 11954,
+  "lufs": -19.9,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -63.8,
+  "headPeak": -47.6,
+  "tailRms": -63.7,
+  "tailPeak": -46,
+  "blips": [],
+  "warns": [],
+  "heard": "Here is how the trays show it. 6 and 4 make 10, so 4 fill the first tray. 11 is 10 and 1, so 1 more. 4 and 1 make 5.",
+  "match": 1
+ },
+ "ep.think.sum.13": {
+  "id": "ep.think.sum.13",
+  "voice": "coach",
+  "text": "Here are your first trays again. 5 blue buns and 8 pink buns make 13.",
+  "ms": 5672,
+  "lufs": -20.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -54.6,
+  "headPeak": -36.2,
+  "tailRms": -61.9,
+  "tailPeak": -48.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.99,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 189 Hz)"
+   },
+   {
+    "t": 4.249,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 102 Hz; the clip's pitch 189 Hz)"
+   }
+  ],
+  "heard": "Here are your first trays again. Five blue buns and eight pink buns make thirteen.",
+  "match": 1
+ },
+ "ep.think.sum.14": {
+  "id": "ep.think.sum.14",
+  "voice": "coach",
+  "text": "We can write this with numbers. 8 blue buns and 6 pink buns make 14.",
+  "ms": 5607,
+  "lufs": -21.7,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -44.8,
+  "headPeak": -29.1,
+  "tailRms": -61.8,
+  "tailPeak": -47.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.054,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 70 Hz; the clip's pitch 182 Hz)"
+   }
+  ],
+  "heard": "We can write this with numbers. Eight blue buns and six pink buns make fourteen.",
+  "match": 1
+ },
+ "ep.think.sum.11": {
+  "id": "ep.think.sum.11",
+  "voice": "coach",
+  "text": "We can write this with numbers. 6 blue buns and 5 pink buns make 11.",
+  "ms": 5498,
+  "lufs": -20,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -35.2,
+  "headPeak": -18.5,
+  "tailRms": -67.3,
+  "tailPeak": -56.2,
+  "blips": [],
+  "warns": [],
+  "heard": "We can write this with numbers. Six blue buns and five pink buns make eleven.",
+  "match": 1
+ },
+ "ep.think.send": {
+  "id": "ep.think.send",
+  "voice": "coach",
+  "text": "Let's take the blue buns away and see what is left. Tap a blue bun to send them to the party.",
+  "ms": 5637,
+  "lufs": -21,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -67,
+  "headPeak": -48.9,
+  "tailRms": -64.5,
+  "tailPeak": -52.1,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's take the blue buns away and see what is left. Tap a blue bun to send them to the party.",
+  "match": 1
+ },
+ "ep.think.take.13": {
+  "id": "ep.think.take.13",
+  "voice": "coach",
+  "text": "That leaves the 8 pink buns. 13 − 5 = 8.",
+  "ms": 6032,
+  "lufs": -22.3,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.1,
+  "headPeak": -58,
+  "tailRms": -66.1,
+  "tailPeak": -50.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.242,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 139 Hz)"
+   },
+   {
+    "t": 1.751,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 139 Hz)"
+   }
+  ],
+  "heard": "That leaves the eight pink buns. Thirteen take away five is eight.",
+  "match": 1
+ },
+ "ep.think.ask.13": {
+  "id": "ep.think.ask.13",
+  "voice": "coach",
+  "text": "So when you need 13 − 5, you can ask, 5 and how many more make 13?",
+  "ms": 6640,
+  "lufs": -20.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -47.3,
+  "headPeak": -30.4,
+  "tailRms": -64.9,
+  "tailPeak": -53.3,
+  "blips": [],
+  "warns": [],
+  "heard": "So when you need 13 take away 5, you can ask, 5 and how many more make 13?",
+  "match": 1
+ },
+ "ep.think.take.14": {
+  "id": "ep.think.take.14",
+  "voice": "coach",
+  "text": "That leaves the 6 pink buns. 14 − 8 = 6.",
+  "ms": 5892,
+  "lufs": -22.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -67.4,
+  "headPeak": -55,
+  "tailRms": -63.3,
+  "tailPeak": -48.7,
+  "blips": [],
+  "warns": [],
+  "heard": "That leaves the six pink buns. Fourteen takeaway eight is six.",
+  "match": 1
+ },
+ "ep.think.ask.14": {
+  "id": "ep.think.ask.14",
+  "voice": "coach",
+  "text": "So when you need 14 − 8, you can ask, 8 and how many more make 14?",
+  "ms": 6550,
+  "lufs": -20,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -53.7,
+  "headPeak": -36,
+  "tailRms": -64,
+  "tailPeak": -49.9,
+  "blips": [],
+  "warns": [],
+  "heard": "So when you need 14 take away 8, you can ask, 8 and how many more make 14?",
+  "match": 1
+ },
+ "ep.think.take.11": {
+  "id": "ep.think.take.11",
+  "voice": "coach",
+  "text": "That leaves the 5 pink buns. 11 − 6 = 5.",
+  "ms": 5717,
+  "lufs": -21.4,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -67.7,
+  "headPeak": -55.2,
+  "tailRms": -64.4,
+  "tailPeak": -49.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.703,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 140 Hz)"
+   }
+  ],
+  "heard": "That leaves the five pink buns. Eleven takeaway six is five.",
+  "match": 1
+ },
+ "ep.think.ask.11": {
+  "id": "ep.think.ask.11",
+  "voice": "coach",
+  "text": "So when you need 11 − 6, you can ask, 6 and how many more make 11?",
+  "ms": 6346,
+  "lufs": -20.1,
+  "tp": -3,
+  "fullScale": 0,
+  "headRms": -47.3,
+  "headPeak": -28,
+  "tailRms": -59.9,
+  "tailPeak": -46.4,
+  "blips": [],
+  "warns": [],
+  "heard": "So when you need 11 take away 6, you can ask 6 and how many more make 11?",
+  "match": 1
+ },
+ "ep.think.off": {
+  "id": "ep.think.off",
+  "voice": "coach",
+  "text": "You filled a tray to make 10, and the pink buns were the answer. Now they go to the party!",
+  "ms": 5797,
+  "lufs": -20.9,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -65.3,
+  "headPeak": -49.3,
+  "tailRms": -67.4,
+  "tailPeak": -54.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.216,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 211 Hz)"
+   },
+   {
+    "t": 4.331,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 211 Hz)"
+   }
+  ],
+  "heard": "You filled a tray to make ten, and the pink buns were the answer. Now they go to the party.",
+  "match": 1
+ },
+ "ep.think.off.we": {
+  "id": "ep.think.off.we",
+  "voice": "coach",
+  "text": "We filled a tray to make 10, and the pink buns were the answer. Now they go to the party!",
+  "ms": 5687,
+  "lufs": -22.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -64.1,
+  "headPeak": -47.9,
+  "tailRms": -68,
+  "tailPeak": -59.2,
+  "blips": [],
+  "warns": [],
+  "heard": "We filled a tray to make ten, and the pink buns were the answer. Now they go to the party.",
+  "match": 1
+ },
+ "ep.think.check": {
+  "id": "ep.think.check",
+  "voice": "coach",
+  "text": "Sprout Bunny is baking for another party. It needs 13 buns, and 6 are baked. A cloth keeps the empty cases clean. In numbers, that is 13 − 6. So ask, 6 and how many more make 13?",
+  "ms": 16044,
+  "lufs": -20,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63,
+  "headPeak": -44.5,
+  "tailRms": -65.2,
+  "tailPeak": -57,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.317,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 141 Hz)"
+   },
+   {
+    "t": 7.992,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 141 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny is baking for another party. It needs 13 buns and 6 are baked. A cloth keeps the empty cases clean. In numbers, that is 13 take away 6. So ask, 6 and how many more make 13?",
+  "match": 1
+ },
+ "ep.think.next.show": {
+  "id": "ep.think.next.show",
+  "voice": "coach",
+  "text": "Let's look together. 6 and 4 make 10, so 4 fill the first tray. 13 is 10 and 3, so 3 more. 4 and 3 make 7.",
+  "ms": 11504,
+  "lufs": -22.5,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -60.9,
+  "headPeak": -42.9,
+  "tailRms": -62.6,
+  "tailPeak": -48.1,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's look together. 6 and 4 make 10, so 4 fill the first tray. 13 is 10 and 3, so 3 more. 4 and 3 make 7.",
+  "match": 1
+ },
+ "ep.think.next.take": {
+  "id": "ep.think.next.take",
+  "voice": "coach",
+  "text": "So 6 and 7 make 13, and 13 − 6 = 7.",
+  "ms": 6482,
+  "lufs": -21.9,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -57.5,
+  "headPeak": -39.5,
+  "tailRms": -66.7,
+  "tailPeak": -53.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.416,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 128 Hz)"
+   }
+  ],
+  "heard": "So 6 and 7 make 13, and 13 take away 6 is 7.",
+  "match": 1
+ },
+ "ep.think.slip.other": {
+  "id": "ep.think.slip.other",
+  "voice": "coach",
+  "text": "That case is on the other tray. We fill the first tray first, to make 10.",
+  "ms": 4610,
+  "lufs": -20.1,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -62,
+  "headPeak": -41.7,
+  "tailRms": -61.1,
+  "tailPeak": -46.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.291,
+    "kind": "lone burst",
+    "size": -37.68563348917689,
+    "why": "13 ms of sound (10 ms within 12 dB of its peak, -38 dBFS) alone between 18 ms and 24 ms of near silence"
+   }
+  ],
+  "heard": "That case is on the other tray. We fill the first tray first to make 10.",
+  "match": 1
+ },
+ "ep.think.slip.bun": {
+  "id": "ep.think.slip.bun",
+  "voice": "coach",
+  "text": "That case already has a bun. Tap an empty case.",
+  "ms": 3866,
+  "lufs": -21.5,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -62.8,
+  "headPeak": -46.8,
+  "tailRms": -66.3,
+  "tailPeak": -50.6,
+  "blips": [],
+  "warns": [],
+  "heard": "That case already has a bun. Tap an empty case.",
+  "match": 1
+ },
+ "ep.think.slip.none": {
+  "id": "ep.think.slip.none",
+  "voice": "coach",
+  "text": "There's no case there. Tap an empty case.",
+  "ms": 3138,
+  "lufs": -23.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -60.9,
+  "headPeak": -41.8,
+  "tailRms": -70.9,
+  "tailPeak": -62.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.633,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 147 Hz)"
+   }
+  ],
+  "heard": "There's no case there. Tap an empty case.",
+  "match": 1
+ },
+ "ep.think.slip.pink": {
+  "id": "ep.think.slip.pink",
+  "voice": "coach",
+  "text": "That one is pink. We're taking away the blue buns to see what is left.",
+  "ms": 4375,
+  "lufs": -20.1,
+  "tp": -3.1,
+  "fullScale": 0,
+  "headRms": -60.9,
+  "headPeak": -44.9,
+  "tailRms": -61.6,
+  "tailPeak": -49.2,
+  "blips": [],
+  "warns": [],
+  "heard": "That one is pink. We're taking away the blue buns to see what is left.",
+  "match": 1
  }
 }
