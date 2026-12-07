@@ -85,84 +85,88 @@ export interface ThinkWorld extends World {
   clear(over?: number): Promise<void>;
 }
 
-// When each picture comes, in seconds into its line. A picture: the second its words begin; a movement: [the
-// second it begins, how many seconds it takes], so that it ends with its words or with the line. A number standing
-// by the trays comes when they have come to rest.
-// TODO retime after recording: every second here is an estimate, 2.6 words a second after 0.3 s.
+// When each picture comes, in seconds into its line, read off the clips' word times. A picture: the second its
+// words begin; a movement: [the second it begins, how many seconds it takes], so that it ends with its words or with
+// the line. A number standing by the trays comes when they have come to rest.
 const AT = {
-  /** "Sprout Bunny is baking", at rest by "paper case"; "paper case"; "twelve buns"; "Seven are baked", the ring
-   *  moving to the blue buns; "How many more" */
-  intro: { trays: [0.3, 1.4], ring: 4.9, cases: 6.8, a: 9.5, empty: 10.7 },
+  /** "Sprout Bunny is baking for a party", the trays at rest by its end; "paper case"; "twelve buns"; "Seven are
+   *  baked", the ring moving to the blue buns; "How many more" */
+  intro: { trays: [0.1, 1.8], ring: 4.2, cases: 6.3, a: 9.6, empty: 11.1 },
   /** "Seven and how many"; "fill the first tray" */
-  demo: { a: 0.3, gap: 6.1 },
-  /** "so three pink buns"; "two," ending with "so two more"; "Three and two", once they have landed */
-  demoTen: { fill: [2.2, 2.4], more: [6.8, 1.6], b: 8.5 },
-  /** "Now it's your turn", at rest by "thirteen buns"; "thirteen buns"; "five are baked" */
-  turn: { trays: [0.2, 1.4], cases: 3.0, a: 4.1 },
-  /** try.you: "Let's bring", the buns landing together */
-  you: [1.5, 1.0],
-  /** the cloth lifting: try.you's "You said", before the buns come; try.zero's "Let's look at the cases" */
-  lift: { you: 0.3, zero: 4.1 },
-  /** try.rest: "Let's bring", the buns landing together */
-  rest: [1.5, 1.0],
+  demo: { a: 0.1, gap: 5.8 },
+  /** "so three pink buns", ending with "fill the first tray"; "two," ending with "so two more"; "Three and two",
+   *  once they have landed */
+  demoTen: { fill: [2.0, 2.4], more: [6.0, 1.6], b: 8.0 },
+  /** "Now it's your turn", at rest by "This party"; "thirteen buns"; "five are baked" */
+  turn: { trays: [0.1, 1.6], cases: 2.5, a: 4.0 },
+  /** try.you: "bring that many pink buns", the buns landing together */
+  you: [0.4, 1.4],
+  /** the cloth lifting: as try.you begins, before the buns come; try.zero's "Let's look at the cases" */
+  lift: { you: 0, zero: 3.5 },
+  /** try.rest: "bring three pink buns for the cases", the buns landing together */
+  rest: [1.8, 1.5],
   /** the words that point at what is left over: rest's and ten.only's "But look", few's "Look", over's "Look" */
-  left: { rest: 3.8, 'ten.only': 3.8, few: 1.8, over: 2.2 },
+  left: { rest: 2.7, 'ten.only': 3.2, few: 1.9, over: 2.1 },
   /** zero: "the empty cases", a yellow ring (no red ring: nothing was tried) */
-  zero: 1.8,
+  zero: 1.5,
   /** both.why: "Thirteen is every bun"; "the five baked buns"; "only for the empty cases" */
-  bothWhy: { cases: 0.3, a: 3.4, empty: 8.4 },
+  bothWhy: { cases: 0.1, a: 3.1, empty: 6.6 },
   /** fill: "Fill the first tray"; fill.look: "Fill the first tray" */
-  fill: { gap: 3.0, look: 1.5 },
-  /** ten: "Five"; "and five"; "make ten"; "three," ending with "so three more" */
-  ten: { a: 0.3, b: 1.1, made: 1.5, more: [3.8, 1.5] },
+  fill: { gap: 3.3, look: 1.6 },
+  /** ten: "Five"; "five" again; "make ten"; "three," ending with "so three more" */
+  ten: { a: 0.1, b: 0.6, made: 1.0, more: [3.8, 1.6] },
   /** eight: "Five", the pink buns on the first tray; "and three", those on the other tray; "make eight" */
-  eight: { first: 0.3, second: 1.1, b: 1.5 },
+  eight: { first: 0.1, second: 0.4, b: 1.0 },
   /** try.buddy: "This party needs", at rest by "twelve"; "twelve"; "five are baked"; "Your buddy thinks"; "Let's try
-   *  two", landing together just after the line */
-  buddy: { trays: [0.2, 1.4], cases: 1.5, a: 2.2, thinks: 3.4, try: [9.1, 1.0] },
+   *  two", landing together with the line's end */
+  buddy: { trays: [0.0, 0.9], cases: 0.9, a: 1.9, thinks: 3.4, try: [9.3, 1.0] },
   /** buddy.few: "Your buddy's two buns"; "But not every case" */
-  buddyFew: { second: 0.3, none: 3.4 },
-  /** buddy.found: "Yes"; "Here come the five"; "With your buddy's two" */
-  found: { gap: 0.3, more: [0.7, 2.6], b: 3.4 },
-  /** buddy.look: "Here they are"; "Here come the five"; "With your buddy's two" */
-  look: { gap: 0.3, more: [4.1, 2.6], b: 6.8 },
+  buddyFew: { second: 0.1, none: 2.8 },
+  /** buddy.found: "Yes"; "Here come the five", ending with "that make ten"; "With your buddy's two" */
+  found: { gap: 0.1, more: [0.9, 1.9], b: 3.2 },
+  /** buddy.look: "Here they are"; "Here come the five", ending with "that make ten"; "With your buddy's two" */
+  look: { gap: 0.1, more: [3.4, 1.5], b: 5.3 },
   /** try.pal: "This party needs", at rest by "eleven"; "eleven"; "three are baked"; "Sprout Bunny adds them"; "Let's
    *  try fourteen", landing together with the line's end */
-  pal: { trays: [0.2, 1.4], cases: 1.5, a: 2.2, thinks: 3.4, try: [6.8, 1.0] },
+  pal: { trays: [0.0, 1.0], cases: 1.0, a: 2.0, thinks: 3.3, try: [7.3, 1.3] },
   /** pal.over: "Look, six buns" */
   palOver: 2.2,
   /** pal.ask: "the three baked buns"; "Are they" */
-  palAsk: { a: 1.5, none: 3.0 },
+  palAsk: { a: 1.1, none: 2.8 },
   /** pal.yes: "Eleven is every bun"; "the baked ones too"; "only for the empty cases" */
-  palYes: { cases: 0.7, a: 3.4, empty: 6.5 },
+  palYes: { cases: 0.9, a: 3.7, empty: 6.2 },
   /** pal.no: "Each baked bun"; "so the three are part"; "only for the empty cases" */
-  palNo: { a: 1.1, cases: 4.9, empty: 12.2 },
-  /** alone: "These trays", at rest by "fourteen"; "fourteen"; "eight are baked" */
-  alone: { trays: [0.2, 1.4], cases: 3.8, a: 4.9 },
-  /** more: "Here are two more trays", at rest by "eleven"; "eleven"; "six are baked" */
-  more: { trays: [0.2, 1.4], cases: 4.5, a: 5.7 },
-  /** alone.why and more.why: "Eight and two" (or six and four); "so two fill"; "four," ending with "so four
-   *  more"; "Two and four", once they have landed */
-  why: { gap: 3.0, fill: [4.9, 1.4], more: [8.8, 1.5], b: 10.4 },
-  /** sum.13: "Here are your first trays", at rest by "blue buns"; "blue buns"; "pink buns"; "make" */
-  sum13: { trays: [0.2, 1.2], a: 3.0, b: 4.5, whole: 5.3 },
+  palNo: { a: 1.2, cases: 4.3, empty: 10.5 },
+  /** alone: "These trays are just for you", at rest by its end; "fourteen"; "eight are baked" */
+  alone: { trays: [0.1, 1.6], cases: 3.1, a: 4.5 },
+  /** more: "Here are two more trays just for you", at rest by its end; "eleven"; "six are baked" */
+  more: { trays: [0.1, 1.6], cases: 3.6, a: 4.8 },
+  /** alone.why and more.why: "Eight and two" (or six and four); "So two fill", ending with "the first tray"; "four,"
+   *  ending with "so four more" (more.why: its one bun from "one", ending with "So one more"); "Two and four", once
+   *  they have landed */
+  why: { alone: { gap: 2.0, fill: [4.0, 1.9], more: [7.7, 1.7], b: 9.8 }, more: { gap: 2.2, fill: [4.2, 1.9], more: [8.8, 0.8], b: 10.0 } },
+  /** sum.13: "Here are your first trays again", at rest by its end; "blue buns"; "pink buns"; "make" */
+  sum13: { trays: [0.1, 1.5], a: 2.4, b: 3.7, whole: 4.6 },
   /** sum.14 and sum.11: "blue buns"; "pink buns"; "make" */
-  sum: { a: 3.0, b: 4.5, whole: 5.3 },
+  sum: { a: 2.3, b: 3.7, whole: 4.6 },
   /** send: "the blue buns" */
-  send: { a: 1.1 },
-  /** take.13 and take.14: "the eight pink buns" (or six); "Thirteen take away five" (or fourteen and eight) */
-  take: { b: 1.1, write: 2.6 },
+  send: { a: 0.5 },
+  /** take.13, take.14 and take.11: "the eight pink buns" (or six, or five); "Thirteen take away five" (or fourteen
+   *  and eight, or eleven and six), by the party's buns */
+  take: { b: 0.8, write: { 13: 3.1, 14: 2.9, 11: 2.9 } as Record<number, number> },
   /** ask.13, ask.14 and ask.11: "So when you need"; "five and" (or eight, or six), the sum's blue number; "how
    *  many more", the pink buns and the sum's pink number */
-  ask: { none: 0.3, a: 4.5, b: 5.3 },
-  /** off and off.we: "Now they go to the party" */
-  off: [5.7, 2.0],
-  /** check: "Sprout Bunny is baking", at rest by "thirteen"; "thirteen"; "six are baked"; "thirteen take away six" */
-  check: { trays: [0.3, 1.6], cases: 3.8, a: 4.9, ask: 10.3 },
-  /** next.show: "so four fill"; "three," ending with "so three more"; "Four and three", once they have landed */
-  nextShow: { fill: [3.4, 1.6], more: [7.3, 1.5], b: 8.9 },
+  ask: { none: 0.1, a: 3.5, b: 4.6 },
+  /** off and off.we: "Now they go to the party", ending with the line */
+  off: [4.3, 1.4],
+  /** check: "Sprout Bunny is baking for another party", at rest by its end; "thirteen"; "six are baked"; "thirteen
+   *  take away six" */
+  check: { trays: [0.1, 1.6], cases: 3.3, a: 4.6, ask: 10.1 },
+  /** next.show: "so four fill", ending with "the first tray"; "three," ending with "so three more"; "Four and three",
+   *  once they have landed */
+  nextShow: { fill: [3.5, 1.9], more: [7.2, 1.8], b: 9.5 },
   /** next.take: "six"; "seven"; "make"; "thirteen take away six" */
-  nextTake: { a: 0.7, b: 1.5, whole: 1.9, take: 3.0 },
+  nextTake: { a: 0.4, b: 1.1, whole: 1.6, take: 3.5 },
 };
 
 /** the words a run of the lesson can say, all of them: the script's lines, and the four the trays ask for when a tap
@@ -287,7 +291,7 @@ async function own(t: Teller, w: ThinkWorld, p: Party, line: 'alone' | 'more', s
     right = await tryIt(t, w, m, p, 'alone', 'alone.then');
   }
   if (right) t.buddy('clap');
-  const y = AT.why;
+  const y = AT.why[line];
   await say(t, `${line}.why`, [[0, back(w, p)], [y.gap, () => w.light('gap')], ...fillThenMore(w, p, y.fill, y.more), [y.b, () => w.light('b')]]);
   t.myBet(null);
   await t.go('Next');
@@ -378,7 +382,7 @@ async function play(t: Teller, w: ThinkWorld): Promise<Notes> {
   // (a stop kept on purpose: a job for the child's hands. A tap on a pink bun shakes it, and the first time a short
   // line from the trays says why)
   await t.hands('Send the blue buns', async () => { await w.tapTake(made, true, 'a'); }, () => w.finish());
-  await say(t, `take.${whole}`, [[AT.take.b, () => w.light('b')], [AT.take.write, () => w.writeTake(whole, made, true, { away: 'a', left: 'b' })]]);
+  await say(t, `take.${whole}`, [[AT.take.b, () => w.light('b')], [AT.take.write[whole], () => w.writeTake(whole, made, true, { away: 'a', left: 'b' })]]);
   await say(t, `ask.${whole}`, [[AT.ask.none, () => w.light(null)], [AT.ask.a, () => w.lightSum('a')], [AT.ask.b, () => { w.light('b'); w.lightSum('b'); }]]);
   await t.go('Next');
 
