@@ -35,6 +35,7 @@ import type { NineWorld } from '../math/beats/nineLesson';
 import type { BridgeWorld, Gap } from '../math/beats/bridgeLesson';
 import type { BackWorld } from '../math/beats/backLesson';
 import type { DbackWorld, Off } from '../math/beats/dbackLesson';
+import type { FromtenWorld } from '../math/beats/fromtenLesson';
 import { partner } from '../math/beats/twin';
 import { OnceEach, slipIds, type Slips } from './slips';
 import { bSfx } from '../math/beats/sounds';
@@ -69,6 +70,8 @@ const HOP = 0.45;
 const MOVE_S = 0.8;
 /** the longest a move over may take: one shown slowly while its line says it (the demo's runs 3.9 s, from "So") */
 const MOVE_MOST = 4;
+/** the places of one frame */
+const TEN_PLACES = 10;
 const smooth = (k: number) => k * k * (3 - 2 * k);
 const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
 
@@ -84,9 +87,15 @@ type Tray = {
   /** two trays, the second a tray of its own (`trayGoes`): its base, its places and its counters, which ride with
    *  it; and, while it is away from the table, its counters, which are then in no place */
   b?: THREE.Group; away?: Counter[] | null;
+  /** the counters `takeOff` sent from the first tray, while they are off the table (each keeps its place, to come
+   *  back to it) */
+  took?: Counter[] | null;
+  /** every counter `takeOff` has sent from this tray, away or back (one may still be sliding back, out of the
+   *  tray's group) */
+  sent?: Counter[];
 };
 
-export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, NineWorld, BridgeWorld, BackWorld, DbackWorld {
+export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, NineWorld, BridgeWorld, BackWorld, DbackWorld, FromtenWorld {
   readonly root = new THREE.Group();
   /** the count words it says as a place is filled or a counter counted by the child (a young child hears the count: rule 31) */
   readonly words: string[];
@@ -106,7 +115,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   private marks: THREE.Mesh[] = [];
   private moves = new Map<THREE.Object3D, Move>();
   /** what the child's taps do now (null: nothing). The play-through driver reads this name */
-  private job: { kind: 'fill' | 'find' | 'bare' | 'count' | 'same' | 'match' | 'odd' | 'move' | 'moved' | 'moves' | 'own' | 'gap' | 'back' | 'first' | 'off'; from?: number; /** the colour being counted */ c?: 'a' | 'b'; /** the wrong taps so far */ miss?: number;
+  private job: { kind: 'fill' | 'find' | 'bare' | 'count' | 'same' | 'match' | 'odd' | 'move' | 'moved' | 'moves' | 'own' | 'gap' | 'back' | 'first' | 'off' | 'take' | 'stay'; from?: number; /** the colour being counted */ c?: 'a' | 'b'; /** the wrong taps so far */ miss?: number;
+    /** 'take': how many go, and whether the hint hand points */ away?: number; hint?: boolean;
     /** the counters the child's own taps have moved over */ own?: number; /** 'first': the number on the counter a wrong tap hit */ n?: number;
     done: (how?: Same | Gap | Off) => void } | null = null;
   /** what the small things put on top of counters are called, for a number too big to show */
@@ -144,6 +154,11 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   private sum: Pin | null = null;
   /** two trays: the place of the counter the last find-it tap missed, for light('missed') */
   private missed: number | null = null;
+  /** the take-away card's rows under it (`writeTake`'s `under`), and how many of them are written so far */
+  private takeRows: string[] | null = null;
+  private takeShown = 0;
+  /** the short line for a tap on the other tray while some are sent from the first has been asked for */
+  private smallHeard = false;
   /** what the friends keep clear of in place of the tray (keepClear) */
   private trayBox: THREE.Mesh | null = null;
   /** (waits on the scene's clock, as the movements are: never setTimeout, rule 34) */
@@ -475,6 +490,64 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   }
   /** two trays: the place of the counter the last wrong find-it tap was on (null: none yet) */
   missedAt() { return this.missed; }
+  /** two trays: the last `n` counters of the first tray (from its last place back) slide off the table together,
+   *  as one group, to the side trays leave by, and are kept. Their places are empty at once, so a topper, a light or
+   *  a red ring in the same line finds only the counters that stay. The first tray's number goes, the rings go,
+   *  and the number `pair` stood on the counters that go goes with them. Called while they are still coming back
+   *  (`takeAgain`), they leave from where they are. Never takes from the second tray. Resolves, when the slide is
+   *  over, with how many seconds it took (`over`: 0.6 to 1.6) */
+  async takeOff(n: number, over = 1.2) {
+    const t = this.tray; if (!t) return 0;
+    const going = t.at.filter((k, p): k is Counter => !!k && p < 10).slice(-n);
+    this.unmark(); this.unpin(p => p.id === 'k-a' || p.id === 'p-go');
+    if (!going.length || n <= 0) return 0;
+    t.took = [...(t.took ?? []), ...going];
+    t.sent = [...new Set([...(t.sent ?? []), ...going])];
+    const dur = Math.max(0.6, Math.min(over, 1.6));
+    for (const k of going) {
+      t.at[k.place] = null;
+      // (out of the tray's group at once: the friends keep clear of the tray, not of counters that have gone)
+      this.root.attach(k.g);
+      this.go(k.g, this.restIn(k.place).add(new THREE.Vector3(2.4, 0, 0)), dur);
+    }
+    this.changed();
+    await this.wait(dur * 1000 + 60);
+    return dur;
+  }
+  /** two trays: toppers lift and the rings go, and the counters `takeOff` sent come back to their own places
+   *  (`over`), which are full again at once, whatever is still sliding. One call, so that a line's pictures all at
+   *  once still find them there. No number stands again, and the number `pair` left on the counters that stayed
+   *  goes. With nothing away, only the toppers lift */
+  async takeAgain(over = 1) {
+    const t = this.tray; if (!t) return;
+    const topped = t.loose.length > 0 || t.at.some(k => !!k?.top);
+    void this.topOff();
+    this.unmark(); this.unpin(p => p.id === 'p-go' || p.id === 'p-stay');
+    const back = t.took;
+    if (!back?.length) { await this.wait(topped ? 450 : 0); return; }
+    t.took = null;
+    for (const k of back) t.at[k.place] = k;
+    const dur = Math.max(0.6, Math.min(over, 1.6));
+    back.forEach((k, i) => this.go(k.g, this.restIn(k.place), dur, { done: () => { if (this.tray === t && t.at[k.place] === k) t.g.attach(k.g); if (!i) bSfx.thunk(); } }));
+    this.changed();
+    await this.wait(dur * 1000 + 60);
+  }
+  /** two trays: a ten pair on the first tray. Yellow rings on its last `n` counters with the number `n` on the
+   *  middle of their places, and the number 10 − n on the counters that stay; null: the rings and both numbers go.
+   *  `takeOff` takes the first number with its counters; the second stays on the counters that stayed until the
+   *  first tray's own number comes (`known('a', …)`), `takeAgain`, new trays or `clear` */
+  pair(n: number | null) {
+    this.unmark(); this.unpin(p => p.id === 'p-go' || p.id === 'p-stay');
+    const t = this.tray;
+    if (n == null || !t) return;
+    const on = t.at.map((k, p) => (k && p < 10 ? p : -1)).filter(p => p >= 0), go = on.slice(-n), stay = on.slice(0, Math.max(0, on.length - n));
+    // (on the middle of the places, at a counter's top: not above them, where it would stand over the row behind)
+    const mid = (ps: number[]) => { const xy = ps.map(p => this.placeXY(p)), at = this.P(xy.reduce((s, q) => s + q[0], 0) / xy.length, xy.reduce((s, q) => s + q[1], 0) / xy.length); at.y = TY + C * this.s * 0.42; return at; };
+    this.ringPlaces(go);
+    if (go.length) { const at = mid(go); this.pin({ id: 'p-go', text: String(n), kind: 'tick', big: true, c: 'a', at: () => at }); }
+    if (stay.length) { const at = mid(stay); this.pin({ id: 'p-stay', text: String(TEN_PLACES - n), kind: 'tick', big: true, c: 'a', at: () => at }); }
+    bSfx.tink();
+  }
   /** the counters that have gone from the tray, standing in front or aside */
   private goneOnes() { const t = this.tray; return t ? t.spare.filter(k => k.went) : []; }
   /** a counter of the second colour hops off the tray to the `j`th place in front, leaving its place empty at once */
@@ -726,7 +799,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     this.changed();
     await this.wait(Math.max(0, show - 1) * gap * 1000 + drop * 1000 + 60);
   }
-  dress(n: number, over = 0) { return this.top(n, over); }
+  /** (`order`: as in `top`) */
+  dress(n: number, over = 0, order: 'a' | 'b' | 'last' = 'a') { return this.top(n, over, order); }
   async topOff() {
     const t = this.tray; if (!t) return;
     this.unmark(); this.unpin(p => p.id === 'many');
@@ -758,12 +832,25 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   /** ('missed': the counter the last find-it tap missed, and its partner on the other tray. Two trays: 'gap' the
    *  first tray's empty places, 'first' and 'second' every counter on that tray, 'moved' the counter that moved
    *  over, which hops) */
-  light(what: Lit | 'ab' | 'pairs' | 'odd' | 'missed' | 'gap' | 'first' | 'second' | 'moved' | 'gone' | 'every' | 'sign') {
+  light(what: Lit | 'ab' | 'pairs' | 'odd' | 'missed' | 'gap' | 'first' | 'second' | 'moved' | 'gone' | 'every' | 'sign' | 'under1' | 'under2') {
     this.unmark();
     // (a part of the sum lit at its words goes out with the next light)
     if (this.sum?.parts?.some(x => x.hot)) { this.sum = { ...this.sum, parts: this.sum.parts.map(x => ({ t: x.t, ...(x.c ? { c: x.c } : {}) })) }; this.pin(this.sum); }
     // ('sign': the take-away sum's minus sign alone glows, at "take away", and every counter's light goes)
     if (what === 'sign') { if (this.sum?.parts) { this.sum = { ...this.sum, parts: this.sum.parts.map(x => (x.t === '−' ? { ...x, hot: true } : x)) }; this.pin(this.sum); bSfx.tink(); } return; }
+    // ('under1', 'under2': the take-away card's first or second row (`writeTake`'s `under`) is written as it is
+    // said, if it is not there yet, and the number it is about glows: the number that went, then the answer. The
+    // counters are ringed as 'first' and as 'ab')
+    if ((what === 'under1' || what === 'under2') && this.sum?.parts && this.takeRows) {
+      const row = what === 'under1' ? 1 : 2, hot = what === 'under1' ? 2 : 4;
+      this.takeShown = Math.max(this.takeShown, row);
+      // (the player joins the strings of `under` with an equals sign, so the rows written go in one string, a wide
+      // space between them)
+      const under = this.takeRows.slice(0, this.takeShown).join('\u2003\u2003');
+      this.sum = { ...this.sum, parts: this.sum.parts.map((x, i) => (i === hot ? { ...x, hot: true } : x)), ...(under ? { under: [under] } : {}) };
+      this.pin(this.sum);
+      what = what === 'under1' ? 'first' : 'ab';
+    }
     const t = this.tray; if (!t || !what) return;
     // ('gone': each counter that has gone, in front or aside; 'every': those and every counter on the tray)
     if (what === 'gone' || what === 'every') {
@@ -808,6 +895,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   known(c: 'a' | 'b' | 'ab', n: number | null) {
     // ('ab': the number of every counter on the tray, over the middle of its far edge, in no colour. null: a
     // number goes)
+    // (the first tray's own number takes the place of the one `pair` left on the counters that stayed)
+    if (c === 'a') this.unpin(p => p.id === 'p-stay');
     if (n == null) { this.unpin(p => p.id === `k-${c}`); return; }
     if (c === 'ab') { if (this.tray) { this.trayNumber(n); bSfx.tink(); } return; }
     // (once a counter has moved over, a number is a tray's: 'a' the first tray's counters, the one that moved
@@ -864,6 +953,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     // (the count numbers on the places go: on a phone a number's card nearly covers the bun under it, and the
     // sum's line names the buns by their colours)
     this.unpin(p => p.id.startsWith('e') || p.id.startsWith('k-'));
+    this.takeRows = null; this.takeShown = 0;
     const lines = under ?? [], upTo = rows ?? lines.length + 2, whole = upTo > lines.length + 1, below = lines.slice(0, Math.max(0, upTo - 1));
     this.sum = { id: 'sum', text: whole ? `${a} + ${b} = ${a + b}` : `${a} + ${b}`, kind: 'sum', parts: [{ t: String(a), c: 'a' }, { t: '+' }, { t: String(b), c: 'b' }, ...(whole ? [{ t: '=' }, { t: String(a + b) }] : [])], ...(below.length ? { under: below } : {}), at: () => at };
     this.pin(this.sum);
@@ -872,12 +962,16 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
    *  second colour and those left in the first. The numbers over the tray go; the numbers on the counters that
    *  went stay, as the count it writes. `then`, a number: it is written up to that piece, so that it can be written
    *  as it is read (1: the start; 2: and the sign; 3: and the number that went; 5: all of it). `then`, true: it is
-   *  written whole as a second line under the sum `writeSum` wrote, which stays */
-  writeTake(start: number, away: number, then: number | boolean = 5) {
+   *  written whole as a second line under the sum `writeSum` wrote, which stays. `o.away`, `o.left`: the colour
+   *  of the number that went and of the answer (null: none), unless told the second colour's and the first's.
+   *  `o.under`: rows that go under the card, each written as `light('under1')` or `light('under2')` says it */
+  writeTake(start: number, away: number, then: number | boolean = 5, o: { away?: 'a' | 'b'; left?: 'a' | 'b' | null; under?: string[] } = {}) {
     const at = this.over(this.P(MID_X, TOP - 30)).add(new THREE.Vector3(0, 0.1, 0));
     this.unpin(p => p.id.startsWith('e') || p.id.startsWith('k-'));
     if (then === true && this.sum) { this.sum = { ...this.sum, under: [...(this.sum.under ?? []), `${start} − ${away} = ${start - away}`] }; this.pin(this.sum); return; }
-    const all: { t: string; c?: 'a' | 'b' }[] = [{ t: String(start) }, { t: '−' }, { t: String(away), c: 'b' }, { t: '=' }, { t: String(start - away), c: 'a' }];
+    const ca = o.away ?? 'b', cl = o.left === undefined ? 'a' : o.left;
+    const all: { t: string; c?: 'a' | 'b' }[] = [{ t: String(start) }, { t: '−' }, { t: String(away), c: ca }, { t: '=' }, { t: String(start - away), ...(cl ? { c: cl } : {}) }];
+    this.takeRows = o.under ?? null; this.takeShown = 0;
     const parts = all.slice(0, typeof then === 'number' ? then : 5);
     this.sum = { id: 'sum', text: parts.map(x => x.t).join(' '), kind: 'sum', parts, at: () => at };
     this.pin(this.sum);
@@ -890,7 +984,9 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     const away = new THREE.Vector3(2.4, 0, 0);
     // (a second tray of its own that has gone, or is coming again, is out of the tray's group: it goes too)
     const b = t.b && t.b.parent !== t.g ? [t.b] : [];
-    for (const o of [t.g, ...b, ...t.spare.map(k => k.g), ...t.loose]) this.go(o, o.position.clone().add(away), over, { done: () => o.removeFromParent() });
+    // (counters `takeOff` sent, or that are coming back, are out of the tray's group too)
+    const took = (t.sent ?? []).filter(k => k.g.parent !== t.g).map(k => k.g);
+    for (const o of [t.g, ...b, ...took, ...t.spare.map(k => k.g), ...t.loose]) this.go(o, o.position.clone().add(away), over, { done: () => o.removeFromParent() });
   }
   async clear(over = 0.8) {
     if (!this.tray) return;
@@ -1082,6 +1178,30 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
       this.changed();
     });
   }
+  /** two trays: the child's one tap on the first tray, or on any counter of it, sends `n` of its counters off as
+   *  `takeOff` does, and the job is over when they have gone ('done'). A tap on the second tray or its counters
+   *  shakes them: the first such tap in the lesson asks for the short line `take.small` (three/slips.ts), and after
+   *  that, in a job with no hint hand (`hint` false), the first wrong tap of the job asks for `take.again`; any
+   *  other wrong tap only shakes. "Show me" sends them ('shown'). The hint hand points at the middle of the first
+   *  tray when `hint`, and at nothing when not (then the line has not named the tray) */
+  tapTake(n: number, hint = true) {
+    return new Promise<'done' | 'shown'>(res => {
+      const t = this.tray;
+      if (!t || !t.at.some((k, p) => k && p < 10)) { res('done'); return; }
+      this.job = { kind: 'take', away: n, hint, done: how => { this.job = null; this.changed(); void this.takeOff(n).then(() => res(how === 'shown' ? 'shown' : 'done')); } };
+      this.changed();
+    });
+  }
+  /** two trays: the child's one tap for a counter still on the first tray. It gets a yellow ring and the bell
+   *  ('found'); a tap on a counter of the second tray shakes it and ends the job ('missed'); a tap on an empty place
+   *  does nothing. "Show me" ends it ('shown') and marks nothing. No hand points at it */
+  tapStay() {
+    return new Promise<Same>(res => {
+      this.unmark();
+      this.job = { kind: 'stay', done: how => { this.job = null; this.changed(); this.later(450, () => res((how ?? 'shown') as Same)); } };
+      this.changed();
+    });
+  }
   /** two trays: which of them a point on the screen is on (0 the first, 1 the second), anywhere over its base or
    *  a little beyond it, or null */
   private trayHit(x: number, y: number) {
@@ -1144,7 +1264,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   private wanted() {
     const j = this.job;
     if (j?.kind === 'back') { const t = this.tray; return t ? this.own('b').filter(p => t.at[p]!.g.visible).reverse() : []; }
-    if (j?.kind === 'first') return [];
+    if (j?.kind === 'first' || j?.kind === 'take') return [];
+    if (j?.kind === 'stay') { const t = this.tray; return t ? t.at.map((k, p) => (k && p < 10 ? p : -1)).filter(p => p >= 0) : []; }
     return !j ? [] : j.kind === 'bare' ? this.bares() : j.kind === 'count' ? this.uncounted(j.c) : j.kind === 'same' ? this.own('b').slice(0, 1)
       : j.kind === 'match' ? this.toMatch() : j.kind === 'odd' ? this.unpaired() : j.kind === 'move' ? this.movable() : j.kind === 'moved' ? this.movedOnes()
       : j.kind === 'moves' || j.kind === 'own' ? (this.empties().some(p => p < 10) ? this.movable() : []) : j.kind === 'gap' ? this.empties().filter(p => p < 10) : this.empties();
@@ -1152,7 +1273,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   finish() {
     const j = this.job;
     if (!j) return;
-    if (j.kind === 'same' || j.kind === 'first' || j.kind === 'off') { j.done('shown'); return; }
+    if (j.kind === 'same' || j.kind === 'first' || j.kind === 'off' || j.kind === 'take' || j.kind === 'stay') { j.done('shown'); return; }
     if (j.kind === 'own') return;
     if (j.kind === 'moves') { this.moveSome(this.wanted().length); j.done(); return; }
     if (j.kind === 'gap') { const p = this.wanted()[0]; this.unmark(); if (p != null) this.ringPlaces([p]); j.done('shown'); return; }
@@ -1194,6 +1315,20 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
       for (const k of t.at) if (k && k.place < 10) k.shakeUntil = this.now + 0.5;
       bSfx.tick(0);
       this.once.say(this.slips.off?.blue);
+      return true;
+    }
+    if (this.job.kind === 'take') {
+      const f = this.trayHit(x, y), j = this.job;
+      if (f == null) return false;
+      if (f === 0) { j.done('done'); return true; }
+      // (the other tray has too few: its counters shake; the first time in the lesson a short line says why, and on
+      // a later tray with no hint hand, the first wrong tap there gets a shorter one)
+      for (const k of t.at) if (k && k.place >= 10) k.shakeUntil = this.now + 0.5;
+      bSfx.tick(0);
+      const firstHere = !j.miss;
+      j.miss = (j.miss ?? 0) + 1;
+      if (!this.smallHeard) { this.smallHeard = true; this.once.say(this.slips.take?.small); }
+      else if (!j.hint && firstHere) this.once.say(this.slips.take?.again);
       return true;
     }
     let best = -1, bestD = Math.max(64, innerWidth * 0.05);
@@ -1256,7 +1391,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
       j.done();
       return true;
     }
-    if (j.kind === 'same' || j.kind === 'odd' || j.kind === 'moved') {
+    if (j.kind === 'same' || j.kind === 'odd' || j.kind === 'moved' || j.kind === 'stay') {
       // (one tap on a counter ends it either way; a place with no counter is not an answer)
       if (!k) { bSfx.tick(0); return true; }
       if (this.wanted().includes(best)) this.found(best, 'found');
@@ -1297,6 +1432,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     if (this.job?.kind === 'own' || this.job?.kind === 'gap') return null;
     // (where a count back first went wrong is the answer too)
     if (this.job?.kind === 'first') return null;
+    // (which counter stayed is the answer; and on a tray the child takes from alone, the tray is not named)
+    if (this.job?.kind === 'stay' || (this.job?.kind === 'take' && !this.job.hint)) return null;
     const p = this.tryPoint(); return p ? p.add(new THREE.Vector3(0, 0.03 + Math.sin(this.now * 5) * 0.012, 0)) : null;
   }
   tryPoint() {
@@ -1304,6 +1441,8 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     if (this.job?.kind === 'first') { const k = this.goneOnes().find(x => x.went === 1); return k ? k.g.position.clone().add(new THREE.Vector3(0, C * this.s * 0.15, 0)) : null; }
     // (a whole tray to send off: the middle of it, which the line names)
     if (this.job?.kind === 'off') return this.placeAt(10).add(this.placeAt(19)).multiplyScalar(0.5).add(new THREE.Vector3(0, C * this.s * 0.15, 0));
+    // (some to send from the first tray: the middle of it, for the hint hand and for the play-through driver)
+    if (this.job?.kind === 'take') return this.placeAt(0).add(this.placeAt(9)).multiplyScalar(0.5).add(new THREE.Vector3(0, C * this.s * 0.15, 0));
     const p = this.wanted()[0]; return p == null ? null : this.placeAt(p).add(new THREE.Vector3(0, C * this.s * 0.15, 0)); }
   dragPath() { return null; }
 
