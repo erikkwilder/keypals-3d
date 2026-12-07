@@ -65,58 +65,58 @@ export interface TeenWorld extends World {
 // word-times.txt in the lesson's evidence folder). A picture: the second its words begin. A movement: [the
 // second it begins, how many seconds it takes]. A line recorded again needs its seconds read again.
 // (Whisper marks a word up to 0.3 s before its sound begins, so 0.2 s is added to its times. The count words'
-// seconds are where each word's sound begins, by ffmpeg silencedetect on the clip: count-onsets.txt.)
+// seconds are where each word's sound begins, by ffmpeg silencedetect on the clip: count-onsets.txt. All read
+// again on 7 Dec 2026, when the lesson was recorded in the new narrator's voice.)
 const AT = {
-  /** "Here is a full tray"; "and here are more buns on a second tray" */
-  intro: { trays: [4.9, 1.4], more: [6.5, 1.6] },
+  /** "Here is a full tray"; "here are more buns on a second tray" */
+  intro: { trays: [5.1, 1.6], more: [6.9, 1.9] },
   /** "a marshmallow on top" */
-  need: [1, 0.7],
+  need: [1.3, 1.1],
   /** "A full tray"; "ten buns" */
-  demo: { full: 3.4, ten: 4.4 },
-  /** each count word after "count on" */
-  demoCount: [2.28, 2.75, 3.36],
+  demo: { full: 4.8, ten: 6.5 },
+  /** each count word after "count on from there" */
+  demoCount: [4.23, 5.46, 6.59],
   /** "Ten buns"; "three more buns"; "gets thirteen marshmallows" */
-  full: { a: 0.2, b: 1.7, top: [4, 3] },
+  full: { a: 0.2, b: 1.2, top: [4.5, 2.9] },
   /** "Here are new trays" */
-  turn: [1.6, 2.6],
+  turn: [2, 3.2],
   /** "put as many marshmallows on the buns as you said, one on each, and see" */
-  you: [0.9, 3.5],
+  you: [0.6, 4],
   /** the words that point at what is left over: "not every bun", "not every marshmallow", "every bun is waiting" */
-  left: { few: 1.2, over: 0.8, zero: 1 },
+  left: { few: 1, over: 1, zero: 1.3 },
   /** "The full tray is ten"; then each count word */
   show: {
-    p15: { ten: 2.1, count: [5.51, 6.32, 7.09, 7.76, 8.46] },
-    p18: { ten: 2, count: [4.9, 6.2, 6.84, 7.48, 8.15, 8.74, 9.37, 10.18] },
+    p15: { ten: 2, count: [6.93, 7.95, 9.02, 10.22, 11.39] },
+    p18: { ten: 2, count: [6.84, 7.89, 8.97, 10.08, 11.23, 12.29, 13.38, 14.58] },
   } as Record<Shown, { ten: number; count: number[] }>,
   /** "Here are new trays" */
-  buddyIn: [0.2, 2.6],
+  buddyIn: [0.2, 3.6],
   /** "one full tray"; "four more buns"; "Let's try your buddy's five marshmallows" */
-  buddy: { tray: 1.2, more: 2.5, put: [6.4, 1.9] },
+  buddy: { tray: 1, more: 2.3, put: [5.7, 2] },
   /** "Look, nine buns have no marshmallow" */
-  found: 2.2,
+  found: 2.7,
   /** "a full tray has ten buns on it"; "counts as ten" */
-  why: { tray: 3.3, ten: 5.4 },
+  why: { tray: 3.2, ten: 5.9 },
   /** each count word after "Ten, and four more" */
-  so: [1.81, 2.25, 2.79, 3.58],
+  so: [2.37, 3.47, 4.54, 5.69],
   /** "Here are new trays"; "starts at ten"; then each count word */
-  palIn: { trays: [0.3, 1.6], ten: 3, count: [4.33, 4.85, 5.2, 5.8, 6.52, 7.18] },
+  palIn: { trays: [0.2, 1.6], ten: 2.5, count: [5.49, 6.48, 7.47, 8.5, 9.57, 10.53] },
   /** "writes a six and then a one"; "Let's try sixty-one marshmallows" */
-  pal: { writes: 5.3, put: [8.8, 1.6] },
+  pal: { writes: 5.8, put: [9.5, 1.9] },
   /** "Look how many marshmallows"; "So many marshmallows" */
-  heap: { no: 0.7, yes: 1.3 },
-  /** "ten"; "six more"; "write" (the thought turns into 16); "the one first, for the full tray of ten"; "then the six"
-   *  (recorded again on 26 Nov, as was the line of aloneSo: fix-word-times.txt) */
-  palSo: { ten: 1, more: 1.6, write: 4.1, one: 4.3, six: 6.7 },
+  heap: { no: 1.1, yes: 1.5 },
+  /** "ten"; "six more"; "write" (the thought turns into 16); "the one first, for the full tray of ten"; "then the six" */
+  palSo: { ten: 1.2, more: 1.9, write: 5.1, one: 5.4, six: 8.3 },
   /** "Here are new trays"; "The full tray is ten" */
-  alone: { trays: [0.2, 2], ten: 2.4 },
+  alone: { trays: [0.2, 2.5], ten: 2.9 },
   /** "seventeen" (the last bun's); "the one first, for the full tray"; "then the seven" */
-  aloneSo: { last: 3.9, one: 6.4, seven: 8.6 },
+  aloneSo: { last: 4.4, one: 6.9, seven: 9.6 },
   /** "write it down"; the blue buns; the pink buns; "make sixteen buns" */
-  sum: { 16: { write: 0.6, a: 1.8, b: 2.6, all: 3.4 }, 17: { write: 0.6, a: 1.7, b: 2.7, all: 3.6 } } as Record<number, { write: number; a: number; b: number; all: number }>,
+  sum: { 16: { write: 1, a: 5.4, b: 6.9, all: 8.1 }, 17: { write: 1.1, a: 5.5, b: 7.1, all: 8.4 } } as Record<number, { write: number; a: number; b: number; all: number }>,
   /** "how many marshmallows to get"; "Off to the party they go" */
-  off: { top: [2.2, 2.6], go: [5.3, 1.2] },
+  off: { top: [1.6, 2.8], go: [5, 1.2] },
   /** "Here is a full tray, and some more buns" */
-  check: [2.9, 2.2],
+  check: [3.1, 2.2],
 };
 
 /** the words a run of the lesson can say, all of them */
