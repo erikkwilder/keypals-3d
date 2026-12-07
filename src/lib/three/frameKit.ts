@@ -93,6 +93,9 @@ type Tray = {
   /** every counter `takeOff` has sent from this tray, away or back (one may still be sliding back, out of the
    *  tray's group) */
   sent?: Counter[];
+  /** how far, in the room, the counters `takeOff` sent slid from their places (the tray leaving takes those still
+   *  away further the same way) */
+  offBy?: THREE.Vector3;
 };
 
 export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, NineWorld, BridgeWorld, BackWorld, DbackWorld, FromtenWorld {
@@ -491,7 +494,9 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
   /** two trays: the place of the counter the last wrong find-it tap was on (null: none yet) */
   missedAt() { return this.missed; }
   /** two trays: the last `n` counters of the first tray (from its last place back) slide off the table together,
-   *  as one group, to the side trays leave by, and are kept. Their places are empty at once, so a topper, a light or
+   *  as one group, and are kept: to the side trays leave by when the trays stand one under the other (a phone), and
+   *  to the left, past the edge of the screen, when they stand side by side (the second tray stands on the right,
+   *  and they must not land on it). Their places are empty at once, so a topper, a light or
    *  a red ring in the same line finds only the counters that stay. The first tray's number goes, the rings go,
    *  and the number `pair` stood on the counters that go goes with them. Called while they are still coming back
    *  (`takeAgain`), they leave from where they are. Never takes from the second tray. Resolves, when the slide is
@@ -503,16 +508,31 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     if (!going.length || n <= 0) return 0;
     t.took = [...(t.took ?? []), ...going];
     t.sent = [...new Set([...(t.sent ?? []), ...going])];
-    const dur = Math.max(0.6, Math.min(over, 1.6));
+    const dur = Math.max(0.6, Math.min(over, 1.6)), by = this.offBy(going.map(k => k.place));
+    t.offBy = by;
     for (const k of going) {
       t.at[k.place] = null;
       // (out of the tray's group at once: the friends keep clear of the tray, not of counters that have gone)
       this.root.attach(k.g);
-      this.go(k.g, this.restIn(k.place).add(new THREE.Vector3(2.4, 0, 0)), dur);
+      this.go(k.g, this.restIn(k.place).add(by), dur);
     }
     this.changed();
     await this.wait(dur * 1000 + 60);
     return dur;
+  }
+  /** where the counters at these places of the first tray slide to when `takeOff` sends them, from their places,
+   *  as one group: on a phone 2.4 to the right, off the screen beside the top tray; side by side to the left, as far
+   *  as takes each of them past the screen's left edge by a place */
+  private offBy(ps: number[]) {
+    if (this.frames !== 2 || this.tall) return new THREE.Vector3(2.4, 0, 0);
+    let d = 2.4;
+    for (const p of ps) {
+      const at = this.restIn(p), a = this.screenOf(at), b = this.screenOf(at.clone().add(new THREE.Vector3(-2.4, 0, 0)));
+      // (how far across the screen a metre to the left goes, at this place's depth)
+      const px = (a.x - b.x) / 2.4;
+      if (px > 0) d = Math.max(d, a.x / px + C * this.s);
+    }
+    return new THREE.Vector3(-d, 0, 0);
   }
   /** two trays: toppers lift and the rings go, and the counters `takeOff` sent come back to their own places
    *  (`over`), which are full again at once, whatever is still sliding. One call, so that a line's pictures all at
@@ -984,9 +1004,11 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     const away = new THREE.Vector3(2.4, 0, 0);
     // (a second tray of its own that has gone, or is coming again, is out of the tray's group: it goes too)
     const b = t.b && t.b.parent !== t.g ? [t.b] : [];
-    // (counters `takeOff` sent, or that are coming back, are out of the tray's group too)
+    // (counters `takeOff` sent, or that are coming back, are out of the tray's group too: those still away go on
+    // the way they went, so that none comes back into sight)
+    const gone = new Set<THREE.Object3D>((t.took ?? []).map(k => k.g)), by = t.offBy ?? away;
     const took = (t.sent ?? []).filter(k => k.g.parent !== t.g).map(k => k.g);
-    for (const o of [t.g, ...b, ...took, ...t.spare.map(k => k.g), ...t.loose]) this.go(o, o.position.clone().add(away), over, { done: () => o.removeFromParent() });
+    for (const o of [t.g, ...b, ...took, ...t.spare.map(k => k.g), ...t.loose]) this.go(o, o.position.clone().add(gone.has(o) ? by : away), over, { done: () => o.removeFromParent() });
   }
   async clear(over = 0.8) {
     if (!this.tray) return;
