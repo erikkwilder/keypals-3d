@@ -109,6 +109,10 @@ export class BalanceKit implements EquationWorld, LevelWorld {
   /** taped boxes in place of the bags (Keep It Level), and whether their labels show "?" yet */
   private box: boolean;
   private labelled = false;
+  /** (box mode) what the beam answers to while a try's weights and the box change places: it holds still */
+  private hold: { l: number; r: number } | null = null;
+  /** (box mode) the other side's number is hidden while it fills, and appears whole when its weights are set out */
+  private hush = false;
   private slips: BoxSlips;
   private once = new OnceEach(id => this.onWord?.(id));
   /** the slip lines it may say (only with `slips`) */
@@ -306,7 +310,7 @@ export class BalanceKit implements EquationWorld, LevelWorld {
     if (!this.imagine) count('loose', 'L', 'a', () => this.at(MID - ARM, PAN_Y + PR + 6, this.panH(0)));
     // (the other side's count shows 0 while the bags are still there, but not on a balance that stands empty)
     const empty = !this.items.some(o => o.where === 'L' || o.where === 'swap');
-    if (!this.parts) count('right', 'R', 'c', () => this.at(MID + ARM, PAN_Y + PR + 6, this.panH(1)), empty || this.filling, this.imagine ? '?' : undefined);
+    if (!this.parts && !this.hush) count('right', 'R', 'c', () => this.at(MID + ARM, PAN_Y + PR + 6, this.panH(1)), empty || this.filling, this.imagine ? '?' : undefined);
     // (on a phone each pile's count stands behind its outer end, inside the screen's edge)
     count('pileL', 'pileL', 'ink', () => TALL ? this.at(MID - ARM - 60, PILE_Y - 46, 8) : this.at(MID - ARM + 92, PILE_Y - 10, 8));
     count('pileR', 'pileR', 'ink', () => TALL ? this.at(MID + ARM + 60, PILE_Y - 46, 8) : this.at(MID + ARM + 92, PILE_Y - 10, 8), !this.zero);
@@ -339,12 +343,13 @@ export class BalanceKit implements EquationWorld, LevelWorld {
     await this.wait(600 + this.e.q * 100);
   }
   async fillRight(quick = false) {
-    this.filling = false;
+    this.filling = false; this.hush = this.box;
     // the other side fills one weight at a time, and the balance comes level only at the last
     // (`quick`: a later balance, set out while its line tells it. The weights go on fast enough that the last one
     // lands as the line ends, rule 45: 21 of them took 4.7 s, and the last 3 s of that were watched in silence)
     for (let i = 0; i < this.e.r; i++) { this.make('weight', 'R', 0, 0); this.changed(); await this.wait(i < this.e.r - 3 ? (quick ? 70 : 150) : (quick ? 260 : 380)); }
     await this.wait(quick ? 600 : 900);
+    if (this.hush) { this.hush = false; this.changed(); }
   }
 
   // ---------- the pictures that go with a line (Teller.sayWith): what the words say, shown as they're said ----------
@@ -424,7 +429,7 @@ export class BalanceKit implements EquationWorld, LevelWorld {
     await this.takeRight(this.e.q);
   }
   async scaleOut() {
-    this.job = null; this.parts = 0; this.swapN = 0; this.plain();
+    this.job = null; this.parts = 0; this.swapN = 0; this.hold = null; this.plain();
     this.items.forEach((it, k) => this.send(it, 'gone', k * 0.015, 0.5));
     this.changed();
     await this.wait(900);
@@ -433,6 +438,9 @@ export class BalanceKit implements EquationWorld, LevelWorld {
     this.changed();
   }
   async swapIn(n: number) {
+    // (a taped box: the beam holds still while the box lifts and the weights land, so a right number never tips it
+    // on the way; with nothing coming, the side goes up as the box goes)
+    if (this.box && n > 0) this.hold = this.sides();
     this.swapN = n;
     this.of('L', 'bag').forEach((b, k) => this.send(b, 'park', k * 0.08, 0.6));
     this.changed();
@@ -441,9 +449,12 @@ export class BalanceKit implements EquationWorld, LevelWorld {
     for (let i = 0; i < this.e.p; i++) for (let k = 0; k < shown; k++) { const w = this.make('weight', 'swap', i, 0.05 * k + i * 0.15); w.slot = k; }
     this.changed();
     await this.wait(900 + shown * 60 + this.e.p * 150);
+    this.hold = null;
     await this.wait(900);
   }
   async swapBack() {
+    // (a taped box: the beam holds still until the box is back on its pan)
+    if (this.box) this.hold = this.sides();
     this.of('swap').forEach((w, k) => this.send(w, 'gone', k * 0.01, 0.45));
     this.swapN = 0; this.totalN = null; this.level.visible = false;
     this.changed();
@@ -452,6 +463,7 @@ export class BalanceKit implements EquationWorld, LevelWorld {
     this.of('park', 'bag').forEach((b, k) => this.send(b, 'L', k * 0.08, 0.6));
     this.changed();
     await this.wait(1100);
+    if (this.hold) { this.hold = null; this.onChange?.(); }
   }
   takeOff(from: 'left' | 'both' | 'right') {
     return new Promise<void>(res => { this.job = { from, done: res }; this.changed(); });
@@ -746,7 +758,7 @@ export class BalanceKit implements EquationWorld, LevelWorld {
   update(dt: number, t: number) {
     this.now = t;
     this.waits.tick(t);
-    const { l, r } = this.sides();
+    const { l, r } = this.hold ?? this.sides();
     // the beam swings on a spring toward what's really on each side
     const want = TILT * Math.max(-1, Math.min(1, (l - r) / 2.5));
     this.tiltV += ((want - this.tilt) * 40 - this.tiltV * 9) * Math.min(dt, 0.05);
