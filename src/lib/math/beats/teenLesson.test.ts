@@ -332,6 +332,10 @@ describe('the words', () => {
     for (const id of TEEN_LINES) { expect(said(id), id).not.toMatch(/learn|explain|great job|well done|thank you/i); expect(said(id), id).not.toMatch(/\d|\{/); }
   });
   it('a count said in a line has a full stop after each count word, so the voice does not run them together', () => {
-    for (const id of ['demo.count', 'p15.show', 'p18.show', 'buddy.so', 'pal.in']) expect(said(`ep.teen.${id}`), id).toMatch(/Eleven\. Twelve\. /);
+    for (const id of ['demo.count', 'p15.show', 'pal.in']) expect(said(`ep.teen.${id}`), id).toMatch(/Eleven\. Twelve\. /);
+  });
+  it('the count to 18 and the buddy\'s count to 14 are said with commas between the numbers, so each fits the time its line is held', () => {
+    expect(said('ep.teen.p18.show')).toMatch(/Eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen\. /);
+    expect(said('ep.teen.buddy.so')).toMatch(/Eleven, twelve, thirteen, fourteen\. /);
   });
 });
