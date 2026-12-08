@@ -575,7 +575,7 @@ export class PartsKit implements HalvesWorld {
       if (this.misses.offThing()) this.onStuck?.();
       return true;
     }
-    const place = placeAt(j.dir === 'down' ? u! : v / DEPTH[t.shape]);
+    const place = j.dir === 'down' ? placeAt(u!) : placeAt(v / DEPTH[t.shape], true);
     this.job = null;
     this.misses.cut(place, j.want);
     void this.doCut(j.dir, place, 0.3).then(() => j.done(place));

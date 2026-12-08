@@ -73,7 +73,10 @@ describe('one part put on top of another', () => {
 
 describe('the child\'s tap', () => {
   it('goes to one of 5 bands of the same width, the middle one a fifth of the thing wide', () => {
-    expect([-1, -0.61, -0.59, -0.21, -0.19, 0, 0.19, 0.21, 0.59, 0.61, 1].map(placeAt)).toEqual([1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5]);
+    expect([-1, -0.61, -0.59, -0.21, -0.19, 0, 0.19, 0.21, 0.59, 0.61, 1].map(u => placeAt(u))).toEqual([1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5]);
+  });
+  it('for a side to side cut, takes the middle third as the middle, so the place is wide enough for a finger on a phone', () => {
+    expect([-1, -0.61, -0.4, -0.32, 0, 0.32, 0.4, 0.61, 1].map(u => placeAt(u, true))).toEqual([1, 1, 2, 3, 3, 3, 4, 5, 5]);
   });
   it('brings Show me at once after two missed cuts in a row, and after the second tap off the thing in one job', () => {
     const m = new Misses();
