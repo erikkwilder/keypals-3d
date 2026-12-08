@@ -117,7 +117,10 @@ describe('the lesson, played by every kind of child', () => {
     expect(said).toContain('ep.count.b5.why');
     expect(said).toContain('ep.count.b7.why');
     expect(said).not.toContain('ep.count.b5.show');
-    expect(log.filter(l => l.startsWith('pointCount'))).toHaveLength(3); // the demo, then each of their counts
+    expect(log.filter(l => l.startsWith('pointCount'))).toHaveLength(2); // each of their counts
+    // (the shown count's last line lights each cookie as its number is said)
+    const demo = log.indexOf('say ep.count.demo.last');
+    expect(log.slice(demo + 1, demo + 4)).toEqual(['show pointAt(1)', 'show pointAt(2)', 'show pointAt(3)']);
     // (they knew the number hadn't changed: told why, and not made to count them again)
     expect(log).not.toContain('tapHere()');
     expect(said).toContain('ep.count.moved.right');
@@ -191,9 +194,9 @@ describe('the lesson, played by every kind of child', () => {
       expect(said.includes('ep.count.recount.why')).toBe(moved !== 7);
       expect(said.includes('ep.count.moved.right')).toBe(moved === 7);
     }
-    expect(BEAT_LINES.find(l => l.id === 'ep.count.moved.right')!.text).toMatch(/doesn't add any or take any away/);
+    expect(BEAT_LINES.find(l => l.id === 'ep.count.moved.right')!.text).toMatch(/doesn't add a cookie or take one off the tray/);
     const why = BEAT_LINES.find(l => l.id === 'ep.count.recount.why')!.text;
-    expect(why).toMatch(/doesn't add any or take any away/);
+    expect(why).toMatch(/doesn't add a cookie or take one off the tray/);
   });
   it('a child wrong every time still counts one batch right by themselves before the end, and one who got one right does not', async () => {
     const wrong = await play({ nums: [4, 8, 6, 4] });
