@@ -95,7 +95,8 @@ type Tray = {
    *  back to it) */
   took?: Counter[] | null;
   /** every counter `takeOff` has sent from this tray, away or back (one may still be sliding back, out of the
-   *  tray's group) */
+   *  tray's group). One that is away is hidden, with its case, once its slide off is over, so that on a phone,
+   *  where the camera draws back after a job, none is seen again at the screen's edge */
   sent?: Counter[];
   /** how far, in the room, the counters `takeOff` sent slid from their places (the tray leaving takes those still
    *  away further the same way) */
@@ -207,11 +208,14 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
    *  left, the tray pushed the buddy off the screen's edge each time new trays came */
   private keepClear(t: Tray) {
     const box = new THREE.Box3(), b = new THREE.Box3(), at = t.g.position.clone();
+    // (a counter `takeOff` sent that is hidden, away, is never in the box, wherever it is)
+    const hid = new Set<THREE.Object3D>((t.sent ?? []).filter(k => !k.g.visible).map(k => k.g));
+    const gone = (o: THREE.Object3D) => { for (let p: THREE.Object3D | null = o; p && p !== t.g; p = p.parent) if (hid.has(p)) return true; return false; };
     t.g.position.set(0, 0, 0);
     t.g.updateMatrixWorld(true);
     t.g.traverse(o => {
       const m = o as THREE.Mesh;
-      if (!m.isMesh || !m.castShadow || ((this.cherry || this.chip || this.candle) && m.geometry === this.geo.topper) || (this.berry && m.geometry === this.geo.topper)) return;
+      if (!m.isMesh || !m.castShadow || (hid.size && gone(m)) || ((this.cherry || this.chip || this.candle) && m.geometry === this.geo.topper) || (this.berry && m.geometry === this.geo.topper)) return;
       m.geometry.computeBoundingBox(); box.union(b.copy(m.geometry.boundingBox!).applyMatrix4(m.matrixWorld));
     });
     t.g.position.copy(at); t.g.updateMatrixWorld(true);
@@ -552,7 +556,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
       this.root.attach(k.g);
       const cs = which === 'a' ? t.cased?.[k.place] : null;
       if (cs && t.cased) { k.g.attach(cs); t.cased[k.place] = null; }
-      this.go(k.g, this.restIn(k.place).add(by), dur);
+      this.go(k.g, this.restIn(k.place).add(by), dur, { done: () => { if (t.took?.includes(k)) k.g.visible = false; } });
     }
     this.changed();
     await this.wait(dur * 1000 + 60);
@@ -584,7 +588,7 @@ export class FrameKit implements FrameWorld, TeenWorld, OnWorld, TwinWorld, Nine
     const back = t.took;
     if (!back?.length) { await this.wait(topped ? 450 : 0); return; }
     t.took = null;
-    for (const k of back) t.at[k.place] = k;
+    for (const k of back) { t.at[k.place] = k; k.g.visible = true; }
     const dur = Math.max(0.6, Math.min(over, 1.6));
     back.forEach((k, i) => this.go(k.g, this.restIn(k.place), dur, { done: () => { if (this.tray === t && t.at[k.place] === k) t.g.attach(k.g); if (!i) bSfx.thunk(); } }));
     this.changed();
