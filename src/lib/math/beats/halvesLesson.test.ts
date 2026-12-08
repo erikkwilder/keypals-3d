@@ -31,8 +31,9 @@ function pretend(child: Child) {
   const way = (d: string) => (d === 'down' ? 'up and down' : 'side to side');
   const world = new Proxy({} as HalvesWorld, {
     get: (_, k: string) => {
-      if (k === 'cut') return async (dir: string, hint: number | null) => {
+      if (k === 'cut') return async (dir: string, hint: number | null, offer?: boolean) => {
         opened.push({ dir, ...st, line: said.at(-1) ?? '' });
+        if (/tap Show me/.test(text(said.at(-1) ?? '')) && !offer) problems.push(`"You can tap Show me" said, but Show me is not there at once, after ${said.at(-1)}`);
         const c = child.cuts.shift(); if (c === undefined) throw new Error('the lesson asked for more cuts than this child has');
         log.push(`cut(${dir}) ${c}`);
         film.push(c === 'shown' ? `(the child taps Show me${hint == null ? '' : `, and the knife cuts ${way(dir)} through the middle`})` : `(the child taps: the knife cuts ${way(dir)} at place ${c} of 5)`);
@@ -57,6 +58,7 @@ function pretend(child: Child) {
         if (k === 'serve' && where === 'table') where = 'plates';
         if (k === 'lay') where = 'pile';
         if (k === 'unlay' && where === 'pile') where = 'plates';
+        if (k === 'lightCut' && a[0] && where !== 'table') problems.push(`a cut lit where the parts are not together on the table (it would lie on the bare cloth), in ${said.at(-1)}`);
         if (k === 'label' && a[0] && where !== 'table') problems.push(`a name on parts that are apart, in ${said.at(-1)}`);
         if (k === 'showOver') { st.over = !!a[0]; if (a[0] && st.matched) problems.push(`a ring on a match, in ${said.at(-1)}`); }
         if (cue == null && k in MOVES) apart.push(l);
