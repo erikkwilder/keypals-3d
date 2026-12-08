@@ -5718,24 +5718,42 @@
  "ep.crate.intro": {
   "id": "ep.crate.intro",
   "voice": "coach",
-  "text": "This is Prism Hornback. Prism is sending crystal cubes to a friend, and a ferry will carry them across the sky in this crate.",
-  "ms": 8177,
+  "text": "This is Prism Hornback. Prism is sending crystal cubes to a friend, and a flying boat will carry them across the sky in this crate.",
+  "ms": 8486,
   "lufs": -20,
-  "tp": -1.8,
+  "tp": -1.5,
   "fullScale": 0,
-  "headRms": -59.9,
-  "headPeak": -38.7,
-  "tailRms": -65.5,
-  "tailPeak": -57.7,
-  "heard": "This is Prism Hornback. Prism is sending crystal cubes to a friend, and a ferry will carry them across the sky in this crate.",
+  "headRms": -61.6,
+  "headPeak": -42.2,
+  "tailRms": -62.6,
+  "tailPeak": -48.7,
+  "heard": "This is Prism Hornback. Prism is sending crystal cubes to a friend, and a flying boat will carry them across the sky in this crate.",
   "match": 1,
   "blips": [],
   "warns": [
    {
-    "t": 6.915,
+    "t": 2.2,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 72 Hz; the clip's pitch 151 Hz)"
+   },
+   {
+    "t": 6.189,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 151 Hz)"
+   },
+   {
+    "t": 6.721,
     "kind": "creaky start",
     "size": 30,
-    "why": "30 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 160 Hz)"
+    "why": "30 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 151 Hz)"
+   },
+   {
+    "t": 7.998,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 151 Hz)"
    }
   ]
  },
