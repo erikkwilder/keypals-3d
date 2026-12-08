@@ -26,8 +26,10 @@ export function outline(shape: Shape, n = 144): Pt[] {
 export const across = (shape: Shape, dir: Dir, place: number) => (place / 3 - 1) * (dir === 'down' ? 1 : DEPTH[shape]);
 
 /** the place of a tap, from -1 to 1 across the thing: 5 bands of the same width, so the middle band is a fifth
- *  of the thing wide */
-export function placeAt(u: number): 1 | 2 | 3 | 4 | 5 {
+ *  of the thing wide. `wide`: the middle band is a third of the thing, for a side to side cut, where the thing is
+ *  only as deep as it is and a fifth of it is too narrow a place for a finger on a phone */
+export function placeAt(u: number, wide = false): 1 | 2 | 3 | 4 | 5 {
+  if (wide && Math.abs(u) < 1 / 3) return 3;
   return Math.min(5, Math.max(1, Math.floor((u + 1) / 0.4) + 1)) as 1 | 2 | 3 | 4 | 5;
 }
 
