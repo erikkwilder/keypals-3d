@@ -23747,18 +23747,20 @@
  },
  "ep.level.intro": {
   "id": "ep.level.intro",
-  "gain": 1.9,
-  "rawLufs": -23.7,
-  "notes": [],
-  "ms": 10110,
-  "lufs": -22.3,
-  "tp": -2.3,
-  "maxAbs": 0.763,
+  "gain": 3.6,
+  "rawLufs": -23.5,
+  "notes": [
+   "click faded out at 4.419s"
+  ],
+  "ms": 10277,
+  "lufs": -20.3,
+  "tp": -1.7,
+  "maxAbs": 0.8234,
   "fullScale": 0,
-  "head50Rms": -69.1,
-  "head50Peak": -61.3,
-  "tail50Rms": -63.2,
-  "tail50Peak": -55,
+  "head50Rms": -65.4,
+  "head50Peak": -49.1,
+  "tail50Rms": -65.4,
+  "tail50Peak": -57.6,
   "voice": "coach"
  },
  "ep.level.demo.left": {

@@ -622,9 +622,10 @@ export class BalanceKit implements EquationWorld, LevelWorld {
     this.items = this.items.filter(o => { if (o.where === 'gone') { o.g.removeFromParent(); return false; } return true; });
   }
   /** one loose weight off the side with the box and one off the other side at the same moment, `n` times: both
-   *  land together, so the beam stays level throughout (`over`: the seconds it may take) */
+   *  land together, so the beam stays level throughout (`over`: the seconds the pairs are spread over, at least
+   *  half a second apart; without it, 0.7 s apart) */
   async offPairs(n: number, over = 0) {
-    const gap = Math.max(700, (over * 1000) / Math.max(1, n));
+    const gap = over ? Math.max(500, (over * 1000) / Math.max(1, n)) : 700;
     for (let i = 0; i < n; i++) {
       const l = this.of('L').at(-1), r = this.of('R').at(-1);
       if (l) this.send(l, 'pileL', 0, 0.6);
