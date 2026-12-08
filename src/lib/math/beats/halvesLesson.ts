@@ -82,101 +82,102 @@ export const HALVES_LINES = ['intro', 'need', 'demo', 'turn', 'try.you', 'try.sh
 /** the short line for a tap off the thing, which the kit says once a lesson (slips.ts) */
 export const HALVES_SLIPS = { off: H('slip.off') };
 
-/** The second of its line each picture comes at: the moment the words in its comment begin. Each is an estimate at
- *  2.6 words a second (the word's place, less one, over 2.6) until the lines are recorded. [from, takes]: a move
- *  that begins at `from` and may take `takes` seconds, ending with the words (rule 45). */
-// TODO retime after recording (every second in this table)
+/** The second of its line each picture comes at: the moment the words in its comment begin, from the recorded
+ *  clips' word times. [from, takes]: a move that begins at `from` and may take `takes` seconds, ending with the
+ *  words (rule 45). */
 const AT = {
-  // "Sprout Bunny made a sandwich" 0.3 / "Your buddy and Sprout Bunny" 3.1 (6.2 s)
-  intro: [0.3, 3.1],
-  // "If one part is bigger" 0.2 / "2 parts the same size" 5.2 / the end 7.4 (7.7 s)
-  need: [0.2, 5.2, 7.4],
-  // "cuts it" 0.3 / "through the middle" 1.3, 1.2 s / "lays one on top of the other" 3.6, 1.6 s / "Nothing sticks out" 6.3 (8.1 s)
-  demo: { knife: 0.3, cut: [1.3, 1.2], lay: [3.6, 1.6], match: 6.3 },
-  // "Tap where to cut it" 6.0 (8.8 s)
-  turn: 6.0,
-  // "One part goes to each friend" 1.5 / "then they go on top of each other" 3.8 (6.9 s); shown: 3.1 / 5.4 (8.5 s)
-  you: { serve: [1.5, 1.2], lay: [3.8, 1.4] }, shown: { serve: [3.1, 1.2], lay: [5.4, 1.4] },
-  // "through the very middle" 0.8 / "each side has just as much" 2.7 (5.0 s)
-  whyRight: [0.8, 2.7],
-  // "it sticks out past the other" 2.2 (7.3 s)
-  wrong: 2.2,
-  // "Your cut closes up" 1.9 / "The knife cuts through the very middle" 3.5, 1.4 s (6.5 s)
-  whyWrong: { uncut: 1.9, cut: [3.5, 1.4] },
-  // "each side has just as much" 0.4 / "Then they go on top of each other" 2.7 / "nothing sticks out" 6.2 (10.4 s)
-  whySo: { light: 0.4, pile: 2.7, match: 6.2 },
-  // "one half" 4.6 (5.4 s)
-  name: 4.6,
-  // "Your buddy cuts it" 1.9, 1 s / "thinks any 2 parts are halves" 3.8 / "Let's see your buddy's cut" 6.2 (8.1 s)
-  buddy: { cut: 1.9, think: 3.8, pile: 6.2 },
-  // "One part is bigger" / "One part sticks out" 1.0
-  buddyRing: 1.0,
-  // "Two more friends come with their plates" 0.2 / "a new pancake" 4.6 (8.8 s)
-  four: [0.2, 4.6],
-  // "up and down" 1.0 / "side to side" 3.0 / the end 6.3 (6.5 s)
-  fourCut: [1.0, 3.0, 6.3],
-  // "One part goes to each friend" 1.9 / "then they go on top of each other" 4.2 (7.3 s); shown: 2.3 / 4.6 (7.7 s).
-  // 4 parts take 1.5 s to serve and 1.6 s to lay
-  tryFour: { serve: [1.9, 1.5], lay: [4.2, 1.6] }, tryFourShown: { serve: [2.3, 1.5], lay: [4.6, 1.6] },
-  // "each friend gets" 1.9 (3.8 s)
+  // "a sandwich" / "Your buddy"
+  intro: [1.0, 2.7],
+  // "If one part" / "2 parts the same" / the end
+  need: [0.0, 4.7, 6.4],
+  // "cuts the sandwich" / "through the middle" [from, takes] / "lays one" [from, takes] / "match"
+  demo: { knife: 0.7, cut: [1.6, 1.3], lay: [2.9, 2.0], match: 6.5 },
+  // "Tap where"
+  turn: 3.2,
+  // "One part goes" / "then they go" [from, takes]
+  you: { serve: [1.5, 1.9], lay: [3.4, 1.7] },
+  // the same, after Show me
+  shown: { serve: [2.5, 1.9], lay: [4.4, 1.5] },
+  // "so the 2 parts" (the pile comes apart and the parts together)
+  right: 0.9,
+  // "through the very middle" / "each side has"
+  whyRight: [0.4, 2.2],
+  // "it sticks out"
+  wrong: 2.8,
+  // "Your cut closes" / "The knife cuts" [from, takes]
+  whyWrong: { uncut: 1.7, cut: [3.6, 1.5] },
+  // "just as much" / "then they go" / "nothing sticks out"
+  whySo: { light: 1.3, pile: 2.7, match: 4.7 },
+  // "one half"
+  name: 3.6,
+  // "Your buddy cuts" / "thinks any" / "Let's see"
+  buddy: { cut: 1.9, think: 3.4, pile: 5.7 },
+  // "One part is bigger" (No) / "one part sticks out" (Yes)
+  buddyRing: { no: 1.3, yes: 1.5 },
+  // "Two more friends" / "a new pancake"
+  four: [0.0, 3.9],
+  // "up and down" / "side to side" / the end
+  fourCut: [0.7, 2.4, 5.4],
+  // "One part goes" / "then they go", 4 parts
+  tryFour: { serve: [1.8, 1.9], lay: [3.7, 1.6] },
+  // the same, after Show me
+  tryFourShown: { serve: [2.0, 2.0], lay: [4.0, 1.6] },
+  // "each friend gets"
   fourRight: 1.9,
-  // "The first made 2 halves" 2.0, "2 halves" 2.6 / "the second" 4.4, "2 parts from each half" 5.8 (7.7 s)
-  fourWhy: [2.0, 2.6, 4.4, 5.8],
-  // "went through the very middle" 1.9 / "not every part matches" 7.7 (9.2 s)
-  fourPart: [1.9, 7.7],
-  // "Sprout Bunny's up and down cut" 0.8 / "not every part matches" 7.7 (9.2 s)
-  fourShown: [0.8, 7.7],
-  // "Your cut closes up" 0.8 / "cuts side to side" 2.7, 1.2 s (5.4 s)
-  fourRedo: { uncut: 0.8, cut: [2.7, 1.2] },
-  // "not every part matches" 3.0 (7.3 s)
-  fourWrong: 3.0,
-  // "Your cuts close up" 1.9 / "first up and down" 6.5 / "then side to side" 8.1 (9.2 s)
-  fourFix: [1.9, 6.5, 8.1],
-  // "made 2 halves" 1.5 / "2 parts the same size" 3.8 / "from each half" 5.8, the parts served and laid taking
-  // 1.5 s and 1.6 s / "Now all 4 parts match" 8.5 (8.8 s)
-  fourSo: [1.5, 3.8, 5.8, 8.5],
-  // "one quarter" 4.6 (5.4 s)
-  fourName: 4.6,
-  // "thinks" 0.8 / "because 4 is more than 2" 3.8 / "one half" 8.1 / "of the pancake" 8.8, 1.2 s (10.0 s)
-  pal: { think: 0.8, idea: 3.8, half: 8.1, lay: [8.8, 1.2] },
-  // "does not cover all" / "With 4 parts instead of 2" / the idea goes: "one half is bigger", "so the half is bigger"
-  // or "so they are not the same size"
-  palWhy: { half: [2.7, 5.4, 0.4], quarter: [1.5, 6.2, 4.2], same: [1.5, 6.9, 4.2] },
-  // "a sandwich" 0.4 / the end 8.5 (8.8 s)
-  alone: [0.4, 8.5],
-  // "Both cuts went through the middle" 1.9 / "each friend gets" 4.6 (7.7 s)
-  aloneRight: [1.9, 4.6],
-  // "not every part matches" 2.7 / the end 4.2 (4.2 s)
-  aloneMiss: [2.7, 4.2],
-  // "Through the middle" 0 / "both ways" 1.2 / "one part goes to each friend" 1.9 / "match" 5.8 (6.2 s)
-  aloneSo: [0, 1.2, 1.9, 5.8],
-  // the end 8.1 (8.5 s)
-  one: 8.1,
-  // "each friend gets": one.right 4.6, one.right.marked 3.5
-  oneRight: { plain: 4.6, marked: 3.5 },
-  // "one part sticks out" 2.7 / "Through the middle" 4.2 / "just as much on each side" 5.8 (8.5 s)
-  oneMiss: [2.7, 4.2, 5.8],
-  // the end 6.6 (6.9 s)
-  again: 6.6,
-  // "It sticks out again" 0.3 / "Let's try another sandwich" 3.8 (5.4 s)
-  third: [0.3, 3.8],
-  // "cuts this sandwich" 0.8, 1 s / "each side has just as much" 3.8 (6.2 s)
-  oneShown: [0.8, 3.8],
-  // "The dot shows" 2.7 / the end 5.5 (5.8 s)
-  marked: [2.7, 5.5],
-  // "Here is a pancake" 0 / "middle" 3.1 / "both ways" 3.5 (4.2 s)
-  wordsCut: [3.1, 3.5],
-  // "one quarter of the pancake" 1.0 / "4 quarters" 3.6 (5.8 s)
-  words: [1.0, 3.6],
-  // "Two quarters together" 0 / "one half of the pancake" 1.5 / "2 halves" 3.8 (6.2 s)
-  wordsHalf: [0, 1.5, 3.8],
-  // the parts served, taking 1.5 s: "every friend gets the same" 3.1 / "each time" 1.2 / "You cut" 0.4 / "each friend
-  // got one quarter" 4.2
-  off: { 'off': 3.1, 'off.last': 1.2, 'off.pancake': 1.2, 'off.shown': 0.4, 'off.shown.four': 4.2, 'off.pancake.shown': 4.2, takes: 1.5 },
-  // "Here is a sandwich" 0.3 / "for 4 friends" 1.6 / the end 7.0 (7.3 s)
-  check: [0.3, 1.6, 7.0],
-  // "one quarter of it": check.quarter 5.0 / check.half 7.7
-  checkName: { quarter: 5.0, half: 7.7 },
+  // "The first made" / "2 halves" / "the second" / "2 parts from each half"
+  fourWhy: [2.1, 2.8, 4.0, 4.8],
+  // per cut that went through: "through the very middle" / "not every part matches"
+  fourPart: { down: [1.3, 6.4], side: [1.6, 6.4] },
+  // per Show me's cut: "up and down" or "side to side" / "not every part matches"
+  fourShown: { down: [0.9, 6.2], side: [1.0, 6.1] },
+  // per missed cut: "Your cut closes" / "The knife cuts" [from, takes]
+  fourRedo: { down: { uncut: 0.0, cut: [1.8, 1.5] }, side: { uncut: 0.0, cut: [1.8, 1.5] } },
+  // "not every part matches"
+  fourWrong: 3.6,
+  // "Your cuts close up" / "first up and down" / "then side to side"
+  fourFix: [1.8, 5.6, 6.9],
+  // "2 halves" / "2 parts the same size" / "from each half" (served and laid, 1.5 s and 1.6 s) / "match"
+  fourSo: [1.1, 3.2, 4.8, 7.7],
+  // "one quarter"
+  fourName: 3.7,
+  // "thinks" / "because 4" / "one half of the pancake" / "of the pancake" [from, takes]
+  pal: { think: 0.8, idea: 3.3, half: 7.5, lay: [8.1, 1.0] },
+  // "does not cover" / "With 4 parts" / the idea goes: "one half is bigger", "so the half is bigger" or "so they are not"
+  palWhy: { half: [2.9, 4.8, 0.8], quarter: [1.7, 5.4, 3.8], same: [1.7, 6.0, 3.9] },
+  // "a sandwich" / "Tap where each"
+  alone: [0.4, 3.0],
+  // "Both cuts went" / "each friend gets"
+  aloneRight: [2.1, 4.1],
+  // "missed the middle" / "not every part matches"
+  aloneMiss: [0.7, 2.4],
+  // the start / "both ways" / "one part goes" / "match"
+  aloneSo: [0, 0.7, 1.8, 5.0],
+  // "Tap where"
+  one: 3.5,
+  // "each friend gets"
+  oneRight: { plain: 3.9, marked: 2.4 },
+  // "one part sticks out" / "sticks out" (back from the plates, closed) / "Through the middle" / "each side has"
+  oneMiss: [2.0, 2.6, 3.7, 4.6],
+  // the end
+  again: 5.5,
+  // "It sticks out" / "Let's try another"
+  third: [0.0, 3.6],
+  // "through the very middle" / "each side has"
+  oneShown: [1.8, 3.8],
+  // "The dot" / the end
+  marked: [2.9, 4.8],
+  // "through" / "both ways"
+  wordsCut: [1.7, 2.8],
+  // "one quarter of" / "4 quarters"
+  words: [0.9, 3.0],
+  // "Two quarters together" / "one half of" / "2 halves"
+  wordsHalf: [0.0, 1.7, 3.7],
+  // "every friend gets" / "each time" / "each friend got"; the parts served, taking 1.5 s
+  off: { off: 2.3, 'off.last': 1.4, 'off.pancake': 1.4, 'off.shown': 2.6, 'off.shown.four': 3.3, 'off.pancake.shown': 3.4, takes: 1.5 },
+  // "Here is a sandwich" / "for 4 friends" / "Tap where each"
+  check: [0.0, 1.0, 2.5],
+  // "one quarter of it"
+  checkName: { quarter: 4.6, half: 7.3 },
 };
 /** A stop kept on purpose (rule 45): parts that have just been put on top of each other are the moment of
  *  comparing, so the pile stands this long, ms, before the narrator says what it showed. */
@@ -184,6 +185,8 @@ const REST = 800;
 const TAP = 'Tap where to cut';
 const BUDDY_IDEA = '2 parts: halves!', PAL_IDEA = '4 is more than 2!';
 
+/** the parts go back together before a name is put on each (the pile, or the plates, first) */
+const together = async (w: HalvesWorld) => { await w.unlay(); await w.join(); };
 /** the parts go one to each plate, then are put on top of each other, as the narrator says so; then the pile stands */
 async function tryParts(t: Teller, w: HalvesWorld, id: string, at: { serve: number[]; lay: number[] }) {
   await t.sayWith(H(id), [[at.serve[0], () => w.serve(at.serve[1])], [at.lay[0], () => w.lay(at.lay[1])]]);
@@ -212,15 +215,18 @@ async function fourResult(t: Teller, w: HalvesWorld, f: Four) {
   if (missed) {
     // (Show me's cut lights as it is named, then the ring goes round what shows)
     const good = missed === 'down' ? 'side' : 'down';
-    await t.sayWith(H(`four.shown.${good}`), [[AT.fourShown[0], () => w.lightCut(good)], [AT.fourShown[1], () => { w.lightCut(null); w.showOver(true); }]]);
+    await t.sayWith(H(`four.shown.${good}`), [[AT.fourShown[good][0], () => w.lightCut(good)], [AT.fourShown[good][1], () => { w.lightCut(null); w.showOver(true); }]]);
   } else if (!f.shown && (way === 'down' || way === 'side')) {
-    await t.sayWith(H(`four.part.${way}`), [[AT.fourPart[0], () => w.lightCut(way)], [AT.fourPart[1], () => { w.lightCut(null); w.showOver(true); }]]);
+    await t.sayWith(H(`four.part.${way}`), [[AT.fourPart[way][0], () => w.lightCut(way)], [AT.fourPart[way][1], () => { w.lightCut(null); w.showOver(true); }]]);
   } else await t.sayWith(H('four.wrong'), [[AT.fourWrong, () => w.showOver(true)]]);
 }
-/** Show me's cut stays; the child's missed cut closes up alone, and the knife makes it again through the middle */
+/** Show me's cut stays; the child's missed cut closes up alone, and the knife makes it again through the middle.
+ *  (the ring goes, the pile comes off, and the parts come back from the plates with that cut closing, as "Your cut
+ *  closes up" is said) */
 async function fourRedo(t: Teller, w: HalvesWorld, missed: Dir) {
-  await t.sayWith(H(`four.redo.${missed}`), [[0, async () => { w.showOver(false); await w.unlay(); await w.join(); }], [AT.fourRedo.uncut, () => w.uncut(missed)],
-    [AT.fourRedo.cut[0], () => w.cutAt(missed, MIDDLE, AT.fourRedo.cut[1])]]);
+  const at = AT.fourRedo[missed];
+  await t.sayWith(H(`four.redo.${missed}`), [[at.uncut, async () => { w.showOver(false); await w.unlay(); await w.uncut(missed); }],
+    [at.cut[0], () => w.cutAt(missed, MIDDLE, at.cut[1])]]);
 }
 /** what both cuts through the middle made: the halves light, then the quarters; then the parts are served and put on
  *  top of each other, and match */
@@ -247,8 +253,6 @@ async function fourWorking(t: Teller, w: HalvesWorld, f: Four) {
   }
   await fourSo(t, w);
 }
-/** the parts go back together before a name is put on each (the pile, or the plates, first) */
-const together = async (w: HalvesWorld) => { await w.unlay(); await w.join(); };
 
 async function play(t: Teller, w: HalvesWorld): Promise<Notes> {
   // the need: a sandwich, two friends, and sharing it means parts the same size
@@ -273,9 +277,10 @@ async function play(t: Teller, w: HalvesWorld): Promise<Notes> {
   await tryParts(t, w, shown ? 'try.shown' : 'try.you', shown ? AT.shown : AT.you);
   if (first === MIDDLE) {
     t.buddy('cheer'); t.pal('happy');
-    await t.sayWith(H('right'), [[0, () => w.match(true)]]);
-    // (the pile goes back, the parts come together, the cut lights, then the two sides in their two colours)
-    await t.sayWith(H('why.right'), [[0, () => together(w)], [AT.whyRight[0], () => w.lightCut('down')], [AT.whyRight[1], () => { w.lightCut(null); w.light([0, 1]); }]]);
+    await t.sayWith(H('right'), [[0, () => w.match(true)], [AT.right, () => together(w)]]);
+    // (the pile went back and the parts came together in the line before; the cut lights, then the two sides in
+    // their two colours)
+    await t.sayWith(H('why.right'), [[AT.whyRight[0], () => w.lightCut('down')], [AT.whyRight[1], () => { w.lightCut(null); w.light([0, 1]); }]]);
   } else {
     if (!shown) {
       t.buddy('shrug');
@@ -283,8 +288,9 @@ async function play(t: Teller, w: HalvesWorld): Promise<Notes> {
       await t.sayWith(H('why.wrong'), [[0, async () => { w.showOver(false); await w.unlay(); await w.join(0.8); }], [AT.whyWrong.uncut, () => w.uncut()],
         [AT.whyWrong.cut[0], () => w.cutAt('down', MIDDLE, AT.whyWrong.cut[1])]]);
     }
-    // (after Show me the pile comes apart first, so the two sides light whole and are put on top of each other again)
-    await t.sayWith(H('why.so'), [[0, () => together(w)], [AT.whySo.light, () => w.light([0, 1])], [AT.whySo.pile, async () => { w.light(null); await w.serve(0.8); await w.lay(1.2); }],
+    // (after Show me the pile comes off first, so the two sides light whole on their plates and are put on top of
+    // each other again)
+    await t.sayWith(H('why.so'), [[0, () => w.unlay()], [AT.whySo.light, () => w.light([0, 1])], [AT.whySo.pile, async () => { w.light(null); await w.serve(0.8); await w.lay(1.2); }],
       [AT.whySo.match, () => w.match(true)]]);
   }
   // only now does a part get a name, from what the hands just made, on the parts together again
@@ -295,11 +301,11 @@ async function play(t: Teller, w: HalvesWorld): Promise<Notes> {
   t.beat(3);
   await t.sayWith(H('try.buddy'), [[0, async () => { w.label(null); w.light(null); w.match(false); await w.thingOut(); await w.thingIn(TRAYS.buddy.shape, 1); }],
     [AT.buddy.cut, () => { t.buddy('point'); return w.cutAt('down', TRAYS.buddy.cuts.down, 1); }], [AT.buddy.think, () => t.thought('buddy', BUDDY_IDEA)],
-    [AT.buddy.pile, async () => { await w.serve(0.8); await w.lay(1.2); }]]);
+    [AT.buddy.pile, async () => { await w.serve(); await w.lay(); }]]);
   await t.wait(REST);
   const buddy = await t.pick('Is each part one half?', [{ id: 'yes', text: 'Yes' }, { id: 'no', text: 'No' }], H('buddy.ask'));
   if (buddy === 'no') t.buddy('nod'); else t.buddy('oops');
-  await t.sayWith(H(buddy === 'no' ? 'buddy.no' : 'buddy.yes'), [[AT.buddyRing, () => w.showOver(true)]]);
+  await t.sayWith(H(buddy === 'no' ? 'buddy.no' : 'buddy.yes'), [[AT.buddyRing[buddy as 'yes' | 'no'], () => w.showOver(true)]]);
   t.thought('buddy', null);
 
   // four parts: two more friends, a new pancake, and two cuts the child places
@@ -339,8 +345,8 @@ async function play(t: Teller, w: HalvesWorld): Promise<Notes> {
   if (!fourOwn) {
     wentAlone = true;
     t.beat(6);
-    await t.sayWith(H('alone'), [[0, async () => { w.showOver(false); w.light(null); w.label(null); await w.quarterBack(); await w.thingOut(); }],
-      [AT.alone[0], () => w.thingIn(TRAYS.alone.shape, 1)], [AT.alone[1], () => w.knife('down')]]);
+    // (the pancake leaves with the quarter where it lies, so the sandwich comes as it is named)
+    await t.sayWith(H('alone'), [[0, async () => { w.showOver(false); w.light(null); w.label(null); await w.thingOut(); }], [AT.alone[0], () => w.thingIn(TRAYS.alone.shape, 1)], [AT.alone[1], () => w.knife('down')]]);
     const own = await cutTwo(t, w);
     shownAny ||= own.shown;
     await tryParts(t, w, own.shown ? 'try.four.shown' : 'try.four', own.shown ? AT.tryFourShown : AT.tryFour);
@@ -353,10 +359,10 @@ async function play(t: Teller, w: HalvesWorld): Promise<Notes> {
     else if (missedOf(own)) { await fourResult(t, w, own); await fourRedo(t, w, missedOf(own)!); }
     else if ((way === 'down' || way === 'side') && !own.shown) await fourResult(t, w, own);
     else {
-      // (the ring; once it is said, the parts come back together and the cuts close up. Then the knife cuts through
+      // (the ring; once it is said, the parts come back from the plates and the cuts close up. Then the knife cuts through
       // the middle both ways, and the parts are served and put on top of each other, and match)
       t.buddy('shrug');
-      await t.sayWith(H('alone.miss'), [[AT.aloneMiss[0], () => w.showOver(true)], [AT.aloneMiss[1], async () => { w.showOver(false); await w.unlay(); await w.join(); await w.uncut(); }]]);
+      await t.sayWith(H('alone.miss'), [[AT.aloneMiss[0], () => w.showOver(true)], [AT.aloneMiss[1], async () => { w.showOver(false); await w.unlay(); await w.uncut(); }]]);
       await t.sayWith(H('alone.so'), [[AT.aloneSo[0], () => w.cutAt('down', MIDDLE, 0.75)], [AT.aloneSo[1], () => w.cutAt('side', MIDDLE, 0.75)],
         [AT.aloneSo[2], async () => { await w.serve(1.5); await w.lay(1.6); }], [AT.aloneSo[3], () => w.match(true)]]);
     }
@@ -378,8 +384,7 @@ async function play(t: Teller, w: HalvesWorld): Promise<Notes> {
         if (g === 'shown') {
           shownAny = true;
           // (Show me: Sprout Bunny cuts a different sandwich through the middle; the child's next one comes whole)
-          await t.sayWith(H('one.shown'), [[0, async () => { t.pal('act'); await w.thingOut(); await w.thingIn(TRAYS.shown.shape, 0.8); }],
-            [AT.oneShown[0], () => w.cutAt('down', TRAYS.shown.cuts.down, 1)], [AT.oneShown[1], () => w.light([0, 1])]]);
+          await t.sayWith(H('one.shown'), [[0, async () => { t.pal('act'); await w.thingOut(); await w.thingIn(TRAYS.shown.shape, 0.8); }], [AT.oneShown[0], () => w.cutAt('down', TRAYS.shown.cuts.down, 1)], [AT.oneShown[1], () => w.light([0, 1])]]);
           await t.go('Next');
           continue;
         }
@@ -393,9 +398,10 @@ async function play(t: Teller, w: HalvesWorld): Promise<Notes> {
         }
         t.buddy('shrug');
         if (goes.filter(x => x !== 'shown').length === 1) {
-          await t.sayWith(H('one.miss'), [[AT.oneMiss[0], () => w.showOver(true)],
-            [AT.oneMiss[1], async () => { w.showOver(false); await w.unlay(); await w.join(0.5); await w.uncut(); await w.cutAt('down', MIDDLE, 0.6); }],
-            [AT.oneMiss[2], () => w.light([0, 1])]]);
+          // (the ring; the parts come back from the plates and the cut closes up; the knife cuts through the middle as
+          // it is said, and each side lights)
+          await t.sayWith(H('one.miss'), [[AT.oneMiss[0], () => w.showOver(true)], [AT.oneMiss[1], async () => { w.showOver(false); await w.unlay(); await w.uncut(); }],
+            [AT.oneMiss[2], () => w.cutAt('down', MIDDLE, 0.6)], [AT.oneMiss[3], () => w.light([0, 1])]]);
           await t.go('Next');
         } else await t.sayWith(H('one.third'), [[AT.third[0], () => w.showOver(true)], [AT.third[1], async () => { w.showOver(false); await w.thingOut(); }]]);
       }
