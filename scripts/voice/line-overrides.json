@@ -532,5 +532,12 @@
   "ep.sort.slip.count.block": {
     "seed": 202,
     "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.level.intro": {
+    "seed": 101,
+    "declick": [
+      4.419
+    ],
+    "why": "first take had a click at 9.54 s, the start of 'box'; the second a click in the hush between 'taped' and 'them' (check.mjs, rule 46)"
   }
 }

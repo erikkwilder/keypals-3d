@@ -59,8 +59,14 @@ const run = async (c: Child) => { const p = pretend({ nums: [...c.nums], picks: 
 const runCheck = async (nums: number[]) => { const p = pretend({ nums: [...nums], picks: [] }); await LEVEL_LESSON.check!(p.teller, p.world, { first: 4 }); return p; };
 /** how many words a line has on screen, by the step that said it */
 const words = (v: string) => (LINES.find(l => l.id === v.split(' ')[0])?.text ?? '').split(/\s+/).length;
-/** the second a phrase starts at in a line's spoken form, at 2.6 words a second (the estimate the cues use) */
-const wordAt = (id: string, phrase: string) => { const s = line(id).said!.replace(/^\[[^\]]*\]\s*/, ''); return s.slice(0, s.indexOf(phrase)).split(/\s+/).filter(Boolean).length / 2.6; };
+/** the second the narrator begins a phrase in a line's recorded clip (read from the clips' word times, as the cues are) */
+const SAID_AT: Record<string, Record<string, number>> = {
+  'ep.level.few.first': { 'lighter than': 2.2 }, 'ep.level.over.alone': { 'heavier than': 2.1 },
+  'ep.level.try.buddy': { 'thinks eleven': 2.5 }, 'ep.level.buddy.away': { 'the box': 2.8 }, 'ep.level.buddy.add': { 'The three': 2.3 },
+  'ep.level.alone.right': { With: 1.4 }, 'ep.level.one.right': { With: 1.3 }, 'ep.level.check.right': { With: 1.5 },
+  'ep.level.end': { five: 1.1 },
+};
+const wordAt = (id: string, phrase: string) => { expect(line(id).said).toContain(phrase); return SAID_AT[id][phrase]; };
 /** the words a run says, as said (without the feeling) */
 const wordsSaid = (said: string[]) => said.reduce((k, id) => k + line(id).said!.replace(/^\[[^\]]*\]\s*/, '').split(/\s+/).length, 0);
 const WORD: Record<number, string> = { 3: 'three', 4: 'four', 7: 'seven', 8: 'eight', 10: 'ten' };
@@ -183,7 +189,7 @@ describe('the lesson, played by every kind of child', () => {
       const { log } = await run(kid);
       const a = log.findIndex(l => /^say ep\.level\.try\.pal/.test(l)), b = log.findIndex(l => /^say ep\.level\.pal\.(lighter|same)/.test(l));
       expect(log.slice(a, b).some(l => /swapIn/.test(l))).toBe(false);
-      expect(log.slice(a, b)).toContain('looseOff(2)');
+      expect(log.slice(a, b)).toContain('looseOff(2.4)');
     }
   });
   it('nothing before a question lights the box\'s number or shows a pile; the first question\'s words never say five', async () => {

@@ -23288,5 +23288,1150 @@
   ],
   "heard": "That bun stayed on the tray. Look at the buns that went and their numbers.",
   "match": 1
+ },
+ "ep.level.intro": {
+  "id": "ep.level.intro",
+  "voice": "coach",
+  "text": "This is the Comet Cat. It packed weights into these boxes and taped them shut, but forgot to count them. Each label must say how many weights are in the box.",
+  "ms": 10277,
+  "lufs": -20.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -65.4,
+  "headPeak": -49.1,
+  "tailRms": -65.4,
+  "tailPeak": -57.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.873,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 140 Hz)"
+   },
+   {
+    "t": 1.27,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 140 Hz)"
+   },
+   {
+    "t": 2.242,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 140 Hz)"
+   },
+   {
+    "t": 6.041,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 140 Hz)"
+   }
+  ],
+  "heard": "This is the Comet Cat. It packed weights into these boxes and taped them shut, but forgot to count them. Each label must say how many weights are in the box.",
+  "match": 1
+ },
+ "ep.level.demo.load": {
+  "id": "ep.level.demo.load",
+  "voice": "coach",
+  "text": "Here's the puzzle. The first box goes on a balance with 2 loose weights. It hangs level with 6 weights, so both sides weigh the same.",
+  "ms": 9174,
+  "lufs": -20.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -67.1,
+  "headPeak": -50.9,
+  "tailRms": -63.8,
+  "tailPeak": -54,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.973,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 134 Hz)"
+   },
+   {
+    "t": 6.717,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 134 Hz)"
+   }
+  ],
+  "heard": "Here's the puzzle. The first box goes on a balance with two loose weights. It hangs level with six weights, so both sides weigh the same.",
+  "match": 1
+ },
+ "ep.level.demo.off": {
+  "id": "ep.level.demo.off",
+  "voice": "coach",
+  "text": "We want the box by itself. To keep it level as its 2 loose weights come off, the other side loses 2 at the same time.",
+  "ms": 7812,
+  "lufs": -20.5,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -46.2,
+  "headPeak": -26.5,
+  "tailRms": -63.9,
+  "tailPeak": -54.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.418,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 152 Hz)"
+   }
+  ],
+  "heard": "We want the box by itself. To keep it level as its two loose weights come off, the other side loses two at the same time.",
+  "match": 1
+ },
+ "ep.level.demo.left": {
+  "id": "ep.level.demo.left",
+  "voice": "coach",
+  "text": "Now the box by itself hangs level with 4, so 4 weights are in it.",
+  "ms": 4934,
+  "lufs": -20.1,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -65.7,
+  "headPeak": -55,
+  "tailRms": -64.5,
+  "tailPeak": -50.9,
+  "blips": [],
+  "warns": [],
+  "heard": "Now the box by itself hangs level with four, so four weights are in it.",
+  "match": 1
+ },
+ "ep.level.turn": {
+  "id": "ep.level.turn",
+  "voice": "coach",
+  "text": "Your turn. The next box goes on with 3 loose weights. It hangs level with 8. How many weights are in this box?",
+  "ms": 8152,
+  "lufs": -19.9,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -61.9,
+  "headPeak": -43.7,
+  "tailRms": -64.9,
+  "tailPeak": -55.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.623,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 160 Hz)"
+   },
+   {
+    "t": 7.643,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 160 Hz)"
+   }
+  ],
+  "heard": "Your turn. The next box goes on with three loose weights. It hangs level with eight. How many weights are in this box?",
+  "match": 1
+ },
+ "ep.level.try.you": {
+  "id": "ep.level.try.you",
+  "voice": "coach",
+  "text": "You said {n}. Let's put {m} where the box was.",
+  "ms": 2879,
+  "lufs": -20,
+  "tp": -2.8,
+  "fullScale": 0,
+  "headRms": -67.6,
+  "headPeak": -50.7,
+  "tailRms": -63.2,
+  "tailPeak": -49,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.471,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 151 Hz)"
+   },
+   {
+    "t": 2.409,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 151 Hz)"
+   }
+  ],
+  "heard": "Let's put your number of weights where the box was.",
+  "match": 1
+ },
+ "ep.level.try.again": {
+  "id": "ep.level.try.again",
+  "voice": "coach",
+  "text": "You said {n}. Let's try your number.",
+  "ms": 1547,
+  "lufs": -20.1,
+  "tp": -5.5,
+  "fullScale": 0,
+  "headRms": -63.2,
+  "headPeak": -46.2,
+  "tailRms": -65.1,
+  "tailPeak": -50.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's try your number.",
+  "match": 1
+ },
+ "ep.level.try.zero": {
+  "id": "ep.level.try.zero",
+  "voice": "coach",
+  "text": "You said 0. Let's lift the box away and put nothing in its place.",
+  "ms": 5014,
+  "lufs": -20.5,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -51.7,
+  "headPeak": -35,
+  "tailRms": -60.7,
+  "tailPeak": -43.7,
+  "blips": [],
+  "warns": [],
+  "heard": "You said zero. Let's lift the box away and put nothing in its place.",
+  "match": 1
+ },
+ "ep.level.right": {
+  "id": "ep.level.right",
+  "voice": "coach",
+  "text": "It stays level! 5 and 3 weigh the same as 8. Your hands can show why.",
+  "ms": 5667,
+  "lufs": -20.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -63,
+  "headPeak": -47.1,
+  "tailRms": -64.6,
+  "tailPeak": -50.6,
+  "blips": [],
+  "warns": [],
+  "heard": "It stays level. Five and three weigh the same as eight. Your hands can show why.",
+  "match": 1
+ },
+ "ep.level.few.first": {
+  "id": "ep.level.few.first",
+  "voice": "coach",
+  "text": "Your {n} with the 3 loose ones are lighter than the 8, so that side went up. There are more than {n} in the box.",
+  "ms": 7603,
+  "lufs": -20.5,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -60.2,
+  "headPeak": -41.3,
+  "tailRms": -65,
+  "tailPeak": -52.1,
+  "blips": [],
+  "warns": [],
+  "heard": "Your weights with the three loose ones are lighter than the eight, so that side went up. There are more weights in the box than you said.",
+  "match": 1
+ },
+ "ep.level.over.first": {
+  "id": "ep.level.over.first",
+  "voice": "coach",
+  "text": "Your {n} with the 3 loose ones are heavier than the 8, so that side went down. There are fewer than {n} in the box.",
+  "ms": 7820,
+  "lufs": -20.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -64.5,
+  "headPeak": -51.5,
+  "tailRms": -64.5,
+  "tailPeak": -57.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.736,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 147 Hz)"
+   }
+  ],
+  "heard": "Your weights with the three loose ones are heavier than the eight, so that side went down. There are fewer weights in the box than you said.",
+  "match": 1
+ },
+ "ep.level.few.alone": {
+  "id": "ep.level.few.alone",
+  "voice": "coach",
+  "text": "Your {n} with the 4 loose ones are lighter than the 10, so that side went up. There are more than {n} in the box.",
+  "ms": 7508,
+  "lufs": -20.8,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63.5,
+  "headPeak": -48.2,
+  "tailRms": -61.4,
+  "tailPeak": -45.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.76,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 165 Hz)"
+   }
+  ],
+  "heard": "Your weights with the four loose ones are lighter than the ten, so that side went up. There are more weights in the box than you said.",
+  "match": 1
+ },
+ "ep.level.over.alone": {
+  "id": "ep.level.over.alone",
+  "voice": "coach",
+  "text": "Your {n} with the 4 loose ones are heavier than the 10, so that side went down. There are fewer than {n} in the box.",
+  "ms": 7952,
+  "lufs": -20,
+  "tp": -2.7,
+  "fullScale": 0,
+  "headRms": -63.2,
+  "headPeak": -42.7,
+  "tailRms": -66.8,
+  "tailPeak": -54.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Your weights with the four loose ones are heavier than the ten, so that side went down. There are fewer weights in the box than you said.",
+  "match": 1
+ },
+ "ep.level.few.one": {
+  "id": "ep.level.few.one",
+  "voice": "coach",
+  "text": "Your {n} with the 4 loose ones are lighter than the 7, so that side went up. There are more than {n} in the box.",
+  "ms": 7363,
+  "lufs": -21.1,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -64.4,
+  "headPeak": -49.3,
+  "tailRms": -65.4,
+  "tailPeak": -54.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Your weights with the four loose ones are lighter than the seven, so that side went up. There are more weights in the box than you said.",
+  "match": 1
+ },
+ "ep.level.over.one": {
+  "id": "ep.level.over.one",
+  "voice": "coach",
+  "text": "Your {n} with the 4 loose ones are heavier than the 7, so that side went down. There are fewer than {n} in the box.",
+  "ms": 8045,
+  "lufs": -21.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -62.5,
+  "headPeak": -45.7,
+  "tailRms": -69.7,
+  "tailPeak": -59.3,
+  "blips": [],
+  "warns": [],
+  "heard": "your weights with the four loose ones are heavier than the seven so that side went down there are fewer weights in the box than you said",
+  "match": 1
+ },
+ "ep.level.few.check": {
+  "id": "ep.level.few.check",
+  "voice": "coach",
+  "text": "Your {n} with the 3 loose ones are lighter than the 10, so that side went up. There are more than {n} in the box.",
+  "ms": 7398,
+  "lufs": -21.1,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -67,
+  "headPeak": -53.4,
+  "tailRms": -62.5,
+  "tailPeak": -48.9,
+  "blips": [],
+  "warns": [],
+  "heard": "Your weights with the three loose ones are lighter than the ten, so that side went up. There are more weights in the box than you said.",
+  "match": 1
+ },
+ "ep.level.over.check": {
+  "id": "ep.level.over.check",
+  "voice": "coach",
+  "text": "Your {n} with the 3 loose ones are heavier than the 10, so that side went down. There are fewer than {n} in the box.",
+  "ms": 7743,
+  "lufs": -20.7,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -68.5,
+  "headPeak": -56,
+  "tailRms": -61.9,
+  "tailPeak": -48.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.742,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 91 Hz; the clip's pitch 176 Hz)"
+   }
+  ],
+  "heard": "Your weights with the three loose ones are heavier than the ten, so that side went down. There are fewer weights in the box than you said.",
+  "match": 1
+ },
+ "ep.level.zero": {
+  "id": "ep.level.zero",
+  "voice": "coach",
+  "text": "With nothing where the box was, only the {m} loose ones are on that side. They are lighter than the {k}, so it went up. So there are some weights in the box.",
+  "ms": 9489,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -66.9,
+  "headPeak": -52.5,
+  "tailRms": -64.3,
+  "tailPeak": -52.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.42,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 162 Hz)"
+   },
+   {
+    "t": 2.17,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 162 Hz)"
+   }
+  ],
+  "heard": "With nothing where the box was, only the loose ones are on that side. They are lighter than the other side, so it went up. So there are some weights in the box.",
+  "match": 1
+ },
+ "ep.level.work.wrong": {
+  "id": "ep.level.work.wrong",
+  "voice": "coach",
+  "text": "Let's find it together, with your own hands.",
+  "ms": 2704,
+  "lufs": -20.1,
+  "tp": -3.7,
+  "fullScale": 0,
+  "headRms": -59.9,
+  "headPeak": -44.3,
+  "tailRms": -64.1,
+  "tailPeak": -50.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's find it together, with your own hands.",
+  "match": 1
+ },
+ "ep.level.off.ask": {
+  "id": "ep.level.off.ask",
+  "voice": "coach",
+  "text": "To get the box by itself, drag the 3 loose weights off, and watch the balance.",
+  "ms": 5114,
+  "lufs": -20.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -61.7,
+  "headPeak": -44.3,
+  "tailRms": -55.3,
+  "tailPeak": -38.5,
+  "blips": [],
+  "warns": [],
+  "heard": "To get the box by itself, drag the three loose weights off and watch the balance.",
+  "match": 1
+ },
+ "ep.level.off.up": {
+  "id": "ep.level.off.up",
+  "voice": "coach",
+  "text": "That side went up! It lost 3 and the other side lost none, so it is lighter.",
+  "ms": 5807,
+  "lufs": -20.1,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -65.6,
+  "headPeak": -49.7,
+  "tailRms": -67.7,
+  "tailPeak": -55.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.742,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 77 Hz; the clip's pitch 176 Hz)"
+   }
+  ],
+  "heard": "That side went up. It lost three and the other side lost none, so it is lighter.",
+  "match": 1
+ },
+ "ep.level.other.ask": {
+  "id": "ep.level.other.ask",
+  "voice": "coach",
+  "text": "To level it again, the other side must lose the same number. Drag weights off it.",
+  "ms": 5433,
+  "lufs": -19.9,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -65.1,
+  "headPeak": -45.3,
+  "tailRms": -64.6,
+  "tailPeak": -53.4,
+  "blips": [],
+  "warns": [],
+  "heard": "To level it again, the other side must lose the same number. Drag weights off it.",
+  "match": 1
+ },
+ "ep.level.other.done": {
+  "id": "ep.level.other.done",
+  "voice": "coach",
+  "text": "Level again, because both sides lost 3. The box by itself hangs level with 5, so 5 weights are in it.",
+  "ms": 7558,
+  "lufs": -21.1,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -61.7,
+  "headPeak": -45.3,
+  "tailRms": -64.4,
+  "tailPeak": -47.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Level again, because both sides lost three. The box by itself hangs level with five, so five weights are in it.",
+  "match": 1
+ },
+ "ep.level.back": {
+  "id": "ep.level.back",
+  "voice": "coach",
+  "text": "Here is your balance again, as it began.",
+  "ms": 2649,
+  "lufs": -20,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -66.5,
+  "headPeak": -50,
+  "tailRms": -63.6,
+  "tailPeak": -50.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Here is your balance again, as it began.",
+  "match": 1
+ },
+ "ep.level.slip.box": {
+  "id": "ep.level.slip.box",
+  "voice": "coach",
+  "text": "The box stays. We want to know what is in it, so only loose weights come off.",
+  "ms": 5024,
+  "lufs": -20.1,
+  "tp": -3.8,
+  "fullScale": 0,
+  "headRms": -59.7,
+  "headPeak": -42.3,
+  "tailRms": -61.4,
+  "tailPeak": -48.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.174,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 182 Hz)"
+   },
+   {
+    "t": 4.48,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 92 Hz; the clip's pitch 182 Hz)"
+   }
+  ],
+  "heard": "The box stays. We want to know what is in it, so only loose weights come off.",
+  "match": 1
+ },
+ "ep.level.slip.wait": {
+  "id": "ep.level.slip.wait",
+  "voice": "coach",
+  "text": "Those stay for now. First get the box by itself. Take its loose weights off.",
+  "ms": 4924,
+  "lufs": -20.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -52.7,
+  "headPeak": -32.4,
+  "tailRms": -59.7,
+  "tailPeak": -43.2,
+  "blips": [],
+  "warns": [],
+  "heard": "those stay for now first get the box by itself take its loose weights off",
+  "match": 1
+ },
+ "ep.level.slip.over": {
+  "id": "ep.level.slip.over",
+  "voice": "coach",
+  "text": "Now the other side went up, because it lost more than the side with the box. Put 1 weight back where it came from.",
+  "ms": 6695,
+  "lufs": -21,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.3,
+  "headPeak": -54.9,
+  "tailRms": -64.3,
+  "tailPeak": -51.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.748,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 151 Hz)"
+   },
+   {
+    "t": 5.533,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 151 Hz)"
+   },
+   {
+    "t": 6.009,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 78 Hz; the clip's pitch 151 Hz)"
+   }
+  ],
+  "heard": "Now the other side went up because it lost more than the side with the box. Put one weight back where it came from.",
+  "match": 1
+ },
+ "ep.level.try.buddy": {
+  "id": "ep.level.try.buddy",
+  "voice": "coach",
+  "text": "Your buddy adds 3 and 8, and thinks 11. Let's put 11 weights where the box was.",
+  "ms": 6456,
+  "lufs": -20,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -64.8,
+  "headPeak": -46,
+  "tailRms": -63.8,
+  "tailPeak": -47.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.009,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 84 Hz; the clip's pitch 176 Hz)"
+   }
+  ],
+  "heard": "Your buddy adds three and eight and thinks eleven. Let's put eleven weights where the box was.",
+  "match": 1
+ },
+ "ep.level.try.buddy.you": {
+  "id": "ep.level.try.buddy.you",
+  "voice": "coach",
+  "text": "Your buddy adds 3 and 8, and thinks 11, the same as your first number. Let's put 11 weights where the box was.",
+  "ms": 7728,
+  "lufs": -20,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -51.2,
+  "headPeak": -34.7,
+  "tailRms": -66.7,
+  "tailPeak": -53.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.519,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 95 Hz; the clip's pitch 173 Hz)"
+   }
+  ],
+  "heard": "Your buddy adds 3 and 8 and thinks 11 the same as your first number. Let's put 11 weights where the box was.",
+  "match": 1
+ },
+ "ep.level.buddy.ask": {
+  "id": "ep.level.buddy.ask",
+  "voice": "coach",
+  "text": "It went down, so there are fewer than 11 in the box. Should your buddy add the 3, or take them away?",
+  "ms": 7194,
+  "lufs": -23.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -52.7,
+  "headPeak": -33.5,
+  "tailRms": -70,
+  "tailPeak": -57.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 5.08,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 94 Hz; the clip's pitch 193 Hz)"
+   }
+  ],
+  "heard": "It went down, so there are fewer than eleven in the box. Should your buddy add the three or take them away?",
+  "match": 1
+ },
+ "ep.level.buddy.away": {
+  "id": "ep.level.buddy.away",
+  "voice": "coach",
+  "text": "Yes, take them away. The 3 and the box together hang level with 8, and 8 take away 3 is 5.",
+  "ms": 7882,
+  "lufs": -22.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -69.2,
+  "headPeak": -59.2,
+  "tailRms": -63,
+  "tailPeak": -47.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Yes, take them away. The three and the box together hang level with eight, and eight take away three is five.",
+  "match": 1
+ },
+ "ep.level.buddy.add": {
+  "id": "ep.level.buddy.add",
+  "voice": "coach",
+  "text": "The 11 made it go down. The 3 and the box together hang level with 8, so the 3 must be taken away, not added. 8 take away 3 is 5.",
+  "ms": 10606,
+  "lufs": -23.5,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -63.9,
+  "headPeak": -43.9,
+  "tailRms": -68.2,
+  "tailPeak": -54.5,
+  "blips": [],
+  "warns": [],
+  "heard": "The eleven made it go down. The three and the box together hang level with eight, so the three must be taken away, not added. Eight take away three is five.",
+  "match": 1
+ },
+ "ep.level.try.pal": {
+  "id": "ep.level.try.pal",
+  "voice": "coach",
+  "text": "The Comet Cat takes the 3 loose weights off one side only, and thinks 8 are in the box.",
+  "ms": 5867,
+  "lufs": -20.1,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -55.3,
+  "headPeak": -40.1,
+  "tailRms": -62.2,
+  "tailPeak": -49.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.585,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 173 Hz)"
+   }
+  ],
+  "heard": "The Comet Cat takes the three loose weights off one side only and thinks eight are in the box.",
+  "match": 1
+ },
+ "ep.level.try.pal.you": {
+  "id": "ep.level.try.pal.you",
+  "voice": "coach",
+  "text": "The Comet Cat takes the 3 loose weights off one side only, and thinks 8, the same as your first number.",
+  "ms": 6725,
+  "lufs": -20.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -64.1,
+  "headPeak": -48.4,
+  "tailRms": -64.7,
+  "tailPeak": -51.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.591,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 176 Hz)"
+   },
+   {
+    "t": 4.436,
+    "kind": "lone burst",
+    "size": -42.61239719595579,
+    "why": "13 ms of sound (12 ms within 12 dB of its peak, -43 dBFS) alone between 15 ms and 50 ms of near silence"
+   }
+  ],
+  "heard": "The Comet Cat takes the three loose weights off one side only and thinks eight, the same as your first number.",
+  "match": 1
+ },
+ "ep.level.pal.ask": {
+  "id": "ep.level.pal.ask",
+  "voice": "coach",
+  "text": "Is the box lighter than the 8, or just as heavy?",
+  "ms": 3512,
+  "lufs": -20.2,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -56.6,
+  "headPeak": -39.8,
+  "tailRms": -64.6,
+  "tailPeak": -53.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Is the box lighter than the eight, or just as heavy?",
+  "match": 1
+ },
+ "ep.level.pal.lighter": {
+  "id": "ep.level.pal.lighter",
+  "voice": "coach",
+  "text": "Yes, lighter, because that side went up. Only a level balance shows that both sides weigh the same.",
+  "ms": 6954,
+  "lufs": -21,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -64.1,
+  "headPeak": -46.1,
+  "tailRms": -61.4,
+  "tailPeak": -47.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.417,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 95 Hz; the clip's pitch 173 Hz)"
+   }
+  ],
+  "heard": "Yes, lighter, because that side went up. Only a level balance shows that both sides weigh the same.",
+  "match": 1
+ },
+ "ep.level.pal.same": {
+  "id": "ep.level.pal.same",
+  "voice": "coach",
+  "text": "The side with the box went up, so it is lighter. Only a level balance shows that both sides weigh the same.",
+  "ms": 6760,
+  "lufs": -21.5,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -66.4,
+  "headPeak": -53.1,
+  "tailRms": -64.3,
+  "tailPeak": -55.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.888,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 156 Hz)"
+   }
+  ],
+  "heard": "The side with the box went up, so it is lighter. Only a level balance shows that both sides weigh the same.",
+  "match": 1
+ },
+ "ep.level.alone": {
+  "id": "ep.level.alone",
+  "voice": "coach",
+  "text": "Here is your third box, with 4 loose weights. It hangs level with 10. How many weights are in this box?",
+  "ms": 7164,
+  "lufs": -21.7,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -61.4,
+  "headPeak": -43.2,
+  "tailRms": -66.3,
+  "tailPeak": -54.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.096,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 78 Hz; the clip's pitch 182 Hz)"
+   },
+   {
+    "t": 6.668,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 182 Hz)"
+   }
+  ],
+  "heard": "Here is your third box with four loose weights. It hangs level with ten. How many weights are in this box?",
+  "match": 1
+ },
+ "ep.level.alone.right": {
+  "id": "ep.level.alone.right",
+  "voice": "coach",
+  "text": "It stays level! With 4 off both sides, the box hangs level with 6. You found it by yourself.",
+  "ms": 7044,
+  "lufs": -20,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -58.8,
+  "headPeak": -40.9,
+  "tailRms": -62.7,
+  "tailPeak": -46.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.281,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 114 Hz; the clip's pitch 218 Hz)"
+   }
+  ],
+  "heard": "It stays level. With four off both sides, the box hangs level with six. You've found it by yourself.",
+  "match": 0.973
+ },
+ "ep.level.alone.show": {
+  "id": "ep.level.alone.show",
+  "voice": "coach",
+  "text": "Let's do it together. Drag the 4 loose weights off the side with the box. Then take the same number off the other side.",
+  "ms": 7405,
+  "lufs": -23.7,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -64.4,
+  "headPeak": -47.4,
+  "tailRms": -66.8,
+  "tailPeak": -57.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's do it together. Drag the four loose weights off the side with the box. Then take the same number off the other side.",
+  "match": 1
+ },
+ "ep.level.alone.done": {
+  "id": "ep.level.alone.done",
+  "voice": "coach",
+  "text": "Level again, because both sides lost 4. Now the box by itself hangs level with 6, so 6 weights are in it.",
+  "ms": 8092,
+  "lufs": -23,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -59.8,
+  "headPeak": -44.1,
+  "tailRms": -67.1,
+  "tailPeak": -54.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Level again, because both sides lost four. Now the box by itself hangs level with six, so six weights are in it.",
+  "match": 1
+ },
+ "ep.level.one": {
+  "id": "ep.level.one",
+  "voice": "coach",
+  "text": "Here is one more box, with 4 loose weights. It hangs level with 7. How many weights are in this box?",
+  "ms": 7159,
+  "lufs": -20.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.3,
+  "headPeak": -49.1,
+  "tailRms": -64.9,
+  "tailPeak": -49.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.653,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 166 Hz)"
+   }
+  ],
+  "heard": "Here is one more box with four loose weights. It hangs level with seven. How many weights are in this box?",
+  "match": 1
+ },
+ "ep.level.one.right": {
+  "id": "ep.level.one.right",
+  "voice": "coach",
+  "text": "It stays level! With 4 off both sides, the box hangs level with 3. You found it by yourself.",
+  "ms": 6850,
+  "lufs": -20.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -62.1,
+  "headPeak": -45.6,
+  "tailRms": -68.1,
+  "tailPeak": -52.9,
+  "blips": [],
+  "warns": [],
+  "heard": "It stays level. With four off both sides, the box hangs level with three. You've found it by yourself.",
+  "match": 0.974
+ },
+ "ep.level.one.show": {
+  "id": "ep.level.one.show",
+  "voice": "coach",
+  "text": "Let's look together. With 4 off both sides, it stays level, and the box by itself hangs level with 3. So 3 weights are in it.",
+  "ms": 9055,
+  "lufs": -22,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -67.5,
+  "headPeak": -51.7,
+  "tailRms": -65.9,
+  "tailPeak": -54.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.441,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 164 Hz)"
+   }
+  ],
+  "heard": "Let's look together. With four off both sides, it stays level, and the box by itself hangs level with three. So three weights are in it.",
+  "match": 1
+ },
+ "ep.level.one.shown": {
+  "id": "ep.level.one.shown",
+  "voice": "coach",
+  "text": "That's it. Taking the same off both sides found it.",
+  "ms": 3502,
+  "lufs": -22.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -61.1,
+  "headPeak": -42.8,
+  "tailRms": -65.8,
+  "tailPeak": -52.8,
+  "blips": [],
+  "warns": [],
+  "heard": "That's it. Taking the same off both sides found it.",
+  "match": 1
+ },
+ "ep.level.another": {
+  "id": "ep.level.another",
+  "voice": "coach",
+  "text": "Try another number for this box.",
+  "ms": 2320,
+  "lufs": -20,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -57.5,
+  "headPeak": -41.9,
+  "tailRms": -65.8,
+  "tailPeak": -50.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.727,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 147 Hz)"
+   }
+  ],
+  "heard": "Try another number for this box.",
+  "match": 1
+ },
+ "ep.level.write": {
+  "id": "ep.level.write",
+  "voice": "coach",
+  "text": "We can write your box with numbers. The box plus 3 hangs level with 8. With 3 off both sides, the box hangs level with 5.",
+  "ms": 8875,
+  "lufs": -20,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -55.8,
+  "headPeak": -36.3,
+  "tailRms": -61.5,
+  "tailPeak": -47.1,
+  "blips": [],
+  "warns": [],
+  "heard": "We can write your box with numbers. The box plus 3 hangs level with 8. With 3 off both sides, the box hangs level with 5.",
+  "match": 1
+ },
+ "ep.level.end": {
+  "id": "ep.level.end",
+  "voice": "coach",
+  "text": "Your hands found the 5 in your box by taking the same off both sides. Now every label can say how many. Off they go!",
+  "ms": 7882,
+  "lufs": -20.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -56.5,
+  "headPeak": -36.7,
+  "tailRms": -66.4,
+  "tailPeak": -58.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.778,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 89 Hz; the clip's pitch 197 Hz)"
+   },
+   {
+    "t": 7.025,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 197 Hz)"
+   }
+  ],
+  "heard": "Your hands found the five in your box by taking the same off both sides. Now every label can say how many. Off they go!",
+  "match": 1
+ },
+ "ep.level.check": {
+  "id": "ep.level.check",
+  "voice": "coach",
+  "text": "The Comet Cat packed one more box, with 3 loose weights. It hangs level with 10. How many weights are in this box?",
+  "ms": 7812,
+  "lufs": -20.9,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -60.9,
+  "headPeak": -45.1,
+  "tailRms": -67.5,
+  "tailPeak": -60,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.527,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 165 Hz)"
+   },
+   {
+    "t": 0.846,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 165 Hz)"
+   },
+   {
+    "t": 1.729,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 81 Hz; the clip's pitch 165 Hz)"
+   },
+   {
+    "t": 7.291,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 165 Hz)"
+   }
+  ],
+  "heard": "The Comet Cat packed one more box with three loose weights. It hangs level with ten. How many weights are in this box?",
+  "match": 1
+ },
+ "ep.level.check.right": {
+  "id": "ep.level.check.right",
+  "voice": "coach",
+  "text": "It stays level! With 3 off both sides, the box hangs level with 7. You remembered how.",
+  "ms": 6635,
+  "lufs": -20.3,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -49.1,
+  "headPeak": -33.1,
+  "tailRms": -63.9,
+  "tailPeak": -53.8,
+  "blips": [],
+  "warns": [],
+  "heard": "It stays level. With three off both sides, the box hangs level with seven. You remembered how.",
+  "match": 1
+ },
+ "ep.level.check.show": {
+  "id": "ep.level.check.show",
+  "voice": "coach",
+  "text": "Let's look together. With 3 off both sides, it stays level, and the box by itself hangs level with 7. So 7 weights are in it.",
+  "ms": 8855,
+  "lufs": -20.5,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -56.8,
+  "headPeak": -39.8,
+  "tailRms": -65.5,
+  "tailPeak": -48.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's look together. With three off both sides, it stays level, and the box by itself hangs level with seven. So seven weights are in it.",
+  "match": 1
  }
 }
