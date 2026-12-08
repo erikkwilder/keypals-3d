@@ -554,14 +554,15 @@ export class PartsKit implements HalvesWorld {
   /** The child's cut: a tap on the thing cuts straight across it, the way `dir` says, through the nearest of the
    *  5 places, and resolves with that place; a tap off the thing shakes the knife. "Show me" cuts at `hint`, or
    *  with no hint cuts nothing; either way it resolves with 'shown'. No hand points and nothing is lit: where to
-   *  cut is the child's to choose. After two cuts in a row that missed, "Show me" comes at once. */
-  cut(dir: Dir, hint: number | null) {
+   *  cut is the child's to choose. After two cuts in a row that missed, or when `offer` (the narrator has just said
+   *  it can be tapped), "Show me" comes at once. */
+  cut(dir: Dir, hint: number | null, offer = false) {
     return this.busy.then(() => new Promise<number | 'shown'>(res => {
       this.tidy();
       this.knifeDir = dir;
       this.job = { dir, hint, want: hint ?? 3, done: res };
       this.changed();
-      if (this.misses.open()) this.onStuck?.();
+      if (this.misses.open() || offer) this.onStuck?.();
     }));
   }
   /** a tap at a point in the thing's own units (null: not on the table at all) */
@@ -660,8 +661,9 @@ export class PartsKit implements HalvesWorld {
       else { kn.rotation.set(0, Math.PI / 2, 0); kn.position.copy(this.world(CX + sh, this.L.thingY - d * k - 22, 0.004)); }
     } else kn.visible = false;
     kn.scale.setScalar(s / 0.0032);
-    // the lit cut line, on top of the thing
-    const sa = th ? this.stripAt : null;
+    // the lit cut line, on top of the thing: only while it lies together on the table, never on the bare cloth
+    // once its parts are on the plates or in a pile
+    const sa = th?.where === 'table' ? this.stripAt : null;
     this.strip.visible = !!sa;
     if (sa && th) {
       const up = this.thick(th.shape) + 0.002, len = 2 * sa.half * k * s;

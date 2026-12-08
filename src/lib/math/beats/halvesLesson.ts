@@ -35,8 +35,9 @@ export interface HalvesWorld extends World {
   /** Sprout Bunny's, the buddy's or the working's knife cuts straight across at that place; the parts open a little */
   cutAt(dir: Dir, place: number, over?: number): Promise<void>;
   /** the child's cut: a tap on the thing cuts across it at the nearest of the 5 places, and resolves with the
-   *  place; "Show me" cuts at `hint` (null: it cuts nothing) and resolves with 'shown' */
-  cut(dir: Dir, hint: number | null): Promise<number | 'shown'>;
+   *  place; "Show me" cuts at `hint` (null: it cuts nothing) and resolves with 'shown'. `offer`: "Show me" is there at
+   *  once, as the narrator has just said the child can tap it */
+  cut(dir: Dir, hint: number | null, offer?: boolean): Promise<number | 'shown'>;
   /** the cuts close up (both ways when no `dir`) */
   uncut(dir?: Dir): Promise<void>;
   /** the parts go one to each plate (nothing, when they are there already) */
@@ -126,10 +127,10 @@ const AT = {
   fourRight: 1.9,
   // "The first made" / "2 halves" / "the second" / "2 parts from each half"
   fourWhy: [2.1, 2.8, 4.0, 4.8],
-  // per cut that went through: "through the very middle" / "not every part matches"
-  fourPart: { down: [1.3, 6.4], side: [1.6, 6.4] },
-  // per Show me's cut: "up and down" or "side to side" / "not every part matches"
-  fourShown: { down: [0.9, 6.2], side: [1.0, 6.1] },
+  // per cut that went through: "not every part matches"
+  fourPart: { down: 6.4, side: 6.4 },
+  // per Show me's cut: "not every part matches"
+  fourShown: { down: 6.2, side: 6.1 },
   // per missed cut: "Your cut closes" / "The knife cuts" [from, takes]
   fourRedo: { down: { uncut: 0.0, cut: [1.8, 1.5] }, side: { uncut: 0.0, cut: [1.8, 1.5] } },
   // "not every part matches"
@@ -192,10 +193,10 @@ async function tryParts(t: Teller, w: HalvesWorld, id: string, at: { serve: numb
   await t.sayWith(H(id), [[at.serve[0], () => w.serve(at.serve[1])], [at.lay[0], () => w.lay(at.lay[1])]]);
   await t.wait(REST);
 }
-/** one cut by the child; Show me cuts at `hint` */
-async function cutOne(t: Teller, w: HalvesWorld, dir: Dir, hint: Place | null): Promise<Place | 'shown'> {
+/** one cut by the child; Show me cuts at `hint`, and comes at once when `offer` (the narrator has just said so) */
+async function cutOne(t: Teller, w: HalvesWorld, dir: Dir, hint: Place | null, offer = false): Promise<Place | 'shown'> {
   let got: number | 'shown' = MIDDLE;
-  await t.hands(TAP, async () => { got = await w.cut(dir, hint); }, () => w.finish());
+  await t.hands(TAP, async () => { got = await w.cut(dir, hint, offer); }, () => w.finish());
   return got as Place | 'shown';
 }
 /** two cuts by the child, up and down and then side to side, each one the child's to place */
@@ -208,16 +209,17 @@ async function cutTwo(t: Teller, w: HalvesWorld) {
 type Four = Awaited<ReturnType<typeof cutTwo>>;
 /** the one cut the child made, when Show me made the other through the middle and the child's missed it */
 const missedOf = (f: Four): Dir | null => (f.shown && through(f.cuts) === 'down' ? 'side' : f.shown && through(f.cuts) === 'side' ? 'down' : null);
-/** what 4 parts showed, when not every part matched: which cut went through the middle, said with its light */
+/** what 4 parts showed, when not every part matched: which cut went through the middle, and the ring.
+ *  (the parts lie in a pile on a plate, so the cut that went through is named and not lit: a lit cut line would lie
+ *  on the bare cloth where the thing was) */
 async function fourResult(t: Teller, w: HalvesWorld, f: Four) {
   const way = through(f.cuts), missed = missedOf(f);
   t.buddy('shrug');
   if (missed) {
-    // (Show me's cut lights as it is named, then the ring goes round what shows)
     const good = missed === 'down' ? 'side' : 'down';
-    await t.sayWith(H(`four.shown.${good}`), [[AT.fourShown[good][0], () => w.lightCut(good)], [AT.fourShown[good][1], () => { w.lightCut(null); w.showOver(true); }]]);
+    await t.sayWith(H(`four.shown.${good}`), [[AT.fourShown[good], () => w.showOver(true)]]);
   } else if (!f.shown && (way === 'down' || way === 'side')) {
-    await t.sayWith(H(`four.part.${way}`), [[AT.fourPart[way][0], () => w.lightCut(way)], [AT.fourPart[way][1], () => { w.lightCut(null); w.showOver(true); }]]);
+    await t.sayWith(H(`four.part.${way}`), [[AT.fourPart[way], () => w.showOver(true)]]);
   } else await t.sayWith(H('four.wrong'), [[AT.fourWrong, () => w.showOver(true)]]);
 }
 /** Show me's cut stays; the child's missed cut closes up alone, and the knife makes it again through the middle.
@@ -379,7 +381,8 @@ async function play(t: Teller, w: HalvesWorld): Promise<Notes> {
         if (!goes.length) await t.sayWith(H('one'), [[0, fresh], [AT.one, () => w.knife('down')]]);
         else if (marked) await t.sayWith(H('one.marked'), [[0, fresh], [AT.marked[0], () => w.markMiddle('down')], [AT.marked[1], () => w.knife('down')]]);
         else await t.sayWith(H('one.again'), [[0, fresh], [AT.again, () => w.knife('down')]]);
-        const g = await cutOne(t, w, 'down', null);
+        // ("You can tap Show me": it is there at once, even after Show me reset the misses)
+        const g = await cutOne(t, w, 'down', null, goes.length > 0 && !marked);
         goes.push(g);
         if (g === 'shown') {
           shownAny = true;
