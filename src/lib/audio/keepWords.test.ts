@@ -23,13 +23,18 @@ describe("a lesson's count words are kept with it", () => {
     const ep = src('../math/beats/BeatEpisode.svelte');
     expect(ep).toContain('const heard = (id: string) => countWordFor(L.voice ?? L.id, id);');
     expect(ep).toContain('void say(heard(id), { caption: false });');
-    for (const key of ['count', 'ten', 'teen', 'crate']) {
-      expect(countWordFor(key, 'n.7')).toBe('nb.7');
-      expect(countWordFor(key, 'n.20')).toBe('nb.20');
+    // (the six older lessons are told again in the new voice, so they count in it too)
+    for (const key of ['count', 'share', 'crate', 'eq', 'ten', 'teen']) {
+      expect(NEW_VOICE.has(key), key).toBe(true);
+      expect(countWordFor(key, 'n.7')).toBe('n.7');
+      expect(countWordFor(key, 'n.20')).toBe('n.20');
     }
     for (const key of NEW_VOICE) expect(countWordFor(key, 'n.7')).toBe('n.7');
+    // a lesson outside the set hears the earlier voice's count words
+    expect(countWordFor('older', 'n.7')).toBe('nb.7');
+    expect(countWordFor('older', 'n.20')).toBe('nb.20');
     // only count words change: a short line a world says by its own id is left alone
-    expect(countWordFor('count', 'ep.sort.slip.twice')).toBe('ep.sort.slip.twice');
+    expect(countWordFor('older', 'ep.sort.slip.twice')).toBe('ep.sort.slip.twice');
     expect(OLD_COUNT_WORDS.map(l => l.id)).toEqual(Array.from({ length: 20 }, (_, i) => `nb.${i + 1}`));
     expect(OLD_COUNT_WORDS.map(l => l.said)).toEqual(COUNT_WORDS.map(l => l.said));
   });
