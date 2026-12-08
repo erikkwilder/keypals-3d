@@ -532,5 +532,44 @@
   "ep.sort.slip.count.block": {
     "seed": 202,
     "why": "lighter read after a mistake, rule 55"
+  },
+  "ep.level.intro": {
+    "seed": 101,
+    "declick": [
+      4.419
+    ],
+    "why": "first take had a click at 9.54 s, the start of 'box'; the second a click in the hush between 'taped' and 'them' (check.mjs, rule 46)"
+  },
+  "ep.crate.intro": {
+    "seed": 101,
+    "why": "George, 2026-12-07: \"Sky Ferry\" was heard as \"Sky Fairy\""
+  },
+  "ep.crate.shut": {
+    "seed": 101,
+    "why": "George, 2026-12-07: \"Here's Prism's\" was heard as \"Here's prison's\""
+  },
+  "ep.eq.end": {
+    "seed": 101,
+    "why": "George, 2026-12-07: \"You found\" was heard as \"You've found\""
+  },
+  "ep.count.find.no.two": {
+    "seed": 101,
+    "why": "George's first take had a click at 0.34 s, in 'cookie' (check.mjs, rule 46)"
+  },
+  "ep.count.how2": {
+    "seed": 101,
+    "why": "George's first take had a click at 3.25 s, in 'one' (check.mjs, rule 46)"
+  },
+  "ep.count.b7.show": {
+    "seed": 101,
+    "why": "George's first take ran 18.0 s, past the line's hold of 17.9 s, so 'six' was cut off (voiced.test.ts)"
+  },
+  "ep.ten.try.fix": {
+    "seed": 101,
+    "why": "George's first take of the reworded line ends on 'pink bum' (Whisper's word times), as 'six bums' did in ep.ten.buddy.yes"
+  },
+  "ep.ten.buddy.yes": {
+    "seed": 101,
+    "why": "George's first take was heard as 'six bums' for 'six buns' (Whisper's word times)"
   }
 }
