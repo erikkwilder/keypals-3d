@@ -110,45 +110,45 @@ const both = (w: EquationWorld) => Promise.all([w.light('left'), w.light('right'
  *  times, from Whisper (the words each second belongs to are beside the cue that uses it). */
 const AT: Record<string, number[]> = {
   // the opening's balance: "the two bags", "every weight is the same", "watch the other side"
-  'ep.eq.scale': [0.2, 5.0, 6.6],
+  'ep.eq.scale': [0.2, 4.4, 6.3],
   // a try begins while it is announced (rule 45). The first test: "when that many weights go in each bag's place";
   // a later test, the weights off the other side, one bag off: as the line begins
-  'ep.eq.try.you': [6.5], 'ep.eq.try.again': [0.3], 'ep.eq.try.other': [0.4], 'ep.eq.try.share': [0.5],
+  'ep.eq.try.you': [5.9], 'ep.eq.try.again': [0.3], 'ep.eq.try.other': [0.4], 'ep.eq.try.share': [0.5],
   // "so the other side has to lose 3 too": it loses them as that is said
-  'ep.eq.other.few': [6.9], 'ep.eq.other.many': [6.6],
+  'ep.eq.other.few': [7.4], 'ep.eq.other.many': [7.0],
   // a right number: "it stayed level", each bag's number as it is said, the loose weights' number, what they make
-  'ep.eq.lucky': [2.5, 4.3, 5.0, 5.3, 5.8], 'ep.eq.b.right': [2.4, 3.5, 4.3, 4.8, 5.3, 5.8], 'ep.eq.check.right': [1.7, 2.8, 3.4, 3.8, 4.4], 'ep.eq.d.own': [2.2, 3.4, 4.2, 4.6, 5.1, 5.8],
+  'ep.eq.lucky': [2.2, 3.5, 4.0, 4.5, 4.8], 'ep.eq.b.right': [2.2, 3.6, 4.1, 4.7, 5.1, 5.5], 'ep.eq.check.right': [2.3, 3.6, 4.2, 4.7, 5.1], 'ep.eq.d.own': [2.2, 3.5, 4.1, 4.6, 5.1, 5.4],
   // a new balance set out: "new bags", "loose weights", the other side ("together", "as much as")
-  'ep.eq.b.in': [1.6, 3.9, 5.3], 'ep.eq.d.in': [1.8, 2.7, 3.7],
+  'ep.eq.b.in': [2.0, 4.6, 6.3], 'ep.eq.d.in': [1.7, 3.1, 4.2],
   // the buddy's plan: "one bag", "there are 3 bags", "keeps", "7 of the 21", "shared into 3 is 7"
-  'ep.eq.b.idea': [1.0, 3.3, 5.4, 7.7, 10.2],
+  'ep.eq.b.idea': [1.5, 3.7, 5.6, 7.6, 10.4],
   // the buddy's way: "two bags come off", "14 of the 21 weights", "the other side" (the 14 light once they are off), "the 6 loose weights stay"
-  'ep.eq.try.buddy': [2.8, 4.3, 6.9, 8.1],
+  'ep.eq.try.buddy': [2.4, 4.3, 6.5, 7.8],
   // "the bags' side went down", "heavier"
-  'ep.eq.b.no': [2.6, 4.7], 'ep.eq.b.yes': [3.0, 5.2],
+  'ep.eq.b.no': [2.8, 5.5], 'ep.eq.b.yes': [3.3, 5.8],
   // "a third of the bags", "a third of the other side", "all 6 of the loose weights", "kept too much"
-  'ep.eq.b.kept': [0.7, 1.8, 3.5, 6.9],
+  'ep.eq.b.kept': [1.1, 2.4, 3.9, 6.8],
   // "every part of it", "the loose weights too", "take them off both sides", "only bags are left"
-  'ep.eq.b.rule': [1.9, 2.9, 6.1, 8.5],
+  'ep.eq.b.rule': [2.5, 3.9, 6.1, 8.5],
   // the buddy's mistake made again: the guesses, "comes to 27", "the 21 on the other side", "7 is 21 shared into 3", "the 6 loose weights"
-  'ep.eq.b.seven': [0.2, 3.4, 6.1, 8.3, 11.3],
+  'ep.eq.b.seven': [0.2, 3.1, 5.0, 6.9, 9.6],
   // "the loose weights", "the same number off the other side", "stays level"
-  'ep.eq.try.both': [0.4, 3.0, 5.4], 'ep.eq.try.d': [0.3, 3.0, 4.3],
+  'ep.eq.try.both': [0.5, 3.1, 5.8], 'ep.eq.try.d': [0.5, 3.1, 4.8],
   // "both sides lost", "still level", what's left on the other side, "the bags on their own", "as much as"
-  'ep.eq.b.mid': [0.2, 2.2, 5.2, 6.7, 8.6], 'ep.eq.check.mid': [0.2, 2.9, 5.7, 6.9, 8.8], 'ep.eq.d.mid': [0.2, 1.8, 4.7, 5.7, 7.6],
+  'ep.eq.b.mid': [0.2, 3.0, 5.6, 7.1, 8.8], 'ep.eq.check.mid': [0.2, 2.7, 5.3, 6.7, 8.4], 'ep.eq.d.mid': [0.2, 2.4, 4.9, 6.3, 8.0],
   // "the bags weigh the same" (-1: not said), "the weights", "are shared into equal piles", "one for each bag"
-  'ep.eq.b.share': [0.5, 2.6, 3.7, 5.9], 'ep.eq.check.share': [0.1, 1.6, 2.6, 5.0], 'ep.eq.d.share': [-1.0, 3.0, 3.9, 5.9],
+  'ep.eq.b.share': [0.4, 3.0, 4.0, 6.7], 'ep.eq.check.share': [0.5, 2.9, 3.8, 6.4], 'ep.eq.d.share': [-1.0, 2.7, 3.5, 5.8],
   // "each pile has", "one bag", "one pile" (the check: "weighs 6 weights")
-  'ep.eq.b.piles': [0.2, 2.3, 3.4], 'ep.eq.check.piles': [0.2, 1.5, 2.5], 'ep.eq.d.piles': [0.2, 1.7, 2.9],
+  'ep.eq.b.piles': [0.2, 2.3, 3.9], 'ep.eq.check.piles': [0.2, 2.2, 3.2], 'ep.eq.d.piles': [0.2, 2.2, 3.8],
   // "how heavy", "writes each number on its tag", "the x on each bag"
-  'ep.eq.end': [0.9, 3.1, 5.7], 'ep.eq.end.we': [1.2, 3.5, 6.1],
+  'ep.eq.end': [0.8, 3.2, 5.5], 'ep.eq.end.we': [0.9, 3.9, 6.2],
   // the next day: the bags, "5 loose weights", "as much as 17 weights", "how heavy is one bag"
-  'ep.eq.check': [0.1, 1.0, 2.6, 4.6],
+  'ep.eq.check': [0.1, 1.2, 2.7, 5.0],
 };
 
 /** The second of a right number's line the bags come back at: its second sentence, once what the balance showed
  *  has been said (lucky: "Now let's find it"; the others: the two steps, told on the balance as it started). */
-const BACK: Record<string, number> = { 'ep.eq.lucky': 7.7, 'ep.eq.b.right': 6.9, 'ep.eq.check.right': 5.5, 'ep.eq.d.own': 6.8 };
+const BACK: Record<string, number> = { 'ep.eq.lucky': 7.0, 'ep.eq.b.right': 7.1, 'ep.eq.check.right': 6.6, 'ep.eq.d.own': 6.8 };
 
 /** Test a number for one bag: say whose it is, put it in place of each bag, say what the balance showed. The
  *  first test says how a test works; later ones just say whose number goes in. A right number gets its own line,
@@ -179,8 +179,8 @@ async function test(t: Teller, w: EquationWorld, e: Eq, n: number, right: string
       ...(e.q ? [[at[1 + e.p], () => w.light('loose')] as Cue] : []), [at[at.length - 1], q(async () => { await w.light('right'); w.levelLine(false); })],
       ...(BACK[line] ? [[BACK[line], q(() => w.swapBack())] as Cue] : [])]
     : at ? [[at[0], guesses], [at[1], () => { w.total(total); return w.light('left'); }], [at[2], () => w.light('right')], [at[3], guesses], [at[4], () => w.light('loose')]]
-    : line === 'ep.eq.heavy' ? [[0.2, guesses], [2.4, () => { w.total(total); return w.light('left'); }], [4.7, () => w.light('right')], [6.3, () => w.light('left')]]
-    : line === 'ep.eq.light' ? [[0.2, guesses], [2.4, () => { w.total(total); return w.light('left'); }], [4.9, () => w.light('right')], [6.3, () => w.light('left')]]
+    : line === 'ep.eq.heavy' ? [[0.2, guesses], [2.5, () => { w.total(total); return w.light('left'); }], [4.6, () => w.light('right')], [6.0, () => w.light('left')]]
+    : line === 'ep.eq.light' ? [[0.2, guesses], [2.5, () => { w.total(total); return w.light('left'); }], [4.6, () => w.light('right')], [6.0, () => w.light('left')]]
     : null;
   if (cues) await t.sayWith(line, cues, n, total, e.r); else await t.say(line, n, total, e.r);
   if (tip === 0 && !back) await w.swapBack();
@@ -249,17 +249,17 @@ async function play(t: Teller, w: EquationWorld): Promise<Notes> {
   // amount in each", and one gets a "?" at the question; they and the loose weights go on at "go on one side", the
   // loose weights light at "every weight is the same", and the other side fills from "watch the other side")
   let q = turns();
-  await t.sayWith('ep.eq.intro', [[1.6, q(() => w.bagsOut(FIRST))], [4.0, q(() => w.light('bags'))], [7.2, q(() => w.askBag())]]);
+  await t.sayWith('ep.eq.intro', [[2.3, q(() => w.bagsOut(FIRST))], [4.7, q(() => w.light('bags'))], [8.3, q(() => w.askBag())]]);
   q = turns();
   const sc = AT['ep.eq.scale'];
   await t.sayWith('ep.eq.scale', [[sc[0], q(() => w.loadLeft())], [sc[1], q(() => w.light('loose'))], [sc[2], q(() => w.fillRight())]]);
   t.pal('happy');
   // (level: a bright line along both rims; then each thing lights as it is named, the bags and the loose weights on
   // one side, the 11 on the other)
-  await t.sayWith('ep.eq.level', [[0.2, () => w.light('right')], [1.1, () => w.levelLine(true)], [3.7, () => both(w)], [5.7, () => w.light('bags')], [6.7, () => w.light('loose')],
-    [9.0, async () => { await w.light('right'); w.levelLine(false); }]]);
+  await t.sayWith('ep.eq.level', [[0.2, () => w.light('right')], [1.9, () => w.levelLine(true)], [4.6, () => both(w)], [6.7, () => w.light('bags')], [7.8, () => w.light('loose')],
+    [9.8, async () => { await w.light('right'); w.levelLine(false); }]]);
   // (the x is written on each bag as it's said, where the "?" was; one bag lights, then the weights it is counted in)
-  await t.sayWith('ep.eq.letter', [[1.3, () => w.writeX()], [3.1, () => w.light('bag', 0)], [4.3, () => w.light('loose')], [7.7, () => w.light('bags')]]);
+  await t.sayWith('ep.eq.letter', [[1.2, () => w.writeX()], [3.9, () => w.light('bag', 0)], [5.0, () => w.light('loose')], [9.3, () => w.light('bags')]]);
 
   // a guess first: any number is put in place of each bag, so x is a number and a check is a test
   t.beat(1);
@@ -277,14 +277,14 @@ async function play(t: Teller, w: EquationWorld): Promise<Notes> {
   // was easy, and it and its answer were twenty seconds of a lesson that runs long)
   // (the what-if is shown: everything but one bag turns see-through, and the other side's count turns into a "?",
   // not a number: how many it would be is what the lesson is about to find. Rule 41)
-  await t.sayWith('ep.eq.own.why', [[0.4, () => w.alone(true)], [2.5, () => w.levelLine(true)], [4.2, () => w.light('right')], [6.2, () => w.light('bag', 0)],
-    [8.2, () => { w.levelLine(false); w.alone(false); return w.light('bag', 0); }]]);
+  await t.sayWith('ep.eq.own.why', [[0.4, () => w.alone(true)], [2.7, () => w.levelLine(true)], [4.5, () => w.light('right')], [6.4, () => w.light('bag', 0)],
+    [8.0, () => { w.levelLine(false); w.alone(false); return w.light('bag', 0); }]]);
   await t.say('ep.eq.try.off');
   await t.hands("Drag the 3 loose weights off the bags' side", () => w.takeOff('left'), () => w.finish());
   t.buddy('gasp');
   // (the line the balance hung level at comes back, so "went up" is seen against it, and it stays until the balance
   // is level again; the 3 taken off light, then a 0 stands where nothing has come off the other side)
-  await t.sayWith('ep.eq.off.up', [[0.1, () => w.levelLine(true)], [2.4, () => w.light('pileL')], [4.5, () => { w.noneOff(); return w.light('right'); }], [6.0, () => w.light('left')]]);
+  await t.sayWith('ep.eq.off.up', [[0.1, () => w.levelLine(true)], [2.1, () => w.light('pileL')], [3.7, () => { w.noneOff(); return w.light('right'); }], [5.5, () => w.light('left')]]);
   const other = await t.num('How many come off the other side?', 'ep.eq.other.ask');
   // (rule 45: their number starts to come off as "let's take your 3 off" is said; the balance's answer is watched in quiet)
   await t.sayWith('ep.eq.try.other', [[AT['ep.eq.try.other'][0], () => w.takeRight(other)]], other);
@@ -305,7 +305,7 @@ async function play(t: Teller, w: EquationWorld): Promise<Notes> {
   // (the halving idea is said before the question, so the question can be answered from what was taught)
   // (the bag that will come off lights, then both bags, then half of the bags' pan's rim; then both sides, and half
   // of the other pan's rim. The 8 weights are not sorted into halves: how many half is, is the question. Rule 41)
-  await t.sayWith('ep.eq.share.idea', [[0.6, () => w.light('bag', 1)], [2.9, () => w.light('bags')], [4.6, () => w.half('left')], [7.0, () => both(w)], [8.7, () => w.light('bag', 1)], [10.4, () => w.half('both')]]);
+  await t.sayWith('ep.eq.share.idea', [[1.2, () => w.light('bag', 1)], [4.1, () => w.light('bags')], [6.2, () => w.half('left')], [8.3, () => both(w)], [10.1, () => w.light('bag', 1)], [11.6, () => w.half('both')]]);
   const half = await t.num('How many weights come off with it?', 'ep.eq.share.ask');
   // (rule 45: the bag and their number start to come off as the line says so)
   await t.sayWith('ep.eq.try.share', [[AT['ep.eq.try.share'][0], () => w.share(half)]], half);
@@ -316,16 +316,16 @@ async function play(t: Teller, w: EquationWorld): Promise<Notes> {
     // (what's left on the other side, which way it went, and so what that says about one bag)
     // (the other side is seen against the level line as it's named, then the one bag left lights)
     await t.sayWith(sh < 0 ? 'ep.eq.share.few' : 'ep.eq.share.many', sh < 0
-      ? [[2.5, () => { w.levelLine(true); return w.light('right'); }], [6.3, () => w.light('left')]]
-      : [[2.0, () => { w.levelLine(true); return w.light('right'); }], [5.4, () => w.light('left')]], half, Math.max(0, FIRST.r - FIRST.q - half));
+      ? [[2.0, () => { w.levelLine(true); return w.light('right'); }], [5.6, () => w.light('left')]]
+      : [[2.2, () => { w.levelLine(true); return w.light('right'); }], [5.5, () => w.light('left')]], half, Math.max(0, FIRST.r - FIRST.q - half));
     // (they go back as "Let's put them back" is said; then the two bags light, and the 8 weights, which move into
     // their 2 piles at "are shared into 2 equal piles": what is said to happen happens while it is said)
     q = turns();
-    await t.sayWith('ep.eq.share.how', [[0.1, q(() => w.reset('bags'))], [3.9, q(() => w.light('bags'))], [5.7, q(() => w.light('right'))], [6.4, q(() => w.piles(FIRST.p))],
-      [8.3, q(() => w.shareOut(FIRST.p))]]);   // ("one for each bag": one pile starts to come off with its bag, rule 45)
+    await t.sayWith('ep.eq.share.how', [[0.1, q(() => w.reset('bags'))], [4.0, q(() => w.light('bags'))], [6.0, q(() => w.light('right'))], [6.7, q(() => w.piles(FIRST.p))],
+      [9.0, q(() => w.shareOut(FIRST.p))]]);   // ("one for each bag": one pile starts to come off with its bag, rule 45)
     // (the pile left lights, then the bag that came off, then the one bag left and the one pile left, along the level line)
-    await t.sayWith('ep.eq.share.done', [[0.1, () => w.light('right')], [2.3, () => w.levelLine(true)], [3.2, () => w.light('bag', 1)], [5.4, () => w.light('left')], [7.3, () => w.light('right')],
-      [9.4, async () => { await w.light('bag', 0); w.levelLine(false); }]]);
+    await t.sayWith('ep.eq.share.done', [[0.1, () => w.light('right')], [2.1, () => w.levelLine(true)], [3.2, () => w.light('bag', 1)], [5.9, () => w.light('left')], [8.1, () => w.light('right')],
+      [10.1, async () => { await w.light('bag', 0); w.levelLine(false); }]]);
   }
   await t.go('Next');
 
@@ -337,14 +337,14 @@ async function play(t: Teller, w: EquationWorld): Promise<Notes> {
   // until the child goes on (over the empty balance, so they can be read)
   const L = written(FIRST);
   q = turns();
-  await t.sayWith('ep.eq.write', [[0.1, q(() => w.reset('start'))], [2.0, q(() => w.writeLine(0, L[0].parts))],
-    [5.3, q(() => { w.writeLine(0, L[0].parts, 0); return w.light('bags'); })],
-    [8.3, q(() => { w.writeLine(0, L[0].parts, 2); return w.light('loose'); })],
-    [10.2, q(() => { w.writeLine(0, L[0].parts, 4); return w.light('right'); })]]);
+  await t.sayWith('ep.eq.write', [[0.1, q(() => w.reset('start'))], [3.6, q(() => w.writeLine(0, L[0].parts))],
+    [6.5, q(() => { w.writeLine(0, L[0].parts, 0); return w.light('bags'); })],
+    [10.0, q(() => { w.writeLine(0, L[0].parts, 2); return w.light('loose'); })],
+    [12.1, q(() => { w.writeLine(0, L[0].parts, 4); return w.light('right'); })]]);
   q = turns();
   await t.sayWith('ep.eq.write.read', [[0.3, q(() => { w.writeLine(0, L[0].parts, 3); w.levelLine(true); return both(w); })],
-    [3.3, q(async () => { w.writeLine(0, L[0].parts); await w.offBoth(); w.writeLine(1, L[1].parts); })],
-    [7.0, q(async () => { await w.share(xOf(FIRST)); w.writeLine(2, L[2].parts); await t.wait(2600); await w.scaleOut(); w.writeSteps(L); })]]);
+    [4.7, q(async () => { w.writeLine(0, L[0].parts); await w.offBoth(); w.writeLine(1, L[1].parts); })],
+    [8.9, q(async () => { await w.share(xOf(FIRST)); w.writeLine(2, L[2].parts); await t.wait(2600); await w.scaleOut(); w.writeSteps(L); })]]);
   await t.go('Next');
   w.clearSteps();
 
