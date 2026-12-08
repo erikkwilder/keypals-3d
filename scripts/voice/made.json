@@ -5858,8 +5858,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 3433388123,
-  "h": "0611d492ca"
+  "seed": 101,
+  "h": "225e631a81"
  },
  "ep.crate.job": {
   "engine": "eleven",
@@ -6078,8 +6078,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 2020450726,
-  "h": "e7045db3fc"
+  "seed": 101,
+  "h": "e483ebc9b0"
  },
  "ep.crate.shut.answer": {
   "engine": "eleven",
@@ -7697,8 +7697,8 @@
    "stability": 0.6,
    "similarity_boost": 0.75
   },
-  "seed": 901058412,
-  "h": "1fc81b7c57"
+  "seed": 101,
+  "h": "ba720f41e4"
  },
  "ep.eq.end.we": {
   "engine": "eleven",
@@ -7819,7 +7819,7 @@
    "similarity_boost": 0.75
   },
   "seed": 1440671708,
-  "h": "4a05497b67"
+  "h": "c36d07eae4"
  },
  "ep.eq.other.fix": {
   "engine": "eleven",
