@@ -11,7 +11,7 @@
 // match, and the lesson takes it away before the next question.
 //
 // Lights are the pin colours: blue and pink for the two sides of a cut, each half, or every other quarter. Two
-// more friends can walk in carrying their plates, sit at the back of the table, and eat with the others.
+// more friends can walk in carrying their plates, stand at the ends of the table beside them, and eat with the others.
 // Everything is placed in board units (the episode table's own) and turned into the room every frame.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -25,12 +25,22 @@ import type { HalvesWorld, Light, Owner } from '../math/beats/halvesLesson';
 import { bSfx } from '../math/beats/sounds';
 import { DEPTH, Misses, cells, cutsOf, onto, placeAt, shows, type Cell, type Dir, type Pt, type Shape } from './partsShape';
 
-/** where things go, in board units: the thing's middle, its width, the plates' row, the gap between two plates, a
- *  plate's size, the friends' row at the back; what the camera frames */
-type Layout = { thingY: number; W: number; plateY: number; plateGap: number; plateR: number; backY: number; zoom: number; bounds: { x: number; y: number; w: number; h: number } };
-// (a phone held upright: four plates in a row still fit under the pancake, a little closer together)
-const WIDE: Layout = { thingY: 105, W: 120, plateY: 225, plateGap: 112, plateR: 48, backY: 18, zoom: 1.35, bounds: { x: 70, y: 35, w: 460, h: 250 } };
-const TALL: Layout = { thingY: 105, W: 120, plateY: 225, plateGap: 100, plateR: 44, backY: 18, zoom: 1.25, bounds: { x: 95, y: 35, w: 410, h: 250 } };
+/** where things go, in board units: the thing's middle, its width, the first row of plates, the gap between two
+ *  plates (across and front to back), a plate's size, the room the camera leaves round the thing on each side (for a
+ *  tap that misses it), how much bigger the table's things are, and the bounds the table is fitted to */
+type Layout = { thingY: number; W: number; plateY: number; plateGap: number; plateR: number; room: number; zoom: number; bounds: { x: number; y: number; w: number; h: number } };
+// (the plates stand in front of the thing two to a row, so the whole picture is only a little wider than the thing,
+// and the camera frames what is in use (`frame`): the thing while it lies on the table, the plates once its parts are
+// served. In a row of four the plates made it four times as wide as the thing, and the camera, framing all of it,
+// drew the pancake 153 px across at 1440 px and 93 px at 390, the middle place a child taps 18 px wide.
+// The bounds wrap the thing and the first row of plates closely, so the friends stand just behind the thing)
+const WIDE: Layout = { thingY: 100, W: 120, plateY: 222, plateGap: 104, plateR: 46, room: 60, zoom: 2, bounds: { x: 180, y: 35, w: 240, h: 300 } };
+// (a phone held upright: the room round the thing is just enough for a tap off it, so the thing is about two thirds
+// of the screen's width and the middle place about 50 px wide at 390 px; things are bigger against the friends, as
+// in Fair Shares, so the thing and not the space between the friends' heads sets how wide the shot is)
+const TALL: Layout = { thingY: 100, W: 120, plateY: 218, plateGap: 98, plateR: 44, room: 26, zoom: 1.6, bounds: { x: 200, y: 35, w: 200, h: 325 } };
+/** how far a friend who walks in stands from the plates' outer edge, board units */
+const GUEST_GAP = 34;
 const CX = 300;
 /** the gap a cut opens between two parts, board units */
 const GAP = 5;
@@ -150,7 +160,29 @@ export class PartsKit implements HalvesWorld {
   /** how long a move takes: its usual time, or longer when the narrator talks over it (never quicker) */
   private span(base: number, over?: number) { return Math.max(base, over ?? 0); }
   private thick(shape: Shape) { return shape === 'circle' ? PANCAKE_T : 2 * BREAD_T + FILL_T; }
-  private plateAt(i: number, n = this.plateList.length): Spot { return { x: CX + (i - (Math.max(n, 1) - 1) / 2) * this.L.plateGap, y: this.L.plateY, up: 0.004 }; }
+  /** plate i of n: two to a row in front of the thing (the buddy's and the Glimmer's at the back, left and right; a
+   *  friend's in front of each), one alone in the middle */
+  private plateAt(i: number, n = this.plateList.length): Spot {
+    const g = this.L.plateGap, col = n <= 1 ? 0.5 : i % 2;
+    return { x: CX + (col - 0.5) * g, y: this.L.plateY + Math.floor(i / 2) * g, up: 0.004 };
+  }
+  /** where a friend who comes stands: at the end of the table, beside its plate (one each side) */
+  private seatBy(to: Spot, side: number): Spot { return { x: CX + side * (this.L.plateGap / 2 + this.L.plateR + GUEST_GAP), y: to.y, up: 0 }; }
+  /** what the camera frames, in board units: the thing and the room round it while it lies on the table (so the
+   *  places a child taps are big); once its parts are served, every plate and the friends who came with theirs */
+  private frame() {
+    const L = this.L, t = this.thing;
+    if (t?.where === 'table' || !this.plateList.length) {
+      const hd = (DEPTH[t?.shape ?? 'circle'] * L.W) / 2;
+      // (behind the thing, the knife lying ready to cut side to side)
+      return { x: CX - L.W / 2 - L.room, y: L.thingY - hd - 26, w: L.W + 2 * L.room, h: 2 * hd + 26 + Math.min(L.room, 26) };
+    }
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    const take = (x: number, y: number, r: number, ry = r) => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - ry); y1 = Math.max(y1, y + ry); };
+    for (const pl of this.plateList) take(pl.to.x, pl.to.y, L.plateR + 4);
+    for (const g of this.guests) if (g.in) take(g.to.x, g.to.y, 16, 22);
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
 
   // ---------- making things ----------
   private makePart(shape: Shape, cell: Cell): Part {
@@ -227,10 +259,10 @@ export class PartsKit implements HalvesWorld {
       const to = this.plateAt(i, n), g = owners?.[i] === 'friend' ? this.guests[guest++] : undefined;
       const pl: Plate = { m, from: to, to, t0: this.now, dur: 0.1, arc: 0, born: this.now + (i - had) * 0.18, carrier: null };
       if (g) {
-        // (a friend walks in from the side of the room carrying it, to a place at the back of the table, and puts
-        // it down at the front, where it stays)
-        const side = to.x < CX ? -1 : 1, seat = { x: CX + side * (this.L.W * 0.95), y: this.L.backY, up: 0 };
-        g.from = { x: CX + side * 430, y: this.L.backY + 10, up: 0 }; g.to = seat; g.t0 = this.now + walk * 0.3; g.dur = 2.2; g.in = true;
+        // (a friend walks in from the side of the room carrying it, to the end of the table beside its plate's
+        // place, and puts it down there; the two come from either side, so neither stands in front of anyone)
+        const side = to.x < CX ? -1 : 1, seat = this.seatBy(to, side);
+        g.from = { x: CX + side * 520, y: seat.y, up: 0 }; g.to = seat; g.t0 = this.now + walk * 0.3; g.dur = 2.2; g.in = true;
         g.gm.root.visible = true; g.gm.play('hop');
         pl.carrier = g; pl.born = this.now;
         this.later((walk * 0.3 + 2.2) * 1000, () => { pl.from = { ...this.carried(g), up: 0.2 }; pl.to = to; pl.t0 = this.now; pl.dur = 0.6; pl.arc = 0.05; pl.carrier = null; bSfx.clack(); });
@@ -361,7 +393,8 @@ export class PartsKit implements HalvesWorld {
     if (pts.length < 3) return;
     const xs = pts.map(p => p[0]), zs = pts.map(p => p[1]), k = this.k;
     const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2;
-    const rx = ((Math.max(...xs) - Math.min(...xs)) / 2) * k + 7, rz = ((Math.max(...zs) - Math.min(...zs)) / 2) * k + 7, w = 2.6;
+    // (a ring thick enough to read on a phone: about 8 px at 390 px)
+    const rx = ((Math.max(...xs) - Math.min(...xs)) / 2) * k + 8, rz = ((Math.max(...zs) - Math.min(...zs)) / 2) * k + 8, w = 5;
     const sh = new THREE.Shape(), hole = new THREE.Path(), m = this.s;
     sh.absellipse(0, 0, rx * m, rz * m, 0, Math.PI * 2, false, 0);
     hole.absellipse(0, 0, (rx - w) * m, (rz - w) * m, 0, Math.PI * 2, true, 0);
@@ -577,6 +610,7 @@ export class PartsKit implements HalvesWorld {
     this.waits.tick(t);
     if (this.mouthInHead === undefined && t - this.born > 5 && this.sc.me.bones.Head) this.buddyMouth();
     const s = this.s, th = this.thing;
+    this.sc.frameBox = this.frame();
     const parts = th ? th.parts : [];
     for (const p of parts) {
       if (p.gone) continue;
@@ -598,7 +632,7 @@ export class PartsKit implements HalvesWorld {
       if (!g.in) continue;
       const a = this.guestSpot(g);
       g.gm.root.position.copy(this.world(a.x, a.y, 0));
-      g.gm.face = this.world(CX, this.L.plateY, 0);
+      g.gm.face = this.world(CX, a.y - 20, 0);
       g.gm.update(dt, t);
     }
     // the knife: lying at the thing's edge, pointing the way it will cut; across the thing while it cuts
@@ -648,6 +682,6 @@ export class PartsKit implements HalvesWorld {
     for (const m of [...Object.values(this.mat ?? {}), ...this.litMats.values()]) m.dispose();
     this.root.removeFromParent(); this.crowd.removeFromParent();
     this.sc.extraWork = () => [];
-    this.sc.workZoom = 1; this.sc.tallShare = null;
+    this.sc.workZoom = 1; this.sc.tallShare = null; this.sc.frameBox = null;
   }
 }
