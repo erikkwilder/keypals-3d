@@ -33,14 +33,17 @@ type Layout = { thingY: number; W: number; plateY: number; plateGap: number; pla
 // and the camera frames what is in use (`frame`): the thing while it lies on the table, the plates once its parts are
 // served. In a row of four the plates made it four times as wide as the thing, and the camera, framing all of it,
 // drew the pancake 153 px across at 1440 px and 93 px at 390, the middle place a child taps 18 px wide.
-// The bounds wrap the thing and the first row of plates closely, so the friends stand just behind the thing)
-const WIDE: Layout = { thingY: 100, W: 120, plateY: 222, plateGap: 104, plateR: 46, room: 60, zoom: 2, bounds: { x: 180, y: 35, w: 240, h: 300 } };
+// The bounds wrap the thing and the first row of plates closely, so the friends stand just behind the thing.
+// The table's things are big against the friends, as Fair Shares' bar is (2 m long on a wide screen): the camera
+// keeps the friends' heads in, so with the pancake half a metre across it stood back and drew it 206 px wide at
+// 1440 px; at about 1.25 m it is the thing, not the heads, that sets how near the camera comes)
+const WIDE: Layout = { thingY: 100, W: 120, plateY: 222, plateGap: 104, plateR: 46, room: 60, zoom: 4.2, bounds: { x: 180, y: 35, w: 240, h: 300 } };
 // (a phone held upright: the room round the thing is just enough for a tap off it, so the thing is about two thirds
-// of the screen's width and the middle place about 50 px wide at 390 px; things are bigger against the friends, as
-// in Fair Shares, so the thing and not the space between the friends' heads sets how wide the shot is)
-const TALL: Layout = { thingY: 100, W: 120, plateY: 218, plateGap: 98, plateR: 44, room: 26, zoom: 1.6, bounds: { x: 200, y: 35, w: 200, h: 325 } };
+// of the screen's width and the middle place about 50 px wide at 390 px; the pancake is about 1.3 m across (Fair
+// Shares' bar 1.4 m), so the thing and not the space between the friends' heads sets how wide the shot is)
+const TALL: Layout = { thingY: 100, W: 120, plateY: 218, plateGap: 98, plateR: 44, room: 28, zoom: 3.1, bounds: { x: 200, y: 35, w: 200, h: 325 } };
 /** how far a friend who walks in stands from the plates' outer edge, board units */
-const GUEST_GAP = 34;
+const GUEST_GAP = 20;
 const CX = 300;
 /** the gap a cut opens between two parts, board units */
 const GAP = 5;
@@ -174,8 +177,8 @@ export class PartsKit implements HalvesWorld {
     const L = this.L, t = this.thing;
     if (t?.where === 'table' || !this.plateList.length) {
       const hd = (DEPTH[t?.shape ?? 'circle'] * L.W) / 2;
-      // (behind the thing, the knife lying ready to cut side to side)
-      return { x: CX - L.W / 2 - L.room, y: L.thingY - hd - 26, w: L.W + 2 * L.room, h: 2 * hd + 26 + Math.min(L.room, 26) };
+      // (behind the thing, the knife lying ready to cut side to side; in front, room for a tap that misses it)
+      return { x: CX - L.W / 2 - L.room, y: L.thingY - hd - 26, w: L.W + 2 * L.room, h: 2 * hd + 26 + 36 };
     }
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     const take = (x: number, y: number, r: number, ry = r) => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - ry); y1 = Math.max(y1, y + ry); };
