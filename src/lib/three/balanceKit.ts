@@ -552,7 +552,16 @@ export class BalanceKit implements EquationWorld, LevelWorld {
     const row = () => font() * 1.1 + 22 + 34;
     // (on a phone the stack stands further forward, on the empty front of the table: over the balance it ran up
     // under the words at the top, seen at 390x844)
-    const base = () => innerWidth < 760 ? PILE_Y + 70 : PAN_Y + 30;
+    // A box stays on its balance while its lines are written, so on a phone its stack stands lower still, under the
+    // piles in front of the pans: at PILE_Y + 70 it covered the box, its label and the other side's weights at
+    // 390x844 just as the words said "the box hangs level with five". Its top row ends a little below the piles,
+    // and the stack never comes down onto the Next button.
+    const base = () => {
+      if (!(this.box && innerWidth < 760)) return innerWidth < 760 ? PILE_Y + 70 : PAN_Y + 30;
+      const a = this.screenOf(this.at(MID, PILE_Y, 0)).y, b = this.screenOf(this.at(MID, PILE_Y + 100, 0)).y;
+      const want = Math.max(0, Math.min(34 + (n - 1) * row() + font() * 0.55 + 30, innerHeight - 90 - a));
+      return PILE_Y + (want * 100) / Math.max(1, b - a);
+    };
     const up = (px: number) => { const a = this.screenOf(this.at(MID, base(), 0)), b = this.screenOf(this.at(MID, base(), 100)); return (px * 100) / Math.max(1, a.y - b.y); };
     const out: Pin[] = lines.flatMap((l, k): Pin[] => [
       { id: `sum${k}`, text: l.parts.map(p => p.t).join(' '), kind: 'sum', parts: l.parts, at: () => this.at(MID, base(), up(34 + (n - 1 - k) * row())) },
