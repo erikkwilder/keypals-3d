@@ -23288,5 +23288,1568 @@
   ],
   "heard": "That bun stayed on the tray. Look at the buns that went and their numbers.",
   "match": 1
+ },
+ "ep.halves.intro": {
+  "id": "ep.halves.intro",
+  "voice": "coach",
+  "text": "Sprout Bunny made a sandwich for snack time. Your buddy and Sprout Bunny will share it.",
+  "ms": 5074,
+  "lufs": -20.1,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -67.5,
+  "headPeak": -57.4,
+  "tailRms": -63.9,
+  "tailPeak": -51,
+  "blips": [],
+  "warns": [],
+  "heard": "Sprout Bunny made a sandwich for snack time. Your buddy and Sprout Bunny will share it.",
+  "match": 1
+ },
+ "ep.halves.need": {
+  "id": "ep.halves.need",
+  "voice": "coach",
+  "text": "If one part is bigger, one friend gets less. So it must be cut into 2 parts the same size.",
+  "ms": 6660,
+  "lufs": -21.6,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -60.8,
+  "headPeak": -44.2,
+  "tailRms": -66.1,
+  "tailPeak": -50.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.313,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 155 Hz)"
+   }
+  ],
+  "heard": "If one part is bigger, one friend gets less, so it must be cut into two parts the same size.",
+  "match": 1
+ },
+ "ep.halves.demo": {
+  "id": "ep.halves.demo",
+  "voice": "coach",
+  "text": "Sprout Bunny cuts the sandwich through the middle, then lays one on top of the other. Nothing sticks out, so they match.",
+  "ms": 7084,
+  "lufs": -20.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -54.4,
+  "headPeak": -37.4,
+  "tailRms": -62.5,
+  "tailPeak": -47.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.879,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 176 Hz)"
+   }
+  ],
+  "heard": "sprout bunny cuts the sandwich through the middle then lays one on top of the other nothing sticks out so they match",
+  "match": 1
+ },
+ "ep.halves.turn": {
+  "id": "ep.halves.turn",
+  "voice": "coach",
+  "text": "Here is a round pancake for the same 2 friends. Tap where to cut it, so the 2 parts are the same size.",
+  "ms": 6580,
+  "lufs": -22.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.8,
+  "headPeak": -48.8,
+  "tailRms": -61.2,
+  "tailPeak": -45.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.983,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 96 Hz; the clip's pitch 176 Hz)"
+   },
+   {
+    "t": 3.318,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 176 Hz)"
+   },
+   {
+    "t": 3.957,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 176 Hz)"
+   }
+  ],
+  "heard": "Here is a round pancake for the same two friends. Tap where to cut it so the two parts are the same size.",
+  "match": 1
+ },
+ "ep.halves.try.you": {
+  "id": "ep.halves.try.you",
+  "voice": "coach",
+  "text": "Let's see your cut. One part goes to each friend, then they go on top of each other.",
+  "ms": 5263,
+  "lufs": -20.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -51.4,
+  "headPeak": -34.8,
+  "tailRms": -63.7,
+  "tailPeak": -50.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.796,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 172 Hz)"
+   }
+  ],
+  "heard": "Let's see your cut. One part goes to each friend, then they go on top of each other.",
+  "match": 1
+ },
+ "ep.halves.try.shown": {
+  "id": "ep.halves.try.shown",
+  "voice": "coach",
+  "text": "The knife cut through the middle for you. One part goes to each friend, then they go on top of each other.",
+  "ms": 6032,
+  "lufs": -21.2,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -64.6,
+  "headPeak": -49.1,
+  "tailRms": -66,
+  "tailPeak": -55.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.651,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 151 Hz)"
+   },
+   {
+    "t": 2.809,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 151 Hz)"
+   }
+  ],
+  "heard": "The knife cut through the middle for you. One part goes to each friend. Then they go on top of each other.",
+  "match": 1
+ },
+ "ep.halves.right": {
+  "id": "ep.halves.right",
+  "voice": "coach",
+  "text": "They match, so the 2 parts are the same size.",
+  "ms": 3248,
+  "lufs": -20,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -41.2,
+  "headPeak": -24.7,
+  "tailRms": -62.3,
+  "tailPeak": -47.4,
+  "blips": [],
+  "warns": [],
+  "heard": "They match, so the two parts are the same size.",
+  "match": 1
+ },
+ "ep.halves.wrong": {
+  "id": "ep.halves.wrong",
+  "voice": "coach",
+  "text": "Your cut made one part bigger. Look, it sticks out past the other, so one friend would get more.",
+  "ms": 5967,
+  "lufs": -20.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -65.2,
+  "headPeak": -50.3,
+  "tailRms": -63.8,
+  "tailPeak": -53,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.356,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 170 Hz)"
+   }
+  ],
+  "heard": "Your cut made one part bigger. Look, it sticks out past the other, so one friend would get more.",
+  "match": 1
+ },
+ "ep.halves.why.right": {
+  "id": "ep.halves.why.right",
+  "voice": "coach",
+  "text": "You cut through the very middle, so each side has just as much.",
+  "ms": 4111,
+  "lufs": -20,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -48.8,
+  "headPeak": -30.6,
+  "tailRms": -65,
+  "tailPeak": -51.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.267,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 160 Hz)"
+   }
+  ],
+  "heard": "You cut through the very middle so each side has just as much.",
+  "match": 1
+ },
+ "ep.halves.why.wrong": {
+  "id": "ep.halves.why.wrong",
+  "voice": "coach",
+  "text": "Let's look at it together. Your cut closes up. The knife cuts through the very middle instead.",
+  "ms": 6256,
+  "lufs": -22.2,
+  "tp": -2.6,
+  "fullScale": 0,
+  "headRms": -64.4,
+  "headPeak": -53.2,
+  "tailRms": -64.3,
+  "tailPeak": -55.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.989,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 155 Hz)"
+   },
+   {
+    "t": 2.336,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 81 Hz; the clip's pitch 155 Hz)"
+   },
+   {
+    "t": 4.01,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 155 Hz)"
+   }
+  ],
+  "heard": "Let's look at it together. Your cut closes up. The knife cuts through the very middle instead.",
+  "match": 1
+ },
+ "ep.halves.why.so": {
+  "id": "ep.halves.why.so",
+  "voice": "coach",
+  "text": "Now each side has just as much. Then they go on top of each other, and nothing sticks out, so the 2 parts are the same size.",
+  "ms": 8282,
+  "lufs": -22.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -61.1,
+  "headPeak": -45.7,
+  "tailRms": -67,
+  "tailPeak": -59,
+  "blips": [],
+  "warns": [],
+  "heard": "Now each side has just as much. Then they go on top of each other and nothing sticks out, so the two parts are the same size.",
+  "match": 1
+ },
+ "ep.halves.name": {
+  "id": "ep.halves.name",
+  "voice": "coach",
+  "text": "When there are 2 parts the same size, each part is called one half.",
+  "ms": 4635,
+  "lufs": -19.9,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -45,
+  "headPeak": -29,
+  "tailRms": -54.4,
+  "tailPeak": -36,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.381,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 147 Hz)"
+   }
+  ],
+  "heard": "When there are two parts the same size, each part is called one half.",
+  "match": 1
+ },
+ "ep.halves.try.buddy": {
+  "id": "ep.halves.try.buddy",
+  "voice": "coach",
+  "text": "Here is a new sandwich. Your buddy cuts it, then thinks any 2 parts are halves. Let's see your buddy's cut.",
+  "ms": 7250,
+  "lufs": -20.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63.8,
+  "headPeak": -46.9,
+  "tailRms": -61.9,
+  "tailPeak": -47.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.483,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 200 Hz)"
+   }
+  ],
+  "heard": "Here is a new sandwich. Your buddy cuts it, then thinks any two parts are halves. Let's see your buddy's cut.",
+  "match": 1
+ },
+ "ep.halves.buddy.ask": {
+  "id": "ep.halves.buddy.ask",
+  "voice": "coach",
+  "text": "Look at the 2 parts. Is each part one half?",
+  "ms": 3512,
+  "lufs": -20.1,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -48.1,
+  "headPeak": -31.1,
+  "tailRms": -65.3,
+  "tailPeak": -50.4,
+  "blips": [],
+  "warns": [],
+  "heard": "look at the two parts is each part one-half",
+  "match": 1
+ },
+ "ep.halves.buddy.no": {
+  "id": "ep.halves.buddy.no",
+  "voice": "coach",
+  "text": "That's right. One part is bigger, so one friend gets more. Two parts are halves only when they are the same size.",
+  "ms": 7932,
+  "lufs": -20.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -64.7,
+  "headPeak": -45.4,
+  "tailRms": -64,
+  "tailPeak": -52.6,
+  "blips": [],
+  "warns": [],
+  "heard": "That's right. One part is bigger, so one friend gets more. Two parts are halves only when they are the same size.",
+  "match": 1
+ },
+ "ep.halves.buddy.yes": {
+  "id": "ep.halves.buddy.yes",
+  "voice": "coach",
+  "text": "Look again. One part sticks out past the other, so one friend gets more. Two parts are halves only when they are the same size.",
+  "ms": 9045,
+  "lufs": -20.7,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -64.6,
+  "headPeak": -51.6,
+  "tailRms": -65,
+  "tailPeak": -55.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.771,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 165 Hz)"
+   }
+  ],
+  "heard": "Look again. One part sticks out past the other, so one friend gets more. Two parts are halves only when they are the same size.",
+  "match": 1
+ },
+ "ep.halves.four": {
+  "id": "ep.halves.four",
+  "voice": "coach",
+  "text": "Two more friends come with their plates. Now 4 friends will share a new pancake, so it needs 4 parts the same size.",
+  "ms": 7648,
+  "lufs": -19.9,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -67.9,
+  "headPeak": -57.1,
+  "tailRms": -67.6,
+  "tailPeak": -53.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.956,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 81 Hz; the clip's pitch 173 Hz)"
+   }
+  ],
+  "heard": "two more friends come with their plates now four friends will share a new pancake so it needs four parts the same size",
+  "match": 1
+ },
+ "ep.halves.four.cut": {
+  "id": "ep.halves.four.cut",
+  "voice": "coach",
+  "text": "The knife cuts up and down first, then side to side. Tap where each cut should go.",
+  "ms": 5677,
+  "lufs": -21.8,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -46.3,
+  "headPeak": -32,
+  "tailRms": -65.1,
+  "tailPeak": -51.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.562,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 162 Hz)"
+   },
+   {
+    "t": 4.771,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 162 Hz)"
+   }
+  ],
+  "heard": "The knife cuts up and down first, then side to side. Tap where each cut should go.",
+  "match": 1
+ },
+ "ep.halves.try.four": {
+  "id": "ep.halves.try.four",
+  "voice": "coach",
+  "text": "Let's see your 2 cuts. One part goes to each friend, then they go on top of each other.",
+  "ms": 5483,
+  "lufs": -21.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -58.5,
+  "headPeak": -35.3,
+  "tailRms": -64.1,
+  "tailPeak": -52.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.762,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 92 Hz; the clip's pitch 189 Hz)"
+   }
+  ],
+  "heard": "Let's see your two cuts. One part goes to each friend, then they go on top of each other.",
+  "match": 1
+ },
+ "ep.halves.try.four.shown": {
+  "id": "ep.halves.try.four.shown",
+  "voice": "coach",
+  "text": "The knife helped with the cuts. One part goes to each friend, then they go on top of each other.",
+  "ms": 5722,
+  "lufs": -22.4,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -56.7,
+  "headPeak": -39.9,
+  "tailRms": -68.3,
+  "tailPeak": -57.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.216,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 179 Hz)"
+   }
+  ],
+  "heard": "The knife helped with the cuts. One part goes to each friend, then they go on top of each other.",
+  "match": 1
+ },
+ "ep.halves.four.right": {
+  "id": "ep.halves.four.right",
+  "voice": "coach",
+  "text": "All 4 parts match, so each friend gets the same.",
+  "ms": 3667,
+  "lufs": -20.1,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -57.5,
+  "headPeak": -39.4,
+  "tailRms": -64.3,
+  "tailPeak": -49.9,
+  "blips": [],
+  "warns": [],
+  "heard": "All four parts match, so each friend gets the same.",
+  "match": 1
+ },
+ "ep.halves.four.wrong": {
+  "id": "ep.halves.four.wrong",
+  "voice": "coach",
+  "text": "Your cuts made some parts bigger than others. Look, not every part matches, so some friends would get more.",
+  "ms": 6875,
+  "lufs": -22.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -65.5,
+  "headPeak": -50.3,
+  "tailRms": -66,
+  "tailPeak": -53.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.742,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 92 Hz; the clip's pitch 193 Hz)"
+   }
+  ],
+  "heard": "Your cuts made some parts bigger than others. Look, not every part matches, so some friends would get more.",
+  "match": 1
+ },
+ "ep.halves.four.part.down": {
+  "id": "ep.halves.four.part.down",
+  "voice": "coach",
+  "text": "You cut up and down through the very middle. Good. The side to side cut missed the middle, so not every part matches.",
+  "ms": 8047,
+  "lufs": -21.1,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -57.8,
+  "headPeak": -44.1,
+  "tailRms": -62.6,
+  "tailPeak": -49.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.288,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 162 Hz)"
+   }
+  ],
+  "heard": "You cut up and down through the very middle. Good. The side-to-side cut missed the middle, so not every part matches.",
+  "match": 1
+ },
+ "ep.halves.four.part.side": {
+  "id": "ep.halves.four.part.side",
+  "voice": "coach",
+  "text": "Your side to side cut went through the very middle. Good. The up and down cut missed the middle, so not every part matches.",
+  "ms": 8112,
+  "lufs": -21.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -54.5,
+  "headPeak": -39.3,
+  "tailRms": -64.8,
+  "tailPeak": -50.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.182,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 180 Hz)"
+   },
+   {
+    "t": 4.846,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 180 Hz)"
+   }
+  ],
+  "heard": "Your side-to-side cut went through the very middle. Good. The up-and-down cut missed the middle, so not every part matches.",
+  "match": 1
+ },
+ "ep.halves.four.shown.down": {
+  "id": "ep.halves.four.shown.down",
+  "voice": "coach",
+  "text": "Sprout Bunny's up and down cut went through the very middle. Your side to side cut missed the middle, so not every part matches.",
+  "ms": 7792,
+  "lufs": -20.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -69.2,
+  "headPeak": -58.7,
+  "tailRms": -63,
+  "tailPeak": -48.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.827,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 185 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny's up and down cut went through the very middle. Your side to side cut missed the middle, so not every part matches.",
+  "match": 1
+ },
+ "ep.halves.four.shown.side": {
+  "id": "ep.halves.four.shown.side",
+  "voice": "coach",
+  "text": "Sprout Bunny's side to side cut went through the very middle. Your up and down cut missed the middle, so not every part matches.",
+  "ms": 7658,
+  "lufs": -22.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -63.4,
+  "headPeak": -50.3,
+  "tailRms": -56.1,
+  "tailPeak": -38.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.576,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 72 Hz; the clip's pitch 166 Hz)"
+   },
+   {
+    "t": 1.821,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 166 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny's side-to-side cut went through the very middle. Your up-and-down cut missed the middle, so not every part matches.",
+  "match": 1
+ },
+ "ep.halves.four.redo.down": {
+  "id": "ep.halves.four.redo.down",
+  "voice": "coach",
+  "text": "Your cut closes up. The knife cuts up and down through the very middle.",
+  "ms": 4575,
+  "lufs": -22.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -65.1,
+  "headPeak": -54.1,
+  "tailRms": -66.3,
+  "tailPeak": -54.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.371,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 93 Hz; the clip's pitch 172 Hz)"
+   },
+   {
+    "t": 0.667,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 172 Hz)"
+   },
+   {
+    "t": 2.288,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 93 Hz; the clip's pitch 172 Hz)"
+   }
+  ],
+  "heard": "your cut closes up the knife cuts up and down through the very middle",
+  "match": 1
+ },
+ "ep.halves.four.redo.side": {
+  "id": "ep.halves.four.redo.side",
+  "voice": "coach",
+  "text": "Your cut closes up. The knife cuts side to side through the very middle.",
+  "ms": 4545,
+  "lufs": -22.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63.4,
+  "headPeak": -47.3,
+  "tailRms": -64.9,
+  "tailPeak": -50.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.339,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 156 Hz)"
+   }
+  ],
+  "heard": "Your cut closes up. The knife cuts side to side through the very middle.",
+  "match": 1
+ },
+ "ep.halves.four.why": {
+  "id": "ep.halves.four.why",
+  "voice": "coach",
+  "text": "Both cuts went through the middle. The first made 2 halves, and the second made 2 parts from each half.",
+  "ms": 6431,
+  "lufs": -21,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -41.9,
+  "headPeak": -25.9,
+  "tailRms": -64,
+  "tailPeak": -49.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.454,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 133 Hz)"
+   },
+   {
+    "t": 3.914,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 133 Hz)"
+   }
+  ],
+  "heard": "both cuts went through the middle the first made two halves and the second made two parts from each half",
+  "match": 1
+ },
+ "ep.halves.four.fix": {
+  "id": "ep.halves.four.fix",
+  "voice": "coach",
+  "text": "Let's look at it together. Your cuts close up. The knife cuts through the very middle, first up and down, then side to side.",
+  "ms": 8217,
+  "lufs": -20.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -65.3,
+  "headPeak": -49.1,
+  "tailRms": -66,
+  "tailPeak": -53.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.853,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 70 Hz; the clip's pitch 165 Hz)"
+   }
+  ],
+  "heard": "let's look at it together your cuts close up the knife cuts through the very middle first up and down then side to side",
+  "match": 1
+ },
+ "ep.halves.four.so": {
+  "id": "ep.halves.four.so",
+  "voice": "coach",
+  "text": "The first cut made 2 halves, and the second made 2 parts the same size from each half. Now all 4 parts match.",
+  "ms": 8286,
+  "lufs": -20.9,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -56.9,
+  "headPeak": -37.9,
+  "tailRms": -62.5,
+  "tailPeak": -46.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.585,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 181 Hz)"
+   },
+   {
+    "t": 2.325,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 181 Hz)"
+   }
+  ],
+  "heard": "The first cut made two halves, and the second made two parts the same size from each half. Now all four parts match.",
+  "match": 1
+ },
+ "ep.halves.four.name": {
+  "id": "ep.halves.four.name",
+  "voice": "coach",
+  "text": "When there are 4 parts the same size, each part is called one quarter.",
+  "ms": 4799,
+  "lufs": -21.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -38,
+  "headPeak": -20.4,
+  "tailRms": -67.5,
+  "tailPeak": -55.7,
+  "blips": [],
+  "warns": [],
+  "heard": "When there are four parts the same size, each part is called one quarter.",
+  "match": 1
+ },
+ "ep.halves.try.pal": {
+  "id": "ep.halves.try.pal",
+  "voice": "coach",
+  "text": "Sprout Bunny thinks one quarter is bigger than one half, because 4 is more than 2. Let's lay one quarter on one half of the pancake.",
+  "ms": 9114,
+  "lufs": -20,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -61.1,
+  "headPeak": -42.3,
+  "tailRms": -66.4,
+  "tailPeak": -51.6,
+  "blips": [],
+  "warns": [],
+  "heard": "sprout bunny thinks one quarter is bigger than one half because four is more than two let's lay one quarter on one half of the pancake",
+  "match": 1
+ },
+ "ep.halves.pal.ask": {
+  "id": "ep.halves.pal.ask",
+  "voice": "coach",
+  "text": "Which is bigger, one half, one quarter, or are they the same?",
+  "ms": 4869,
+  "lufs": -20.1,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -56.4,
+  "headPeak": -34.8,
+  "tailRms": -62.3,
+  "tailPeak": -50.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.474,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 160 Hz)"
+   }
+  ],
+  "heard": "Which is bigger? One half? One quarter? Or are they the same?",
+  "match": 1
+ },
+ "ep.halves.pal.half": {
+  "id": "ep.halves.pal.half",
+  "voice": "coach",
+  "text": "Yes, one half is bigger. The quarter does not cover all of it. With 4 parts instead of 2, each part is smaller.",
+  "ms": 8236,
+  "lufs": -21.1,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -65.6,
+  "headPeak": -48.8,
+  "tailRms": -62.7,
+  "tailPeak": -51.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.521,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 184 Hz)"
+   }
+  ],
+  "heard": "Yes, one half is bigger. The quarter does not cover all of it. With four parts instead of two, each part is smaller.",
+  "match": 1
+ },
+ "ep.halves.pal.quarter": {
+  "id": "ep.halves.pal.quarter",
+  "voice": "coach",
+  "text": "Look again. The quarter does not cover all of the half, so the half is bigger. With 4 parts instead of 2, each part is smaller.",
+  "ms": 8666,
+  "lufs": -22.4,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -66.2,
+  "headPeak": -52.2,
+  "tailRms": -68,
+  "tailPeak": -55,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.427,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 72 Hz; the clip's pitch 185 Hz)"
+   },
+   {
+    "t": 2.348,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 185 Hz)"
+   }
+  ],
+  "heard": "Look again. The quarter does not cover all of the half, so the half is bigger. With four parts instead of two, each part is smaller.",
+  "match": 1
+ },
+ "ep.halves.pal.same": {
+  "id": "ep.halves.pal.same",
+  "voice": "coach",
+  "text": "Look again. The quarter does not cover all of the half, so they are not the same size. With 4 parts instead of 2, each part is smaller.",
+  "ms": 9563,
+  "lufs": -20.2,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -55.7,
+  "headPeak": -33,
+  "tailRms": -60.8,
+  "tailPeak": -48,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.415,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 84 Hz; the clip's pitch 163 Hz)"
+   }
+  ],
+  "heard": "Look again. The quarter does not cover all of the half, so they are not the same size. With four parts instead of two, each part is smaller.",
+  "match": 1
+ },
+ "ep.halves.alone": {
+  "id": "ep.halves.alone",
+  "voice": "coach",
+  "text": "Here is a sandwich for the same 4 friends. Tap where each cut should go, so the 4 parts are the same size.",
+  "ms": 7119,
+  "lufs": -21.3,
+  "tp": -2.6,
+  "fullScale": 0,
+  "headRms": -73.3,
+  "headPeak": -52.6,
+  "tailRms": -63.2,
+  "tailPeak": -48.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.182,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 174 Hz)"
+   },
+   {
+    "t": 4.045,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 174 Hz)"
+   }
+  ],
+  "heard": "Here is a sandwich for the same four friends. Tap where each cut should go so the four parts are the same size.",
+  "match": 1
+ },
+ "ep.halves.alone.miss": {
+  "id": "ep.halves.alone.miss",
+  "voice": "coach",
+  "text": "Your cuts missed the middle again, so not every part matches.",
+  "ms": 4106,
+  "lufs": -20.1,
+  "tp": -3.4,
+  "fullScale": 0,
+  "headRms": -62.1,
+  "headPeak": -45.9,
+  "tailRms": -61.3,
+  "tailPeak": -47,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.353,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 141 Hz)"
+   }
+  ],
+  "heard": "Your cuts miss the middle again, so not every part matches.",
+  "match": 0.957
+ },
+ "ep.halves.alone.so": {
+  "id": "ep.halves.alone.so",
+  "voice": "coach",
+  "text": "Through the middle both ways, one part goes to each friend, and all 4 parts match.",
+  "ms": 5622,
+  "lufs": -20.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63.3,
+  "headPeak": -44.3,
+  "tailRms": -60,
+  "tailPeak": -45.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Through the middle both ways, one part goes to each friend and all four parts match.",
+  "match": 1
+ },
+ "ep.halves.alone.right": {
+  "id": "ep.halves.alone.right",
+  "voice": "coach",
+  "text": "You did that by yourself. Both cuts went through the middle, so each friend gets one quarter of the sandwich.",
+  "ms": 6540,
+  "lufs": -20,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -54.3,
+  "headPeak": -35.1,
+  "tailRms": -61.5,
+  "tailPeak": -48,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.431,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 117 Hz; the clip's pitch 219 Hz)"
+   },
+   {
+    "t": 2.181,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 100 Hz; the clip's pitch 219 Hz)"
+   },
+   {
+    "t": 2.518,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 105 Hz; the clip's pitch 219 Hz)"
+   }
+  ],
+  "heard": "You did that by yourself! Both cuts went through the middle, so each friend gets one quarter of the sandwich.",
+  "match": 1
+ },
+ "ep.halves.one": {
+  "id": "ep.halves.one",
+  "voice": "coach",
+  "text": "Here is another sandwich, for 2 friends this time. Tap where to cut it, so the 2 parts are the same size.",
+  "ms": 6870,
+  "lufs": -21.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -59.7,
+  "headPeak": -42.5,
+  "tailRms": -64,
+  "tailPeak": -49.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.546,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 81 Hz; the clip's pitch 193 Hz)"
+   },
+   {
+    "t": 4.203,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 193 Hz)"
+   }
+  ],
+  "heard": "Here is another sandwich, for two friends this time. Tap where to cut it so the two parts are the same size.",
+  "match": 1
+ },
+ "ep.halves.one.miss": {
+  "id": "ep.halves.one.miss",
+  "voice": "coach",
+  "text": "Your cut missed the middle again, so one part sticks out. Through the middle, each side has just as much.",
+  "ms": 6346,
+  "lufs": -20.8,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -65,
+  "headPeak": -49.8,
+  "tailRms": -62,
+  "tailPeak": -45.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.358,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 156 Hz)"
+   }
+  ],
+  "heard": "Your cut missed the middle again, so one part sticks out. Through the middle, each side has just as much.",
+  "match": 1
+ },
+ "ep.halves.one.third": {
+  "id": "ep.halves.one.third",
+  "voice": "coach",
+  "text": "It sticks out again, so one friend would get more. Let's try another sandwich.",
+  "ms": 5153,
+  "lufs": -22.3,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.9,
+  "headPeak": -53,
+  "tailRms": -67.6,
+  "tailPeak": -56.1,
+  "blips": [],
+  "warns": [],
+  "heard": "It sticks out again, so one friend would get more. Let's try another sandwich.",
+  "match": 1
+ },
+ "ep.halves.one.again": {
+  "id": "ep.halves.one.again",
+  "voice": "coach",
+  "text": "Here is another sandwich for 2 friends. You can tap Show me, and Sprout Bunny will show you.",
+  "ms": 5847,
+  "lufs": -20.1,
+  "tp": -3,
+  "fullScale": 0,
+  "headRms": -64.8,
+  "headPeak": -47.6,
+  "tailRms": -62.4,
+  "tailPeak": -49,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.264,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 98 Hz; the clip's pitch 196 Hz)"
+   }
+  ],
+  "heard": "Here is another sandwich for two friends. You can tap show me and Sprout Bunny will show you.",
+  "match": 1
+ },
+ "ep.halves.one.shown": {
+  "id": "ep.halves.one.shown",
+  "voice": "coach",
+  "text": "Sprout Bunny cuts this sandwich through the very middle. Now each side has just as much.",
+  "ms": 5812,
+  "lufs": -21.8,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -63,
+  "headPeak": -42.4,
+  "tailRms": -63.4,
+  "tailPeak": -46.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.984,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 172 Hz)"
+   }
+  ],
+  "heard": "Sprout Bunny cuts this sandwich through the very middle. Now each side has just as much.",
+  "match": 1
+ },
+ "ep.halves.one.marked": {
+  "id": "ep.halves.one.marked",
+  "voice": "coach",
+  "text": "Here is another sandwich for 2 friends. The dot shows where the very middle is.",
+  "ms": 5109,
+  "lufs": -19.9,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -64.2,
+  "headPeak": -44.4,
+  "tailRms": -62.4,
+  "tailPeak": -48.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Here is another sandwich for two friends. The dot shows where the very middle is.",
+  "match": 1
+ },
+ "ep.halves.one.right": {
+  "id": "ep.halves.one.right",
+  "voice": "coach",
+  "text": "You did that by yourself. Your cut went through the middle, so each friend gets one half of the sandwich.",
+  "ms": 6218,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -58.1,
+  "headPeak": -37.8,
+  "tailRms": -62.2,
+  "tailPeak": -46.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.378,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 224 Hz)"
+   },
+   {
+    "t": 0.85,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 98 Hz; the clip's pitch 224 Hz)"
+   },
+   {
+    "t": 2.409,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 224 Hz)"
+   }
+  ],
+  "heard": "You did that by yourself! Your cut went through the middle, so each friend gets one half of the sandwich.",
+  "match": 1
+ },
+ "ep.halves.one.right.marked": {
+  "id": "ep.halves.one.right.marked",
+  "voice": "coach",
+  "text": "Your cut went through the middle this time, so each friend gets one half of the sandwich.",
+  "ms": 4784,
+  "lufs": -20,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -61.2,
+  "headPeak": -42.3,
+  "tailRms": -59.4,
+  "tailPeak": -41.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Your cut went through the middle this time, so each friend gets one half of the sandwich.",
+  "match": 1
+ },
+ "ep.halves.words.cut": {
+  "id": "ep.halves.words.cut",
+  "voice": "coach",
+  "text": "Here is a pancake, cut through the very middle both ways.",
+  "ms": 3881,
+  "lufs": -20.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -62.1,
+  "headPeak": -44.8,
+  "tailRms": -68,
+  "tailPeak": -59.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.601,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 146 Hz)"
+   },
+   {
+    "t": 1.582,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 146 Hz)"
+   }
+  ],
+  "heard": "Here is a pancake. Cut through the very middle both ways.",
+  "match": 1
+ },
+ "ep.halves.words": {
+  "id": "ep.halves.words",
+  "voice": "coach",
+  "text": "One part is one quarter of the pancake, and 4 quarters make the whole pancake.",
+  "ms": 5238,
+  "lufs": -22.3,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -53.3,
+  "headPeak": -39.6,
+  "tailRms": -66.2,
+  "tailPeak": -52.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.035,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 138 Hz)"
+   },
+   {
+    "t": 2.834,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 138 Hz)"
+   }
+  ],
+  "heard": "One part is one quarter of the pancake and four quarters make the whole pancake.",
+  "match": 1
+ },
+ "ep.halves.words.half": {
+  "id": "ep.halves.words.half",
+  "voice": "coach",
+  "text": "Two quarters together make one half of the pancake, and 2 halves make the whole pancake.",
+  "ms": 5897,
+  "lufs": -19.9,
+  "tp": -2.6,
+  "fullScale": 0,
+  "headRms": -66.7,
+  "headPeak": -57.2,
+  "tailRms": -64.4,
+  "tailPeak": -51.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.568,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 147 Hz)"
+   }
+  ],
+  "heard": "Two quarters together make one half of the pancake, and two halves make the whole pancake.",
+  "match": 1
+ },
+ "ep.halves.off": {
+  "id": "ep.halves.off",
+  "voice": "coach",
+  "text": "You cut through the middle each time, so every friend gets the same.",
+  "ms": 4186,
+  "lufs": -20.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -51.1,
+  "headPeak": -34.7,
+  "tailRms": -64.8,
+  "tailPeak": -51.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.282,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 226 Hz)"
+   },
+   {
+    "t": 2.518,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 104 Hz; the clip's pitch 226 Hz)"
+   }
+  ],
+  "heard": "You cut through the middle each time, so every friend gets the same.",
+  "match": 1
+ },
+ "ep.halves.off.last": {
+  "id": "ep.halves.off.last",
+  "voice": "coach",
+  "text": "You chose where to cut each time, and you cut the last sandwich through the middle.",
+  "ms": 5074,
+  "lufs": -20,
+  "tp": -3.6,
+  "fullScale": 0,
+  "headRms": -55.8,
+  "headPeak": -40.2,
+  "tailRms": -66.9,
+  "tailPeak": -54.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.198,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 183 Hz)"
+   },
+   {
+    "t": 2.511,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 94 Hz; the clip's pitch 183 Hz)"
+   }
+  ],
+  "heard": "You chose where to cut each time, and you cut the last sandwich through the middle.",
+  "match": 1
+ },
+ "ep.halves.off.pancake": {
+  "id": "ep.halves.off.pancake",
+  "voice": "coach",
+  "text": "You chose where to cut each time, and you cut the last pancake through the middle.",
+  "ms": 5178,
+  "lufs": -20.2,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.2,
+  "headPeak": -54.8,
+  "tailRms": -61.7,
+  "tailPeak": -49.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.268,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 98 Hz; the clip's pitch 207 Hz)"
+   },
+   {
+    "t": 2.58,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 207 Hz)"
+   },
+   {
+    "t": 3.866,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 207 Hz)"
+   }
+  ],
+  "heard": "You chose where to cut each time, and you cut the last pancake through the middle.",
+  "match": 1
+ },
+ "ep.halves.off.pancake.shown": {
+  "id": "ep.halves.off.pancake.shown",
+  "voice": "coach",
+  "text": "You cut the last pancake through the middle both ways, so each friend got one quarter.",
+  "ms": 5228,
+  "lufs": -21.8,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -67,
+  "headPeak": -51.8,
+  "tailRms": -67.5,
+  "tailPeak": -54.6,
+  "blips": [],
+  "warns": [],
+  "heard": "You cut the last pancake through the middle both ways, so each friend got one quarter.",
+  "match": 1
+ },
+ "ep.halves.off.shown": {
+  "id": "ep.halves.off.shown",
+  "voice": "coach",
+  "text": "You cut the last sandwich through the middle, so each friend got one half.",
+  "ms": 4290,
+  "lufs": -20.1,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -66.5,
+  "headPeak": -51.7,
+  "tailRms": -60.2,
+  "tailPeak": -42.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.276,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 199 Hz)"
+   }
+  ],
+  "heard": "You cut the last sandwich through the middle, so each friend got one half.",
+  "match": 1
+ },
+ "ep.halves.off.shown.four": {
+  "id": "ep.halves.off.shown.four",
+  "voice": "coach",
+  "text": "You cut the last sandwich through the middle both ways, so each friend got one quarter.",
+  "ms": 5163,
+  "lufs": -20,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -62.3,
+  "headPeak": -46.9,
+  "tailRms": -66.5,
+  "tailPeak": -55.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.386,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 85 Hz; the clip's pitch 175 Hz)"
+   }
+  ],
+  "heard": "You cut the last sandwich through the middle both ways, so each friend got one quarter.",
+  "match": 1
+ },
+ "ep.halves.check": {
+  "id": "ep.halves.check",
+  "voice": "coach",
+  "text": "Here is a sandwich for 4 friends. Tap where each cut should go, so each friend gets the same.",
+  "ms": 6351,
+  "lufs": -24,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -70.3,
+  "headPeak": -51.3,
+  "tailRms": -67.3,
+  "tailPeak": -55.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 5.39,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 99 Hz; the clip's pitch 192 Hz)"
+   }
+  ],
+  "heard": "Here is a sandwich for four friends. Tap where each cut should go so each friend gets the same.",
+  "match": 1
+ },
+ "ep.halves.check.call": {
+  "id": "ep.halves.check.call",
+  "voice": "coach",
+  "text": "Each friend gets one of the 4 parts. Is each part one half, or one quarter?",
+  "ms": 5767,
+  "lufs": -20.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -66.5,
+  "headPeak": -50.6,
+  "tailRms": -64.9,
+  "tailPeak": -55.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.791,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 170 Hz)"
+   },
+   {
+    "t": 4.597,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 92 Hz; the clip's pitch 170 Hz)"
+   }
+  ],
+  "heard": "Each friend gets one of the four parts. Is each part one half or one quarter?",
+  "match": 1
+ },
+ "ep.halves.check.quarter": {
+  "id": "ep.halves.check.quarter",
+  "voice": "coach",
+  "text": "Yes. The sandwich has 4 parts the same size, so each part is one quarter of it.",
+  "ms": 5777,
+  "lufs": -20.3,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -65.4,
+  "headPeak": -50.6,
+  "tailRms": -64.9,
+  "tailPeak": -53.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Yes! The sandwich has four parts the same size, so each part is one quarter of it.",
+  "match": 1
+ },
+ "ep.halves.check.half": {
+  "id": "ep.halves.check.half",
+  "voice": "coach",
+  "text": "Look again. One half is one of 2 parts the same size. This sandwich has 4, so each part is one quarter of it.",
+  "ms": 8491,
+  "lufs": -23.7,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -66.6,
+  "headPeak": -51.8,
+  "tailRms": -66,
+  "tailPeak": -51.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Look again. One half is one of two parts the same size. This sandwich has four, so each part is one quarter of it.",
+  "match": 1
+ },
+ "ep.halves.slip.off": {
+  "id": "ep.halves.slip.off",
+  "voice": "coach",
+  "text": "The knife can only cut the food. Tap where it should go.",
+  "ms": 3532,
+  "lufs": -23,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -67.4,
+  "headPeak": -52.4,
+  "tailRms": -66.1,
+  "tailPeak": -52.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.182,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 198 Hz)"
+   }
+  ],
+  "heard": "The knife can only cut the food. Tap where it should go.",
+  "match": 1
  }
 }

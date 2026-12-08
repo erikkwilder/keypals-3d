@@ -3597,7 +3597,7 @@
   },
   "ep.halves.demo": {
     "voice": "coach",
-    "ms": 6570
+    "ms": 7084
   },
   "ep.halves.turn": {
     "voice": "coach",
@@ -3677,7 +3677,7 @@
   },
   "ep.halves.four.part.down": {
     "voice": "coach",
-    "ms": 8122
+    "ms": 8047
   },
   "ep.halves.four.part.side": {
     "voice": "coach",
