@@ -1773,7 +1773,7 @@ export const BEAT_LINES: Line[] = [
   ep('ep.think.slip.bun', 'That case already has a bun. Tap an empty case.', '[lightly, kindly] That case already has a bun. Tap an empty case.'),
   ep('ep.think.slip.none', "There's no case there. Tap an empty case.", "[lightly, kindly] There's no case there. Tap an empty case."),
   ep('ep.think.slip.pink', "That one is pink. We're taking away the blue buns to see what is left.", "[lightly, kindly] That one is pink. We're taking away the blue buns to see what is left."),
-  ep('ep.dback.slip.blue', 'The blue tray stays here. It is the pink tray that goes to the picnic.', '[lightly, kindly] The blue tray stays here. It is the pink tray that goes to the picnic.'),  // Keep It Level (math/beats/levelLesson.ts): a taped box and some loose weights on one side of a balance hang
+  // Keep It Level (math/beats/levelLesson.ts): a taped box and some loose weights on one side of a balance hang
   // level with weights on the other. The same off both sides keeps it level, and what the box hangs level with
   // by itself is how many weights are in it (the box and 3 hang level with 8; 3 off both sides; 5).
   ep("ep.level.intro", "This is the Comet Cat. It packed weights into these boxes and taped them shut, but forgot to count them. Each label must say how many weights are in the box.", "[calm, warm] This is the Comet Cat. It packed weights into these boxes and taped them shut, but forgot to count them. Each label must say how many weights are in the box."),
