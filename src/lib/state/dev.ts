@@ -101,7 +101,9 @@ export function devBoot() {
   // the Arcade: #arcade (the plaza), #arcade=slalom|catch|tower (straight into a round), #arcade=daily
   if (key === 'arcade') { ensure(); game.setHome('math'); if (val === 'daily') import('../arcade/arcade').then(a => game.playArcade(a.dailyGame(), true)); else if (val) game.playArcade(val as 'slalom' | 'catch' | 'tower'); else game.go('arcade'); }
   // Learn: #learn (the list of tricks), #learn=make-ten (that lesson) or #learn=make-ten,check (its next-day quick check)
-  if (key === 'learn') { ensure(); if (val) { const [id, c] = val.split(','); game.learnCheck = c === 'check'; game.openLearn(id); } else void import('../nav').then(n => n.openWay('math', null, 'learn')); }
+  // (a measuring lesson's old version, when it has been made again as a beat lesson: #learn=ms-oclock~old, over the
+  // Time and measuring map as it opens from the path)
+  if (key === 'learn') { ensure(); if (val) { const [id, c] = val.split(','); game.learnCheck = c === 'check'; if (/^ms-[\w-]+~old$/.test(id)) { void import('../nav').then(n => n.openWay('math', 'measure', 'learn')); game.learnOverlay = id; } else game.openLearn(id); } else void import('../nav').then(n => n.openWay('math', null, 'learn')); }
   // evolutions: #evolve=puddlepup (level 5, ready to evolve), #evolved=puddlepup,sparkmoth (grown up, on the team)
   if (key === 'evolve' || key === 'evolved') {
     ensure();
@@ -132,7 +134,8 @@ export function devBoot() {
   if (key === 'clockrush') { ensure(); game.go('clockrush'); }
   if (key === 'bench') { ensure(); game.go('bench'); }
   if (key === 'measure') { ensure(); void import('../nav').then(n => n.openTopicMap('math', 'measure')); }
-  // a measuring Learn episode over the Time and measuring map: #measure-learn=ms-oclock (=ms-oclock,check for its quick check)
+  // a measuring Learn episode over the Time and measuring map: #measure-learn=ms-oclock (=ms-oclock,check for its quick check;
+  // =ms-oclock~old for the old version of one made again as a beat lesson)
   if (key === 'measure-learn') { ensure(); void import('../nav').then(n => n.openWay('math', 'measure', 'learn')); const [id, c] = (val || 'ms-oclock').split(','); game.learnCheck = c === 'check'; game.learnOverlay = id; }
   // every sound in the game, with Play buttons (works on the live site too)
   if (key === 'sounds') void Promise.all([import('svelte'), import('../ui/SoundBoard.svelte')]).then(([s, m]) => s.mount(m.default, { target: document.body }));

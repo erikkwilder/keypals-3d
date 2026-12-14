@@ -1956,6 +1956,12 @@ export const BEAT_LINES: Line[] = [
   ep('ep.clock.slip.three', "That's the long hand. Drag the short hand to the 3.", "[lightly, kindly] That's the long hand. Drag the short hand to the three."),
   ep('ep.clock.slip.six', "That's the short hand. Drag the long hand to the 6.", "[lightly, kindly] That's the short hand. Drag the long hand to the six."),
   ep('ep.clock.slip.half', "That's the long hand. Drag the short hand halfway from the 5 to the 6.", "[lightly, kindly] That's the long hand. Drag the short hand halfway from the five to the six."),
+];
+
+/** O'clock and Half Past's times, each said alone just after a result line that ends before it ("...the later time
+ *  on your little clock:" then "Four o'clock."): one for each o'clock and each half past. A time alone, as a count
+ *  word is a number alone, so the lesson rules for lines don't apply to them. */
+export const CLOCK_TIMES: Line[] = [
   ep('ep.clock.at.1', "1 o'clock", "[lightly, kindly] One o'clock."),
   ep('ep.clock.at.2', "2 o'clock", "[lightly, kindly] Two o'clock."),
   ep('ep.clock.at.3', "3 o'clock", "[lightly, kindly] Three o'clock."),
@@ -2001,4 +2007,4 @@ export const countWordFor = (key: string, id: string) => (NEW_VOICE.has(key) ? i
 
 export const LEARN_LINES: Line[] = [...EPISODE_LINES, ...BEAT_LINES, ...EQ_LINES, ...MARKET_EPISODE_LINES, ...FRACTION_LINES, ...MEASURE_EPISODE_LINES, ...SHAPE_EPISODE_LINES, ...RATIO_LINES, ...NEGATIVE_LINES, ...DATA_EPISODE_LINES, ...ALGEBRA_EPISODE_LINES, ...BUDDY_LINES];
 
-export const ALL_LINES: Line[] = [...HOME_TUTORIAL, ...LESSON_LINES, ...FINGER_LINES, ...REGION_LINES, ...COACH_BARKS, ...FRIEND_LINES, ...LEARN_LINES, ...COUNT_WORDS, ...OLD_COUNT_WORDS];
+export const ALL_LINES: Line[] = [...HOME_TUTORIAL, ...LESSON_LINES, ...FINGER_LINES, ...REGION_LINES, ...COACH_BARKS, ...FRIEND_LINES, ...LEARN_LINES, ...CLOCK_TIMES, ...COUNT_WORDS, ...OLD_COUNT_WORDS];

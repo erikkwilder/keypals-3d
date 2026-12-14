@@ -13,13 +13,13 @@ import type { EpisodeScene } from './episodeScene';
 import type { KitState, MTask } from '../math/measure/episodes';
 import type { Face } from '../math/skills/measure';
 import { mSfx } from '../math/measure/sounds';
+import { makeClock, paintClockFace } from './clockModel';
 
 const TY = 0.48;
 const UP = new THREE.Vector3(0, 1, 0);
 const smooth = (k: number) => k * k * (3 - 2 * k);
 const fontUi = () => (getComputedStyle(document.documentElement).getPropertyValue('--font-ui').trim() || 'Fredoka, sans-serif');
 const std = (color: number, o: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, ...o });
-const brass = () => std(0xd9a441, { metalness: 0.75, roughness: 0.3 });
 function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d')!; draw(g);
@@ -157,62 +157,20 @@ export class MeasureKit {
 
   // ---------- the clock ----------
   private buildClock() {
-    const R = 0.27, g = new THREE.Group();
+    const R = 0.27;
     this.clockR = R;
-    const tilt = new THREE.Group();
-    // the brass rim, the dark wood back and the face
-    const rim = mesh(new THREE.TorusGeometry(R * 1.06, R * 0.11, 20, 72), std(0xf0b94e, { metalness: 0.55, roughness: 0.32 })); rim.scale.z = 0.75; tilt.add(rim);
-    const back = mesh(new THREE.CylinderGeometry(R * 1.08, R * 1.08, R * 0.12, 48).rotateX(Math.PI / 2), std(0x6b4220, { roughness: 0.6 })); back.position.z = -R * 0.07; tilt.add(back);
-    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; const rv = mesh(new THREE.SphereGeometry(R * 0.035, 10, 8), brass()); rv.position.set(Math.sin(a) * R * 1.04, Math.cos(a) * R * 1.04, R * 0.07); tilt.add(rv); }
-    this.face = mesh(new THREE.CircleGeometry(R, 64), new THREE.MeshStandardMaterial({ roughness: 0.7 }), false);
-    this.face.position.z = 0.002; tilt.add(this.face);
-    // the hands: the short dark one for the hour, the long red one for the minutes
-    const handGeo = (len: number, w: number) => { const sh = new THREE.Shape(); sh.moveTo(-w * 0.5, -len * 0.18); sh.lineTo(w * 0.5, -len * 0.18); sh.lineTo(w * 0.32, len * 0.86); sh.lineTo(0, len); sh.lineTo(-w * 0.32, len * 0.86); sh.closePath(); return new THREE.ExtrudeGeometry(sh, { depth: 0.006, bevelEnabled: true, bevelSize: 0.002, bevelThickness: 0.002, bevelSegments: 2 }); };
-    this.hourHand = new THREE.Group(); this.hourHand.add(mesh(handGeo(R * 0.55, R * 0.11), std(0x2c3e66, { metalness: 0.3, roughness: 0.35 }))); this.hourHand.position.z = 0.012;
-    this.minHand = new THREE.Group(); this.minHand.add(mesh(handGeo(R * 0.86, R * 0.075), std(0xe0503a, { metalness: 0.2, roughness: 0.35 }))); this.minHand.position.z = 0.024;
-    const cap = mesh(new THREE.CylinderGeometry(R * 0.07, R * 0.07, 0.02, 24).rotateX(Math.PI / 2), brass()); cap.position.z = 0.036;
-    tilt.add(this.hourHand, this.minHand, cap);
-    tilt.position.y = R * 1.16;
-    // a little brass stand: two legs and a foot
-    const legM = brass();
-    // (their feet on the stand's foot: they used to reach down through the table)
-    for (const sx of [-1, 1]) { const leg = mesh(new THREE.CylinderGeometry(0.012, 0.016, R * 1.0, 10), legM); leg.position.set(sx * R * 0.45, R * 0.5, -R * 0.12); leg.rotation.z = sx * 0.28; g.add(leg); }
-    const foot = mesh(new RoundedBoxGeometry(R * 1.5, 0.03, R * 0.5, 3, 0.012), std(0x7a4a24, { roughness: 0.55 })); foot.position.y = 0.015; g.add(foot);
-    g.add(tilt);
-    g.userData.tilt = tilt;
+    // (the model is shared with the clock lessons: three/clockModel.ts)
+    const m = makeClock(R, 'brass'), g = m.group;
+    this.face = m.face; this.hourHand = m.hourHand; this.minHand = m.minHand; this.numSpots = m.numSpots;
     g.position.copy(this.at(300, 190));
     if (this.tall) { g.scale.setScalar(0.92); g.position.copy(this.at(300, 245)); }
     this.clock = g; this.root.add(g);
     this.clockShow = this.clockT;
-    // the twelve number spots (a "tap the numbers" step): glowing rings on the face
-    this.numSpots = Array.from({ length: 12 }, (_, i) => {
-      const n = i + 1, a = (n / 12) * Math.PI * 2;
-      const sp = new THREE.Mesh(new THREE.RingGeometry(R * 0.1, R * 0.135, 32), new THREE.MeshBasicMaterial({ color: 0xffc83a, transparent: true, opacity: 0.9, depthWrite: false }));
-      sp.position.set(Math.sin(a) * R * 0.74, Math.cos(a) * R * 0.74, 0.03); sp.visible = false; sp.userData.n = n; sp.renderOrder = 4;
-      tilt.add(sp); return sp;
-    });
   }
   private paintFace(face: Face) {
     if (!this.face) return;
     this.faceKind = face;
-    const tex = canvasTex(1024, 1024, g => {
-      const c = 512, r = 512;
-      const grd = g.createRadialGradient(c, c * 0.9, r * 0.1, c, c, r); grd.addColorStop(0, '#fffaf0'); grd.addColorStop(0.85, '#f6e8c8'); grd.addColorStop(1, '#e7cf9c');
-      g.fillStyle = grd; g.fillRect(0, 0, 1024, 1024);
-      g.strokeStyle = '#c9a25a'; g.lineWidth = 10; g.beginPath(); g.arc(c, c, r * 0.97, 0, Math.PI * 2); g.stroke();
-      for (let i = 0; i < 60; i++) {
-        const a = (i / 60) * Math.PI * 2, big = i % 5 === 0;
-        g.strokeStyle = big ? '#3a2410' : '#8f7650'; g.lineWidth = big ? 14 : 6; g.lineCap = 'round';
-        g.beginPath(); g.moveTo(c + Math.sin(a) * r * (big ? 0.8 : 0.85), c - Math.cos(a) * r * (big ? 0.8 : 0.85)); g.lineTo(c + Math.sin(a) * r * 0.91, c - Math.cos(a) * r * 0.91); g.stroke();
-      }
-      g.fillStyle = '#2f2010'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `600 112px ${fontUi()}`;
-      for (let n = 1; n <= 12; n++) {
-        if (face === 'none' || (face === 'quarters' && n % 3)) continue;
-        const a = (n / 12) * Math.PI * 2; g.fillText(String(n), c + Math.sin(a) * r * 0.64, c - Math.cos(a) * r * 0.64 + 6);
-      }
-    });
-    const mat = this.face.material as THREE.MeshStandardMaterial;
-    mat.map?.dispose(); mat.map = tex; mat.needsUpdate = true;
+    paintClockFace(this.face, face, 'brass');
   }
   /** where the clock's hands point now (minutes past 12) */
   get clockNow() { return ((Math.round(this.clockT) % 720) + 720) % 720; }

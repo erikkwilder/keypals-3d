@@ -8,6 +8,9 @@
   import WayPane from '../ui/WayPane.svelte';
   import Episode from '../math/ui/Episode.svelte';
   import MeasureEpisode from '../math/measure/MeasureEpisode.svelte';
+  import { BEAT_LESSON } from '../math/beats/lessons';
+  /** a measuring lesson's old version, when it has been made again as a beat lesson, opens as `<id>~old` */
+  const base = (id: string) => id.replace(/~old$/, '');
   import { MARKET_LESSON } from '../math/market/episodes';
   import { MEASURE_LESSON } from '../math/measure/episodes';
 
@@ -18,7 +21,8 @@
 </script>
 
 {#if game.learnOverlay && MARKET_LESSON[game.learnOverlay]}{#key game.learnOverlay}<Episode id={game.learnOverlay} check={game.learnCheck} onclose={closeOverlay} />{/key}{/if}
-{#if game.learnOverlay && MEASURE_LESSON[game.learnOverlay]}{#key game.learnOverlay}<MeasureEpisode lesson={MEASURE_LESSON[game.learnOverlay]} check={game.learnCheck} onclose={closeOverlay} />{/key}{/if}
+{#if game.learnOverlay && !MARKET_LESSON[game.learnOverlay] && BEAT_LESSON[game.learnOverlay]}{#key game.learnOverlay}<Episode id={game.learnOverlay} check={game.learnCheck} onclose={closeOverlay} />{/key}
+{:else if game.learnOverlay && MEASURE_LESSON[base(game.learnOverlay)]}{#key game.learnOverlay}<MeasureEpisode lesson={MEASURE_LESSON[base(game.learnOverlay)]} check={game.learnCheck} onclose={closeOverlay} />{/key}{/if}
 
 <div class="screen waypage" class:behind={!!game.learnOverlay}>
   <Bar />

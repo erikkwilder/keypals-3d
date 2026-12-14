@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BEAT_LINES } from '../../content/voice';
+import { BEAT_LINES, CLOCK_TIMES } from '../../content/voice';
 import { T, TIMES, buddyReads, buddySets, goesBack, hands, hourOf, laps, meaning, minuteOf, nameOf, numberAt, palReads, runTo, setOff, tapSide, timeClip, written } from './clock';
 
 const answers = [TIMES.party.event, TIMES.home.event, TIMES.supper.event, TIMES.picnic.event];
@@ -68,9 +68,9 @@ describe("O'clock and Half Past, in numbers", () => {
     expect(answers).not.toContain(TIMES.friends);
   });
   it('has a clip for every time a child can set, and says it in words', () => {
-    const ids = new Set(BEAT_LINES.map((l) => l.id));
+    const ids = new Set([...BEAT_LINES, ...CLOCK_TIMES].map((l) => l.id));
     for (let t = 0; t < 720; t += 30) {
-      const id = timeClip(t), line = BEAT_LINES.find((l) => l.id === id);
+      const id = timeClip(t), line = CLOCK_TIMES.find((l) => l.id === id);
       expect(ids.has(id)).toBe(true);
       expect(line?.text).toBe(nameOf(t));
       expect(line?.said).toMatch(/^\[lightly, kindly\] [A-Z][a-z' ]+\.$/);
