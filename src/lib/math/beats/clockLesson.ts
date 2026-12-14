@@ -95,112 +95,111 @@ export const CLOCK_SLIPS = { clock: { twelve: C('slip.twelve'), three: C('slip.t
 
 /** The second of its line each picture comes at: the moment the words in its comment begin. [from, takes]: a move
  *  that begins at `from` and may take `takes` seconds, ending with the words (rule 45). */
-// TODO retime after recording: every second here is an estimate at 2.6 words a second, from the words' place in
-// the spoken form
+// Read off the clips' word times (whisper, one row a clip: the clip, its end, each word and the second it starts).
 const AT = {
-  // "the party" / "big clock" / "a little clock that you set"
-  intro: [0.3, 7.6, 9.5],
+  // "the party" / "the big clock" / "a little clock that you set" [from, takes]
+  intro: [0.2, 6.4, 7.8, 1.2],
   // "The short hand" / "on the one" / "The long hand" / "on the twelve" / "One o'clock"
-  demo: [0.0, 3.0, 4.1, 5.3, 7.2],
-  // "goes all the way" [from, takes] / "on to the two" / "Two o'clock"
-  round: { turn: [1.1, 2.6], two: 5.4, hour: 6.5 },
-  // "Halfway round" [from, takes] / "on the six" / "gone past the two" / "halfway to the three"
-  half: { turn: [0.0, 1.6], six: 2.2, past: 5.3, to: 6.8 },
+  demo: [0.0, 2.6, 3.7, 4.3, 6.6],
+  // "goes all the way round ... moves on to the two" [from, takes] / "the two" / "Two o'clock"
+  round: { turn: [0.8, 3.5], two: 4.1, hour: 5.0 },
+  // "Halfway round, the long hand is on the six" [from, takes] / "on the six" / "gone past the two" / "halfway to the three"
+  half: { turn: [0.0, 2.3], six: 2.0, past: 4.1, to: 5.6 },
   // "The little clock is on another time now" [from, takes] / "Drag its hands"
-  turn: { jump: [0.0, 2.6], drag: 7.7 },
+  turn: { jump: [0.0, 2.0], drag: 6.6 },
   // the runs: "The big clock keeps going" / "goes home" / "goes to supper" / "goes to the picnic" [from, the rest of the clip]
-  run: { 'try.you': [0.0, 5.0], 'try.alone': [0.7, 3.5], 'try.one': [0.7, 3.9], 'try.check': [0.7, 4.3] } as Record<string, number[]>,
+  run: { 'try.you': [0.0, 4.4], 'try.alone': [0.8, 2.5], 'try.one': [0.8, 2.7], 'try.check': [1.0, 2.7] } as Record<string, number[]>,
   // "long hand was on" / "on the twelve" / "short hand on"
-  right: [1.8, 3.0, 5.3],
+  right: [2.2, 2.9, 4.8],
   // "waited" / "three o'clock"
-  early: [2.3, 5.4],
+  early: [2.4, 4.5],
   // "The long hand had to go halfway round" / "long hand was on the six" / "short hand was past the two" / "not the three"
-  earlyHalf: [1.5, 6.5, 10.4, 12.7],
+  earlyHalf: [2.3, 6.3, 9.5, 11.5],
   // "The party started" / "waited"
-  late: [0.0, 3.7],
+  late: [0.0, 3.5],
   // "After three o'clock, the long hand went halfway round" / "short hand had gone past" / "long hand on the six"
-  lateHalf: [1.5, 5.8, 10.4],
+  lateHalf: [2.3, 6.6, 10.1],
   // "on the twelve. Drag"
-  show: 3.7,
-  // "long hand was on the twelve" / "its short hand was on another number" / "at three o'clock"
-  showOclock: [2.3, 8.5, 12.7],
-  // "tells the hour" / "to the three"
-  showShort: [1.1, 3.0],
+  show: 3.5,
+  // "long hand was on the twelve" / "short hand was on another number" / "at three o'clock"
+  showOclock: [2.2, 7.5, 10.3],
+  // "The short hand" / "to the three"
+  showShort: [0.1, 2.7],
   // "The short hand went on" / "to the four" / "back to the three"
-  showOn: [0.0, 2.7, 5.8],
+  showOn: [0.1, 1.7, 5.3],
   // "took the short hand" / "to the three"
-  showWith: [0.0, 3.5],
+  showWith: [0.8, 2.4],
   // "That is three" / "goes back to then" [from, takes] / "just like this"
-  fixed: { lit: 0.0, back: [4.1, 1.2], match: 6.4 },
+  fixed: { lit: 0.0, back: [3.7, 1.5], match: 5.5 },
   // "That is three" / "still shows it" / "just like this"
-  fixedStill: [0.0, 4.1, 5.3],
+  fixedStill: [0.0, 3.7, 4.8],
   // "keeps going, halfway round" [from, takes] / (the run over)
-  friends: { run: [0.4, 2.3], think: 2.7 },
+  friends: { run: [0.7, 2.0], think: 2.7 },
   // "Here it is" [from, takes]
-  tryBuddy: [2.6, 1.4],
+  tryBuddy: [2.6, 1.3],
   // "short hands" / "Tap it"
-  buddyAsk: [0.3, 6.1],
-  // "the three" / "The short hand" / "your buddy's four" / "Half past three"
-  buddyFound: [0.3, 1.2, 3.0, 5.3],
+  buddyAsk: [0.2, 5.9],
+  // "the three" / "The short hand" / "your buddy's four" / "half past three"
+  buddyFound: [0.8, 1.9, 3.0, 5.8],
   // "The short hand" / "to the four" / "Tap the number"
-  buddyAhead: [0.0, 2.3, 3.5],
+  buddyAhead: [0.0, 1.3, 2.7],
   // "gone past the three" / "at the four" / "half past three"
-  buddyLook: [1.4, 4.1, 6.4],
+  buddyLook: [1.0, 3.3, 5.2],
   // "Here it is" [from, takes]
-  tryPal: [3.1, 1.4],
+  tryPal: [3.6, 1.2],
   // "the long hand" / "On the six" / "Tap the hand"
-  palHint: [0.4, 1.5, 3.8],
+  palHint: [0.4, 1.6, 3.9],
   // "a hand on the six" / "Tap the"
-  palAsk: [1.1, 4.5],
+  palAsk: [0.9, 3.7],
   // "the short hand" / "gone past the three" / "looked at the long hand" / "on the six" / "Half past three"
-  palFound: [0.3, 2.7, 5.4, 8.1, 10.8],
-  // "short hand" / "past the three" / "looked at the long hand" / "on the six" / "Half past three"
-  palLook: [1.1, 3.4, 5.3, 8.7, 11.4],
+  palFound: [0.9, 2.4, 5.1, 7.3, 9.7],
+  // "the short hand" / "past the three" / "looked at the long hand" / "on the six" / "Half past three"
+  palLook: [0.4, 2.2, 4.7, 6.9, 9.3],
   // "The party ends" / "Set the little clock" / "goes home"
-  alone: [0.0, 2.6, 6.8],
-  // "long hand was on" / "short hand past"
-  endRight: [1.8, 5.7],
+  alone: [0.0, 2.6, 6.0],
+  // "long hand was on" / "short hand passed"
+  endRight: [2.2, 5.0],
   // "went home at once" / "before the party ended"
-  endGone: [0.7, 2.2],
+  endGone: [0.9, 2.0],
   // "before the party ended"
-  endEarly: 1.4,
+  endEarly: 1.3,
   // "The party ended" / "waited"
-  endLate: [0.0, 3.7],
+  endLate: [0.0, 3.4],
   // "on the six. Drag"
-  aloneShow: 4.1,
+  aloneShow: 3.6,
   // "long hand was on the six" / "its short hand was not" / "halfway from the five"
-  aloneHalf: [2.3, 8.8, 10.4],
+  aloneHalf: [2.1, 7.2, 8.5],
   // "halfway from the five"
-  aloneShort: 1.4,
+  aloneShort: 1.0,
   // "took the short hand" / "halfway from the five"
-  aloneWith: [0.0, 3.5],
+  aloneWith: [0.7, 2.6],
   // "That is half past five" / "goes back to then" [from, takes] / "just like this"
-  aloneFixed: { lit: 0.0, back: [4.5, 1.2], match: 6.8 },
+  aloneFixed: { lit: 0.0, back: [3.9, 1.4], match: 5.6 },
   // "That is half past five" / "still shows it" / "just like this"
-  aloneFixedStill: [0.0, 4.5, 5.7],
+  aloneFixedStill: [0.0, 3.9, 5.1],
   // "Supper" / "Set the little clock"
-  one: [1.8, 5.3],
+  one: [2.0, 5.2],
   // "long hand was on" / "short hand past"
-  oneRight: [2.6, 6.8],
+  oneRight: [2.6, 5.3],
   // "too early" / "got there late"
-  goEarly: 1.4, goLate: 0.7,
+  goEarly: 1.3, goLate: 0.9,
   // the child's hands after a last setting's miss: "Your clock's ... hand" / "its ... hand"
-  yours: { oclock: [0.8, 3.8], half: [0.8, 6.9], hour: [0.8, 4.6] } as Record<string, number[]>,
+  yours: { oclock: [0.7, 3.3], half: [0.6, 5.6], hour: [0.6, 3.6] } as Record<string, number[]>,
   // a half past shown: "the long hand" [from, takes, ending with the line] / "on the six" / "the short hand halfway"; and
   // after "The big clock goes back" [from, takes]
-  shown: { turn: [1.5, 5.5], six: 2.7, short: 4.2 }, shownBack: { big: [0.0, 3.0], turn: [5.0, 5.5], six: 6.2, short: 7.7 },
+  shown: { turn: [1.3, 4.5], six: 2.0, short: 3.2 }, shownBack: { big: [0.0, 2.2], turn: [4.3, 4.4], six: 4.9, short: 6.1 },
   // "The little clock goes back" [from, takes] / "and the big clock" [from, takes] / "Now you set it"
-  again: { little: [0.0, 2.6], big: [3.1, 2.0], set: 6.5 },
-  // "Three, zero, zero" / "The zeros" / "not gone round" / "on the twelve"
-  write: [2.3, 3.5, 6.2, 8.5],
+  again: { little: [0.0, 2.0], big: [2.2, 2.0], set: 4.9 },
+  // "like this" / "The zeros" / "not gone round" / "on the twelve"
+  write: [1.2, 4.6, 6.5, 8.6],
   // "is five thirty" / "All the way round" [from, takes] / "halfway is thirty"
-  writeHalf: { card: 1.2, all: [2.2, 1.4], half: 5.3 },
-  // "You set" / "the long hand" / "the short hand" / "for the hour" (everything leaves, taking 1.2 s)
-  off: [0.0, 3.1, 6.5, 7.7, 1.2],
+  writeHalf: { card: 0.9, all: [2.7, 2.0], half: 5.1 },
+  // "You set" / "the long hand" / "the short hand" / "the hour" [from, takes: everything leaves]
+  off: [0.0, 2.6, 5.4, 6.2, 1.0],
   // "Set the little clock"
   check: 3.4,
-  // "long hand was on" / "short hand past"
-  nextRight: [3.0, 7.2],
+  // "long hand was on" / "short hand passed"
+  nextRight: [2.7, 5.4],
 };
 /** A stop kept on purpose (rule 45): a try, the big clock's run or a friend's time on the little clock, stands this
  *  long, ms, before the narrator says what it showed. */
@@ -329,7 +328,7 @@ async function play(t: Teller, w: ClockWorld): Promise<Notes> {
   await t.wait(700);
   t.pal('hop');
   await t.sayWith(C('intro'), [[0, () => Promise.all([w.bigIn(T(12)), w.partyIn()]).then(() => {})], [AT.intro[0], () => w.glow('party')], [AT.intro[1], () => w.glow('big')],
-    [AT.intro[2], () => w.littleIn(TIMES.demo[0], 0.8)]]);
+    [AT.intro[2], () => w.littleIn(TIMES.demo[0], AT.intro[3])]]);
 
   // shown once, on the little clock: what each hand tells, all the way round, and halfway round
   t.beat(1);

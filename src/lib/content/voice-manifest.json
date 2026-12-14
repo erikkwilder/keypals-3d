@@ -4633,7 +4633,7 @@
   },
   "ep.clock.go.late": {
     "voice": "coach",
-    "ms": 3891
+    "ms": 3871
   },
   "ep.clock.one.hour": {
     "voice": "coach",
