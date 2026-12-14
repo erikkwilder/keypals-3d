@@ -75,3 +75,19 @@ export const TIMES = {
   supper: { now: T(5, 30), event: T(8, 30), from: T(2) },
   picnic: { now: T(12), event: T(1, 30), from: T(6) },
 } as const;
+
+/** the clip that says a time a child can set, after a result line that ends just before it: "four o'clock"
+ *  (ep.clock.at.4) or "half past four" (ep.clock.half.4). The setting snaps to half hours, so there is one. */
+export const timeClip = (t: number) => `ep.clock.${minuteOf(t) === 30 ? 'half' : 'at'}.${hourOf(t)}`;
+
+/** where a number tapped on the big clock lies from the one its short hand has just gone past, the clock read
+ *  from 12 o'clock on: 'found' for that number, 'behind' for one it went past before it (12 counts as 0),
+ *  'ahead' for one it has not got to yet. */
+export function tapSide(t: number, n: number): 'found' | 'behind' | 'ahead' {
+  const h = hourOf(t) % 12, k = n % 12;
+  return k === h ? 'found' : k < h ? 'behind' : 'ahead';
+}
+
+/** whether the big clock has to go back to the event when the child's time is set right: a run that went on
+ *  past the event (Sunny Snail late) left it later; an early run stopped at the event and it still shows it. */
+export const goesBack = (set: number, event: number, now: number) => runTo(set, event, now) !== norm(event);

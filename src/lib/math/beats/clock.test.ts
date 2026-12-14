@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { T, TIMES, buddyReads, buddySets, hands, hourOf, laps, meaning, minuteOf, nameOf, numberAt, palReads, runTo, setOff, written } from './clock';
+import { BEAT_LINES } from '../../content/voice';
+import { T, TIMES, buddyReads, buddySets, goesBack, hands, hourOf, laps, meaning, minuteOf, nameOf, numberAt, palReads, runTo, setOff, tapSide, timeClip, written } from './clock';
 
 const answers = [TIMES.party.event, TIMES.home.event, TIMES.supper.event, TIMES.picnic.event];
 
@@ -65,5 +66,31 @@ describe("O'clock and Half Past, in numbers", () => {
     }
     for (const d of TIMES.demo) expect(answers).not.toContain(d);
     expect(answers).not.toContain(TIMES.friends);
+  });
+  it('has a clip for every time a child can set, and says it in words', () => {
+    const ids = new Set(BEAT_LINES.map((l) => l.id));
+    for (let t = 0; t < 720; t += 30) {
+      const id = timeClip(t), line = BEAT_LINES.find((l) => l.id === id);
+      expect(ids.has(id)).toBe(true);
+      expect(line?.text).toBe(nameOf(t));
+      expect(line?.said).toMatch(/^\[lightly, kindly\] [A-Z][a-z' ]+\.$/);
+    }
+    expect([timeClip(T(4)), timeClip(T(5, 30)), timeClip(T(12))]).toEqual(['ep.clock.at.4', 'ep.clock.half.5', 'ep.clock.at.12']);
+  });
+
+  it('tells a tap behind the short hand from a tap ahead of it, at half past 3', () => {
+    const t = TIMES.friends;
+    expect(tapSide(t, 3)).toBe('found');
+    expect([12, 1, 2].map((n) => tapSide(t, n))).toEqual(['behind', 'behind', 'behind']);
+    expect([4, 5, 9, 11].map((n) => tapSide(t, n))).toEqual(['ahead', 'ahead', 'ahead', 'ahead']);
+    // the buddy's 4 is ahead
+    expect(tapSide(t, hourOf(buddyReads(t)))).toBe('ahead');
+  });
+
+  it('turns the big clock back after a late try, and leaves it at the event after an early one', () => {
+    const { now, event } = TIMES.party, home = TIMES.home;
+    expect([goesBack(T(4), event, now), goesBack(T(3, 30), event, now)]).toEqual([true, true]);
+    expect([goesBack(T(2), event, now), goesBack(T(2, 30), event, now), goesBack(T(3), event, now)]).toEqual([false, false, false]);
+    expect([goesBack(T(6), home.event, home.now), goesBack(T(4, 30), home.event, home.now), goesBack(T(3), home.event, home.now)]).toEqual([true, false, false]);
   });
 });
