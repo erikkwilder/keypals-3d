@@ -42,6 +42,8 @@ export const PROBLEMS = {
   nextDay: 8,
 } as const;
 export type Part = keyof typeof PROBLEMS;
+/** the parts where the child types how many wheels: on each, a child with the buddy's idea is told why it falls short */
+export const ASKED = ['first', 'alone', 'more', 'nextDay'] as const satisfies readonly Part[];
 
 /** the wheels some bikes need: the answer */
 export const wheels = (bikes: number) => bikes * GROUP;
@@ -59,6 +61,18 @@ export function lands(n: number, bikes: number): Lands {
   const extra = Math.max(0, n - wheels(bikes));
   return { full, half, bare: bikes - full - (half ? 1 : 0), extra, inFront: Math.min(extra, FRONT) };
 }
+
+/** Where each of a number of wheels goes, in the order they land: bike by bike from the top, the front wheel
+ *  (`wheel` 0) before the back wheel (1), then the `over`th wheel with no bike. `lands()` counts the same thing. */
+export type Spot = { bike: number; wheel: 0 | 1 } | { over: number };
+export const spots = (n: number, bikes: number): Spot[] =>
+  Array.from({ length: n }, (_, i) => (i < wheels(bikes) ? { bike: Math.floor(i / GROUP), wheel: (i % GROUP) as 0 | 1 } : { over: i - wheels(bikes) }));
+
+/** the wheels already on when the child tries: on the ten bikes, the nine bikes keep their eighteen from the working */
+export const kept = (part: Part) => (part === 'more' ? wheels(PROBLEMS.alone) : 0);
+/** a try from wheels already on: only the difference moves, so what was on stays. `out` roll out from the bench and
+ *  land after them; `back` go back to the bench, the last to land first. */
+export const moves = (from: number, to: number) => ({ out: Math.max(0, to - from), back: Math.max(0, from - to) });
 
 /** what a number of wheels means for the bikes, as the result lines say it */
 export type Meaning = { kind: 'zero' } | { kind: 'fit' } | { kind: 'few'; missing: number } | { kind: 'over'; extra: number };

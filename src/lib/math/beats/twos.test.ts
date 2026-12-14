@@ -1,7 +1,7 @@
 // The 2s' arithmetic: groups of 2 counted by twos and seen as a double, the two wrong ideas, and what a number of
 // wheels means on the bikes.
 import { describe, it, expect } from 'vitest';
-import { PROBLEMS, GROUP, RACK, FRONT, wheels, double, byTwos, lands, meaning, buddyThinks, isBuddyIdea, PAL_SLIP, palCount, palThinks, written, asked } from './twos';
+import { PROBLEMS, ASKED, GROUP, RACK, FRONT, wheels, double, byTwos, lands, spots, kept, moves, meaning, buddyThinks, isBuddyIdea, PAL_SLIP, palCount, palThinks, written, asked } from './twos';
 
 const all = Object.entries(PROBLEMS) as [string, number][];
 
@@ -45,7 +45,27 @@ describe('what a number of wheels means on the bikes', () => {
       const l = lands(n, B);
       expect(l.full + (l.half ? 1 : 0) + l.bare, `${n}`).toBe(B);
       expect(l.full * GROUP + (l.half ? 1 : 0) + l.extra, `${n}`).toBe(n);
+      const s = spots(n, B), on = (k: number) => s.filter(x => 'bike' in x && x.bike === k).length;
+      expect(s.filter(x => 'over' in x).length, `${n}`).toBe(l.extra);
+      for (let k = 0; k < B; k++) expect(on(k), `${n} bike ${k}`).toBe(k < l.full ? 2 : k === l.full && l.half ? 1 : 0);
     }
+  });
+  it('on the ten bikes the eighteen worked out stay, and only the difference moves', () => {
+    const B = PROBLEMS.more, from = kept('more');
+    expect(from).toBe(18);
+    expect(lands(from, B)).toEqual({ full: 9, half: false, bare: 1, extra: 0, inFront: 0 });
+    for (const k of ASKED) if (k !== 'more') expect(kept(k), k).toBe(0);
+    for (let n = 0; n <= 40; n++) {
+      const m = moves(from, n), a = spots(from, B), b = spots(n, B);
+      expect(from + m.out - m.back, `${n}`).toBe(n);
+      // what stays is where it was: the shorter landing is the start of the longer one
+      const [short, long] = n >= from ? [a, b] : [b, a];
+      expect(long.slice(0, short.length), `${n}`).toEqual(short);
+    }
+    expect(moves(from, 22)).toEqual({ out: 4, back: 0 });
+    expect(lands(22, B)).toMatchObject({ full: 10, bare: 0, extra: 2, inFront: 2 });
+    expect(moves(from, 12)).toEqual({ out: 0, back: 6 });
+    expect(lands(12, B)).toMatchObject({ full: 6, bare: 4, extra: 0 });
   });
 });
 
@@ -55,6 +75,14 @@ describe('the two wrong ideas', () => {
     expect(lands(10, PROBLEMS.buddy)).toMatchObject({ full: 5, half: false, bare: 3 });
     expect(isBuddyIdea(9, PROBLEMS.first)).toBe(true);
     expect(isBuddyIdea(14, PROBLEMS.first)).toBe(false);
+  });
+  it('on every part the child is asked, the buddy\'s idea is not enough wheels, as its reason says', () => {
+    expect(ASKED.map(k => buddyThinks(PROBLEMS[k]))).toEqual([9, 11, 12, 10]);
+    for (const k of ASKED) {
+      const b = PROBLEMS[k];
+      expect(isBuddyIdea(b + GROUP, b), k).toBe(true);
+      expect(meaning(buddyThinks(b), b).kind, k).toBe('few');
+    }
   });
   it('Pebble says two numbers at the third bike, so 6 bikes are counted to 14 and 2 wheels are over', () => {
     const c = palCount(PROBLEMS.pal);
