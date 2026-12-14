@@ -1893,6 +1893,56 @@ export const BEAT_LINES: Line[] = [
   ep("ep.halves.check.quarter", "Yes. The sandwich has 4 parts the same size, so each part is one quarter of it.", "[happy, proud] Yes. The sandwich has four parts the same size, so each part is one quarter of it."),
   ep("ep.halves.check.half", "Look again. One half is one of 2 parts the same size. This sandwich has 4, so each part is one quarter of it.", "[lightly, kindly] Look again. One half is one of two parts the same size. This sandwich has four, so each part is one quarter of it."),
   ep("ep.halves.slip.off", "The knife can only cut the food. Tap where it should go.", "[lightly, kindly] The knife can only cut the food. Tap where it should go."),
+  // The 2s (math/beats/twosLesson.ts, voice key twos): Pebble Tortoise makes wheels for toy bikes, two for each bike.
+  ep("ep.twos.intro", "This is Pebble Tortoise, who builds toy bikes. Every bike needs 2 wheels.", "[calm, warm] This is Pebble Tortoise, who builds toy bikes. Every bike needs two wheels."),
+  ep("ep.twos.need", "Pebble must make just enough wheels. Too few, and a bike can't roll. Too many, and some are left over.", "[calm, warm] Pebble must make just enough wheels. Too few, and a bike can't roll. Too many, and some are left over."),
+  ep("ep.twos.demo", "Here are 4 bikes. Pebble gives each 2 wheels, counting by twos. 2, 4, 6, 8.", "[clearly] Here are four bikes. Pebble gives each two wheels, counting by twos. Two. Four. Six. Eight."),
+  ep("ep.twos.demo.groups", "4 bikes with 2 wheels each are 4 groups of 2. We call that 4 times 2.", "[clearly] Four bikes with two wheels each are four groups of two. We call that four times two."),
+  ep("ep.twos.demo.double", "4 front wheels. 4 back wheels. 4 and 4 make 8. So 4 times 2 is a double.", "[clearly] Four front wheels. Four back wheels. Four and four make eight. So four times two is a double."),
+  ep("ep.twos.turn", "Pebble has built 7 more bikes. They need wheels too.", "[warm] Pebble has built seven more bikes. They need wheels too."),
+  ep("ep.twos.how", "How many wheels do these bikes need?", "[curious] How many wheels do these bikes need?"),
+  ep("ep.twos.try.you", "You said {n}. Let's make {n} wheels, and put 2 on each bike.", "[curious] Let's make the number of wheels you said, and put two on each bike."),
+  ep("ep.twos.right", "Your {n} wheels fit. Every bike has 2 wheels. None are left over.", "[happy, proud] Your wheels fit. Every bike has two wheels. None are left over."),
+  ep("ep.twos.few", "Your {n} wheels weren't enough. Look, not every bike has 2 wheels, so the bikes need more than that.", "[lightly, kindly] Your wheels weren't enough. Look, not every bike has two wheels, so the bikes need more than that."),
+  ep("ep.twos.over", "Your {n} wheels were too many. Look, not every wheel has a bike, so the bikes need fewer than that.", "[lightly, kindly] Your wheels were too many. Look, not every wheel has a bike, so the bikes need fewer than that."),
+  ep("ep.twos.try.zero", "You said 0. So Pebble makes no wheels.", "[lightly, kindly] You said zero. So Pebble makes no wheels."),
+  ep("ep.twos.zero", "With no wheels, not one bike can roll. The bikes need more than 0.", "[lightly, kindly] With no wheels, not one bike can roll. The bikes need more than zero."),
+  ep("ep.twos.plus.why", "7 and 2 more is not enough. Every one of the 7 bikes needs 2 wheels, so it's 7 groups of 2.", "[lightly, kindly] Seven and two more is not enough. Every one of the seven bikes needs two wheels, so it is seven groups of two."),
+  ep("ep.twos.count", "Let's count by twos, since each bike adds 2 wheels. Tap each bike to give it 2 wheels.", "[warm] Let's count by twos, since each bike adds two wheels. Tap each bike to give it two wheels."),
+  ep("ep.twos.count.end", "Our count by twos ended on 14. 7 bikes need 14 wheels.", "[warm] Our count by twos ended on fourteen. Seven bikes need fourteen wheels."),
+  ep("ep.twos.front", "Here's a quicker way. Each bike has a front wheel, by the handlebars. Tap a front wheel.", "[warm] Here's a quicker way. Each bike has a front wheel, by the handlebars. Tap a front wheel."),
+  ep("ep.twos.slip.back", "That's a back wheel. A front wheel is by the handlebars.", "[lightly, kindly] That's a back wheel. A front wheel is by the handlebars."),
+  ep("ep.twos.slip.done", "That bike already has 2 wheels. Tap a bike with none.", "[lightly, kindly] That bike already has two wheels. Tap a bike with none."),
+  ep("ep.twos.double.7", "7 front wheels. 7 back wheels too. 7 and 7 make 14. So 7 times 2 is a double.", "[clearly] Seven front wheels. Seven back wheels too. Seven and seven make fourteen. So seven times two is a double."),
+  ep("ep.twos.try.buddy", "Here are 8 bikes. Your buddy thinks 8 times 2 is 8 + 2. Let's try 10 wheels.", "[curious] Here are eight bikes. Your buddy thinks eight times two is eight plus two. Let's try ten wheels."),
+  ep("ep.twos.buddy.few", "Look. 5 bikes got 2 wheels. 3 bikes got none.", "[lightly, kindly] Look. Five bikes got two wheels. Three bikes got none."),
+  ep("ep.twos.buddy.ask", "So what does 8 times 2 mean?", "[curious] So what does eight times two mean?"),
+  ep("ep.twos.buddy.groups", "Yes. 8 times 2 is 8 groups of 2, 2 wheels for each bike, not 8 + 2.", "[happy, proud] Yes. Eight times two is eight groups of two, two wheels for each bike, not eight plus two."),
+  ep("ep.twos.buddy.plus", "Look again. 8 + 2 gave just 10 wheels, so 3 bikes got none. 8 times 2 is 8 groups of 2, 2 wheels for each bike.", "[lightly, kindly] Look again. Eight plus two gave just ten wheels, so three bikes got none. Eight times two is eight groups of two, two wheels for each bike."),
+  ep("ep.twos.buddy.double", "So the bikes with none get their wheels. 8 front wheels. 8 back wheels. 8 and 8 make 16.", "[clearly] So the bikes with none get their wheels. Eight front wheels. Eight back wheels. Eight and eight make sixteen."),
+  ep("ep.twos.try.pal", "Here are 6 bikes. Pebble counts their wheels by twos. 2, 4, 6, 8, 10, 12, 14. Let's try Pebble's 14.", "[curious] Here are six bikes. Pebble counts their wheels by twos. Two. Four. Six. Eight. Ten. Twelve. Fourteen. Let's try Pebble's fourteen."),
+  ep("ep.twos.pal.over", "2 wheels are left over, so 14 is too many.", "[lightly, kindly] Two wheels are left over, so fourteen is too many."),
+  ep("ep.twos.pal.ask", "Look at Pebble's numbers. Tap the bike where the count went wrong.", "[curious] Look at Pebble's numbers. Tap the bike where the count went wrong."),
+  ep("ep.twos.pal.hint", "That bike has just one number. Look for a bike with 2 numbers.", "[lightly, kindly] That bike has just one number. Look for a bike with two numbers."),
+  ep("ep.twos.pal.found", "Yes, this bike got 2 numbers, 6 and 8. Each bike gets one number, so Pebble counted a bike too many.", "[happy, proud] Yes, this bike got two numbers, six and eight. Each bike gets one number, so Pebble counted a bike too many."),
+  ep("ep.twos.pal.look", "Look at this bike. It got 2 numbers, 6 and 8. Each bike gets one number, so Pebble counted a bike too many.", "[lightly, kindly] Look at this bike. It got two numbers, six and eight. Each bike gets one number, so Pebble counted a bike too many."),
+  ep("ep.twos.pal.double", "A double needs no long count. 6 front wheels. 6 back wheels. 6 and 6 make 12.", "[warm] A double needs no long count. Six front wheels. Six back wheels. Six and six make twelve."),
+  ep("ep.twos.alone", "Here are 9 bikes. Work out their wheels by yourself.", "[warm] Here are nine bikes. Work out their wheels by yourself."),
+  ep("ep.twos.alone.right", "Your {n} wheels fit, and you found that by yourself.", "[happy, proud] Your wheels fit, and you found that by yourself."),
+  ep("ep.twos.alone.again", "The wheels come off. Have another go.", "[warm] The wheels come off. Have another go."),
+  ep("ep.twos.alone.then", "Your {n} wheels fit. You worked it out by yourself.", "[happy, proud] Your wheels fit. You worked it out by yourself."),
+  ep("ep.twos.alone.why", "9 front wheels. 9 back wheels. 9 and 9 make 18, so 9 times 2 is 18.", "[clearly] Nine front wheels. Nine back wheels. Nine and nine make eighteen, so nine times two is eighteen."),
+  ep("ep.twos.alone.more", "Pebble builds one more bike. Now how many wheels do 10 bikes need?", "[curious] Pebble builds one more bike. Now how many wheels do ten bikes need?"),
+  ep("ep.twos.alone.more.right", "Yes, by yourself. One more bike needs 2 more wheels. 18 and 2 make 20.", "[happy, proud] Yes, by yourself. One more bike needs two more wheels. Eighteen and two make twenty."),
+  ep("ep.twos.more.why", "One more bike needs 2 more wheels. 18 and 2 make 20, so 10 bikes need 20 wheels.", "[lightly, kindly] One more bike needs two more wheels. Eighteen and two make twenty, so ten bikes need twenty wheels."),
+  ep("ep.twos.sum.7", "We can write that with numbers. 7 groups of 2 is 7 × 2 = 14.", "[clearly] We can write that with numbers. Seven groups of two is seven times two, fourteen."),
+  ep("ep.twos.sum.add.7", "7 front wheels. 7 back wheels. 7 + 7 = 14. Times 2 is a double.", "[clearly] Seven front wheels. Seven back wheels. Seven plus seven is fourteen. Times two is a double."),
+  ep("ep.twos.sum.9", "We can write that with numbers. 9 groups of 2 is 9 × 2 = 18.", "[clearly] We can write that with numbers. Nine groups of two is nine times two, eighteen."),
+  ep("ep.twos.sum.add.9", "9 front wheels. 9 back wheels. 9 + 9 = 18. Times 2 is a double.", "[clearly] Nine front wheels. Nine back wheels. Nine plus nine is eighteen. Times two is a double."),
+  ep("ep.twos.off", "You counted the wheels by twos, then found the double. Now Pebble makes just enough, and the bikes roll off to the friends.", "[happy, proud] You counted the wheels by twos, then found the double. Now Pebble makes just enough, and the bikes roll off to the friends."),
+  ep("ep.twos.off.we", "We counted the wheels by twos, and you found the double. Now Pebble makes just enough, and the bikes roll off to the friends.", "[happy, proud] We counted the wheels by twos, and you found the double. Now Pebble makes just enough, and the bikes roll off to the friends."),
+  ep("ep.twos.check", "Here are 8 bikes for Pebble's friends. Every bike needs 2 wheels.", "[calm, warm] Here are eight bikes for Pebble's friends. Every bike needs two wheels."),
+  ep("ep.twos.next.show", "8 front wheels. 8 back wheels. 8 and 8 make 16, so 8 × 2 = 16.", "[clearly] Eight front wheels. Eight back wheels. Eight and eight make sixteen, so eight times two is sixteen."),
 ];
 
 /** The count words, one, two, three: heard as each thing is touched and counted (the counting lesson's cookies).
@@ -1907,7 +1957,7 @@ export const countWord = (n: number) => `n.${n}`;
  *  lines are not in the new voice yet hears the count words kept from the earlier voice (nb.1, nb.2 ...).
  *  A lesson's voice key goes in NEW_VOICE when its lines are recorded again. When every beat lesson is there,
  *  the nb.* clips, this set, OLD_COUNT_WORDS and countWordFor all go. */
-export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton', 'twin', 'nine', 'bridge', 'bars', 'back', 'dback', 'count', 'share', 'crate', 'eq', 'ten', 'teen', 'fromten', 'think', 'level', 'halves']);
+export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton', 'twin', 'nine', 'bridge', 'bars', 'back', 'dback', 'count', 'share', 'crate', 'eq', 'ten', 'teen', 'fromten', 'think', 'level', 'halves', 'twos']);
 export const OLD_COUNT_WORDS: Line[] = COUNT_WORDS.map((l): Line => ({ ...l, id: l.id.replace('n.', 'nb.') }));
 /** the count word a lesson hears when its world asks for one (`key`: the lesson's voice key) */
 export const countWordFor = (key: string, id: string) => (NEW_VOICE.has(key) ? id : id.replace(/^n\.(\d+)$/, 'nb.$1'));
