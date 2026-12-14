@@ -30,6 +30,7 @@
   import PathNextButton from '../../path/PathNextButton.svelte';
   import { pathNext, startPathNext, type PathNext } from '../../path/next';
   import type { BeatLesson, Choice, Cue, Notes, Pin, Teller, World } from './types';
+  import { lineHold } from './hold';
 
   type Props = { lesson: BeatLesson<World>; embedded?: boolean; check?: boolean; onclose: () => void; onpractice?: () => void };
   let { lesson, embedded = false, check = false, onclose, onpractice }: Props = $props();
@@ -92,7 +93,7 @@
     const t0 = P.elapsed();
     let over = false;
     const whole = (async () => {
-      await Promise.race([say(id, { important: true, caption: false }), sleep(2500 + line.length * 95)]);
+      await Promise.race([say(id, { important: true, caption: false }), sleep(lineHold(line))]);
       if (game.settings.voice === false) await sleep(Math.max(0, Math.max(1500, line.length * 55) - (P.elapsed() - t0)));
     })();
     void whole.finally(() => { over = true; });

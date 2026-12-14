@@ -7,12 +7,17 @@
 // each bag's place. Numbers stand on the things: x on each bag, the count of the loose weights, the count on
 // the other side, each pile's count; the colours match the equation written at the end (bags, loose weights,
 // the other side).
+// Keep It Level (math/beats/levelLesson.ts) uses it with `box: true`: one taped box in place of the bags, a "?"
+// on its label until the end, a row of boxes in the opening and the ending, and its own jobs for the hands. Every
+// addition for it is behind that option or a call of its own, so Mystery Bags plays as before.
 import * as THREE from 'three';
 import { stage } from './stage';
 import { SceneWaits } from './sceneWaits';
 import type { EpisodeScene } from './episodeScene';
 import type { Pin } from '../math/beats/types';
 import type { EquationWorld } from '../math/beats/equationLesson';
+import type { LevelWorld } from '../math/beats/levelLesson';
+import { OnceEach } from './slips';
 import { xOf, type Eq, type Part } from '../math/beats/equation';
 import { bSfx } from '../math/beats/sounds';
 
@@ -23,6 +28,8 @@ const PIVOT = 46, POST = 16, TILT = 0.15;
 /** a weight and a bag (on a phone the weights are a quarter bigger, and spaced to match: at the same size they
  *  were 12 px across at 390 px wide) */
 const BR = 25, BH = 55;
+/** a taped box's width (Keep It Level) */
+const BOX = 46;
 const TALL = typeof innerWidth === 'number' && innerWidth < innerHeight;
 const WR = TALL ? 12.5 : 10, WH = TALL ? 15 : 13;
 /** how far apart weights stand: in a stack in a bag's place, loose on a pan, in a pile on the table; bags in a row */
@@ -53,12 +60,17 @@ type Item = {
   pos: THREE.Vector3; from: THREE.Vector3; t0: number; dur: number; landed: boolean;
   /** lit since this second (a line is talking about it), and see-through (the what-if of one bag alone) */
   lit?: number; ghost?: boolean;
+  /** shaken since this second (a touch on something that must stay) */
+  shake?: number;
 };
 /** what a line can light: every bag, one bag, the loose weights, everything on a side, the weights in one bag's place, the pile taken off the bags' side */
 export type Lit = 'bags' | 'bag' | 'loose' | 'left' | 'right' | 'guess' | 'pileL' | 'pileR' | 'pile';
-type Job = { from: 'left' | 'both'; done: () => void };
+type Job = { from: 'left' | 'both' | 'right'; done: () => void; wrong?: number };
+/** the lines a box lesson's kit says once each when a hand goes wrong: a touch on the box, a touch on the other
+ *  side's weights while the loose ones come off, the other side taken lighter than the side with the box */
+export type BoxSlips = { box?: string; wait?: string; over?: string };
 
-export class BalanceKit implements EquationWorld {
+export class BalanceKit implements EquationWorld, LevelWorld {
   readonly root = new THREE.Group();
   pins: Pin[] = [];
   onChange: (() => void) | null = null;
@@ -94,8 +106,23 @@ export class BalanceKit implements EquationWorld {
   private ray = new THREE.Raycaster();
   private geo: Record<string, THREE.BufferGeometry> = {};
   private mat: Record<string, THREE.Material> = {};
+  /** taped boxes in place of the bags (Keep It Level), and whether their labels show "?" yet */
+  private box: boolean;
+  private labelled = false;
+  /** (box mode) what the beam answers to while a try's weights and the box change places: it holds still */
+  private hold: { l: number; r: number } | null = null;
+  /** (box mode) the other side's number is hidden while it fills, and appears whole when its weights are set out */
+  private hush = false;
+  private slips: BoxSlips;
+  private once = new OnceEach(id => this.onWord?.(id));
+  /** the slip lines it may say (only with `slips`) */
+  readonly words?: readonly string[];
+  onWord: ((id: string) => void) | null = null;
+  onStuck: (() => void) | null = null;
 
-  constructor(private sc: EpisodeScene) {
+  constructor(private sc: EpisodeScene, o: { box?: boolean; slips?: BoxSlips } = {}) {
+    this.box = !!o.box; this.slips = o.slips ?? {};
+    if (o.slips) this.words = Object.values(o.slips).filter((id): id is string => !!id);
     sc.root.add(this.root);
     this.root.add(this.scale);
     // (the friends and the corner props keep clear of the balance)
@@ -125,6 +152,9 @@ export class BalanceKit implements EquationWorld {
       knob: new THREE.CylinderGeometry(3.6, 4.4, 4, 14).translate(0, WH + 2, 0),
       bag: new THREE.LatheGeometry(bag, 28),
       tie: new THREE.TorusGeometry(7.6, 1.6, 8, 20).rotateX(Math.PI / 2).translate(0, 48, 0),
+      // (a box: a cube about a bag's width, and a strip of tape over its lid from front to back)
+      box: new THREE.BoxGeometry(BOX, BOX * 0.95, BOX).translate(0, BOX * 0.475, 0),
+      tape: new THREE.BoxGeometry(12, 2.4, BOX + 2).translate(0, BOX * 0.95 + 1, 0),
     };
     this.buildScale();
   }
@@ -241,7 +271,7 @@ export class BalanceKit implements EquationWorld {
   }
   private make(kind: 'bag' | 'weight', where: Where, i = 0, delay = 0): Item {
     const g = new THREE.Group();
-    const m = kind === 'bag' ? [new THREE.Mesh(this.geo.bag, this.mat.sack), new THREE.Mesh(this.geo.tie, this.mat.cord)] : [new THREE.Mesh(this.geo.weight, this.mat.brass), new THREE.Mesh(this.geo.knob, this.mat.brass)];
+    const m = kind === 'bag' ? (this.box ? [new THREE.Mesh(this.geo.box, this.mat.sack), new THREE.Mesh(this.geo.tape, this.mat.cord)] : [new THREE.Mesh(this.geo.bag, this.mat.sack), new THREE.Mesh(this.geo.tie, this.mat.cord)]) : [new THREE.Mesh(this.geo.weight, this.mat.brass), new THREE.Mesh(this.geo.knob, this.mat.brass)];
     for (const x of m) { x.castShadow = true; x.receiveShadow = true; g.add(x); }
     g.scale.setScalar(this.s);
     const it: Item = { kind, g, where, slot: 0, i, grp: -1, pos: new THREE.Vector3(), from: new THREE.Vector3(), t0: this.now + delay, dur: 0.5, landed: false };
@@ -267,8 +297,11 @@ export class BalanceKit implements EquationWorld {
     const bags = this.items.filter(o => o.kind === 'bag' && o.where !== 'gone');
     bags.forEach((b, k) => {
       // (in the opening a bag has no x until the words say it's written: first a "?" on one bag, the question)
-      const text = b.i < this.named ? (b.g.userData.tag as string | undefined) ?? 'x' : this.asked && b.i === 0 ? '?' : null;
-      if (text != null && !b.ghost) out.push({ id: `tag${k}`, text, kind: 'tick', big: true, c: 'b', hot: this.hot.has(`bag${b.i}`), at: () => b.pos.clone().add(new THREE.Vector3(0, BH * 0.45 * this.s, BR * 1.05 * this.s)) });
+      // (a box's label: nothing until the words give the labels, then "?" until its number is written; never an x)
+      const text = this.box ? (b.g.userData.tag as string | undefined) ?? (this.labelled ? '?' : null)
+        : b.i < this.named ? (b.g.userData.tag as string | undefined) ?? 'x' : this.asked && b.i === 0 ? '?' : null;
+      const front = this.box ? new THREE.Vector3(0, BOX * 0.45, BOX * 0.55) : new THREE.Vector3(0, BH * 0.45, BR * 1.05);
+      if (text != null && !b.ghost) out.push({ id: `tag${k}`, text, kind: 'tick', big: true, c: 'b', hot: this.hot.has(`bag${b.i}`), at: () => b.pos.clone().add(front.clone().multiplyScalar(this.s)) });
     });
     const count = (id: string, where: Where, c: Pin['c'], at: () => THREE.Vector3, hide0 = true, text?: string) => {
       const n = this.of(where).filter(o => o.grp < 0).length;
@@ -277,7 +310,7 @@ export class BalanceKit implements EquationWorld {
     if (!this.imagine) count('loose', 'L', 'a', () => this.at(MID - ARM, PAN_Y + PR + 6, this.panH(0)));
     // (the other side's count shows 0 while the bags are still there, but not on a balance that stands empty)
     const empty = !this.items.some(o => o.where === 'L' || o.where === 'swap');
-    if (!this.parts) count('right', 'R', 'c', () => this.at(MID + ARM, PAN_Y + PR + 6, this.panH(1)), empty || this.filling, this.imagine ? '?' : undefined);
+    if (!this.parts && !this.hush) count('right', 'R', 'c', () => this.at(MID + ARM, PAN_Y + PR + 6, this.panH(1)), empty || this.filling, this.imagine ? '?' : undefined);
     // (on a phone each pile's count stands behind its outer end, inside the screen's edge)
     count('pileL', 'pileL', 'ink', () => TALL ? this.at(MID - ARM - 60, PILE_Y - 46, 8) : this.at(MID - ARM + 92, PILE_Y - 10, 8));
     count('pileR', 'pileR', 'ink', () => TALL ? this.at(MID + ARM + 60, PILE_Y - 46, 8) : this.at(MID + ARM + 92, PILE_Y - 10, 8), !this.zero);
@@ -310,17 +343,18 @@ export class BalanceKit implements EquationWorld {
     await this.wait(600 + this.e.q * 100);
   }
   async fillRight(quick = false) {
-    this.filling = false;
+    this.filling = false; this.hush = this.box;
     // the other side fills one weight at a time, and the balance comes level only at the last
     // (`quick`: a later balance, set out while its line tells it. The weights go on fast enough that the last one
     // lands as the line ends, rule 45: 21 of them took 4.7 s, and the last 3 s of that were watched in silence)
     for (let i = 0; i < this.e.r; i++) { this.make('weight', 'R', 0, 0); this.changed(); await this.wait(i < this.e.r - 3 ? (quick ? 70 : 150) : (quick ? 260 : 380)); }
     await this.wait(quick ? 600 : 900);
+    if (this.hush) { this.hush = false; this.changed(); }
   }
 
   // ---------- the pictures that go with a line (Teller.sayWith): what the words say, shown as they're said ----------
   /** nothing lit, nothing imagined: the balance as it really is */
-  private plain() {
+  plain() {
     this.totalN = null; this.zero = false; this.imagine = false; this.line = null; this.hot.clear();
     this.level.visible = false;
     for (const r of this.rings) r.half.visible = false;
@@ -395,7 +429,7 @@ export class BalanceKit implements EquationWorld {
     await this.takeRight(this.e.q);
   }
   async scaleOut() {
-    this.job = null; this.parts = 0; this.swapN = 0; this.plain();
+    this.job = null; this.parts = 0; this.swapN = 0; this.hold = null; this.plain();
     this.items.forEach((it, k) => this.send(it, 'gone', k * 0.015, 0.5));
     this.changed();
     await this.wait(900);
@@ -404,6 +438,9 @@ export class BalanceKit implements EquationWorld {
     this.changed();
   }
   async swapIn(n: number) {
+    // (a taped box: the beam holds still while the box lifts and the weights land, so a right number never tips it
+    // on the way; with nothing coming, the side goes up as the box goes)
+    if (this.box && n > 0) this.hold = this.sides();
     this.swapN = n;
     this.of('L', 'bag').forEach((b, k) => this.send(b, 'park', k * 0.08, 0.6));
     this.changed();
@@ -412,9 +449,12 @@ export class BalanceKit implements EquationWorld {
     for (let i = 0; i < this.e.p; i++) for (let k = 0; k < shown; k++) { const w = this.make('weight', 'swap', i, 0.05 * k + i * 0.15); w.slot = k; }
     this.changed();
     await this.wait(900 + shown * 60 + this.e.p * 150);
+    this.hold = null;
     await this.wait(900);
   }
   async swapBack() {
+    // (a taped box: the beam holds still until the box is back on its pan)
+    if (this.box) this.hold = this.sides();
     this.of('swap').forEach((w, k) => this.send(w, 'gone', k * 0.01, 0.45));
     this.swapN = 0; this.totalN = null; this.level.visible = false;
     this.changed();
@@ -423,8 +463,9 @@ export class BalanceKit implements EquationWorld {
     this.of('park', 'bag').forEach((b, k) => this.send(b, 'L', k * 0.08, 0.6));
     this.changed();
     await this.wait(1100);
+    if (this.hold) { this.hold = null; this.onChange?.(); }
   }
-  takeOff(from: 'left' | 'both') {
+  takeOff(from: 'left' | 'both' | 'right') {
     return new Promise<void>(res => { this.job = { from, done: res }; this.changed(); });
   }
   async takeRight(n: number) {
@@ -511,7 +552,16 @@ export class BalanceKit implements EquationWorld {
     const row = () => font() * 1.1 + 22 + 34;
     // (on a phone the stack stands further forward, on the empty front of the table: over the balance it ran up
     // under the words at the top, seen at 390x844)
-    const base = () => innerWidth < 760 ? PILE_Y + 70 : PAN_Y + 30;
+    // A box stays on its balance while its lines are written, so on a phone its stack stands lower still, under the
+    // piles in front of the pans: at PILE_Y + 70 it covered the box, its label and the other side's weights at
+    // 390x844 just as the words said "the box hangs level with five". Its top row ends a little below the piles,
+    // and the stack never comes down onto the Next button.
+    const base = () => {
+      if (!(this.box && innerWidth < 760)) return innerWidth < 760 ? PILE_Y + 70 : PAN_Y + 30;
+      const a = this.screenOf(this.at(MID, PILE_Y, 0)).y, b = this.screenOf(this.at(MID, PILE_Y + 100, 0)).y;
+      const want = Math.max(0, Math.min(34 + (n - 1) * row() + font() * 0.55 + 30, innerHeight - 90 - a));
+      return PILE_Y + (want * 100) / Math.max(1, b - a);
+    };
     const up = (px: number) => { const a = this.screenOf(this.at(MID, base(), 0)), b = this.screenOf(this.at(MID, base(), 100)); return (px * 100) / Math.max(1, a.y - b.y); };
     const out: Pin[] = lines.flatMap((l, k): Pin[] => [
       { id: `sum${k}`, text: l.parts.map(p => p.t).join(' '), kind: 'sum', parts: l.parts, at: () => this.at(MID, base(), up(34 + (n - 1 - k) * row())) },
@@ -538,10 +588,73 @@ export class BalanceKit implements EquationWorld {
     for (const b of bags) this.hot.delete(`bag${b.i}`);
     this.changed();
   }
+  // ---------- Keep It Level's own (box: true) ----------
+  /** the opening and the ending: `n` taped boxes come to stand on the table in a row, one after the other */
+  async boxesOut(n: number) {
+    for (const it of this.items) it.g.removeFromParent();
+    this.items = []; this.parts = 0; this.swapN = 0; this.plain();
+    for (let i = 0; i < n; i++) this.make('bag', 'row', i, i * 0.35);
+    this.changed();
+    await this.wait(600 + n * 350);
+  }
+  /** "?" on every box's label; or numbers written on the row's labels one after the other (null: that one stays) */
+  async labels(what: '?' | (number | null)[]) {
+    const row = this.of('row', 'bag');
+    if (what === '?') { this.labelled = true; row.forEach(b => this.hot.add(`bag${b.i}`)); this.changed(); await this.wait(LIT * 1000); row.forEach(b => this.hot.delete(`bag${b.i}`)); this.changed(); return; }
+    for (const [k, b] of row.entries()) {
+      if (what[k] == null) continue;
+      b.g.userData.tag = String(what[k]); bSfx.tick(k); this.hot.add(`bag${b.i}`); this.changed();
+      await this.wait(450);
+      this.hot.delete(`bag${b.i}`); this.changed();
+    }
+  }
+  /** the row of boxes lifts away */
+  async away() {
+    this.of('row', 'bag').forEach((b, k) => this.send(b, 'gone', k * 0.12, 0.6));
+    this.changed();
+    await this.wait(900);
+    this.items = this.items.filter(o => { if (o.where === 'gone') { o.g.removeFromParent(); return false; } return true; });
+    this.changed();
+  }
+  /** a new balance's box goes onto its side: the first box of the row, if a row stands (the others lift away),
+   *  else one comes down onto the pan. Its loose weights come with looseOn, the other side with fillRight */
+  async boxOn(e: Eq) {
+    const row = this.of('row', 'bag'), keep = row[0];
+    for (const it of this.items) if (it !== keep && !row.includes(it)) it.g.removeFromParent();
+    this.items = this.items.filter(o => o === keep || row.includes(o));
+    this.parts = 0; this.swapN = 0; this.plain();
+    this.e = e; this.x = xOf(e); this.filling = true;
+    row.slice(1).forEach((b, k) => this.send(b, 'gone', k * 0.1, 0.6));
+    if (keep) { keep.i = 0; this.send(keep, 'L', 0, 0.7); } else this.make('bag', 'L', 0);
+    this.changed();
+    await this.wait(900);
+    this.items = this.items.filter(o => { if (o.where === 'gone') { o.g.removeFromParent(); return false; } return true; });
+  }
+  /** one loose weight off the side with the box and one off the other side at the same moment, `n` times: both
+   *  land together, so the beam stays level throughout (`over`: the seconds the pairs are spread over, at least
+   *  half a second apart; without it, 0.7 s apart) */
+  async offPairs(n: number, over = 0) {
+    const gap = over ? Math.max(500, (over * 1000) / Math.max(1, n)) : 700;
+    for (let i = 0; i < n; i++) {
+      const l = this.of('L').at(-1), r = this.of('R').at(-1);
+      if (l) this.send(l, 'pileL', 0, 0.6);
+      if (r) this.send(r, 'pileR', 0, 0.6);
+      this.changed();
+      await this.wait(i < n - 1 ? gap : 900);
+    }
+  }
+  /** the loose weights lift off the side with the box by themselves, one at a time, and nothing off the other
+   *  side: the beam tips as they land (`over`: the seconds it may take) */
+  async looseOff(over = 0) {
+    const ws = this.of('L'), gap = Math.max(300, (over * 1000) / Math.max(1, ws.length));
+    for (const w of ws) { this.send(w, 'pileL', 0, 0.6); this.changed(); await this.wait(gap); }
+    await this.wait(700);
+  }
+
   finish() {
     const j = this.job; if (!j) return;
     for (const w of this.of('L')) this.send(w, 'pileL');
-    if (j.from === 'both') {
+    if (j.from !== 'left') {
       const want = this.of('L', 'bag').length * this.x;
       let have = this.of('R').length;
       while (have > want) { this.send(this.of('R').at(-1)!, 'pileR'); have--; }
@@ -557,6 +670,7 @@ export class BalanceKit implements EquationWorld {
     const j = this.job; if (!j) return [];
     const l = this.of('L');
     if (j.from === 'left') return l;
+    if (j.from === 'right') return [...this.of('R'), ...this.of('pileR')];
     return [...l, ...this.of('R'), ...this.of('pileR'), ...this.of('pileL')];
   }
   /** the weight a hint points at, and where it should go */
@@ -564,7 +678,7 @@ export class BalanceKit implements EquationWorld {
     const j = this.job; if (!j || this.held) return null;
     const l = this.of('L');
     if (l.length) return { it: l[0], to: this.at(MID - ARM, PILE_Y, 0) };
-    if (j.from !== 'both') return null;
+    if (j.from === 'left') return null;
     const want = this.of('L', 'bag').length * this.x, r = this.of('R');
     if (r.length > want) return { it: r[r.length - 1], to: this.at(MID + ARM, PILE_Y, 0) };
     const p = this.of('pileR')[0];
@@ -584,7 +698,7 @@ export class BalanceKit implements EquationWorld {
     if (kind === 'down') {
       let best: Item | null = null, bd = Math.max(46, innerWidth * 0.035);
       for (const it of this.draggable()) { const p = this.screenOf(it.pos), d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = it; } }
-      if (!best) return false;
+      if (!best) return this.box ? this.touchWrong(x, y, j, bd) : false;
       this.held = best; this.heldFrom = best.where; best.where = 'held'; best.landed = false; this.downAt = { x, y };
       bSfx.tick(1);
       this.changed();
@@ -600,26 +714,61 @@ export class BalanceKit implements EquationWorld {
     const fromPan = this.heldFrom === 'L' || this.heldFrom === 'R';
     let to: Where = this.heldFrom === 'L' ? 'pileL' : this.heldFrom === 'R' ? 'pileR' : this.heldFrom;
     if (!tapped && j.from === 'both' && !fromPan) { if (near(1)) to = 'R'; else if (near(0)) to = 'L'; }
+    if (!tapped && j.from === 'right' && !fromPan && near(1)) to = 'R';
     if (!tapped && fromPan && near(this.heldFrom === 'L' ? 0 : 1)) to = this.heldFrom;
     if (tapped && !fromPan && j.from === 'both') to = this.heldFrom === 'pileL' ? 'L' : 'R';
+    if (tapped && !fromPan && j.from === 'right') to = 'R';
     it.where = this.heldFrom;
     this.send(it, to, 0, 0.35);
     this.changed();
-    // done: no loose weights on the bags' side (and, for both sides, level)
+    // (a box lesson: one weight too many off the other side tips it the other way; the first time, its line)
+    if (this.box && j.from !== 'left' && to === 'pileR' && this.of('R').length < this.want()) { this.once.say(this.slips.over); this.wrong(j); }
+    this.doneSoon(j);
+    return true;
+  }
+  /** done: no loose weights on the bags' side (and, for both sides or the other side, level) */
+  private doneSoon(j: Job) {
     this.later(420, () => {
       if (this.job !== j) return;
       const { l, r } = this.sides();
       const left = this.of('L').length === 0 && !this.held;
       if (left && (j.from === 'left' || l === r)) { this.job = null; this.changed(); this.later(500, () => j.done()); }
     });
+  }
+  /** what the other side must hold to hang level with the side with the bags or box as it is now */
+  private want() { return this.of('L', 'bag').length * this.x + this.of('L').length; }
+  /** a box lesson: a touch on something that must stay. The box (any job), or the other side's weights while the
+   *  loose ones come off: it shakes, its line is said the first time, and it counts as a wrong move */
+  private touchWrong(x: number, y: number, j: Job, reach: number) {
+    let best: Item | null = null, bd = reach;
+    const stay = [...this.of('L', 'bag'), ...(j.from === 'left' ? [...this.of('R'), ...this.of('pileR')] : [])];
+    for (const it of stay) { const p = this.screenOf(it.kind === 'bag' ? it.pos.clone().add(new THREE.Vector3(0, BOX * 0.45 * this.s, 0)) : it.pos), d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = it; } }
+    if (!best) return false;
+    for (const it of best.kind === 'bag' ? [best] : [...this.of('R'), ...this.of('pileR')]) it.shake = this.now;
+    this.once.say(best.kind === 'bag' ? this.slips.box : this.slips.wait);
+    this.wrong(j);
     return true;
+  }
+  /** a wrong move in a job of the child's own: the second brings the hint hand, which moves one right weight itself
+   *  (and "Show me" comes at once) */
+  private wrong(j: Job) {
+    j.wrong = (j.wrong ?? 0) + 1;
+    if (j.wrong !== 2) return;
+    this.later(450, () => {
+      const h = this.job === j ? this.hint() : null;
+      if (!h) return;
+      this.send(h.it, h.it.where === 'L' ? 'pileL' : h.it.where === 'R' ? 'pileR' : 'R', 0, 0.7);
+      this.changed();
+      this.doneSoon(j);
+    });
+    this.onStuck?.();
   }
 
   // ---------- each frame ----------
   update(dt: number, t: number) {
     this.now = t;
     this.waits.tick(t);
-    const { l, r } = this.sides();
+    const { l, r } = this.hold ?? this.sides();
     // the beam swings on a spring toward what's really on each side
     const want = TILT * Math.max(-1, Math.min(1, (l - r) / 2.5));
     this.tiltV += ((want - this.tilt) * 40 - this.tiltV * 9) * Math.min(dt, 0.05);
@@ -643,6 +792,7 @@ export class BalanceKit implements EquationWorld {
         it.pos.y += Math.sin(Math.PI * e) * (it.kind === 'bag' ? 90 : 60) * this.s;
       }
       it.g.position.copy(it.pos);
+      if (it.shake != null && t - it.shake < 0.45) it.g.position.x += Math.sin((t - it.shake) * 42) * 4 * this.s * (1 - (t - it.shake) / 0.45);
       if (it.lit != null && t - it.lit > LIT) { it.lit = undefined; this.dress(it); }
       if (it.where === 'gone') it.g.scale.setScalar(this.s * (1 - clamp01(k)));
     }

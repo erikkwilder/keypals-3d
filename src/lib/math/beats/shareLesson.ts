@@ -92,89 +92,92 @@ type Told = { unfair: boolean; hint?: boolean; fair?: boolean };
 /** Which bar's worked answer: the lines carry that bar's own numbers. */
 type Key = 'eight' | 'twelve';
 
-/** The second of its line each picture comes at, read off the clip's own word times (Whisper, word by word): a
- *  line that is recorded again needs its seconds read again. Each is the moment the words in its comment begin. */
+/** The second of its line each picture comes at, read off the clip's own word times (Whisper, word by word, 0.2 s
+ *  added for the sound's start): a line that is recorded again needs its seconds read again. Each is the moment
+ *  the words in its comment begin. All read again on 7 Dec 2026, when the lesson was recorded in the new
+ *  narrator's voice. */
 const AT = {
-  // "Here is a plate" 0.0 / "Sharing is only fair if" 2.6 / "gets a piece the same size" 4.7 (the clip is 6.0 s long)
-  plates: [0.2, 2.6, 4.7],
+  // "Here is a plate" 0.2 / "Sharing is only fair if" 3.0 / "gets a piece the same size" 5.3 (the clip is 7.0 s long)
+  plates: [0.2, 3.0, 5.3],
   // (the pretend pieces stay through "You get to cut the bar for them" and go just before) "Tap between two
-  // squares" 1.9 / just before "Each cut" 5.1 / "cut makes one more piece" 5.4 / just before "and we stop" 7.1 /
-  // "when there are 4 pieces" 7.7 (8.8 s). They went at 0: the even pieces and their tick were up for under a second
-  cut: [1.5, 1.9, 4.5, 5.4, 6.9, 7.9],
-  // "The smallest piece" 3.9 / "than the biggest" 5.8 / "So one friend would get less" 7.3 (11.7 s)
-  unfair: [4.2, 5.9, 7.5],
-  // "are all the same size" 0.7 (6.1 s and 6.3 s)
-  fair: [0.7], fairTogether: [0.7],
-  // "The pieces go back together" 0.0 (7.4 s)
+  // squares" 2.4 / just before "Each cut" 5.1 / "cut makes one more piece" 5.4 / just before "and we stop" 6.8 /
+  // "there are four pieces" 8.0 (9.0 s). They went at 0: the even pieces and their tick were up for under a second
+  cut: [2.1, 2.4, 4.8, 5.4, 6.6, 8.0],
+  // "smallest piece" 4.3 / "the biggest" 5.9 / "So one friend would get less" 6.9 (11.0 s)
+  unfair: [4.3, 5.9, 7.1],
+  // "are all the same size" 0.8 and 1.0 (6.3 s and 6.4 s)
+  fair: [0.8], fairTogether: [1.0],
+  // "The pieces go back together" 0.2 (7.4 s)
   again: [0.1],
-  // (the pieces go back) / "so let's do it together in two steps" 4.1 / "First 2 pieces the same size" 6.9 /
-  // "then each of those into 2" 9.3 (10.9 s)
-  together: [0.1, 4.6, 7.2, 9.8],
-  // "Both halves" 0.0 (6.2 s)
+  // (the pieces go back) / "so let's do it together in two steps" 4.4 / "First two pieces the same size" 6.9 /
+  // "then each of those into two" 8.9 (10.7 s)
+  together: [0.1, 4.6, 7.2, 9.4],
+  // "Both halves" 0.2 (6.4 s)
   halfYes: [0.2],
-  // "Each half" 3.2 / "is 4 squares long" 3.8 / just before "Then all 4 pieces" 8.0 / "pieces will be the same
-  // size" 8.9 (10.3 s); on the bar of 12: 2.8 / 3.4 / 8.0 / 8.7 (10.1 s)
-  quarter: { eight: [3.2, 4.0, 7.8, 8.8], twelve: [2.8, 3.6, 7.7, 8.6] },
-  // "These 4 pieces" 0.0, the "4" at 0.7 / "Each one is one of 4 equal pieces" 4.9 / "one fourth" 7.7 (10.2 s)
-  name: [0.6, 5.0, 7.6],
-  // "The 4 on the bottom" 0.0, the "4" at 0.4 / "The 1 on top" 5.1, the "1" at 5.3 (7.5 s)
-  nameWhy: [0.4, 5.2],
-  // "The pieces go back together" 0.0 / "2 and 2 and 2 make 6": each "2", at 4.0, 4.5 and 4.8 (10.9 s)
-  hint: [0.1, 4.0, 4.45, 4.8],
-  // the second hint: "The pieces go back together" / each "2" of "2 and 2 and 2 make 6"
-  hintAgain: [0.1, 2.6, 3.5, 3.8],
-  // "eats its third" 1.2 (8.7 s)
+  // "Each half" 4.0 / "is four squares long" 4.6 / just before "Then all four pieces" 9.5 / "pieces will be the
+  // same size" 10.5 (12.3 s); on the bar of 12: 4.2 / 4.8 / 9.7 / 10.7 (12.4 s)
+  quarter: { eight: [4.0, 4.8, 9.3, 10.5], twelve: [4.2, 5.0, 9.5, 10.7] },
+  // "These four pieces", the "four" at 0.6 / "Each one is one of four equal pieces" 6.1 / "one fourth" 9.6 (12.3 s)
+  name: [0.6, 6.1, 9.6],
+  // "The four on the bottom", the "four" at 0.4 / "The one on top", the "one" at 5.9 (8.6 s)
+  nameWhy: [0.4, 5.9],
+  // "The pieces go back together" 0.2 / "Two and two and two make six": each "two", at 4.2, 4.8 and 5.4 (12.0 s)
+  hint: [0.1, 4.2, 4.8, 5.4],
+  // the second hint: "The pieces go back together" / each "two" of "two and two and two make six" (7.8 s)
+  hintAgain: [0.1, 3.0, 3.5, 4.0],
+  // "eats its third" 1.2 (8.6 s)
   eat: [1.2],
-  // the second unfair cut's shorter line: "The smallest piece" / "than the biggest" / "So one friend would still get less"
-  unfairAgain: [2.0, 3.2, 5.0],
-  // "One fourth of this bar is 2 squares" / "like each of your pieces" / "1," / "1," / "3" / "and 3"
-  buddy: { yes: [4.5, 6.7, 9.6, 10.2, 10.5, 11.0], no: [2.3, 4.1, 7.5, 8.2, 8.7, 9.1] },
-  // "here it means the same bar" / "was shared by more friends" / "so each piece had to be smaller"
-  eighthWhy: [3.0, 4.0, 5.8],
-  // "This bar was cut into 3 equal pieces" / "so each piece is one third"
-  callWhy: [5.5, 8.9],
-  // "2 pieces on your plate" / "each one is one third of the bar" / "1 of the 3 equal pieces"
-  twoHave: [1.0, 2.7, 9.2],
-  // "Yours was cut into 3"
-  twoSix: [5.1],
-  // "counts the pieces you have" / "You have 2 thirds" / "so the top number is 2"
-  twoTop: [1.9, 3.7, 5.0],
+  // the second unfair cut's shorter line: "smallest piece" / "the biggest" / "So one friend would still get less" (8.9 s)
+  unfairAgain: [2.1, 3.8, 5.0],
+  // "One fourth of this bar is two squares" / "like each of your pieces" / "one," / "one," / "three" / "and three"
+  // (12.8 s and 11.8 s)
+  buddy: { yes: [4.2, 6.6, 8.9, 9.5, 10.0, 10.5], no: [2.1, 4.8, 7.5, 8.1, 8.6, 9.2] },
+  // "here it means the same bar" / "was shared by more friends" / "so each piece had to be smaller" (7.8 s)
+  eighthWhy: [2.7, 4.4, 6.1],
+  // "This bar was cut into three equal pieces" / "so each piece is one third" (10.3 s)
+  callWhy: [5.8, 8.5],
+  // "two pieces on your plate" / "each one is one third of the bar" / "one of the three equal pieces" (11.1 s)
+  twoHave: [0.8, 2.5, 9.2],
+  // "Yours was cut into three" (9.0 s)
+  twoSix: [4.7],
+  // "counts the pieces you have" / "You have two thirds" / "so the top number is two" (6.1 s)
+  twoTop: [1.1, 2.9, 4.5],
 
   // Rule 45: a movement begins while the narrator is saying the line about it, and the two end together. Each
   // is [the second of the line the move begins at, the seconds it may take]: the kit goes slower to fill them,
   // never quicker than usual.
-  // "Pebble made this chocolate bar" 2.8: the bar comes in (8.7 s)
-  intro: [2.8],
-  // the pieces go onto the plates and stand up. "Each piece goes onto a plate" 1.6, one piece about every second,
-  // and their lengths come at "so we can compare them" 5.8 (7.1 s) / "The pieces go onto the plates" 1.8 (4.4 s) /
-  // "They go onto the plates" 2.9 (5.0 s) / "The pieces go onto the 3 plates" 2.0 (4.6 s)
-  serve: { you: [1.6, 4.6], again: [1.8, 2.6], together: [2.9, 2.1], last: [2.0, 2.6] },
-  // "are all the same size" 1.0: the level line (3.9 s)
-  fairAgain: [1.0],
-  // a wrong cut closes up as the narrator turns from its two pieces to where the middle is: "4 and 4 make 8"
-  // 4.9 / "Each half has 4 squares" 4.6 / "6 and 6 make 12" 4.9 / "Each half has 6 squares" 4.8
-  no: { eight: { half: 4.9, quarter: 4.6 }, twelve: { half: 4.9, quarter: 4.8 } },
-  // "Your buddy cuts a bar the same size" 2.0, and the third cut is made as "into 4 pieces" ends, 4.9 (9.0 s)
-  tryBuddy: [2.0, 2.9],
-  // in the breath before "They stand up next to your fair ones" 2.7: the move takes 2.1 s and the clip is 4.4 s
-  tryTest: [2.3, 2.1],
-  // "Pebble cuts a bar" 2.9, cut under "into 8 equal pieces" 4.6 to 6.1, and one piece laid under a fourth at
-  // "and one of them stands next to your fourths" 6.2 (8.5 s)
-  tryPal: [2.9, 5.6],
-  // (the old bar leaves at 0 and the new one comes straight after it, under "a new bar with 6 squares") "This
-  // time 3 friends share it" 2.8: the plates (9.6 s)
-  last: [2.8],
-  // "see what your answer looks like" 0.2 (3.2 s: the move takes 3.1 to 3.5 s, so the piece lands just after the words)
-  tryName: [0.2, 3.0],
-  // "it goes on top of your piece" 4.6, landing at "on your plate" 6.1 (6.8 s)
-  tryGive: [4.6, 2.1],
-  // "Here is a bar just like it" 3.2, cut under "cut into 6 equal pieces" 4.9, and 2 pieces stood beside the
-  // plate under "and 2 of those pieces stand next to your plate" 6.4 (10.1 s)
-  trySix: [3.2, 6.9],
-  // "Each piece gets its name" 1.2 / 2.4: the names come onto the thirds
-  tryTwo: { right: 1.2, together: 2.4 },
-  // the next day: the bar at 0, the plates at "4 friends will share it" 2.6 (7.7 s)
-  check: [2.5],
+  // "Pebble made this chocolate bar" 2.4: the bar comes in (8.4 s)
+  intro: [2.4],
+  // the pieces go onto the plates and stand up. "Each piece goes onto a plate" 1.9, one piece about every second,
+  // and their lengths come at "so we can compare them" 6.1 (7.3 s) / "The pieces go onto the plates" 2.0 (4.5 s) /
+  // "They go onto the plates" 2.5 (5.5 s) / "The pieces go onto the three plates" 1.9 (5.6 s)
+  serve: { you: [1.9, 4.6], again: [2.0, 2.5], together: [2.5, 3.0], last: [1.9, 3.7] },
+  // "are all the same size" 0.8: the level line (4.2 s)
+  fairAgain: [0.8],
+  // a wrong cut closes up as the narrator turns from its two pieces to where the middle is: "Four and four make
+  // eight" 5.0 / "Each half has four squares" 5.2 / "Six and six make twelve" 4.9 / "Each half has six squares" 5.0
+  no: { eight: { half: 5.0, quarter: 5.2 }, twelve: { half: 4.9, quarter: 5.0 } },
+  // "Your buddy cuts a bar the same size" 2.4, and the third cut is made as "into four pieces" ends, 5.5 (9.4 s)
+  tryBuddy: [2.4, 3.1],
+  // in the breath before "They stand up next to your fair ones" 2.4: the move takes 2.1 s and the clip is 4.2 s
+  tryTest: [2.0, 2.1],
+  // "Pebble cuts a bar" 2.4, cut under "into eight equal pieces" 4.4 to 5.6, and one piece laid under a fourth at
+  // "and one of them stands next to your fourths" 6.2 (8.6 s)
+  tryPal: [2.4, 6.1],
+  // (the old bar leaves at 0 and the new one comes straight after it, under "a new bar with six squares") "This
+  // time three friends share it" 2.7: the plates (10.0 s)
+  last: [2.7],
+  // "see what your answer looks like" 0.2 (3.3 s: the move takes 3.1 to 3.5 s, so the piece lands just after the words)
+  tryName: [0.2, 3.1],
+  // "It goes on top of your piece" 5.2, landing at "on your plate" 7.2 (7.5 s)
+  tryGive: [5.2, 2.0],
+  // "Here is a bar just like it" 3.7, cut under "cut into six equal pieces" 5.5, and two pieces stood beside the
+  // plate under "and two of those pieces stand next to your plate" 7.4 (9.8 s)
+  trySix: [3.7, 6.1],
+  // "Each piece gets its name" 1.5 / 2.0: the names come onto the thirds
+  tryTwo: { right: 1.5, together: 2.0 },
+  // the next day: the bar at 0, the plates at "four friends will share it" 2.6 (7.6 s)
+  check: [2.6],
 };
 /** A stop kept on purpose (rule 45): pieces that have just lined up side by side are the moment of comparing, so
  *  they stand this long, ms, before the narrator says what they showed. */

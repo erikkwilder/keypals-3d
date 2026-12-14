@@ -14,14 +14,20 @@
  *  tray was full. `back`: while things went from a tray one at a time, `stay`: a thing that stays was tapped,
  *  `gone`: a thing that has gone already was tapped; while the thing where a count back first went wrong was
  *  looked for among the things that went, `find`: a thing still on the tray was tapped. `off`: while a whole tray
- *  was to be sent off with one tap, `blue`: the tray that stays was tapped. */
+ *  was to be sent off with one tap, `blue`: the tray that stays was tapped. `take`: while some things were to be
+ *  sent from the first tray with one tap, the other tray was tapped: `small`, the first time in the lesson (it has
+ *  too few); `again`, a shorter line for the first such tap on a later tray with no hint hand. `fill`: while the
+ *  first tray's empty paper cases were to be filled, `other`: an empty case on the other tray was tapped, `bun`: a
+ *  case that has a bun was tapped; `none`: a place with no case was tapped (in that job or in a find-it). */
 export type Slips = { drop?: Record<string, string>; twice?: string; count?: Record<string, string>; partner?: string; find?: Record<string, string>; match?: { first?: string; place?: string }; move?: { blue?: string; place?: string; full?: string };
-  back?: { stay?: string; gone?: string; find?: string }; off?: { blue?: string } };
+  back?: { stay?: string; gone?: string; find?: string }; off?: { blue?: string }; take?: { small?: string; again?: string };
+  fill?: { other?: string; bun?: string; none?: string } };
 
 /** every id in it, for the kit's `words` (the player keeps them on this computer with the lesson's lines) */
 export const slipIds = (s: Slips): string[] => [...Object.values(s.drop ?? {}), ...(s.twice ? [s.twice] : []), ...Object.values(s.count ?? {}), ...(s.partner ? [s.partner] : []), ...Object.values(s.find ?? {}),
   ...Object.values(s.match ?? {}).filter((id): id is string => !!id), ...Object.values(s.move ?? {}).filter((id): id is string => !!id),
-  ...Object.values(s.back ?? {}).filter((id): id is string => !!id), ...Object.values(s.off ?? {}).filter((id): id is string => !!id)];
+  ...Object.values(s.back ?? {}).filter((id): id is string => !!id), ...Object.values(s.off ?? {}).filter((id): id is string => !!id),
+  ...Object.values(s.take ?? {}).filter((id): id is string => !!id), ...Object.values(s.fill ?? {}).filter((id): id is string => !!id)];
 
 /** Hands each id on the first time it is asked for, and never again. */
 export class OnceEach {
