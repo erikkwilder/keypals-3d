@@ -939,6 +939,8 @@ export class EpisodeScene implements Controller {
     return p;
   }
   tickPoint(n: number): THREE.Vector3 { return this.linePoint(n).add(new THREE.Vector3(0, -0.02, this.plankDepth / 2 + 0.04)); }
+  /** the Glimmer hops to a point on the table, or back to its own place (null): a lesson's story sends it there */
+  palHopTo(p: THREE.Vector3 | null) { this.hopPal(p ? p.clone() : this.palHome.clone(), false); }
   private hopPal(to: THREE.Vector3, instant: boolean) {
     this.palFrom.copy(this.palAt); this.palTo.copy(to);
     this.palHop0 = instant ? -9 : this.now;
