@@ -30915,5 +30915,1337 @@
   "warns": [],
   "heard": "That one is pink. We're taking away the blue buns to see what is left.",
   "match": 1
+ },
+ "ep.twos.intro": {
+  "id": "ep.twos.intro",
+  "voice": "coach",
+  "text": "This is Pebble Tortoise, who builds toy bikes. Every bike needs 2 wheels.",
+  "ms": 5578,
+  "lufs": -23.3,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -56.5,
+  "headPeak": -37.4,
+  "tailRms": -66.9,
+  "tailPeak": -50.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.702,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 140 Hz)"
+   },
+   {
+    "t": 3.609,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 140 Hz)"
+   }
+  ],
+  "heard": "This is Pebble Tortoise, who builds toy bikes. Every bike needs two wheels.",
+  "match": 1
+ },
+ "ep.twos.need": {
+  "id": "ep.twos.need",
+  "voice": "coach",
+  "text": "Pebble must make just enough wheels. Too few, and a bike can't roll. Too many, and some are left over.",
+  "ms": 7194,
+  "lufs": -20,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -51.7,
+  "headPeak": -36,
+  "tailRms": -64.7,
+  "tailPeak": -53,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.911,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 83 Hz; the clip's pitch 151 Hz)"
+   }
+  ],
+  "heard": "Pebble must make just enough wheels. Too few and a bike can't roll. Too many and some are left over.",
+  "match": 1
+ },
+ "ep.twos.demo": {
+  "id": "ep.twos.demo",
+  "voice": "coach",
+  "text": "Here are 4 bikes. Pebble gives each 2 wheels, counting by twos. 2, 4, 6, 8.",
+  "ms": 8675,
+  "lufs": -22.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -60.8,
+  "headPeak": -41.2,
+  "tailRms": -59.7,
+  "tailPeak": -44.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.956,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 158 Hz)"
+   },
+   {
+    "t": 4.002,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 158 Hz)"
+   }
+  ],
+  "heard": "Here are four bikes. Pebble gives each two wheels, counting by twos. Two, four, six, eight.",
+  "match": 1
+ },
+ "ep.twos.demo.groups": {
+  "id": "ep.twos.demo.groups",
+  "voice": "coach",
+  "text": "That is 4 groups of 2. We call it 4 times 2.",
+  "ms": 4330,
+  "lufs": -22.2,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -47,
+  "headPeak": -27.7,
+  "tailRms": -65.4,
+  "tailPeak": -52.2,
+  "blips": [],
+  "warns": [],
+  "heard": "That is four groups of two. We call it four times two.",
+  "match": 1
+ },
+ "ep.twos.demo.double": {
+  "id": "ep.twos.demo.double",
+  "voice": "coach",
+  "text": "4 front wheels. 4 back wheels. 4 and 4 make 8. The same number twice is called a double. So 4 times 2 is 8, a double.",
+  "ms": 11399,
+  "lufs": -21.9,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -65.6,
+  "headPeak": -48.2,
+  "tailRms": -63,
+  "tailPeak": -46.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Four front wheels, four back wheels. Four and four make eight. The same number twice is called a double. So four times two is eight, a double.",
+  "match": 1
+ },
+ "ep.twos.turn": {
+  "id": "ep.twos.turn",
+  "voice": "coach",
+  "text": "Pebble has built 7 new bikes.",
+  "ms": 2325,
+  "lufs": -19.9,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -62.6,
+  "headPeak": -46.4,
+  "tailRms": -61.2,
+  "tailPeak": -46.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Pebble has built seven new bikes.",
+  "match": 1
+ },
+ "ep.twos.how": {
+  "id": "ep.twos.how",
+  "voice": "coach",
+  "text": "How many wheels do these bikes need?",
+  "ms": 2325,
+  "lufs": -21.3,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -69.2,
+  "headPeak": -54.8,
+  "tailRms": -68.1,
+  "tailPeak": -56.8,
+  "blips": [],
+  "warns": [],
+  "heard": "How many wheels do these bikes need?",
+  "match": 1
+ },
+ "ep.twos.try.you": {
+  "id": "ep.twos.try.you",
+  "voice": "coach",
+  "text": "You said {n}. Let's make {n} wheels, 2 on each bike.",
+  "ms": 3627,
+  "lufs": -20,
+  "tp": -3.8,
+  "fullScale": 0,
+  "headRms": -46,
+  "headPeak": -29.2,
+  "tailRms": -62.3,
+  "tailPeak": -47.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's make the number of wheels you said. Two on each bike.",
+  "match": 1
+ },
+ "ep.twos.right": {
+  "id": "ep.twos.right",
+  "voice": "coach",
+  "text": "Your {n} wheels fit. Every bike has 2, with none left over.",
+  "ms": 4285,
+  "lufs": -20.5,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -61.5,
+  "headPeak": -44.7,
+  "tailRms": -64.2,
+  "tailPeak": -52.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.622,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 222 Hz)"
+   }
+  ],
+  "heard": "Your wheels fit. Every bike has two with none left over.",
+  "match": 1
+ },
+ "ep.twos.few": {
+  "id": "ep.twos.few",
+  "voice": "coach",
+  "text": "Your {n} wheels weren't enough. Look, not every bike has 2 wheels. So the bikes need more than that.",
+  "ms": 6495,
+  "lufs": -21.1,
+  "tp": -2.6,
+  "fullScale": 0,
+  "headRms": -61.9,
+  "headPeak": -45.2,
+  "tailRms": -67.6,
+  "tailPeak": -54.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Your wheels weren't enough. Look, not every bike has two wheels, so the bikes need more than that.",
+  "match": 1
+ },
+ "ep.twos.over": {
+  "id": "ep.twos.over",
+  "voice": "coach",
+  "text": "Your {n} wheels were too many. Look, not every wheel could go on a bike. Some are left over, so the bikes need fewer than that.",
+  "ms": 7902,
+  "lufs": -21.4,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -62.6,
+  "headPeak": -45.8,
+  "tailRms": -64.3,
+  "tailPeak": -52.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Your wheels were too many. Look, not every wheel could go on a bike. Some are left over, so the bikes need fewer than that.",
+  "match": 1
+ },
+ "ep.twos.over.again": {
+  "id": "ep.twos.over.again",
+  "voice": "coach",
+  "text": "Too many again. Some wheels are left over.",
+  "ms": 3223,
+  "lufs": -20.2,
+  "tp": -3.7,
+  "fullScale": 0,
+  "headRms": -66.5,
+  "headPeak": -51.4,
+  "tailRms": -64.9,
+  "tailPeak": -53.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Too many again. Some wheels are left over.",
+  "match": 1
+ },
+ "ep.twos.try.zero": {
+  "id": "ep.twos.try.zero",
+  "voice": "coach",
+  "text": "You said 0. So Pebble makes no wheels.",
+  "ms": 3757,
+  "lufs": -19.9,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -47,
+  "headPeak": -28.9,
+  "tailRms": -57.7,
+  "tailPeak": -40.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.303,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 152 Hz)"
+   }
+  ],
+  "heard": "You said zero, so Pebble makes no wheels.",
+  "match": 1
+ },
+ "ep.twos.zero": {
+  "id": "ep.twos.zero",
+  "voice": "coach",
+  "text": "With no wheels, not one bike can roll. The bikes need more than 0.",
+  "ms": 5263,
+  "lufs": -21.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -59.4,
+  "headPeak": -42.6,
+  "tailRms": -64.9,
+  "tailPeak": -51.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.297,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 150 Hz)"
+   }
+  ],
+  "heard": "With no wheels, not one bike can roll. The bikes need more than zero.",
+  "match": 1
+ },
+ "ep.twos.zero.again": {
+  "id": "ep.twos.zero.again",
+  "voice": "coach",
+  "text": "With no wheels, not one bike can roll. The bikes need more than 0. Have another go.",
+  "ms": 6416,
+  "lufs": -20.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -69.6,
+  "headPeak": -56.6,
+  "tailRms": -62.8,
+  "tailPeak": -52.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.341,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 173 Hz)"
+   }
+  ],
+  "heard": "With no wheels, not one bike can roll. The bikes need more than zero. Have another go.",
+  "match": 1
+ },
+ "ep.twos.plus.why": {
+  "id": "ep.twos.plus.why",
+  "voice": "coach",
+  "text": "7 and 2 more is not enough. Every one of the 7 bikes needs 2 wheels. So they need 7 groups of 2.",
+  "ms": 7653,
+  "lufs": -20.1,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -65.3,
+  "headPeak": -50.1,
+  "tailRms": -65.6,
+  "tailPeak": -52.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.579,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 78 Hz; the clip's pitch 157 Hz)"
+   }
+  ],
+  "heard": "Seven and two more is not enough. Every one of the seven bikes needs two wheels, so they need seven groups of two.",
+  "match": 1
+ },
+ "ep.twos.plus.why.9": {
+  "id": "ep.twos.plus.why.9",
+  "voice": "coach",
+  "text": "9 and 2 more is not enough. Every one of the 9 bikes needs 2 wheels. So they need 9 groups of 2.",
+  "ms": 7663,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -67.1,
+  "headPeak": -51.3,
+  "tailRms": -63,
+  "tailPeak": -49.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.716,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 153 Hz)"
+   }
+  ],
+  "heard": "Nine and two more is not enough. Every one of the nine bikes needs two wheels, so they need nine groups of two.",
+  "match": 1
+ },
+ "ep.twos.plus.why.10": {
+  "id": "ep.twos.plus.why.10",
+  "voice": "coach",
+  "text": "10 and 2 more is not enough. Every one of the 10 bikes needs 2 wheels. So they need 10 groups of 2.",
+  "ms": 7498,
+  "lufs": -22.8,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -65.4,
+  "headPeak": -49.4,
+  "tailRms": -68.2,
+  "tailPeak": -59,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.504,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 86 Hz; the clip's pitch 170 Hz)"
+   }
+  ],
+  "heard": "Ten and two more is not enough. Every one of the ten bikes needs two wheels, so they need ten groups of two.",
+  "match": 1
+ },
+ "ep.twos.plus.why.8": {
+  "id": "ep.twos.plus.why.8",
+  "voice": "coach",
+  "text": "8 and 2 more is not enough. Every one of the 8 bikes needs 2 wheels. So they need 8 groups of 2.",
+  "ms": 7493,
+  "lufs": -22.7,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -62,
+  "headPeak": -46.1,
+  "tailRms": -63.1,
+  "tailPeak": -50.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.577,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 160 Hz)"
+   },
+   {
+    "t": 6.58,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 62 Hz; the clip's pitch 160 Hz)"
+   }
+  ],
+  "heard": "Eight and two more is not enough. Every one of the eight bikes needs two wheels, so they need eight groups of two.",
+  "match": 1
+ },
+ "ep.twos.back": {
+  "id": "ep.twos.back",
+  "voice": "coach",
+  "text": "The wheels go back to the bench.",
+  "ms": 1986,
+  "lufs": -20,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -70.1,
+  "headPeak": -48.4,
+  "tailRms": -61.9,
+  "tailPeak": -46.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.695,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 131 Hz)"
+   },
+   {
+    "t": 0.97,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 66 Hz; the clip's pitch 131 Hz)"
+   }
+  ],
+  "heard": "The wheels go back to the bench.",
+  "match": 1
+ },
+ "ep.twos.count": {
+  "id": "ep.twos.count",
+  "voice": "coach",
+  "text": "Each bike gets 2, so let's count by twos. Tap each bike.",
+  "ms": 4734,
+  "lufs": -21.5,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -69.9,
+  "headPeak": -53.9,
+  "tailRms": -63,
+  "tailPeak": -47.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.245,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 199 Hz)"
+   }
+  ],
+  "heard": "Each bike gets two, so let's count by twos. Tap each bike.",
+  "match": 1
+ },
+ "ep.twos.count.end": {
+  "id": "ep.twos.count.end",
+  "voice": "coach",
+  "text": "So 7 bikes need 14 wheels.",
+  "ms": 2834,
+  "lufs": -20.1,
+  "tp": -5,
+  "fullScale": 0,
+  "headRms": -63.6,
+  "headPeak": -46.7,
+  "tailRms": -63.9,
+  "tailPeak": -51.4,
+  "blips": [],
+  "warns": [],
+  "heard": "So seven bikes need 14 wheels.",
+  "match": 1
+ },
+ "ep.twos.front": {
+  "id": "ep.twos.front",
+  "voice": "coach",
+  "text": "Here's a quicker way than counting. Each bike has one front wheel, by the handlebars. Tap one to light them all.",
+  "ms": 7209,
+  "lufs": -21.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -59.5,
+  "headPeak": -43.8,
+  "tailRms": -63.8,
+  "tailPeak": -47.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.488,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 165 Hz)"
+   },
+   {
+    "t": 2.713,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 165 Hz)"
+   }
+  ],
+  "heard": "Here's a quicker way than counting. Each bike has one front wheel by the handlebars. Tap one to light them all.",
+  "match": 1
+ },
+ "ep.twos.slip.back": {
+  "id": "ep.twos.slip.back",
+  "voice": "coach",
+  "text": "That's a back wheel. A front wheel is by the handlebars.",
+  "ms": 3677,
+  "lufs": -21.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -65.9,
+  "headPeak": -46.7,
+  "tailRms": -63.1,
+  "tailPeak": -49.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.575,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 154 Hz)"
+   },
+   {
+    "t": 0.793,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 77 Hz; the clip's pitch 154 Hz)"
+   }
+  ],
+  "heard": "That's a back wheel. A front wheel is by the handlebars.",
+  "match": 1
+ },
+ "ep.twos.slip.done": {
+  "id": "ep.twos.slip.done",
+  "voice": "coach",
+  "text": "That bike already has 2 wheels. Tap a bike with none.",
+  "ms": 3762,
+  "lufs": -22.7,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -64.9,
+  "headPeak": -45.4,
+  "tailRms": -64.3,
+  "tailPeak": -51.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.621,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 156 Hz)"
+   }
+  ],
+  "heard": "that bike already has two wheels tap a bike with none",
+  "match": 1
+ },
+ "ep.twos.double.7": {
+  "id": "ep.twos.double.7",
+  "voice": "coach",
+  "text": "7 bikes have 7 front wheels. 7 back wheels too. 7 and 7 make 14. So 7 times 2 is 14, a double.",
+  "ms": 10756,
+  "lufs": -21.7,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -54.4,
+  "headPeak": -40,
+  "tailRms": -66.3,
+  "tailPeak": -55.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Seven bikes have seven front wheels, seven back wheels too. Seven and seven make fourteen, so seven times two is fourteen, a double.",
+  "match": 1
+ },
+ "ep.twos.try.buddy": {
+  "id": "ep.twos.try.buddy",
+  "voice": "coach",
+  "text": "Here are 8 bikes. Your buddy thinks 8 times 2 is 8 + 2. Let's try the buddy's 10 wheels.",
+  "ms": 7563,
+  "lufs": -20,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -59.8,
+  "headPeak": -40.8,
+  "tailRms": -62.2,
+  "tailPeak": -50.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Here are 8 bikes. Your buddy thinks 8 times 2 is 8 plus 2. Let's try the buddy's 10 wheels.",
+  "match": 1
+ },
+ "ep.twos.buddy.few": {
+  "id": "ep.twos.buddy.few",
+  "voice": "coach",
+  "text": "Look. 3 bikes got no wheels.",
+  "ms": 2839,
+  "lufs": -20.1,
+  "tp": -3.6,
+  "fullScale": 0,
+  "headRms": -64.6,
+  "headPeak": -49.8,
+  "tailRms": -62,
+  "tailPeak": -45.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Look, three bikes got no wheels.",
+  "match": 1
+ },
+ "ep.twos.buddy.ask": {
+  "id": "ep.twos.buddy.ask",
+  "voice": "coach",
+  "text": "So what does 8 times 2 mean?",
+  "ms": 2714,
+  "lufs": -19.9,
+  "tp": -3.9,
+  "fullScale": 0,
+  "headRms": -55.8,
+  "headPeak": -39.1,
+  "tailRms": -62.6,
+  "tailPeak": -49.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.502,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 78 Hz; the clip's pitch 159 Hz)"
+   }
+  ],
+  "heard": "So, what does 8 times 2 mean?",
+  "match": 1
+ },
+ "ep.twos.buddy.groups": {
+  "id": "ep.twos.buddy.groups",
+  "voice": "coach",
+  "text": "Yes. 8 times 2 is 8 groups of 2, not 8 + 2.",
+  "ms": 4974,
+  "lufs": -21.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -49.5,
+  "headPeak": -29.6,
+  "tailRms": -64.6,
+  "tailPeak": -50.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.591,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 85 Hz; the clip's pitch 217 Hz)"
+   }
+  ],
+  "heard": "Yes! Eight times two is eight groups of two, not eight plus two.",
+  "match": 1
+ },
+ "ep.twos.buddy.plus": {
+  "id": "ep.twos.buddy.plus",
+  "voice": "coach",
+  "text": "Look again. 8 + 2 gave just 10 wheels. 3 bikes got none. 8 times 2 is 8 groups of 2, 2 wheels for each bike.",
+  "ms": 9858,
+  "lufs": -20.9,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -64.1,
+  "headPeak": -51.9,
+  "tailRms": -65.4,
+  "tailPeak": -54.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.628,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 182 Hz)"
+   },
+   {
+    "t": 6.976,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 182 Hz)"
+   }
+  ],
+  "heard": "Look again. 8 plus 2 gave just 10 wheels. 3 bikes got none. 8 times 2 is 8 groups of 2. 2 wheels for each bike.",
+  "match": 1
+ },
+ "ep.twos.buddy.double": {
+  "id": "ep.twos.buddy.double",
+  "voice": "coach",
+  "text": "The other 3 get theirs. 8 front wheels. 8 back wheels. 8 and 8 make 16, so 8 times 2 is 16.",
+  "ms": 9613,
+  "lufs": -21.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -68.1,
+  "headPeak": -51.8,
+  "tailRms": -63.1,
+  "tailPeak": -49,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.599,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 145 Hz)"
+   }
+  ],
+  "heard": "The other three get theirs. Eight front wheels, eight back wheels. Eight and eight make sixteen, so eight times two is sixteen.",
+  "match": 1
+ },
+ "ep.twos.try.pal": {
+  "id": "ep.twos.try.pal",
+  "voice": "coach",
+  "text": "Here are 6 bikes. Pebble counts their wheels by twos. 2, 4, 6, 8, 10, 12, 14. Let's try Pebble's 14.",
+  "ms": 11943,
+  "lufs": -22.8,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -68,
+  "headPeak": -53.4,
+  "tailRms": -68.2,
+  "tailPeak": -53.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.899,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 172 Hz)"
+   },
+   {
+    "t": 6.904,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 70 Hz; the clip's pitch 172 Hz)"
+   },
+   {
+    "t": 10.774,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 172 Hz)"
+   }
+  ],
+  "heard": "Here are six bikes. Pebble counts their wheels by twos. Two, four, six, eight, ten, twelve, fourteen. Let's try Pebble's fourteen.",
+  "match": 1
+ },
+ "ep.twos.pal.over": {
+  "id": "ep.twos.pal.over",
+  "voice": "coach",
+  "text": "2 wheels are left over, so 14 is too many.",
+  "ms": 3602,
+  "lufs": -20,
+  "tp": -7,
+  "fullScale": 0,
+  "headRms": -65.7,
+  "headPeak": -56,
+  "tailRms": -63.4,
+  "tailPeak": -49.4,
+  "blips": [],
+  "warns": [],
+  "heard": "two wheels are left over so 14 is too many",
+  "match": 1
+ },
+ "ep.twos.pal.ask": {
+  "id": "ep.twos.pal.ask",
+  "voice": "coach",
+  "text": "Read Pebble's numbers. Tap the bike where the count went wrong.",
+  "ms": 4131,
+  "lufs": -21.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -64.4,
+  "headPeak": -47.2,
+  "tailRms": -64.3,
+  "tailPeak": -51.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.463,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 158 Hz)"
+   },
+   {
+    "t": 2.368,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 158 Hz)"
+   },
+   {
+    "t": 2.648,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 158 Hz)"
+   },
+   {
+    "t": 3.012,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 158 Hz)"
+   }
+  ],
+  "heard": "read pebbles numbers tap the bike where the count went wrong",
+  "match": 1
+ },
+ "ep.twos.pal.hint": {
+  "id": "ep.twos.pal.hint",
+  "voice": "coach",
+  "text": "That bike has just one number. Each bike gets one number. Look for a bike with 2 numbers.",
+  "ms": 6266,
+  "lufs": -22.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -64.1,
+  "headPeak": -53.2,
+  "tailRms": -65.6,
+  "tailPeak": -50.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.634,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 65 Hz; the clip's pitch 139 Hz)"
+   }
+  ],
+  "heard": "That bike has just one number. Each bike gets one number. Look for a bike with two numbers.",
+  "match": 1
+ },
+ "ep.twos.pal.found": {
+  "id": "ep.twos.pal.found",
+  "voice": "coach",
+  "text": "Yes, this bike got 2 numbers. 6 and 8. Pebble counted it twice. That made 2 wheels too many.",
+  "ms": 7867,
+  "lufs": -20.5,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -62.6,
+  "headPeak": -45.6,
+  "tailRms": -66,
+  "tailPeak": -52.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.306,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 83 Hz; the clip's pitch 190 Hz)"
+   }
+  ],
+  "heard": "Yes, this bike got two numbers, six and eight. Pebble counted it twice. That made two wheels too many.",
+  "match": 1
+ },
+ "ep.twos.pal.look": {
+  "id": "ep.twos.pal.look",
+  "voice": "coach",
+  "text": "Look, this bike got 2 numbers. 6 and 8. Each bike gets one number. Pebble counted it twice. That made 2 wheels too many.",
+  "ms": 9573,
+  "lufs": -23.1,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -68.8,
+  "headPeak": -52.2,
+  "tailRms": -66,
+  "tailPeak": -53.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.961,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 100 Hz; the clip's pitch 188 Hz)"
+   },
+   {
+    "t": 4.428,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 188 Hz)"
+   },
+   {
+    "t": 6.169,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 188 Hz)"
+   },
+   {
+    "t": 6.471,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 188 Hz)"
+   }
+  ],
+  "heard": "Look, this bike got two numbers, six and eight. Each bike gets one number. Pebble counted it twice. That made two wheels too many.",
+  "match": 1
+ },
+ "ep.twos.pal.double": {
+  "id": "ep.twos.pal.double",
+  "voice": "coach",
+  "text": "With a double, Pebble needs no long count. 6 front wheels. 6 back wheels. 6 and 6 make 12, not 14.",
+  "ms": 9174,
+  "lufs": -21.2,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -59.4,
+  "headPeak": -45.2,
+  "tailRms": -66.5,
+  "tailPeak": -56.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.125,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 163 Hz)"
+   },
+   {
+    "t": 7.414,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 163 Hz)"
+   }
+  ],
+  "heard": "With a double, Pebble needs no long count. Six front wheels, six back wheels. Six and six make 12, not 14.",
+  "match": 1
+ },
+ "ep.twos.alone": {
+  "id": "ep.twos.alone",
+  "voice": "coach",
+  "text": "Here are 9 bikes. Work out their wheels by yourself.",
+  "ms": 3707,
+  "lufs": -20,
+  "tp": -5.9,
+  "fullScale": 0,
+  "headRms": -61.2,
+  "headPeak": -44.3,
+  "tailRms": -61.5,
+  "tailPeak": -47.6,
+  "blips": [],
+  "warns": [],
+  "heard": "here are nine bikes work out their wheels by yourself",
+  "match": 1
+ },
+ "ep.twos.alone.right": {
+  "id": "ep.twos.alone.right",
+  "voice": "coach",
+  "text": "Your {n} wheels fit. You found that by yourself.",
+  "ms": 3308,
+  "lufs": -20.1,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -57.9,
+  "headPeak": -37.3,
+  "tailRms": -60.9,
+  "tailPeak": -44.6,
+  "blips": [],
+  "warns": [],
+  "heard": "Your wheels fit! You found that by yourself!",
+  "match": 1
+ },
+ "ep.twos.alone.again": {
+  "id": "ep.twos.alone.again",
+  "voice": "coach",
+  "text": "The wheels come off. Have another go.",
+  "ms": 2430,
+  "lufs": -20.1,
+  "tp": -2.8,
+  "fullScale": 0,
+  "headRms": -66.7,
+  "headPeak": -47.6,
+  "tailRms": -67,
+  "tailPeak": -53.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.649,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 160 Hz)"
+   }
+  ],
+  "heard": "The wheels come off. Have another go.",
+  "match": 1
+ },
+ "ep.twos.alone.then": {
+  "id": "ep.twos.alone.then",
+  "voice": "coach",
+  "text": "Your {n} wheels fit. You worked it out by yourself.",
+  "ms": 3417,
+  "lufs": -20,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -62.1,
+  "headPeak": -44.2,
+  "tailRms": -62.5,
+  "tailPeak": -48.1,
+  "blips": [],
+  "warns": [],
+  "heard": "Your wheels fit. You worked it out by yourself.",
+  "match": 1
+ },
+ "ep.twos.alone.see": {
+  "id": "ep.twos.alone.see",
+  "voice": "coach",
+  "text": "9 bikes have 9 front wheels. 9 back wheels. 9 and 9 make 18, so 9 times 2 is 18.",
+  "ms": 8910,
+  "lufs": -21.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -58.7,
+  "headPeak": -44.7,
+  "tailRms": -64.9,
+  "tailPeak": -53.1,
+  "blips": [],
+  "warns": [],
+  "heard": "nine bikes have nine front wheels nine back wheels nine and nine make 18 so nine times two is 18.",
+  "match": 1
+ },
+ "ep.twos.alone.why": {
+  "id": "ep.twos.alone.why",
+  "voice": "coach",
+  "text": "Let's work this one out together. 9 bikes have 9 front wheels. 9 back wheels. 9 and 9 make 18, so 9 times 2 is 18.",
+  "ms": 11245,
+  "lufs": -21.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -66.8,
+  "headPeak": -49,
+  "tailRms": -61.4,
+  "tailPeak": -47,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's work this one out together. Nine bikes have nine front wheels, nine back wheels. Nine and nine make eighteen, so nine times two is eighteen.",
+  "match": 1
+ },
+ "ep.twos.alone.more": {
+  "id": "ep.twos.alone.more",
+  "voice": "coach",
+  "text": "Pebble builds one more bike. Now how many wheels do 10 bikes need?",
+  "ms": 5034,
+  "lufs": -20,
+  "tp": -3.6,
+  "fullScale": 0,
+  "headRms": -58.2,
+  "headPeak": -41.2,
+  "tailRms": -64.6,
+  "tailPeak": -54.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Pebble builds one more bike. Now, how many wheels do 10 bikes need?",
+  "match": 1
+ },
+ "ep.twos.alone.more.right": {
+  "id": "ep.twos.alone.more.right",
+  "voice": "coach",
+  "text": "Yes, by yourself. One more bike needs 2 more wheels. 18 and 2 make 20.",
+  "ms": 6515,
+  "lufs": -20.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -36.5,
+  "headPeak": -21.2,
+  "tailRms": -64.9,
+  "tailPeak": -53,
+  "blips": [],
+  "warns": [],
+  "heard": "Yes, by yourself. One more bike needs two more wheels. 18 and 2 make 20.",
+  "match": 1
+ },
+ "ep.twos.more.why": {
+  "id": "ep.twos.more.why",
+  "voice": "coach",
+  "text": "One more bike needs 2 more wheels. 18 and 2 make 20, so 10 bikes need 20 wheels.",
+  "ms": 7159,
+  "lufs": -22.8,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -69.7,
+  "headPeak": -54.8,
+  "tailRms": -60.1,
+  "tailPeak": -44.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 5.281,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 204 Hz)"
+   }
+  ],
+  "heard": "One more bike needs two more wheels. 18 and 2 make 20, so 10 bikes need 20 wheels.",
+  "match": 1
+ },
+ "ep.twos.sum.7": {
+  "id": "ep.twos.sum.7",
+  "voice": "coach",
+  "text": "Here are your 7 bikes again, to write with numbers. 7 groups of 2 is 7 × 2 = 14.",
+  "ms": 7987,
+  "lufs": -19.9,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -58.9,
+  "headPeak": -40.9,
+  "tailRms": -60.9,
+  "tailPeak": -47.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Here are your seven bikes again to write with numbers. Seven groups of two is seven times two, and that is fourteen.",
+  "match": 1
+ },
+ "ep.twos.sum.add.7": {
+  "id": "ep.twos.sum.add.7",
+  "voice": "coach",
+  "text": "7 + 7 = 14. Any number times 2 is that number twice, a double.",
+  "ms": 6615,
+  "lufs": -20.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -50.2,
+  "headPeak": -32.3,
+  "tailRms": -65.6,
+  "tailPeak": -54,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.846,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 155 Hz)"
+   }
+  ],
+  "heard": "7 plus 7 is 14. Any number times 2 is that number twice, a double.",
+  "match": 1
+ },
+ "ep.twos.sum.9": {
+  "id": "ep.twos.sum.9",
+  "voice": "coach",
+  "text": "Let's write the 9 bikes with numbers. 9 groups of 2 is 9 × 2 = 18.",
+  "ms": 7284,
+  "lufs": -20.2,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -56.9,
+  "headPeak": -40.5,
+  "tailRms": -63.1,
+  "tailPeak": -48.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's write the nine bikes with numbers. Nine groups of two is nine times two, and that is eighteen.",
+  "match": 1
+ },
+ "ep.twos.sum.9.ten": {
+  "id": "ep.twos.sum.9.ten",
+  "voice": "coach",
+  "text": "The 10th bike rolls away. Let's write the 9 bikes with numbers. 9 groups of 2 is 9 × 2 = 18.",
+  "ms": 9279,
+  "lufs": -21.5,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -60.3,
+  "headPeak": -43,
+  "tailRms": -64.4,
+  "tailPeak": -51.1,
+  "blips": [],
+  "warns": [],
+  "heard": "The tenth bike rolls away. Let's write the nine bikes with numbers. Nine groups of two is nine times two, and that is eighteen.",
+  "match": 1
+ },
+ "ep.twos.sum.add.9": {
+  "id": "ep.twos.sum.add.9",
+  "voice": "coach",
+  "text": "9 + 9 = 18. Any number times 2 is that number twice, a double.",
+  "ms": 6495,
+  "lufs": -21.3,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -57.1,
+  "headPeak": -38.9,
+  "tailRms": -65.7,
+  "tailPeak": -55.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.704,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 143 Hz)"
+   }
+  ],
+  "heard": "9 plus 9 is 18. Any number times 2 is that number twice, a double.",
+  "match": 1
+ },
+ "ep.twos.off": {
+  "id": "ep.twos.off",
+  "voice": "coach",
+  "text": "You counted by twos, then found the front wheels for the double. Now Pebble makes just enough for every bike.",
+  "ms": 6785,
+  "lufs": -20.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -55.1,
+  "headPeak": -42,
+  "tailRms": -63.2,
+  "tailPeak": -49.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.026,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 99 Hz; the clip's pitch 192 Hz)"
+   },
+   {
+    "t": 5.973,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 84 Hz; the clip's pitch 192 Hz)"
+   }
+  ],
+  "heard": "You counted by twos, then found the front wheels for the double. Now Pebble makes just enough for every bike.",
+  "match": 1
+ },
+ "ep.twos.off.we": {
+  "id": "ep.twos.off.we",
+  "voice": "coach",
+  "text": "We counted by twos, then found the front wheels for the double. Now Pebble makes just enough for every bike.",
+  "ms": 6770,
+  "lufs": -21.1,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -56,
+  "headPeak": -41.3,
+  "tailRms": -66.7,
+  "tailPeak": -55.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.99,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 100 Hz; the clip's pitch 209 Hz)"
+   }
+  ],
+  "heard": "We counted by twos, then found the front wheels for the double. Now Pebble makes just enough for every bike.",
+  "match": 1
+ },
+ "ep.twos.check": {
+  "id": "ep.twos.check",
+  "voice": "coach",
+  "text": "Here are 8 bikes for Pebble's friends. Every bike needs 2 wheels.",
+  "ms": 4764,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -66.1,
+  "headPeak": -51.4,
+  "tailRms": -63.4,
+  "tailPeak": -48.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.792,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 65 Hz; the clip's pitch 161 Hz)"
+   }
+  ],
+  "heard": "Here are eight bikes for Pebbles friends. Every bike needs two wheels.",
+  "match": 1
+ },
+ "ep.twos.next.show": {
+  "id": "ep.twos.next.show",
+  "voice": "coach",
+  "text": "8 front wheels. 8 back wheels. 8 and 8 make 16, so 8 × 2 = 16.",
+  "ms": 7797,
+  "lufs": -22.8,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -47.4,
+  "headPeak": -28.9,
+  "tailRms": -67.3,
+  "tailPeak": -53.9,
+  "blips": [],
+  "warns": [],
+  "heard": "8 front wheels, 8 back wheels. 8 and 8 make 16, so 8 times 2 is 16.",
+  "match": 1
+ },
+ "ep.twos.next.why": {
+  "id": "ep.twos.next.why",
+  "voice": "coach",
+  "text": "Let's work it out together. 8 front wheels. 8 back wheels. 8 and 8 make 16, so 8 × 2 = 16.",
+  "ms": 9459,
+  "lufs": -21.6,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -45.4,
+  "headPeak": -27,
+  "tailRms": -63,
+  "tailPeak": -49.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.529,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 100 Hz; the clip's pitch 183 Hz)"
+   },
+   {
+    "t": 3.451,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 101 Hz; the clip's pitch 183 Hz)"
+   }
+  ],
+  "heard": "Let's work it out together. Eight front wheels, eight back wheels. Eight and eight make sixteen, so eight times two is sixteen.",
+  "match": 1
  }
 }

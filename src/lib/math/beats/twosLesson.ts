@@ -91,82 +91,85 @@ export const TWOS_SLIPS = { full: H('slip.done'), place: H('slip.back') };
 /** the line after `few` for a child who added the two numbers, by the bikes it was tried on */
 const PLUS_WHY: Record<number, string> = { 7: 'plus.why', 9: 'plus.why.9', 10: 'plus.why.10', 8: 'plus.why.8' };
 
-/** The second of its line each picture comes at: the moment the words in its comment begin. Every second is an
- *  estimate at 2.6 words a second until the clips are recorded. [from, takes]: a move that begins at `from` and may
- *  take `takes` seconds, ending with the words (rule 45). */
+/** The second of its line each picture comes at: the moment the words in its comment begin, read off the clips.
+ *  [from, takes]: a move that begins at `from` and may take `takes` seconds, ending with the words (rule 45). The kit
+ *  runs its moves one after another, so a move given while another runs begins when that one ends. */
 const AT = {
-  // TODO retime after recording: the start / "every bike needs"
-  intro: { bikes: [0.0, 3.2], places: 3.4 },
-  // TODO retime after recording: "too few" / "too many" / the end
-  need: [2.6, 5.3, 8.0],
-  // TODO retime after recording: "Pebble gives" / "Two." "Four." "Six." "Eight.", one cue for each number
-  demo: { pal: 1.8, count: [4.9, 5.3, 5.7, 6.1] },
-  // TODO retime after recording: "four groups" / "four times two"
-  demoGroups: [1.1, 3.8],
-  // TODO retime after recording: the start / "four front" / "four back" / "four and four"
-  demoDouble: [0.0, 0.3, 1.5, 2.6],
-  // TODO retime after recording: the start (the four bikes go) / "seven new" [from, takes]
-  turn: { off: 0.0, bikes: [1.5, 1.1] },
-  // TODO retime after recording: "make the number" [from, takes]
-  you: [0.7, 2.0],
-  // TODO retime after recording: "look" in few, over and over.again; "with no wheels" in zero
-  few: 1.8, over: 2.2, overAgain: 1.5, zero: 0.3,
-  // TODO retime after recording: "have another go" in zero.again
-  zeroAgain: 6.0,
-  // TODO retime after recording: "seven (nine, ten, eight) groups" in plus.why*
-  plusWhy: 7.6,
-  // TODO retime after recording: "fourteen"
-  countEnd: 1.8,
-  // TODO retime after recording: the start (the numbers go) / "by the handlebars"
-  front: [0.0, 4.9],
-  // TODO retime after recording: "seven front" / "seven back" / "seven and seven"
-  double7: [1.1, 2.6, 4.1],
-  // TODO retime after recording: the start / "here are eight" / "your buddy thinks" / "let's try" [from, takes]
-  buddy: { off: 0.0, bikes: 0.3, think: 1.8, wheels: [5.7, 1.8] },
-  // TODO retime after recording: "three bikes"
-  buddyFew: 0.7,
-  // TODO retime after recording: "eight groups"
-  buddyGroups: 2.2,
-  // TODO retime after recording: "three bikes" / "eight groups"
-  buddyPlus: [3.8, 6.8],
-  // TODO retime after recording: "get theirs" / "eight front" / "eight back" / "eight and eight"
-  buddyDouble: [1.5, 2.2, 3.4, 4.5],
-  // TODO retime after recording: the start / "here are six" / "Pebble counts" / "Two." to "Fourteen.", one cue for
-  // each number / "let's try" [from, takes]
-  pal: { off: 0.0, bikes: 0.3, act: 1.8, count: [4.1, 4.5, 4.9, 5.3, 5.7, 6.1, 6.5], wheels: [6.8, 1.5] },
-  // TODO retime after recording: "two wheels"
-  palOver: 0.3,
-  // TODO retime after recording: "six and eight", in pal.found and pal.look
-  palFound: 2.6,
-  // TODO retime after recording: "that made two wheels too many", in pal.found / in pal.look
-  palMade: { found: 5.9, look: 8.1 },
-  // TODO retime after recording: the start / "six front" / "six back" / "six and six"
-  palDouble: [0.0, 3.4, 4.5, 5.7],
-  // TODO retime after recording: the start / "here are nine"
+  // "who builds toy bikes" [from, takes] / "needs two wheels"
+  intro: { bikes: [1.8, 1.6], places: 4.1 },
+  // "Too few" / "Too many" / the line's end
+  need: [2.4, 4.9, 6.9],
+  // "Pebble gives" / "Two," "four," "six," "eight.", one cue for each number
+  demo: { pal: 1.8, count: [5.6, 6.3, 7.2, 8.2] },
+  // "four groups" / "four times two"
+  demoGroups: [0.5, 2.9],
+  // the start / "Four front" / "Four back" / "eight" (of "four and four make eight")
+  demoDouble: [0.0, 0.0, 1.7, 4.6],
+  // the start (the four bikes go) / "seven new bikes" [from, takes]
+  turn: { off: 0.0, bikes: [0.8, 1.2] },
+  // "number of wheels you said" [from, takes]: the wheels land two on each bike on "two on each bike"
+  you: [0.7, 2.6],
+  // "Look" in few and over; "Some wheels" in over.again; "with no wheels" in zero and zero.again
+  few: 1.8, over: 2.0, overAgain: 1.7, zero: 0.2,
+  // "Have another go" in zero.again
+  zeroAgain: 5.4,
+  // "seven (eight, nine, ten) groups" in plus.why, plus.why.8, plus.why.9, plus.why.10, by the bikes
+  plusWhy: { 7: 6.2, 8: 6.1, 9: 6.3, 10: 6.1 } as Record<number, number>,
+  // "fourteen"
+  countEnd: 1.5,
+  // the start (the numbers go) / "handlebars"
+  front: [0.0, 4.4],
+  // "Seven front" / "seven back" / "fourteen" (of "seven and seven make fourteen")
+  double7: [1.2, 2.7, 6.2],
+  // the start / "Here are eight" / "Your buddy thinks" / "Let's try" [from, takes]: the ten land on "ten wheels"
+  buddy: { off: 0.0, bikes: 0.3, think: 1.9, wheels: [5.5, 1.4] },
+  // "three bikes"
+  buddyFew: 0.9,
+  // "eight groups"
+  buddyGroups: 2.1,
+  // "three bikes" / "eight groups"
+  buddyPlus: [4.0, 6.8],
+  // "get theirs" / "Eight front" / "Eight back" / "sixteen"
+  buddyDouble: [0.8, 2.1, 3.5, 6.0],
+  // the start / "Here are six" / "Pebble counts" / "Two," to "fourteen.", one cue for each number / "Let's try"
+  // [from, takes]
+  pal: { off: 0.0, bikes: 0.3, act: 1.8, count: [4.4, 5.1, 6.0, 6.8, 7.5, 8.2, 9.0], wheels: [10.2, 1.2] },
+  // "Two wheels"
+  palOver: 0.0,
+  // "six and eight", in pal.found and in pal.look
+  palFound: { found: 2.8, look: 2.5 },
+  // "That made two wheels too many", in pal.found and in pal.look
+  palMade: { found: 6.0, look: 7.8 },
+  // the start / "Six front" / "six back" / "twelve"
+  palDouble: [0.0, 3.2, 4.7, 7.3],
+  // the start / "Here are nine"
   alone: [0.0, 0.3],
-  // TODO retime after recording: "nine front" / "nine back" / "nine and nine", in alone.see and alone.why
-  see: [1.5, 2.6, 3.8],
-  why: [3.8, 4.9, 6.1],
-  // TODO retime after recording: "one more bike"
-  more: 1.1,
-  // TODO retime after recording: "eighteen and two"
-  moreRight: 4.1,
-  // TODO retime after recording: the start / "one more bike" / "eighteen and two" / "make twenty"
-  moreWhy: [0.0, 0.3, 3.0, 4.5],
-  // TODO retime after recording: "seven groups" / "seven times two"
-  sum7: [4.1, 6.1],
-  // TODO retime after recording: "nine groups" / "nine times two", in sum.9 and in sum.9.ten
-  sum9: [3.0, 4.9],
-  sum9ten: [4.9, 6.8],
-  // TODO retime after recording: "seven (nine) plus" / "plus seven (nine)" / "is fourteen (eighteen)"
-  sumAdd: [0.3, 0.7, 1.5],
-  // TODO retime after recording: "for every bike"
-  off: 6.8,
-  // TODO retime after recording: the start / the end (the question stands as the keys open)
-  check: [0.0, 4.9],
-  // TODO retime after recording: "eight front" / "eight back" / "so eight times", in next.show and in next.why
-  nextShow: [0.3, 1.5, 4.5],
-  nextWhy: [2.2, 3.7, 6.7],
+  // "nine front" / "nine back" / "eighteen", in alone.see (the wheels are on)
+  see: [1.0, 2.5, 5.5],
+  // in alone.why the front and back wheels come out first, so: "Nine bikes have" (they land on "nine front wheels") /
+  // "nine back" (just before it, landing on "back wheels") / "eighteen"
+  why: [2.0, 4.5, 7.6],
+  // "one more bike"
+  more: 0.7,
+  // "twenty"
+  moreRight: 5.8,
+  // the start / "needs two more wheels" / "Eighteen" / "twenty"
+  moreWhy: [0.0, 0.9, 2.7, 4.0],
+  // "Seven groups" / "seven times two"
+  sum7: [3.4, 5.1],
+  // "Nine groups" / "nine times two", in sum.9 and in sum.9.ten
+  sum9: [2.7, 4.3],
+  sum9ten: [5.0, 6.4],
+  // the first number / the second number / "fourteen" ("eighteen"), in sum.add.7 and sum.add.9
+  sumAdd: { 7: [0.0, 0.7, 1.5], 9: [0.0, 0.6, 1.4] } as Record<number, number[]>,
+  // "for every bike", in off and off.we
+  off: 5.5,
+  // the start / the end (the question stands as the keys open)
+  check: [0.0, 4.4],
+  // "Eight front" / "Eight back" / "So eight times", in next.show (the wheels are on) and in next.why (the front and
+  // back wheels come out as they are named)
+  nextShow: [0.0, 1.1, 4.7],
+  nextWhy: [1.8, 3.1, 6.9],
 };
 /** A stop kept on purpose (rule 45): a try's wheels have just landed, and they stand this long, ms, before the
  *  narrator says what they showed. */
@@ -204,7 +207,7 @@ async function tryIt(t: Teller, w: GroupWorld, run: Run, n: number, bikes: numbe
   t.buddy('shrug');
   if (m.kind === 'few') {
     await t.sayWith(H('few'), [[AT.few, () => w.showLeft()]]);
-    if (isBuddyIdea(n, bikes)) await t.sayWith(H(PLUS_WHY[bikes]), [[AT.plusWhy, () => w.light('groups')]]);
+    if (isBuddyIdea(n, bikes)) await t.sayWith(H(PLUS_WHY[bikes]), [[AT.plusWhy[bikes], () => w.light('groups')]]);
   } else {
     const again = run.overSaid;
     run.overSaid = true;
@@ -226,7 +229,7 @@ async function play(t: Teller, w: GroupWorld): Promise<Notes> {
   t.beat(0);
   await t.wait(700);
   t.pal('hop');
-  await t.sayWith(H('intro'), [[0, () => w.bikesIn(PROBLEMS.demo, AT.intro.bikes[1])], [AT.intro.places, () => w.places(true)]]);
+  await t.sayWith(H('intro'), [[AT.intro.bikes[0], () => w.bikesIn(PROBLEMS.demo, AT.intro.bikes[1])], [AT.intro.places, () => w.places(true)]]);
   // (see-through wheels: a bike short, then two wheels left over, each ringed)
   await t.sayWith(H('need'), [[AT.need[0], () => w.pretend('few')], [AT.need[1], () => w.pretend('many')], [AT.need[2], () => { w.pretend(null); w.places(false); }]]);
 
@@ -293,7 +296,7 @@ async function play(t: Teller, w: GroupWorld): Promise<Notes> {
   if (found === 'yes') t.pal('happy');
   const nums = count.filter(c => c.bike === PAL_SLIP).map(c => c.says);
   // (the two wheels over go back to the bench as the line says they were too many)
-  await t.sayWith(H(found === 'yes' ? 'pal.found' : 'pal.look'), [[0, () => w.light(`bike:${PAL_SLIP}`)], [AT.palFound, () => w.glow(nums)],
+  await t.sayWith(H(found === 'yes' ? 'pal.found' : 'pal.look'), [[0, () => w.light(`bike:${PAL_SLIP}`)], [found === 'yes' ? AT.palFound.found : AT.palFound.look, () => w.glow(nums)],
     [found === 'yes' ? AT.palMade.found : AT.palMade.look, () => w.setWheels(wheels(p))]]);
   // (the six bikes have their twelve wheels: the rows light)
   await t.sayWith(H('pal.double'), [[AT.palDouble[0], () => { w.countOff(); w.light(null); t.thought('pal', null); }], ...double(w, p, AT.palDouble.slice(1), false)]);
@@ -344,8 +347,9 @@ async function play(t: Teller, w: GroupWorld): Promise<Notes> {
   const clearAll = () => { w.showLeft(false); w.known('front', null); w.known('back', null); w.known('all', null); };
   const add = async (bikes: number) => {
     const f = written(bikes);
-    await t.sayWith(H(`sum.add.${bikes}`), [[AT.sumAdd[0], () => { w.light('front'); w.writeSum(f.times, f.plus, 1); }], [AT.sumAdd[1], () => { w.light('back'); w.writeSum(f.times, f.plus, 3); }],
-      [AT.sumAdd[2], () => w.writeSum(f.times, f.plus, 5)]]);
+    const at = AT.sumAdd[bikes];
+    await t.sayWith(H(`sum.add.${bikes}`), [[at[0], () => { w.light('front'); w.writeSum(f.times, f.plus, 1); }], [at[1], () => { w.light('back'); w.writeSum(f.times, f.plus, 3); }],
+      [at[2], () => w.writeSum(f.times, f.plus, 5)]]);
   };
   if (first === wheels(PROBLEMS.first)) {
     const f = written(PROBLEMS.first);
