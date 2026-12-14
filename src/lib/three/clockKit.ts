@@ -27,11 +27,13 @@ import { hourOf, minuteOf } from '../math/beats/clock';
 
 /** the table top's height, in metres */
 const TY = 0.48;
-type Layout = { big: [number, number]; little: [number, number]; party: [number, number]; bigR: number; littleR: number; zoom: number; bounds: { x: number; y: number; w: number; h: number } };
-// (board units; a larger y is nearer the child. On a phone the little clock stands in front and the big one behind
-// it, raised on its stand, the party table at the side and small)
-const WIDE: Layout = { big: [215, 110], little: [385, 215], party: [535, 150], bigR: 0.3, littleR: 0.23, zoom: 1.3, bounds: { x: 60, y: 20, w: 540, h: 270 } };
-const TALL: Layout = { big: [300, 40], little: [300, 250], party: [480, 150], bigR: 0.22, littleR: 0.25, zoom: 2.2, bounds: { x: 130, y: 0, w: 340, h: 340 } };
+type Layout = { big: [number, number]; little: [number, number]; party: [number, number]; bigR: number; littleR: number; partyK: number; zoom: number; bounds: { x: number; y: number; w: number; h: number } };
+// (board units; a larger y is nearer the child; the radii in metres. The little clock's short hand is grabbed by a
+// finger, so it reaches 45 px or more from the middle on a phone (a face about 200 px across), and on a wide screen
+// too. On a phone the little clock stands big in front, the big clock behind it to the left, raised on its stand,
+// and the party table behind it to the right, made bigger so it can be seen)
+const WIDE: Layout = { big: [215, 110], little: [385, 225], party: [535, 150], bigR: 0.3, littleR: 0.29, partyK: 1, zoom: 1.3, bounds: { x: 60, y: 20, w: 540, h: 270 } };
+const TALL: Layout = { big: [215, 60], little: [300, 330], party: [455, 120], bigR: 0.4, littleR: 0.54, partyK: 1.5, zoom: 2.2, bounds: { x: 130, y: 0, w: 340, h: 340 } };
 const smooth = (k: number) => k * k * (3 - 2 * k);
 const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
 const norm = (t: number) => ((Math.round(t) % 720) + 720) % 720;
@@ -173,6 +175,7 @@ export class ClockKit implements ClockWorld {
         const str = new THREE.Mesh(new THREE.CylinderGeometry(0.002, 0.002, 0.12, 4), std(0x666666)); str.position.y = -0.11; str.visible = false;
         b.add(ball, str); b.userData.str = str; b.position.set(-0.08 + i * 0.08, 0.19, i === 1 ? 0.04 : -0.02); g.add(b); this.balloons.push(b);
       }
+      g.scale.setScalar(this.L.partyK);
       this.table = g; this.root.add(g);
     }
     this.comeIn(this.table, this.P(...this.L.party));
@@ -265,7 +268,7 @@ export class ClockKit implements ClockWorld {
     this.cards.forEach((k, i) => {
       const mm = String(minuteOf(k.t)).padStart(2, '0');
       // (beside the little clock on a wide screen, under it on a phone; a second card under the first)
-      const at = () => (this.L === WIDE ? this.facePoint(c, 1.9, 0.35 - i * 0.75, 0) : this.facePoint(c, -1.6 + i * 3.2, -1.5, 0));
+      const at = () => (this.L === WIDE ? this.facePoint(c, 1.9, 0.35 - i * 0.75, 0) : this.facePoint(c, -0.95 + i * 1.9, -1.3, 0));
       this.pin({ id: `time${i}`, text: `${hourOf(k.t)}:${mm}`, kind: 'sum', at, parts: [{ t: String(hourOf(k.t)) }, { t: ':' }, { t: mm, hot: k.lit === mm }] });
     });
   }
@@ -296,7 +299,7 @@ export class ClockKit implements ClockWorld {
       const g = new THREE.Group(), box = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.08, 0.1, 3, 0.01), std(0xc08a4a)); box.position.y = 0.04; box.castShadow = true;
       const lid = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.015, 0.1, 2, 0.006), std(0xa8743a)); lid.geometry.translate(0, 0, 0.05); lid.position.set(0, 0.085, -0.05);
       g.add(box, lid); this.lid = lid;
-      g.position.copy(this.P(...this.L.party)); this.root.add(g); this.basket = g; bSfx.clack();
+      g.position.copy(this.P(...this.L.party)); g.scale.setScalar(this.L.partyK); this.root.add(g); this.basket = g; bSfx.clack();
     }
     this.changed();
   }
@@ -441,7 +444,7 @@ export class ClockKit implements ClockWorld {
       for (const s of [c.longShade, c.shortShade]) (s.material as THREE.MeshBasicMaterial).opacity = 0.42 + glowSweep;
     }
     if (this.little && (this.face.dur || this.face.to)) { const m = this.faceShade(); this.paintShade(this.little, m > 0 ? { from: 0, len: m * 6 } : null, null); }
-    if (this.table) this.table.scale.setScalar(this.tableGlowUntil > t ? 1 + Math.sin(((this.tableGlowUntil - t) / 0.7) * Math.PI) * 0.08 : 1);
+    if (this.table) this.table.scale.setScalar(this.L.partyK * (this.tableGlowUntil > t ? 1 + Math.sin(((this.tableGlowUntil - t) / 0.7) * Math.PI) * 0.08 : 1));
     this.steam.forEach((p, i) => { const k = (t * 0.6 + i / 3) % 1; p.position.y = 0.06 + k * 0.08; (p.material as THREE.MeshBasicMaterial).opacity = this.steaming ? 0.6 * (1 - k) : 0; });
     if (this.lid) this.lid.rotation.x += ((this.lidOpen ? -1.6 : 0) - this.lid.rotation.x) * Math.min(1, dt * 4);
   }
