@@ -61,8 +61,8 @@ export interface GroupWorld extends World {
   /** the child's job: a tap on a bike with no wheels gives it both, the next number of the count by twos and its
    *  count word; a tap on a bike that has them shakes it. Show me gives the rest, one bike after another */
   tapPairs(): Promise<void>;
-  /** one tap on a front wheel lights every front wheel and puts how many over them; a back wheel shakes. Show me does
-   *  the same as the right tap */
+  /** one tap on a front wheel lights every front wheel (how many is put over them by the line that names them, with
+   *  `known`); a back wheel shakes. Show me does the same as the right tap */
   tapRow(which: 'front'): Promise<void>;
   /** one tap on a bike: 'yes' on the bike with two of Pebble's numbers. Show me lights that bike and its numbers */
   tapSlip(): Promise<'yes' | 'no' | 'shown'>;
@@ -81,11 +81,11 @@ export interface GroupWorld extends World {
 
 const H = (k: string) => `ep.twos.${k}`;
 /** the words a run of the lesson can say, all of them */
-export const TWOS_LINES = ['intro', 'need', 'demo', 'demo.groups', 'demo.double', 'turn', 'how', 'try.you', 'right', 'few', 'over', 'over.again', 'try.zero', 'zero',
+export const TWOS_LINES = ['intro', 'need', 'demo', 'demo.groups', 'demo.double', 'turn', 'how', 'try.you', 'right', 'few', 'over', 'over.again', 'try.zero', 'zero', 'zero.again',
   'plus.why', 'plus.why.9', 'plus.why.10', 'plus.why.8', 'back', 'count', 'count.end', 'front', 'slip.back', 'slip.done', 'double.7', 'try.buddy', 'buddy.few',
   'buddy.ask', 'buddy.groups', 'buddy.plus', 'buddy.double', 'try.pal', 'pal.over', 'pal.ask', 'pal.hint', 'pal.found', 'pal.look', 'pal.double', 'alone',
   'alone.right', 'alone.again', 'alone.then', 'alone.see', 'alone.why', 'alone.more', 'alone.more.right', 'more.why', 'sum.7', 'sum.add.7', 'sum.9', 'sum.9.ten',
-  'sum.add.9', 'off', 'off.we', 'check', 'next.show'].map(H);
+  'sum.add.9', 'off', 'off.we', 'check', 'next.show', 'next.why'].map(H);
 /** the short lines for a wrong tap, which the kit says once a lesson (slips.ts): a bike that has its wheels, a back wheel */
 export const TWOS_SLIPS = { full: H('slip.done'), place: H('slip.back') };
 /** the line after `few` for a child who added the two numbers, by the bikes it was tried on */
@@ -105,20 +105,22 @@ const AT = {
   demoGroups: [1.1, 3.8],
   // TODO retime after recording: the start / "four front" / "four back" / "four and four"
   demoDouble: [0.0, 0.3, 1.5, 2.6],
-  // TODO retime after recording: the start (the four bikes go) / "seven more" [from, takes]
+  // TODO retime after recording: the start (the four bikes go) / "seven new" [from, takes]
   turn: { off: 0.0, bikes: [1.5, 1.1] },
   // TODO retime after recording: "make the number" [from, takes]
   you: [0.7, 2.0],
   // TODO retime after recording: "look" in few, over and over.again; "with no wheels" in zero
   few: 1.8, over: 2.2, overAgain: 1.5, zero: 0.3,
+  // TODO retime after recording: "have another go" in zero.again
+  zeroAgain: 6.0,
   // TODO retime after recording: "seven (nine, ten, eight) groups" in plus.why*
   plusWhy: 7.6,
   // TODO retime after recording: "fourteen"
   countEnd: 1.8,
   // TODO retime after recording: the start (the numbers go) / "by the handlebars"
   front: [0.0, 4.9],
-  // TODO retime after recording: "seven back" / "seven and seven"
-  double7: [2.6, 4.1],
+  // TODO retime after recording: "seven front" / "seven back" / "seven and seven"
+  double7: [1.1, 2.6, 4.1],
   // TODO retime after recording: the start / "here are eight" / "your buddy thinks" / "let's try" [from, takes]
   buddy: { off: 0.0, bikes: 0.3, think: 1.8, wheels: [5.7, 1.8] },
   // TODO retime after recording: "three bikes"
@@ -136,6 +138,8 @@ const AT = {
   palOver: 0.3,
   // TODO retime after recording: "six and eight", in pal.found and pal.look
   palFound: 2.6,
+  // TODO retime after recording: "that made two wheels too many", in pal.found / in pal.look
+  palMade: { found: 5.9, look: 8.1 },
   // TODO retime after recording: the start / "six front" / "six back" / "six and six"
   palDouble: [0.0, 3.4, 4.5, 5.7],
   // TODO retime after recording: the start / "here are nine"
@@ -147,8 +151,8 @@ const AT = {
   more: 1.1,
   // TODO retime after recording: "eighteen and two"
   moreRight: 4.1,
-  // TODO retime after recording: the start / "one more bike" / "eighteen and two"
-  moreWhy: [0.0, 0.3, 3.0],
+  // TODO retime after recording: the start / "one more bike" / "eighteen and two" / "make twenty"
+  moreWhy: [0.0, 0.3, 3.0, 4.5],
   // TODO retime after recording: "seven groups" / "seven times two"
   sum7: [4.1, 6.1],
   // TODO retime after recording: "nine groups" / "nine times two", in sum.9 and in sum.9.ten
@@ -156,12 +160,13 @@ const AT = {
   sum9ten: [4.9, 6.8],
   // TODO retime after recording: "seven (nine) plus" / "plus seven (nine)" / "is fourteen (eighteen)"
   sumAdd: [0.3, 0.7, 1.5],
-  // TODO retime after recording: "for the friends"
+  // TODO retime after recording: "for every bike"
   off: 6.8,
   // TODO retime after recording: the start / the end (the question stands as the keys open)
   check: [0.0, 4.9],
-  // TODO retime after recording: "eight front" / "eight back" / "so eight times"
+  // TODO retime after recording: "eight front" / "eight back" / "so eight times", in next.show and in next.why
   nextShow: [0.3, 1.5, 4.5],
+  nextWhy: [2.2, 3.7, 6.7],
 };
 /** A stop kept on purpose (rule 45): a try's wheels have just landed, and they stand this long, ms, before the
  *  narrator says what they showed. */
@@ -175,15 +180,19 @@ type Run = { overSaid: boolean };
  *  eighteen already on stay, and only the difference moves. `alone`: the tries on the nine bikes, first or second. */
 async function tryIt(t: Teller, w: GroupWorld, run: Run, n: number, bikes: number, alone = 0) {
   const ten = bikes === PROBLEMS.more;
+  // (on the ten bikes, a number under the eighteen takes wheels off the nine: the numbers over them go as they do)
+  const under = (k: number) => { if (k < wheels(PROBLEMS.alone)) { w.known('front', null); w.known('back', null); w.known('all', null); } };
   if (n === 0) {
     // (nothing comes: a stop kept. On the ten bikes the eighteen go back as Pebble makes no wheels)
-    if (ten) await t.sayWith(H('try.zero'), [[0, () => w.setWheels(0)]]);
+    if (ten) await t.sayWith(H('try.zero'), [[0, () => { under(0); return w.setWheels(0); }]]);
     else await t.say(H('try.zero'));
     t.buddy('shrug');
-    await t.sayWith(H('zero'), [[AT.zero, () => w.showLeft()]]);
+    // (a first 0 alone: no wheels came, so its second go is asked here, and the red rings go with the words)
+    if (alone === 1) await t.sayWith(H('zero.again'), [[AT.zero, () => w.showLeft()], [AT.zeroAgain, () => w.showLeft(false)]]);
+    else await t.sayWith(H('zero'), [[AT.zero, () => w.showLeft()]]);
     return false;
   }
-  await t.sayWith(H('try.you'), [[AT.you[0], () => (ten ? w.setWheels(n, AT.you[1]) : w.tryWheels(n, AT.you[1]))]]);
+  await t.sayWith(H('try.you'), [[AT.you[0], () => { if (!ten) return w.tryWheels(n, AT.you[1]); under(n); return w.setWheels(n, AT.you[1]); }]]);
   await t.wait(REST);
   const m = meaning(n, bikes);
   if (m.kind === 'fit') {
@@ -238,13 +247,16 @@ async function play(t: Teller, w: GroupWorld): Promise<Notes> {
   // the working, for every child: the wheels go back, the child counts by twos, then finds the double
   let shownMe = false;
   if (first > 0) await t.sayWith(H('back'), [[0, () => w.wheelsOff()]]);
-  await t.say(H('count'));
+  // (after a first 0 the red rings of "not one bike can roll" go as the count begins)
+  if (first > 0) await t.say(H('count'));
+  else await t.sayWith(H('count'), [[0, () => w.showLeft(false)]]);
   await t.hands('Tap each bike', () => w.tapPairs(), () => { shownMe = true; w.finish(); });
   await t.sayWith(H('count.end'), [[AT.countEnd, () => w.glow([wheels(PROBLEMS.first)])]]);
   await t.sayWith(H('front'), [[AT.front[0], () => { w.glow(null); w.countOff(); }], [AT.front[1], () => w.light('bars')]]);
   await t.hands('Tap a front wheel', () => w.tapRow('front'), () => { shownMe = true; w.finish(); });
-  // (the front wheels stay blue with their number from the tap)
-  await t.sayWith(H('double.7'), [[AT.double7[0], () => { w.light('back'); w.known('back', PROBLEMS.first); }], [AT.double7[1], () => w.known('all', wheels(PROBLEMS.first))]]);
+  // (the front wheels stay blue from the tap; their number comes as the line names them)
+  await t.sayWith(H('double.7'), [[AT.double7[0], () => w.known('front', PROBLEMS.first)], [AT.double7[1], () => { w.light('back'); w.known('back', PROBLEMS.first); }],
+    [AT.double7[2], () => w.known('all', wheels(PROBLEMS.first))]]);
   await t.go('Next');
 
   // the buddy's idea: the two numbers added (a child who typed it has heard why already, and skips it)
@@ -273,15 +285,18 @@ async function play(t: Teller, w: GroupWorld): Promise<Notes> {
     [AT.pal.wheels[0], () => w.tryWheels(palThinks(p), AT.pal.wheels[1])]]);
   await t.wait(REST);
   await t.sayWith(H('pal.over'), [[AT.palOver, () => w.showLeft()]]);
-  // (the try's wheels and rings go; Pebble's numbers stay to be read)
-  await t.sayWith(H('pal.ask'), [[0, () => w.wheelsOff('count')]]);
+  // (Pebble's wheels stay on, the two over in front of the bikes, while the child reads the numbers)
+  await t.say(H('pal.ask'));
   const find = async () => { let r = 'shown' as 'yes' | 'no' | 'shown'; await t.hands('Tap where the count went wrong', async () => { r = await w.tapSlip(); }, () => w.finish()); return r; };
   let found = await find();
   if (found === 'no') { await t.say(H('pal.hint')); found = await find(); }
   if (found === 'yes') t.pal('happy');
   const nums = count.filter(c => c.bike === PAL_SLIP).map(c => c.says);
-  await t.sayWith(H(found === 'yes' ? 'pal.found' : 'pal.look'), [[0, () => w.light(`bike:${PAL_SLIP}`)], [AT.palFound, () => w.glow(nums)]]);
-  await t.sayWith(H('pal.double'), [[AT.palDouble[0], () => { w.countOff(); w.light(null); t.thought('pal', null); }], ...double(w, p, AT.palDouble.slice(1), true)]);
+  // (the two wheels over go back to the bench as the line says they were too many)
+  await t.sayWith(H(found === 'yes' ? 'pal.found' : 'pal.look'), [[0, () => w.light(`bike:${PAL_SLIP}`)], [AT.palFound, () => w.glow(nums)],
+    [found === 'yes' ? AT.palMade.found : AT.palMade.look, () => w.setWheels(wheels(p))]]);
+  // (the six bikes have their twelve wheels: the rows light)
+  await t.sayWith(H('pal.double'), [[AT.palDouble[0], () => { w.countOff(); w.light(null); t.thought('pal', null); }], ...double(w, p, AT.palDouble.slice(1), false)]);
   await t.go('Next');
 
   // by yourself, only for a child whose first number was not right: asked cold, nothing lit, the working after
@@ -295,7 +310,8 @@ async function play(t: Teller, w: GroupWorld): Promise<Notes> {
     let right = await tryIt(t, w, run, a, nine, 1);
     t.myBet(null);
     if (!right) {
-      await t.sayWith(H('alone.again'), [[0, () => w.wheelsOff()]]);
+      // (after a 0 nothing comes off: "Have another go" ended its line)
+      if (a > 0) await t.sayWith(H('alone.again'), [[0, () => w.wheelsOff()]]);
       const b2 = await t.num(HOW);
       t.myBet(String(b2));
       right = await tryIt(t, w, run, b2, nine, 2);
@@ -314,8 +330,11 @@ async function play(t: Teller, w: GroupWorld): Promise<Notes> {
       t.myBet(String(c));
       const good = await tryIt(t, w, run, c, ten);
       t.myBet(null);
-      if (!good) await t.sayWith(H('more.why'), [[AT.moreWhy[0], () => { w.showLeft(false); return w.setWheels(Math.max(wheels(nine), Math.min(c, wheels(ten)))); }],
-        [AT.moreWhy[1], () => w.pairOn(ten - 1)], [AT.moreWhy[2], () => w.known('all', wheels(ten))]]);
+      // (a try under the eighteen took them off: they come back on "Eighteen", with their number)
+      const gone = c < wheels(nine);
+      if (!good) await t.sayWith(H('more.why'), [[AT.moreWhy[0], () => { w.showLeft(false); return gone ? undefined : w.setWheels(Math.min(c, wheels(ten))); }],
+        [AT.moreWhy[1], () => w.pairOn(ten - 1)], [AT.moreWhy[2], async () => { if (gone) await w.fillAll(); w.known('all', wheels(nine)); }],
+        [AT.moreWhy[3], () => w.known('all', wheels(ten))]]);
     }
     await t.go('Next');
   }
@@ -354,9 +373,11 @@ async function check(t: Teller, w: GroupWorld, notes: Notes | null) {
   t.myBet(String(n));
   const right = await tryIt(t, w, run, n, b);
   t.myBet(null);
-  await t.sayWith(H('next.show'), [[0, () => { w.showLeft(false); w.light(null); return right || n === 0 ? undefined : w.wheelsOff(); }],
-    [AT.nextShow[0], async () => { await w.fillRow('front'); w.known('front', b); }], [AT.nextShow[1], async () => { await w.fillRow('back'); w.known('back', b); }],
-    [AT.nextShow[2], () => w.writeSum(f.times, f.plus)]]);
+  // (a wrong answer: "Let's work it out together" ends the turn, and the try's wheels roll back as it is said)
+  const at = right ? AT.nextShow : AT.nextWhy, off: Cue[] = right ? [] : [[0, () => { w.showLeft(false); w.light(null); return n === 0 ? undefined : w.wheelsOff(); }]];
+  await t.sayWith(H(right ? 'next.show' : 'next.why'), [...off,
+    [at[0], async () => { await w.fillRow('front'); w.known('front', b); }], [at[1], async () => { await w.fillRow('back'); w.known('back', b); }],
+    [at[2], () => w.writeSum(f.times, f.plus)]]);
   await t.go('Next');
   // (the one stop kept here: the bikes go when the child has looked)
   await w.clear();
