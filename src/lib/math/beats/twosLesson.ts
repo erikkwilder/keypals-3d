@@ -195,23 +195,23 @@ async function tryIt(t: Teller, w: GroupWorld, run: Run, n: number, bikes: numbe
     else await t.sayWith(H('zero'), [[AT.zero, () => w.showLeft()]]);
     return false;
   }
-  await t.sayWith(H('try.you'), [[AT.you[0], () => { if (!ten) return w.tryWheels(n, AT.you[1]); under(n); return w.setWheels(n, AT.you[1]); }]]);
+  await t.sayWith(H('try.you'), [[AT.you[0], () => { if (!ten) return w.tryWheels(n, AT.you[1]); under(n); return w.setWheels(n, AT.you[1]); }]], n);
   await t.wait(REST);
   const m = meaning(n, bikes);
   if (m.kind === 'fit') {
     t.buddy('cheer'); t.pal('happy');
     if (ten) await t.sayWith(H('alone.more.right'), [[AT.moreRight, () => w.known('all', wheels(bikes))]]);
-    else await t.say(H(alone === 1 ? 'alone.right' : alone === 2 ? 'alone.then' : 'right'));
+    else await t.say(H(alone === 1 ? 'alone.right' : alone === 2 ? 'alone.then' : 'right'), n);
     return true;
   }
   t.buddy('shrug');
   if (m.kind === 'few') {
-    await t.sayWith(H('few'), [[AT.few, () => w.showLeft()]]);
+    await t.sayWith(H('few'), [[AT.few, () => w.showLeft()]], n);
     if (isBuddyIdea(n, bikes)) await t.sayWith(H(PLUS_WHY[bikes]), [[AT.plusWhy[bikes], () => w.light('groups')]]);
   } else {
     const again = run.overSaid;
     run.overSaid = true;
-    await t.sayWith(H(again ? 'over.again' : 'over'), [[again ? AT.overAgain : AT.over, () => w.showLeft()]]);
+    await t.sayWith(H(again ? 'over.again' : 'over'), [[again ? AT.overAgain : AT.over, () => w.showLeft()]], n);
   }
   return false;
 }

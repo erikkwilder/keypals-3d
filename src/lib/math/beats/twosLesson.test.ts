@@ -29,7 +29,7 @@ function pretend(child: Child) {
   let cue: number | null = null, sinceTen = false, typed = 0;
   // (the printout gives what the voice says, and under it the words on screen with the child's number in them)
   const line = (id: string) => BEAT_LINES.find(l => l.id === id);
-  const heard = (id: string) => [`SAID: ${line(id)?.said ?? id}`, `   (on screen: ${(line(id)?.text ?? id).replace(/\{n\}/g, String(typed))})`];
+  const heard = (id: string, n?: number) => [`SAID: ${line(id)?.said ?? id}`, `   (on screen: ${(line(id)?.text ?? id).replace(/\{n\}/g, String(n))})`];
   const world = new Proxy({} as GroupWorld, {
     get: (_, k: string) => {
       if (k === 'tapSlip') return async () => {
@@ -54,10 +54,14 @@ function pretend(child: Child) {
       };
     },
   });
-  const speak = (id: string) => { said.push(id); log.push(`say ${id}`); film.push(...heard(id)); };
+  const speak = (id: string, n?: number) => {
+    // (a line with the child's number in its words is given that number: the words on screen never have a gap)
+    if (line(id)?.text.includes('{n}') && n !== typed) problems.push(`${id} is said with ${n}, not the ${typed} typed`);
+    said.push(id); log.push(`say ${id}`); film.push(...heard(id, n));
+  };
   const teller: Teller = {
-    say: async id => { speak(id); },
-    sayWith: async (id, cues) => { speak(id); log.push('(with pictures)'); for (const [s, act] of [...cues].sort((x, y) => x[0] - y[0])) { cue = s; await act(); } cue = null; },
+    say: async (id, n) => { speak(id, n); },
+    sayWith: async (id, cues, n) => { speak(id, n); log.push('(with pictures)'); for (const [s, act] of [...cues].sort((x, y) => x[0] - y[0])) { cue = s; await act(); } cue = null; },
     num: async (q, id) => {
       if (id) speak(id);
       const n = child.nums.shift(); if (n === undefined) throw new Error('the lesson asked for more numbers than this child has');
