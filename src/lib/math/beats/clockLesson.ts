@@ -210,7 +210,7 @@ const BUDDY_IDEA = 'half past 4', PAL_IDEA = "6 o'clock";
 async function setClock(t: Teller, w: ClockWorld) {
   await t.go('Done');
   const set = w.free(false);
-  t.myBet(`YOU ${nameOf(set)}`);
+  t.myBet(nameOf(set));
   return set;
 }
 /** the big clock goes on from `now` until it looks like the child's clock and until the event, whichever is later,
