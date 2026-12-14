@@ -10,8 +10,9 @@ import { PROBLEMS, isBuddyIdea, wheels } from './twos';
 import { BEAT_LINES, LEARN_LINES } from '../../content/voice';
 import { lineProblems, scriptProblems, stillStretches, type Step } from './rules';
 
-/** a child: the numbers typed, the picks, Show me or not in each job of star 2, and the find-it taps */
-type Child = { nums: number[]; picks?: string[]; hands?: ('own' | 'shown')[]; finds?: ('yes' | 'no' | 'shown')[] };
+/** a child: the numbers typed, the picks, in each job of star 2 its own taps, Show me, or one wrong tap and then its
+ *  own, and the find-it taps */
+type Child = { nums: number[]; picks?: string[]; hands?: ('own' | 'shown' | 'slip')[]; finds?: ('yes' | 'no' | 'shown')[] };
 /** the things that move on the table, and where among its arguments each one's length in seconds is (-1: none) */
 const MOVES: Record<string, number> = { bikesIn: 1, addBike: 0, pairOn: 1, tryWheels: 1, setWheels: 1, wheelsOff: -1, dropBike: 0, fillRow: 1, fillAll: 0, rollOff: 0, clear: 0 };
 /** the real tries: wheels put out on the bikes */
@@ -19,14 +20,16 @@ const TRY = /^(tryWheels|setWheels)\(/;
 const ASK = /^(ask |pick )/;
 const H = (k: string) => `ep.twos.${k}`;
 /** the lines whose pictures are the working: the answer, shown while it is said */
-const WORKING = ['double.7', 'buddy.groups', 'buddy.plus', 'buddy.double', 'pal.found', 'pal.look', 'pal.double', 'alone.see', 'alone.why', 'alone.more.right', 'more.why', 'next.show'].map(H);
+const WORKING = ['double.7', 'buddy.groups', 'buddy.plus', 'buddy.double', 'pal.found', 'pal.look', 'pal.double', 'alone.see', 'alone.why', 'alone.more.right', 'more.why', 'next.show', 'next.why'].map(H);
 /** the lines in which the wheels may go back to the bench, each saying so */
-const OFF_IN = ['back', 'alone.again', 'pal.ask', 'alone.why', 'next.show'].map(H);
+const OFF_IN = ['back', 'alone.again', 'alone.why', 'next.why'].map(H);
 
 function pretend(child: Child) {
   const log: string[] = [], apart: string[] = [], said: string[] = [], film: string[] = [], problems: string[] = [];
-  let cue: number | null = null, sinceTen = false;
-  const text = (id: string) => BEAT_LINES.find(l => l.id === id)?.text ?? id;
+  let cue: number | null = null, sinceTen = false, typed = 0;
+  // (the printout gives what the voice says, and under it the words on screen with the child's number in them)
+  const line = (id: string) => BEAT_LINES.find(l => l.id === id);
+  const heard = (id: string) => [`SAID: ${line(id)?.said ?? id}`, `   (on screen: ${(line(id)?.text ?? id).replace(/\{n\}/g, String(typed))})`];
   const world = new Proxy({} as GroupWorld, {
     get: (_, k: string) => {
       if (k === 'tapSlip') return async () => {
@@ -51,14 +54,14 @@ function pretend(child: Child) {
       };
     },
   });
-  const speak = (id: string) => { said.push(id); log.push(`say ${id}`); film.push(`SAID: ${text(id)}`); };
+  const speak = (id: string) => { said.push(id); log.push(`say ${id}`); film.push(...heard(id)); };
   const teller: Teller = {
     say: async id => { speak(id); },
     sayWith: async (id, cues) => { speak(id); log.push('(with pictures)'); for (const [s, act] of [...cues].sort((x, y) => x[0] - y[0])) { cue = s; await act(); } cue = null; },
     num: async (q, id) => {
       if (id) speak(id);
       const n = child.nums.shift(); if (n === undefined) throw new Error('the lesson asked for more numbers than this child has');
-      log.push(`ask num ${n}`); film.push(`(asked "${q}" on the keys: the child types ${n})`);
+      typed = n; log.push(`ask num ${n}`); film.push(`(asked "${q}" on the keys: the child types ${n})`);
       return n;
     },
     pick: async (q, choices, id) => {
@@ -69,7 +72,13 @@ function pretend(child: Child) {
     },
     hands: async (words, job, showMe) => {
       film.push(`(the child's hands: ${words})`);
-      if (words !== 'Tap where the count went wrong' && child.hands?.shift() === 'shown') { film.push('(the child taps Show me)'); showMe(); }
+      const h = words === 'Tap where the count went wrong' ? undefined : child.hands?.shift();
+      if (h === 'slip') {
+        // (the bikes say this themselves, once a lesson, as the bike shakes)
+        const full = words === 'Tap each bike';
+        film.push(full ? '(the child gives a bike its wheels, then taps it again: it shakes)' : '(the child taps a back wheel: its bike shakes)', ...heard(full ? TWOS_SLIPS.full : TWOS_SLIPS.place));
+      }
+      if (h === 'shown') { film.push('(the child taps Show me)'); showMe(); }
       await job();
     },
     go: async l => { log.push(`go ${l}`); film.push(`(the child taps ${l})`); },
@@ -136,6 +145,8 @@ const KIDS: Record<string, Child> = {
   'Show me in counting the bikes': { nums: [14], hands: ['shown', 'own'] }, 'Show me in the front wheel, alone too': { nums: [12, 18], hands: ['own', 'shown'] },
   'alone, right second': { nums: [12, 16, 18] }, 'alone, wrong twice then 20': { nums: [12, 16, 16, 20] }, 'alone, wrong three times': { nums: [12, 16, 16, 22] },
   'alone, 0 on the ten bikes': { nums: [12, 16, 16, 0] }, 'alone, 9999 on the ten bikes': { nums: [12, 16, 16, 9999] },
+  'one who types 0 on every tray': { nums: [0, 0, 16, 0] },
+  'one who adds the bikes and 2 on the nine and the ten bikes, with a wrong tap in each job': { nums: [12, 11, 16, 12], hands: ['slip', 'slip'] },
 };
 const NEXT_DAY: number[] = [16, 0, 10, 9999, 18];
 const copy = (c: Child): Child => ({ nums: [...c.nums], picks: [...(c.picks ?? [])], hands: [...(c.hands ?? [])], finds: [...(c.finds ?? [])] });
@@ -222,12 +233,34 @@ describe('nothing gives an answer away', () => {
       expect(log.slice(from, tap).filter(l => /light\("(front|back)"\)|fillRow|known/.test(l))).toEqual([]);
     }
   });
-  it('between Pebble\'s try and the find-it nothing rings or lights the third bike, and Pebble\'s numbers stay', async () => {
+  it('between Pebble\'s try and the find-it nothing rings or lights the third bike, and Pebble\'s wheels and numbers stay', async () => {
     for (const kid of Object.values(KIDS)) {
       const { log } = await run(kid), from = at(log, `say ${H('try.pal')}`), tap = log.findIndex(l => l.startsWith('ask tapSlip'));
       expect(log.slice(from, tap).filter(l => /bike:|glow\(\[/.test(l))).toEqual([]);
-      expect(log.slice(at(log, `say ${H('pal.ask')}`), tap)).toContain('show wheelsOff("count")');
+      expect(log.slice(at(log, `say ${H('pal.ask')}`), tap).filter(l => /wheelsOff|setWheels|countOff/.test(l))).toEqual([]);
     }
+  });
+  it('the two wheels over go back as "That made two wheels too many" is said, and the six bikes keep their twelve', async () => {
+    for (const finds of [['yes'], ['no', 'no'], ['shown']] as Child['finds'][]) {
+      const { log } = await run({ nums: [14], finds }), said = log.findIndex(l => /^say ep\.twos\.pal\.(found|look)$/.test(l)), dbl = at(log, `say ${H('pal.double')}`);
+      expect(log.slice(said, dbl)).toContain('setWheels(12)');
+      expect(log.slice(dbl, log.indexOf('go Next', dbl)).filter(l => /fillRow|wheelsOff/.test(l))).toEqual([]);
+    }
+  });
+  it('the tap on a front wheel only lights them: the seven over them comes with "seven front wheels"', async () => {
+    const { log } = await run(RIGHT), d = at(log, `say ${H('double.7')}`);
+    expect(log.slice(d, d + 3)).toEqual([`say ${H('double.7')}`, '(with pictures)', 'show known("front",7)']);
+  });
+  it('on the ten bikes a number under the eighteen takes their numbers off with them, and "Eighteen" brings both back', async () => {
+    for (const name of ['alone, 0 on the ten bikes', 'one who types 12 on the ten bikes', 'one who types 0 on every tray', 'one who adds the bikes and 2 on the nine and the ten bikes, with a wrong tap in each job']) {
+      const { log } = await run(KIDS[name]), more = at(log, `say ${H('alone.more')}`), went = log.findIndex((l, i) => i > more && /^setWheels\((0|12)\)$/.test(l));
+      expect(log.slice(went - 3, went), name).toEqual(['show known("front",null)', 'show known("back",null)', 'show known("all",null)']);
+      const why = at(log, `say ${H('more.why')}`);
+      expect(log.slice(why).filter(l => /pairOn|fillAll|known|setWheels/.test(l)).slice(0, 4), name).toEqual(['show pairOn(9)', 'show fillAll()', 'show known("all",18)', 'show known("all",20)']);
+    }
+    // (from the eighteen or more, they stay)
+    const { log } = await run(KIDS['alone, 9999 on the ten bikes']);
+    expect(log.slice(at(log, `say ${H('alone.more')}`), at(log, `say ${H('more.why')}`)).filter(l => /null\)$/.test(l))).toEqual([]);
   });
   it('the alone answers, 18 and 20, are never said or pinned before they are asked', async () => {
     const { log } = await run(WRONG), ask = log.findIndex((l, i) => l.startsWith('ask num') && i > at(log, `say ${H('alone')}`));
@@ -260,9 +293,21 @@ describe('the friends, alone, and the end', () => {
   });
   it('the written form comes before the ending, from the bikes this child has', async () => {
     for (const [name, kid] of Object.entries(KIDS)) {
-      const { said: ids } = await run(kid), sum = ids.findIndex(id => /\.sum\./.test(id)), off = ids.findIndex(id => /\.off/.test(id));
+      const { said: ids } = await run(kid), sum = ids.findIndex(id => /\.sum\./.test(id)), off = ids.findIndex(id => /^ep\.twos\.off/.test(id));
       expect(sum, name).toBeGreaterThan(-1); expect(sum, name).toBeLessThan(off);
       expect(ids.includes(H('sum.7')), name).toBe(kid.nums[0] === wheels(PROBLEMS.first));
+    }
+  });
+  it('a second go alone: "The wheels come off" only when wheels are on; after a 0 just "Have another go"', async () => {
+    const after = (ids: string[]) => ids.slice(ids.indexOf(H('alone')), ids.indexOf(H('alone.why')));
+    const wheelsOn = after((await run(WRONG)).said), none = after((await run(KIDS['one who types 0 on every tray'])).said);
+    expect(wheelsOn).toContain(H('alone.again')); expect(wheelsOn).not.toContain(H('zero.again'));
+    expect(none).toEqual([H('alone'), H('how'), H('try.zero'), H('zero.again'), H('try.you'), H('few')]);
+  });
+  it('the next day a wrong answer ends its turn with "Let\'s work it out together", and a right one does not', async () => {
+    for (const n of NEXT_DAY) {
+      const { said: ids } = await day2(n);
+      expect(ids.at(-1), String(n)).toBe(H(n === 16 ? 'next.show' : 'next.why'));
     }
   });
   it('the ending credits only what the child\'s hands did: "We counted" when Show me did a job of star 2', async () => {
@@ -303,7 +348,7 @@ describe('the words', () => {
     for (const id of TWOS_LINES) for (const p of pairs) expect(said(id).toLowerCase(), `${id}: ${p}`).not.toMatch(new RegExp(`\\b${p}\\b`));
   });
   it('every line after a wrong answer, a wrong tap or a friend\'s try opens lightly and kindly', () => {
-    for (const k of ['few', 'over', 'over.again', 'try.zero', 'zero', 'plus.why', 'plus.why.9', 'plus.why.10', 'plus.why.8', 'slip.back', 'slip.done', 'buddy.few', 'buddy.plus', 'pal.over', 'pal.hint', 'pal.look', 'more.why'])
+    for (const k of ['few', 'over', 'over.again', 'try.zero', 'zero', 'zero.again', 'plus.why', 'plus.why.9', 'plus.why.10', 'plus.why.8', 'slip.back', 'slip.done', 'buddy.few', 'buddy.plus', 'pal.over', 'pal.hint', 'pal.look', 'more.why'])
       expect(said(H(k)), k).toMatch(/^\[lightly, kindly\] /);
   });
   it('writes the script out for a cold read, when asked (rule 21)', async () => {
@@ -312,10 +357,13 @@ describe('the words', () => {
     const r = await run(RIGHT), words = r.said.reduce((a, id) => a + spoken(id), 0), secs = Math.round(r.said.reduce((a, id) => a + 0.3 + spoken(id) / 2.6, 0));
     const parts: string[] = [`THE RIGHT CHILD'S PATH: ${r.said.length} lines, ${words} spoken words, about ${secs} s of talking (estimated at 2.6 words a second)`, ''];
     for (const [who, kid] of [['A CHILD WHO IS WRONG EVERY TIME (12; 8 and 2 more; two misses in the find-it; alone 16, then 20; one more bike, 22)', WRONG], ['A CHILD WHO IS RIGHT EVERY TIME', RIGHT],
-      ['A CHILD WHO ADDS THE BIKES AND 2 (9), THEN 18 ALONE', KIDS['one who adds the bikes and 2 (9)']], ['A CHILD WHO USES SHOW ME TO COUNT THE BIKES', KIDS['Show me in counting the bikes']]] as const) {
+      ['A CHILD WHO ADDS THE BIKES AND 2 (9), THEN 18 ALONE', KIDS['one who adds the bikes and 2 (9)']], ['A CHILD WHO USES SHOW ME TO COUNT THE BIKES', KIDS['Show me in counting the bikes']],
+      ['A CHILD WHO TYPES 0 ON EVERY TRAY (0; alone 0, then 16; one more bike, 0)', KIDS['one who types 0 on every tray']],
+      ['A CHILD WHO ADDS THE BIKES AND 2 ON THE NINE AND THE TEN BIKES, AND TAPS WRONG ONCE IN EACH JOB OF THE HANDS (12; alone 11, then 16; one more bike, 12, under the eighteen)',
+        KIDS['one who adds the bikes and 2 on the nine and the ten bikes, with a wrong tap in each job']]] as const) {
       parts.push(who, '', ...(await run(kid)).film, '', '');
     }
-    for (const [who, n] of [['THE NEXT DAY, RIGHT (16)', 16], ['THE NEXT DAY, THE BUDDY\'S 10', 10]] as const) parts.push(who, '', ...(await day2(n)).film, '', '');
+    for (const [who, n] of [['THE NEXT DAY, RIGHT (16)', 16], ['THE NEXT DAY, THE BUDDY\'S 10', 10], ['THE NEXT DAY, 0', 0]] as const) parts.push(who, '', ...(await day2(n)).film, '', '');
     writeFileSync(out, parts.join('\n'));
   });
 });

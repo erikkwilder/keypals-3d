@@ -487,12 +487,11 @@ export class GroupKit implements GroupWorld {
       this.changed();
     });
   }
-  /** the right tap of a row job: every thing in that place lights, with how many over them */
+  /** the right tap of a row job: every thing in that place lights (how many is the lesson's to put, as it is said) */
   private lightCol(j: Extract<Job, { kind: 'row' }>) {
     this.job = null;
     this.lit.groups = false; this.lit.bike = null; this.lit.bars = false; this.lit.cols.add(j.place);
     this.applyLight();
-    this.known(j.place === 0 ? 'front' : 'back', this.rows.length);
     bSfx.tick(4);
     this.changed();
     this.later(400, j.done);
