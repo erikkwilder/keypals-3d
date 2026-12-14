@@ -39,16 +39,20 @@ const TY = 0.48;
 /** the board is 600 units across; this is its middle */
 const MID_X = 300;
 /** a wheel's radius, the gap between two places of a row, between two rows and between two columns of rows */
-const WR = 19, PL = 58, RP = 54, COL = 156;
-/** the first row, the most rows in one column, and where things with no row stand: in lines of 5, 42 apart */
-const TOP = 70, PER = 5, FRONT_Y = TOP + PER * RP + 20, FRONT_GAP = 42, FRONT_LINE = 5;
+const WR = 19, PL = 58, RP = 54, COL = 140;
+/** the first row, the most rows in one column, and things with no row: in lines of 5, 42 apart, in front of the
+ *  near row */
+const TOP = 70, PER = 5, FRONT_GAP = 42, FRONT_LINE = 5;
 /** the most things with no row that stand in front */
 const MOST = 10;
+/** how steeply the camera looks down at the bikes on a wide screen: steeply enough that a bike's wheels stand clear
+ *  of the bike behind it */
+const WIDE_PITCH = 0.75;
 /** Pebble's bench, off to the right, where wheels come from and go back to */
 const BENCH = { x: MID_X + 300, y: TOP + 80 };
 type Layout = { zoom: number; bounds: { x: number; y: number; w: number; h: number } };
-const WIDE: Layout = { zoom: 1.25, bounds: { x: 110, y: 10, w: 380, h: 450 } };
-const TALL: Layout = { zoom: 2.2, bounds: { x: 136, y: 20, w: 328, h: 420 } };
+const WIDE: Layout = { zoom: 1.9, bounds: { x: 110, y: 10, w: 380, h: 450 } };
+const TALL: Layout = { zoom: 4.4, bounds: { x: 136, y: 20, w: 328, h: 420 } };
 const smooth = (k: number) => k * k * (3 - 2 * k);
 const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
 
@@ -97,7 +101,7 @@ export class GroupKit implements GroupWorld {
     this.size = Math.max(1, Math.floor(o.size));
     this.words = [...COUNT_WORDS.map(l => l.id), ...[o.slips?.full, o.slips?.place].filter((x): x is string => !!x)];
     sc.root.add(this.root);
-    if (this.L === WIDE) sc.closeUp(); else sc.tallShare = 0.5;
+    if (this.L === WIDE) { sc.closeUp(); sc.widePitch = WIDE_PITCH; } else sc.tallShare = 0.5;
     sc.workZoom = this.L.zoom;
     sc.extraWork = () => this.rows.map(r => r.g);
   }
@@ -144,15 +148,32 @@ export class GroupKit implements GroupWorld {
   // ---------- where things are ----------
   /** row r's spot on the table, when there are `n` rows */
   private rowSpot(r: number, n = this.rows.length) {
-    const per = n <= PER ? Math.max(1, n) : Math.ceil(n / 2), cols = Math.ceil(Math.max(1, n) / per), col = Math.floor(r / per), k = r % per;
+    const per = this.perCol(n), cols = Math.ceil(Math.max(1, n) / per), col = Math.floor(r / per), k = r % per;
     return this.P(MID_X + (col - (cols - 1) / 2) * COL, TOP + k * RP);
+  }
+  /** how many rows stand in one column, when there are `n` */
+  private perCol(n = this.rows.length) { return n <= PER ? Math.max(1, n) : Math.ceil(n / 2); }
+  /** the first line of things with no row: just in front of the near row */
+  private frontY() { return TOP + this.perCol() * RP + 20; }
+  /** what the camera frames: the bikes, with room over the top row for its numbers (and the sum when it is
+   *  written), and the things in front when there are any; not the whole cloth, so the bikes come up big */
+  private frame() {
+    // (with no bikes yet, the room four bikes take, so the camera does not swing out to the bare cloth between two sets)
+    const n = this.rows.length || 4;
+    const per = this.perCol(n), cols = Math.ceil(n / per);
+    const front = this.things.some(t => !t.row) || this.ghosts.some(g => g.parent === this.root) || this.pins.some(p => p.id === 'many');
+    let half = ((cols - 1) / 2) * COL + ((this.size - 1) * PL) / 2 + WR + 14;
+    if (front) half = Math.max(half, ((FRONT_LINE - 1) / 2) * FRONT_GAP + WR + 10);
+    const top = TOP - (this.sum ? 96 : 46);
+    const bottom = front ? this.frontY() + FRONT_GAP + WR + (this.pins.some(p => p.id === 'many') ? 40 : 12) : TOP + (per - 1) * RP + 30;
+    this.sc.frameBox = { x: MID_X - half, y: top, w: 2 * half, h: bottom - top };
   }
   private placeX(p: number) { return (p - (this.size - 1) / 2) * PL * this.s; }
   /** where a thing rests: on its row's place, or in front */
   private home(t: Thing) {
     if (t.row) return t.row.g.position.clone().add(new THREE.Vector3(this.placeX(t.place), WR * this.s, 0));
     const line = Math.floor(t.over / FRONT_LINE), k = t.over % FRONT_LINE;
-    return this.P(MID_X + (k - (FRONT_LINE - 1) / 2) * FRONT_GAP, FRONT_Y + line * FRONT_GAP).add(new THREE.Vector3(0, WR * this.s, 0));
+    return this.P(MID_X + (k - (FRONT_LINE - 1) / 2) * FRONT_GAP, this.frontY() + line * FRONT_GAP).add(new THREE.Vector3(0, WR * this.s, 0));
   }
   private bench() { return this.P(BENCH.x, BENCH.y).add(new THREE.Vector3(0, WR * this.s, 0)); }
   private top(r: Row) { return r.g.position.clone().add(new THREE.Vector3(0, WR * this.s * 2.7, 0)); }
@@ -367,7 +388,7 @@ export class GroupKit implements GroupWorld {
       const slide = this.stretch(1.0, over);
       this.comeOut(out, slide);
       const extra = n - this.rows.length * this.size;
-      if (extra > MOST) this.pin({ id: 'many', text: `${n} ${this.o.many}`, kind: 'word', at: () => this.P(MID_X, FRONT_Y + 2 * FRONT_GAP + 10).add(new THREE.Vector3(0, 0.06, 0)) });
+      if (extra > MOST) this.pin({ id: 'many', text: `${n} ${this.o.many}`, kind: 'word', at: () => this.P(MID_X, this.frontY() + 2 * FRONT_GAP + 10).add(new THREE.Vector3(0, 0.06, 0)) });
       else this.unpin(p => p.id === 'many');
       this.changed();
       await this.wait((out.length ? slide + out.length * 0.04 : back.length ? 0.6 : 0) * 1000 + 60);
@@ -575,6 +596,7 @@ export class GroupKit implements GroupWorld {
     }
     // (a thing at rest stays on its place as its row moves)
     for (const th of this.things) if (!this.moves.has(th.g)) th.g.position.copy(this.home(th));
+    this.frame();
     for (const r of this.rows) r.g.rotation.z = r.shakeUntil > t ? Math.sin(t * 40) * 0.08 * (r.shakeUntil - t) : 0;
     const pulse = 1 + Math.sin(t * 6) * 0.06;
     for (const m of this.bad) m.scale.setScalar(pulse);
@@ -586,6 +608,6 @@ export class GroupKit implements GroupWorld {
     for (const g of Object.values(this.geo ?? {})) g.dispose();
     for (const m of Object.values(this.mat ?? {})) m.dispose();
     this.sc.extraWork = () => [];
-    this.sc.workZoom = 1; this.sc.tallShare = null;
+    this.sc.workZoom = 1; this.sc.tallShare = null; this.sc.widePitch = null; this.sc.frameBox = null;
   }
 }
