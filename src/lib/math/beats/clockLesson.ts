@@ -1,4 +1,4 @@
-// O'clock and Half Past: in the clock shop Sunny Snail is never in a hurry, but there is a party at 3 o'clock, and
+// O'clock and Half Past: in the clock shop there is a party at 3 o'clock, and
 // Sunny Snail can't read a clock yet. So Sunny Snail goes when the shop's big clock looks just like a little clock
 // the child sets. The big clock at the back goes on by itself; the little clock in front is the child's, its two
 // hands geared like a real clock's. A time the child sets is tried by running the big clock on until it looks like
@@ -8,11 +8,11 @@
 // The friends read the same half past 3 two ways children really do: the buddy reads the short hand by the
 // number it is going to (half past 4), and Sunny Snail takes the long hand for the hour (6 o'clock). Each
 // reading is put on the little clock beside the big one, and the child taps what tells the truth on the big one.
-// A child who sets home time wrong sets one more time, supper, alone.
+// A child who sets home time wrong sets one more time, supper, alone, and after a miss is shown it and sets it once more.
 // docs/lesson-rules.md holds the rules for every lesson's words and pacing; rules.ts checks the ones a test can.
 import type { BeatLesson, Notes, Teller, World } from './types';
 import type { EpisodeScene } from '../../three/episodeScene';
-import { T, TIMES, buddyReads, goesBack, meaning, minuteOf, nameOf, palReads, runTo, setOff, tapSide, timeClip } from './clock';
+import { T, TIMES, buddyReads, goesBack, hourOf, meaning, minuteOf, nameOf, palReads, runTo, setOff, tapSide, timeClip } from './clock';
 
 export type Which = 'big' | 'little';
 export type Hand = 'short' | 'long';
@@ -40,8 +40,8 @@ export interface ClockWorld extends World {
    *  to the event's place; at `at` the event happens. While the long hand runs between the two, the face is shaded
    *  behind it, and when they are an hour or more apart the short hand's sweep is shaded too; the shades stay */
   run(to: number, when: { go?: number; at?: number; event?: ClockEvent }, over?: number): Promise<void>;
-  /** Sunny Snail hops to the party table, home, the supper bowl or the picnic basket */
-  palTo(where: 'party' | 'home' | 'supper' | 'picnic'): void;
+  /** Sunny Snail hops to the party table, home, the supper bowl or the picnic basket, or back into the shop */
+  palTo(where: 'party' | 'home' | 'supper' | 'picnic' | 'shop'): void;
   /** a clock's hand lights (or both hands, or both clocks'), or a part of the written time on the card; null: nothing lit */
   light(which: Which | 'both' | 'card' | null, what?: Hand | 'both' | '00' | '30' | null): void;
   /** yellow rings round these numbers on a clock's face, or on both clocks (null: none) */
@@ -51,8 +51,9 @@ export interface ClockWorld extends World {
   /** both clocks ring together, with a chime, once their hands have stopped and show the same time (false: it goes) */
   match(on: boolean): Promise<void>;
   /** the little clock's hands can be dragged (either hand, the long hand settling on whole `snap` minutes when let
-   *  go), or no longer; it returns the time the little clock shows */
-  free(on: boolean, snap?: number): number;
+   *  go), or no longer; it returns the time the little clock shows. `guide`: a finger on the long hand shows it dragged
+   *  round, until the child takes a hand */
+  free(on: boolean, snap?: number, guide?: boolean): number;
   /** the child drags one hand of the little clock (the other follows, geared) until it is where `to` has it. The
    *  other hand, taken, shakes and asks for its step's short line once a lesson. "Show me" turns it: 'shown' */
   dragHand(which: Hand, to: number, slip: SlipKey): Promise<'done' | 'shown'>;
@@ -66,7 +67,7 @@ export interface ClockWorld extends World {
   shade(which: 'little', minutes: number | null, over?: number): Promise<void>;
   /** the run's shades go */
   sweep(on: null): void;
-  /** supper's bowl comes onto the party table, or a picnic basket */
+  /** supper's bowl comes onto the party table (already there, it stops steaming), or a picnic basket */
   prop(what: 'supper' | 'picnic'): void;
   /** everything leaves the table */
   clear(over?: number): Promise<void>;
@@ -79,12 +80,13 @@ export interface ClockWorld extends World {
 
 const C = (k: string) => `ep.clock.${k}`;
 const HOURS = Array.from({ length: 12 }, (_, i) => i + 1);
-/** the words a run of the lesson can say, all of them: 56 lines and a clip for each time a child can set */
+/** the words a run of the lesson can say, all of them: 68 lines and a clip for each time a child can set */
 export const CLOCK_LINES = ['intro', 'demo', 'demo.round', 'demo.half', 'turn', 'try.you', 'right', 'early', 'early.half', 'late', 'late.half', 'show',
-  'show.oclock', 'show.short', 'fixed', 'fixed.still', 'friends', 'try.buddy', 'buddy.ask', 'buddy.ahead', 'buddy.behind', 'buddy.found', 'buddy.look',
+  'show.oclock', 'show.short', 'show.on', 'show.with', 'fixed', 'fixed.still', 'friends', 'try.buddy', 'buddy.ask', 'buddy.ahead', 'buddy.behind', 'buddy.found', 'buddy.look',
   'try.pal', 'pal.ask', 'pal.hint', 'pal.found', 'pal.look', 'alone', 'try.alone', 'end.right', 'end.gone', 'end.early', 'end.late', 'alone.show',
-  'alone.half', 'alone.short', 'alone.fixed', 'alone.fixed.still', 'one', 'try.one', 'one.right', 'go.early', 'go.late', 'one.show', 'write', 'write.half',
-  'off', 'check', 'try.check', 'next.right', 'next.show', 'slip.twelve', 'slip.three', 'slip.six', 'slip.half',
+  'alone.half', 'alone.short', 'alone.with', 'alone.fixed', 'alone.fixed.still', 'one', 'try.one', 'one.right', 'go.early', 'go.late', 'one.hour', 'one.half', 'one.oclock', 'one.show',
+  'one.show.back', 'one.again', 'write', 'write.half',
+  'off', 'check', 'try.check', 'next.right', 'next.hour', 'next.half', 'next.oclock', 'next.show', 'next.show.back', 'slip.twelve', 'slip.three', 'slip.six', 'slip.half',
   ...HOURS.map(h => `at.${h}`), ...HOURS.map(h => `half.${h}`)].map(C);
 /** the time clips: a time alone, said after a line that ends just before it */
 export const TIME_CLIPS = CLOCK_LINES.filter(id => /\.(at|half)\.\d+$/.test(id));
@@ -97,53 +99,61 @@ export const CLOCK_SLIPS = { clock: { twelve: C('slip.twelve'), three: C('slip.t
 // the spoken form
 const AT = {
   // "the party" / "big clock" / "a little clock that you set"
-  intro: [3.0, 10.3, 12.2],
+  intro: [0.3, 7.6, 9.5],
   // "The short hand" / "on the one" / "The long hand" / "on the twelve" / "One o'clock"
   demo: [0.0, 3.0, 4.1, 5.3, 7.2],
-  // "goes all the way" [from, takes] / "to the two" / "one hour"
-  round: { turn: [1.1, 2.6], two: 4.9, hour: 6.4 },
+  // "goes all the way" [from, takes] / "on to the two" / "Two o'clock"
+  round: { turn: [1.1, 2.6], two: 5.4, hour: 6.5 },
   // "Halfway round" [from, takes] / "on the six" / "gone past the two" / "halfway to the three"
   half: { turn: [0.0, 1.6], six: 2.2, past: 5.3, to: 6.8 },
-  // "Drag its hands"
-  turn: 5.3,
-  // the runs: "The big clock goes on" / "goes home" / "goes to supper" / "goes to the picnic" [from, the rest of the clip]
+  // "The little clock is on another time now" [from, takes] / "Drag its hands"
+  turn: { jump: [0.0, 2.6], drag: 7.7 },
+  // the runs: "The big clock keeps going" / "goes home" / "goes to supper" / "goes to the picnic" [from, the rest of the clip]
   run: { 'try.you': [0.0, 5.0], 'try.alone': [0.7, 3.5], 'try.one': [0.7, 3.9], 'try.check': [0.7, 4.3] } as Record<string, number[]>,
   // "long hand was on" / "on the twelve" / "short hand on"
   right: [1.8, 3.0, 5.3],
   // "waited" / "three o'clock"
-  early: [2.2, 5.3],
-  // "half an hour early" / "long hand was on the six" / "short hand had gone past the two" / "not the three"
-  earlyHalf: [1.1, 3.4, 8.0, 11.1],
+  early: [2.3, 5.4],
+  // "The long hand had to go halfway round" / "long hand was on the six" / "short hand was past the two" / "not the three"
+  earlyHalf: [1.5, 6.5, 10.4, 12.7],
   // "The party started" / "waited"
   late: [0.0, 3.7],
-  // "half an hour late" / "short hand had gone past" / "long hand on the six"
-  lateHalf: [1.1, 3.4, 8.0],
+  // "After three o'clock, the long hand went halfway round" / "short hand had gone past" / "long hand on the six"
+  lateHalf: [1.5, 5.8, 10.4],
   // "on the twelve. Drag"
   show: 3.7,
-  // "long hand was on the twelve" / "its short hand"
-  showOclock: [2.2, 8.0],
+  // "long hand was on the twelve" / "its short hand was on another number" / "at three o'clock"
+  showOclock: [2.3, 8.5, 12.7],
   // "tells the hour" / "to the three"
   showShort: [1.1, 3.0],
+  // "The short hand went on" / "to the four" / "back to the three"
+  showOn: [0.0, 2.7, 5.8],
+  // "took the short hand" / "to the three"
+  showWith: [0.0, 3.5],
   // "That is three" / "goes back to then" [from, takes] / "just like this"
   fixed: { lit: 0.0, back: [4.1, 1.2], match: 6.4 },
   // "That is three" / "still shows it" / "just like this"
   fixedStill: [0.0, 4.1, 5.3],
-  // "goes on halfway round" [from, takes] / "read the time"
-  friends: { run: [1.1, 1.6], think: 4.5 },
+  // "keeps going, halfway round" [from, takes] / (the run over)
+  friends: { run: [0.4, 2.3], think: 2.7 },
   // "Here it is" [from, takes]
   tryBuddy: [2.6, 1.4],
   // "short hands" / "Tap it"
   buddyAsk: [0.3, 6.1],
-  // "the three" / "your buddy's four" / "It's halfway" / "Half past three"
-  buddyFound: [0.3, 3.0, 4.5, 5.3],
+  // "the three" / "The short hand" / "your buddy's four" / "Half past three"
+  buddyFound: [0.3, 1.2, 3.0, 5.3],
+  // "The short hand" / "to the four" / "Tap the number"
+  buddyAhead: [0.0, 2.3, 3.5],
   // "gone past the three" / "at the four" / "half past three"
   buddyLook: [1.4, 4.1, 6.4],
   // "Here it is" [from, takes]
-  tryPal: [3.7, 1.4],
+  tryPal: [3.1, 1.4],
+  // "the long hand" / "On the six" / "Tap the hand"
+  palHint: [0.4, 1.5, 3.8],
   // "a hand on the six" / "Tap the"
   palAsk: [1.1, 4.5],
-  // "the short hand" / "looked at the long hand" / "on the six" / "Half past three"
-  palFound: [0.3, 2.2, 5.7, 8.4],
+  // "the short hand" / "gone past the three" / "looked at the long hand" / "on the six" / "Half past three"
+  palFound: [0.3, 2.7, 5.4, 8.1, 10.8],
   // "short hand" / "past the three" / "looked at the long hand" / "on the six" / "Half past three"
   palLook: [1.1, 3.4, 5.3, 8.7, 11.4],
   // "The party ends" / "Set the little clock" / "goes home"
@@ -158,10 +168,12 @@ const AT = {
   endLate: [0.0, 3.7],
   // "on the six. Drag"
   aloneShow: 4.1,
-  // "long hand was on the six" / "its short hand"
-  aloneHalf: [2.2, 8.4],
+  // "long hand was on the six" / "its short hand was not" / "halfway from the five"
+  aloneHalf: [2.3, 8.8, 10.4],
   // "halfway from the five"
   aloneShort: 1.4,
+  // "took the short hand" / "halfway from the five"
+  aloneWith: [0.0, 3.5],
   // "That is half past five" / "goes back to then" [from, takes] / "just like this"
   aloneFixed: { lit: 0.0, back: [4.5, 1.2], match: 6.8 },
   // "That is half past five" / "still shows it" / "just like this"
@@ -172,20 +184,23 @@ const AT = {
   oneRight: [2.6, 6.8],
   // "too early" / "got there late"
   goEarly: 1.4, goLate: 0.7,
-  // "long hand goes" / "short hand halfway"
-  oneShow: [1.4, 4.5],
-  // "three, zero zero" / "The zeros" / "not gone round" / "on the twelve"
-  write: [1.8, 3.0, 5.7, 8.4],
-  // "All the way round" [from, takes] / "halfway is thirty"
-  writeHalf: { all: [2.2, 1.4], half: 5.3 },
-  // "Sunny Snail is never" / "still in time" (everything leaves, taking 1.2 s)
-  off: [1.4, 4.5, 1.2],
+  // the child's hands after a last setting's miss: "Your clock's ... hand" / "its ... hand"
+  yours: { oclock: [0.8, 3.8], half: [0.8, 6.9], hour: [0.8, 4.6] } as Record<string, number[]>,
+  // a half past shown: "the long hand" [from, takes, ending with the line] / "on the six" / "the short hand halfway"; and
+  // after "The big clock goes back" [from, takes]
+  shown: { turn: [1.5, 5.5], six: 2.7, short: 4.2 }, shownBack: { big: [0.0, 3.0], turn: [5.0, 5.5], six: 6.2, short: 7.7 },
+  // "The little clock goes back" [from, takes] / "and the big clock" [from, takes] / "Now you set it"
+  again: { little: [0.0, 2.6], big: [3.1, 2.0], set: 6.5 },
+  // "Three, zero, zero" / "The zeros" / "not gone round" / "on the twelve"
+  write: [2.3, 3.5, 6.2, 8.5],
+  // "is five thirty" / "All the way round" [from, takes] / "halfway is thirty"
+  writeHalf: { card: 1.2, all: [2.2, 1.4], half: 5.3 },
+  // "You set" / "the long hand" / "the short hand" / "for the hour" (everything leaves, taking 1.2 s)
+  off: [0.0, 3.1, 6.5, 7.7, 1.2],
   // "Set the little clock"
   check: 3.4,
   // "long hand was on" / "short hand past"
   nextRight: [3.0, 7.2],
-  // "long hand goes" / "short hand halfway"
-  nextShow: [1.4, 4.5],
 };
 /** A stop kept on purpose (rule 45): a try, the big clock's run or a friend's time on the little clock, stands this
  *  long, ms, before the narrator says what it showed. */
@@ -217,31 +232,42 @@ async function drag(t: Teller, w: ClockWorld, hand: Hand, to: number, slip: Slip
 }
 /** the marks of a try go, before a working's first line (the shades, the lights, the rings, the bet card) */
 const unmark = (t: Teller, w: ClockWorld) => { w.sweep(null); w.light(null); w.ring(null); t.myBet(null); };
+/** the numbers a time's short hand stands on (o'clock) or between (half past) */
+const numsOf = (t: number) => { const h = hourOf(t); return minuteOf(t) ? [h, (h % 12) + 1] : [h]; };
 
 /** The working of a setting, by the child's clock, which is never set back first: a long hand already where the
- *  answer has it gets credit and the short hand goes straight on; else the long hand is dragged first, and the short
- *  hand is left out when that drag already made the answer. Then the big clock goes back to the event, only after a
- *  late run (the words say so first), or still shows it after an early one. */
-async function working(t: Teller, w: ClockWorld, set: number, p: { now: number; event: number }, lines: { credit: string; show: string; short: string; fixed: string },
-  slips: { long: SlipKey; short: SlipKey }, at: { show: number; credit: number[]; short: number[] }) {
+ *  answer has it gets credit and the short hand goes straight on; else the long hand is dragged first. The short hand
+ *  goes with it either way round: when that already made the answer, the line says so and the short hand is left
+ *  out; when it took a short hand off the right hour, the line says so before the short hand is asked for. Then the
+ *  big clock goes back to the event, only after a late run (Sunny Snail hops back into the shop, and the words say
+ *  so first), or still shows it after an early one. */
+async function working(t: Teller, w: ClockWorld, set: number, p: { now: number; event: number },
+  lines: { credit: string; show: string; short: string; on?: string; with: string; fixed: string },
+  slips: { long: SlipKey; short: SlipKey }, at: { show: number; credit: number[]; short: number[]; on?: number[]; with: number[] }) {
   let cur = set;
+  const want = numsOf(p.event), longAt = [minuteOf(p.event) ? 6 : 12];
   if (minuteOf(set) === minuteOf(p.event)) {
-    await t.sayWith(C(lines.credit), [[0, () => unmark(t, w)], [at.credit[0], () => { w.light('little', 'long'); w.ring('little', [minuteOf(p.event) ? 6 : 12]); }],
-      [at.credit[1], () => { w.light('little', 'short'); w.ring('little', null); }]]);
+    await t.sayWith(C(lines.credit), [[0, () => unmark(t, w)], [at.credit[0], () => { w.light('little', 'long'); w.ring('little', longAt); }],
+      [at.credit[1], () => { w.light('little', 'short'); w.ring('little', numsOf(set)); }], [at.credit[2], () => w.ring('little', want)]]);
   } else {
-    await t.sayWith(C(lines.show), [[0, () => unmark(t, w)], [at.show, () => w.ring('little', [minuteOf(p.event) ? 6 : 12])]]);
+    await t.sayWith(C(lines.show), [[0, () => unmark(t, w)], [at.show, () => w.ring('little', longAt)]]);
     cur = await drag(t, w, 'long', p.event, slips.long);
+    if (cur % 720 === p.event) await t.sayWith(C(lines.with), [[at.with[0], () => w.light('little', 'short')], [at.with[1], () => w.ring('little', want)]]);
   }
   if (cur % 720 !== p.event) {
-    const h = Math.floor(p.event / 60) || 12, nums = minuteOf(p.event) ? [h, h + 1] : [h];
-    await t.sayWith(C(lines.short), at.short.length > 1
-      ? [[at.short[0], () => w.light('little', 'short')], [at.short[1], () => w.ring('little', nums)]]
-      : [[at.short[0], () => { w.light('little', 'short'); w.ring('little', nums); }]]);
+    if (lines.on && at.on && cur !== set && hourOf(set) === hourOf(p.event) && hourOf(cur) !== hourOf(p.event)) {
+      const a = at.on;
+      await t.sayWith(C(lines.on), [[a[0], () => w.light('little', 'short')], [a[1], () => w.ring('little', numsOf(cur))], [a[2], () => w.ring('little', want)]]);
+    } else {
+      await t.sayWith(C(lines.short), at.short.length > 1
+        ? [[at.short[0], () => w.light('little', 'short')], [at.short[1], () => w.ring('little', want)]]
+        : [[at.short[0], () => { w.light('little', 'short'); w.ring('little', want); }]]);
+    }
     await drag(t, w, 'short', p.event, slips.short);
   }
   if (goesBack(set, p.event, p.now)) {
     const a = lines.fixed === 'fixed' ? AT.fixed : AT.aloneFixed;
-    await t.sayWith(C(lines.fixed), [[a.lit, () => w.light('little', 'both')], [a.back[0], () => w.turn('big', p.event, a.back[1])], [a.match, () => w.match(true)]]);
+    await t.sayWith(C(lines.fixed), [[a.lit, () => { w.palTo('shop'); w.light('little', 'both'); }], [a.back[0], () => w.turn('big', p.event, a.back[1])], [a.match, () => w.match(true)]]);
   } else {
     const a = lines.fixed === 'fixed' ? AT.fixedStill : AT.aloneFixedStill;
     await t.sayWith(C(`${lines.fixed}.still`), [[a[0], () => w.light('little', 'both')], [a[1], () => w.glow('big')], [a[2], () => w.match(true)]]);
@@ -254,24 +280,47 @@ async function rightLine(t: Teller, w: ClockWorld, id: string, at: number[], sho
   await t.sayWith(C(id), [[at[0], () => { w.light('both', 'long'); w.ring('both', [6]); }], [at[1], () => { w.light('both', 'short'); w.ring('both', short); return w.match(true); }]]);
   await t.go('Next');
 }
-/** a half past shown on both clocks, the long hand on the 6 and the short hand halfway between `h` and the next */
-async function showHalf(t: Teller, w: ClockWorld, id: string, time: number, at: number[]) {
-  const h = Math.floor(time / 60) || 12;
-  await t.sayWith(C(id), [[0, () => { w.sweep(null); t.myBet(null); return Promise.all([w.turn('little', time, 1), w.turn('big', time, 1)]).then(() => {}); }],
-    [at[0], () => { w.light('both', 'long'); w.ring('both', [6]); }], [at[1], () => { w.light('both', 'short'); w.ring('both', [h, h + 1]); return w.match(true); }]]);
+/** after a last setting's miss, the child's own hands on the little clock, each lit as it is named: the right hour
+ *  with the long hand on the 12, a half past with another hour, or an o'clock with another hour */
+async function yourHands(t: Teller, w: ClockWorld, k: 'one' | 'next', set: number, event: number) {
+  const id = minuteOf(set) ? 'half' : hourOf(set) === hourOf(event) ? 'hour' : 'oclock', [a, b] = AT.yours[id];
+  const long = () => { w.light('little', 'long'); w.ring('little', [minuteOf(set) ? 6 : 12]); };
+  const short = () => { w.light('little', 'short'); w.ring('little', numsOf(set)); };
+  await t.sayWith(C(`${k}.${id}`), [[0, () => unmark(t, w)], [a, id === 'hour' ? short : long], [b, id === 'hour' ? long : short]]);
+}
+/** a half past shown on both clocks, the hands turning from "the long hand" to the end of the line; when the big
+ *  clock has gone past the time it goes back first, said, Sunny Snail hopping back into the shop */
+async function showHalf(t: Teller, w: ClockWorld, k: 'one' | 'next', set: number, p: { now: number; event: number }) {
+  const back = goesBack(set, p.event, p.now), a = back ? AT.shownBack : AT.shown, want = numsOf(p.event);
+  await t.sayWith(C(back ? `${k}.show.back` : `${k}.show`), [
+    [0, () => { w.light(null); w.ring(null); if (back) { w.palTo('shop'); return w.turn('big', p.event, AT.shownBack.big[1]); } }],
+    [a.turn[0], () => { w.light('both', 'long'); return w.turn('little', p.event, a.turn[1]); }], [a.six, () => w.ring('both', [6])],
+    [a.short, () => { w.light('both', 'short'); w.ring('both', want); return w.match(true); }]]);
   await t.go('Next');
 }
-/** a setting the child does alone after home time (supper) or the next day (the picnic): tried, then said right,
- *  or too early or late with the child's time and the answer shown on both clocks */
-async function lastSetting(t: Teller, w: ClockWorld, set: number, p: { now: number; event: number }, tryLine: string, ev: ClockEvent, right: string, rightAt: number[], show: string, showAt: number[]) {
-  await tryRun(t, w, tryLine, set, p.now, p.event, ev);
-  const h = Math.floor(p.event / 60) || 12;
-  if (meaning(set, p.event, p.now).kind === 'right') return rightLine(t, w, right, rightAt, [h, h + 1]);
-  t.buddy('shrug');
-  const early = meaning(set, p.event, p.now).kind === 'early';
-  await t.sayWith(C(early ? 'go.early' : 'go.late'), [[early ? AT.goEarly : AT.goLate, () => w.glow('sweep')]]);
-  await andTime(t, w, set);
-  await showHalf(t, w, show, p.event, showAt);
+/** a setting the child does alone after home time (supper) or the next day (the picnic): tried, then said right, or
+ *  too early or late with the child's time, the child's hands and the answer shown on both clocks. After supper's
+ *  answer the child sets it once more, the clocks put back first (said); a second miss is shown, and the lesson goes on */
+async function lastSetting(t: Teller, w: ClockWorld, first: number, p: { now: number; event: number; from: number }, k: 'one' | 'next', tryLine: string, ev: ClockEvent,
+  rightAt: number[], again: boolean) {
+  let set = first;
+  for (let n = 0; ; n++) {
+    await tryRun(t, w, tryLine, set, p.now, p.event, ev);
+    if (meaning(set, p.event, p.now).kind === 'right') return rightLine(t, w, `${k}.right`, rightAt, numsOf(p.event));
+    t.buddy('shrug');
+    const early = meaning(set, p.event, p.now).kind === 'early';
+    await t.sayWith(C(early ? 'go.early' : 'go.late'), [[early ? AT.goEarly : AT.goLate, () => w.glow('sweep')]]);
+    await andTime(t, w, set);
+    await yourHands(t, w, k, set, p.event);
+    await showHalf(t, w, k, set, p);
+    if (!again || n) return;
+    const a = AT.again;
+    await t.sayWith(C(`${k}.again`), [[a.little[0], () => {
+      unmark(t, w); w.palTo('shop'); if (ev === 'supper') w.prop('supper');
+      return Promise.all([w.match(false), w.turn('little', p.from, a.little[1])]).then(() => {});
+    }], [a.big[0], () => w.turn('big', p.now, a.big[1])], [a.set, () => { w.free(true); }]]);
+    set = await setClock(t, w);
+  }
 }
 
 async function play(t: Teller, w: ClockWorld): Promise<Notes> {
@@ -292,10 +341,12 @@ async function play(t: Teller, w: ClockWorld): Promise<Notes> {
   await t.sayWith(C('demo.half'), [[0, () => { w.ring('little', null); return w.turn('little', TIMES.demo[2], AT.half.turn[1]); }], [AT.half.six, () => w.ring('little', [6])],
     [AT.half.past, () => { w.light('little', 'short'); w.ring('little', [2]); }], [AT.half.to, () => w.ring('little', [2, 3])]]);
 
-  // the child's first setting: the party at 3 o'clock, the little clock starting at half past 7
+  // the child's first setting: the party at 3 o'clock, the little clock turned to half past 7 as that is said, its
+  // hands locked till "Drag its hands"; a finger shows the long hand dragged round, on this setting only
   t.beat(2);
   const party = TIMES.party;
-  await t.sayWith(C('turn'), [[0, () => { w.light(null); w.ring(null); return w.turn('little', party.from, 0.8); }], [AT.turn, () => { w.free(true); }]]);
+  await t.sayWith(C('turn'), [[AT.turn.jump[0], () => { w.light(null); w.ring(null); return w.turn('little', party.from, AT.turn.jump[1]); }],
+    [AT.turn.drag, () => { w.free(true, 30, true); }]]);
   const first = await setClock(t, w);
   await tryRun(t, w, 'try.you', first, party.now, party.event, 'start');
   if (first === party.event) {
@@ -318,8 +369,8 @@ async function play(t: Teller, w: ClockWorld): Promise<Notes> {
       await t.sayWith(C('late'), [[AT.late[0], () => w.glow('party')], [AT.late[1], () => w.glow('sweep')]]);
       await andTime(t, w, first);
     }
-    await working(t, w, first, party, { credit: 'show.oclock', show: 'show', short: 'show.short', fixed: 'fixed' }, { long: 'twelve', short: 'three' },
-      { show: AT.show, credit: AT.showOclock, short: AT.showShort });
+    await working(t, w, first, party, { credit: 'show.oclock', show: 'show', short: 'show.short', on: 'show.on', with: 'show.with', fixed: 'fixed' },
+      { long: 'twelve', short: 'three' }, { show: AT.show, credit: AT.showOclock, short: AT.showShort, on: AT.showOn, with: AT.showWith });
   }
 
   // the friends read the big clock at half past 3, each reading put on the little clock beside it
@@ -337,11 +388,16 @@ async function play(t: Teller, w: ClockWorld): Promise<Notes> {
       buddy = missed ? 0 : 1;
       t.buddy('nod');
       const a = AT.buddyFound;
-      await t.sayWith(C('buddy.found'), [[a[0], () => w.ring('big', [3])], [a[1], () => w.ring('big', [3, 4])], [a[2], () => w.light('big', 'short')],
+      await t.sayWith(C('buddy.found'), [[a[0], () => w.ring('big', [3])], [a[1], () => w.light('big', 'short')], [a[2], () => w.ring('big', [3, 4])],
         [a[3], async () => { await w.turn('little', TIMES.friends, 0.8); t.thought('buddy', null); await w.match(true); }]]);
       break;
     }
-    if (got.kind === 'missed' && !missed++) { await t.say(C(tapSide(TIMES.friends, got.n ?? 4) === 'behind' ? 'buddy.behind' : 'buddy.ahead')); continue; }
+    if (got.kind === 'missed' && !missed++) {
+      // (ahead: the big clock's short hand lit and the 4 ringed as they are named, both gone before the child taps)
+      if (tapSide(TIMES.friends, got.n ?? 4) === 'behind') await t.say(C('buddy.behind'));
+      else await t.sayWith(C('buddy.ahead'), [[AT.buddyAhead[0], () => w.light('big', 'short')], [AT.buddyAhead[1], () => w.ring('big', [4])], [AT.buddyAhead[2], () => w.light(null)]]);
+      continue;
+    }
     const a = AT.buddyLook;
     await t.sayWith(C('buddy.look'), [[a[0], () => { w.light('big', 'short'); w.ring('big', [3]); }], [a[1], () => w.ring('big', [3, 4])],
       [a[2], async () => { await w.turn('little', TIMES.friends, 0.8); t.thought('buddy', null); await w.match(true); }]]);
@@ -362,11 +418,14 @@ async function play(t: Teller, w: ClockWorld): Promise<Notes> {
       pal = slipped ? 0 : 1;
       t.pal('happy');
       const a = AT.palFound;
-      await t.sayWith(C('pal.found'), [[a[0], () => { w.light('big', 'short'); w.ring('big', [3]); }], [a[1], () => w.light('big', 'long')], [a[2], () => w.ring('big', [3, 6])],
-        [a[3], async () => { await w.turn('little', TIMES.friends, 0.8); t.thought('pal', null); await w.match(true); }]]);
+      await t.sayWith(C('pal.found'), [[a[0], () => w.light('big', 'short')], [a[1], () => w.ring('big', [3])], [a[2], () => w.light('big', 'long')], [a[3], () => w.ring('big', [3, 6])],
+        [a[4], async () => { await w.turn('little', TIMES.friends, 0.8); t.thought('pal', null); await w.match(true); }]]);
       break;
     }
-    if (got === 'missed' && !slipped++) { await t.say(C('pal.hint')); continue; }
+    if (got === 'missed' && !slipped++) {
+      await t.sayWith(C('pal.hint'), [[AT.palHint[0], () => w.light('big', 'long')], [AT.palHint[1], () => w.ring('big', [6])], [AT.palHint[2], () => { w.light(null); w.ring(null); }]]);
+      continue;
+    }
     const a = AT.palLook;
     await t.sayWith(C('pal.look'), [[a[0], () => w.light('big', 'short')], [a[1], () => w.ring('big', [3])], [a[2], () => w.light('big', 'long')], [a[3], () => w.ring('big', [3, 6])],
       [a[4], async () => { await w.turn('little', TIMES.friends, 0.8); t.thought('pal', null); await w.match(true); }]]);
@@ -390,25 +449,26 @@ async function play(t: Teller, w: ClockWorld): Promise<Notes> {
     else if (meaning(alone, home.event, home.now).kind === 'early') await t.sayWith(C('end.early'), [[AT.endEarly, () => w.glow('sweep')]]);
     else await t.sayWith(C('end.late'), [[AT.endLate[0], () => w.glow('party')], [AT.endLate[1], () => w.glow('sweep')]]);
     await andTime(t, w, alone);
-    await working(t, w, alone, home, { credit: 'alone.half', show: 'alone.show', short: 'alone.short', fixed: 'alone.fixed' }, { long: 'six', short: 'half' },
-      { show: AT.aloneShow, credit: AT.aloneHalf, short: [AT.aloneShort] });
+    await working(t, w, alone, home, { credit: 'alone.half', show: 'alone.show', short: 'alone.short', with: 'alone.with', fixed: 'alone.fixed' },
+      { long: 'six', short: 'half' }, { show: AT.aloneShow, credit: AT.aloneHalf, short: [AT.aloneShort], with: AT.aloneWith });
 
     // one more, just for this child: supper, set alone again
     const supper = TIMES.supper;
     await t.sayWith(C('one'), [[0, () => { w.light(null); w.ring(null); return w.match(false); }], [AT.one[0], () => w.prop('supper')],
       [AT.one[1], async () => { await w.turn('little', supper.from, 0.8); w.free(true); }]]);
     const one = await setClock(t, w);
-    await lastSetting(t, w, one, supper, 'try.one', 'supper', 'one.right', AT.oneRight, 'one.show', AT.oneShow);
+    await lastSetting(t, w, one, supper, 'one', 'try.one', 'supper', AT.oneRight, true);
   }
 
   // the written form, from the two times every child set with their own hands
   t.beat(6);
   await t.sayWith(C('write'), [[0, () => { w.sweep(null); w.light(null); w.ring(null); t.myBet(null); return Promise.all([w.match(false), w.turn('little', T(3), 0.8)]).then(() => {}); }],
     [AT.write[0], () => w.writeTime(T(3))], [AT.write[1], () => w.light('card', '00')], [AT.write[2], () => w.light('little', 'long')], [AT.write[3], () => w.ring('little', [12])]]);
-  await t.sayWith(C('write.half'), [[0, () => { w.ring(null); w.writeTime(T(5, 30)); return w.turn('little', T(5, 30), 0.8); }],
+  await t.sayWith(C('write.half'), [[0, () => { w.ring(null); return w.turn('little', T(5, 30), 0.8); }], [AT.writeHalf.card, () => w.writeTime(T(5, 30))],
     [AT.writeHalf.all[0], () => w.shade('little', 60, AT.writeHalf.all[1])], [AT.writeHalf.half, () => { w.light('card', '30'); return w.shade('little', 30); }]]);
   await t.go('Next');
-  await t.sayWith(C('off'), [[0, () => w.shade('little', null)], [AT.off[0], () => t.pal('happy')], [AT.off[1], () => w.clear(AT.off[2])]]);
+  await t.sayWith(C('off'), [[AT.off[0], () => { w.shade('little', null); w.light(null); t.pal('happy'); }], [AT.off[1], () => w.light('little', 'long')],
+    [AT.off[2], () => w.light('little', 'short')], [AT.off[3], () => w.clear(AT.off[4])]]);
   return { first, alone };
 }
 
@@ -418,7 +478,7 @@ async function check(t: Teller, w: ClockWorld, notes: Notes | null) {
   await t.wait(700);
   await t.sayWith(C('check'), [[0, async () => { w.prop('picnic'); await Promise.all([w.bigIn(picnic.now), w.littleIn(picnic.from)]); }], [AT.check, () => { w.free(true); }]]);
   const set = await setClock(t, w);
-  await lastSetting(t, w, set, picnic, 'try.check', 'picnic', 'next.right', AT.nextRight, 'next.show', AT.nextShow);
+  await lastSetting(t, w, set, picnic, 'next', 'try.check', 'picnic', AT.nextRight, false);
   // (a stop kept: the clocks leave after the last line)
   await w.clear();
 }

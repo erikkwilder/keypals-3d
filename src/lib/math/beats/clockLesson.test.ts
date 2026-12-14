@@ -19,8 +19,8 @@ type Child = { sets: number[]; drags?: Drag[]; taps?: (number | 'shown')[]; hand
 const MOVES: Record<string, number> = { bigIn: -1, littleIn: 1, partyIn: -1, turn: 2, run: 2, shade: 2, clear: 0 };
 const C = (k: string) => `ep.clock.${k}`;
 /** the lines whose pictures are the working shown */
-const WORKING = ['right', 'fixed', 'fixed.still', 'buddy.found', 'buddy.look', 'pal.found', 'pal.look', 'end.right', 'alone.fixed', 'alone.fixed.still',
-  'one.right', 'one.show', 'next.right', 'next.show'].map(C);
+const WORKING = ['right', 'show.with', 'alone.with', 'fixed', 'fixed.still', 'buddy.found', 'buddy.look', 'pal.found', 'pal.look', 'end.right', 'alone.fixed', 'alone.fixed.still',
+  'one.right', 'one.show', 'one.show.back', 'next.right', 'next.show', 'next.show.back'].map(C);
 const FRIENDS = [C('try.buddy'), C('try.pal')];
 /** the lesson's lines, and its times said alone (kept apart from the lines, as the count words are) */
 const LINES = [...BEAT_LINES, ...CLOCK_TIMES];
@@ -36,8 +36,8 @@ function pretend(child: Child) {
   const open = (kind: string) => opened.push({ kind, line: said.at(-1) ?? '', little: st.little, big: st.big, lit: { ...st.lit }, rings: { big: [...st.rings.big], little: [...st.rings.little] } });
   const sides = (w: unknown) => (w === 'both' ? ['big', 'little'] : w === null ? ['big', 'little'] : [w as string]).filter(x => x === 'big' || x === 'little') as ('big' | 'little')[];
   const jobs: Record<string, (...a: never[]) => unknown> = {
-    free: (on: boolean) => {
-      if (on) { open('set'); return st.little; }
+    free: (on: boolean, _snap?: number, guide?: boolean) => {
+      if (on) { open('set'); if (guide) { log.push('guide'); film.push("(a finger on the little clock's long hand shows it dragged round)"); } return st.little; }
       const s = child.sets.shift(); if (s === undefined) throw new Error('the lesson asked for more settings than this child has');
       st.little = s; log.push(`set ${s}`); film.push(`(the child drags the little clock's hands to ${name(s)}, then taps Done)`);
       return s;
@@ -141,7 +141,7 @@ const wordsOf = (id: string) => shown(id).split(/\s+/).length;
 const announces = /^ep\.clock\.try\./;
 
 const RIGHT: Child = { sets: [T(3), T(5, 30)], taps: [3], hands: ['short'] };
-const WRONG: Child = { sets: [T(3, 30), T(6), T(8)], drags: [{ wrong: true, end: T(4) }, { wrong: true, end: T(3) }, { wrong: true, end: T(6, 30) }, { wrong: true, end: T(5, 30) }],
+const WRONG: Child = { sets: [T(3, 30), T(6), T(8), T(9)], drags: [{ wrong: true, end: T(4) }, { wrong: true, end: T(3) }, { wrong: true, end: T(6, 30) }, { wrong: true, end: T(5, 30) }],
   taps: [4, 2], hands: ['long', 'long'] };
 const SHOWN: Child = { sets: [T(7, 30), T(9), T(8, 30)], drags: [{ end: 'shown' }, { end: 'shown' }, { end: 'shown' }, { end: 'shown' }], taps: ['shown'], hands: ['shown'] };
 const KIDS: Record<string, Child> = {
@@ -157,7 +157,8 @@ const KIDS: Record<string, Child> = {
   "3 o'clock alone, then supper right": { sets: [T(3), T(3), T(8, 30)] },
   'half past 3 alone': { sets: [T(3), T(3, 30), T(8, 30)] },
   'half past 4 alone, as the buddy reads': { sets: [T(3), T(4, 30), T(8, 30)] },
-  'late for supper': { sets: [T(3), T(6), T(9)] },
+  'late for supper, then right': { sets: [T(3), T(6), T(9), T(8, 30)] },
+  'half past 7 for supper, twice': { sets: [T(3), T(6), T(7, 30), T(7, 30)] },
 };
 const NEXT_DAY: Child[] = [{ sets: [T(1, 30)] }, { sets: [T(2)] }, { sets: [T(12, 30)] }, { sets: [T(6)] }];
 const run = async (c: Child) => { const p = pretend(structuredClone(c)); const notes = await CLOCK_LESSON.play(p.teller, p.world); return { ...p, notes }; };
@@ -184,7 +185,14 @@ describe('the lesson, played by every kind of child', () => {
       expect(p.apart).toEqual(['clear()']);
       const set = kid.sets[0], m = meaning(set, TIMES.picnic.event, TIMES.picnic.now);
       if (m.kind === 'right') expect(p.said).toContain(C('next.right'));
-      else { expect(p.said).toContain(C(m.kind === 'early' ? 'go.early' : 'go.late')); expect(after(p.said, C(m.kind === 'early' ? 'go.early' : 'go.late'))).toBe(timeClip(set)); expect(p.said).toContain(C('next.show')); }
+      else {
+        expect(p.said).toContain(C(m.kind === 'early' ? 'go.early' : 'go.late')); expect(after(p.said, C(m.kind === 'early' ? 'go.early' : 'go.late'))).toBe(timeClip(set));
+        // the child's own hands, then the answer, the big clock going back first (said) when it has gone past
+        expect(after(p.said, timeClip(set))).toBe(C(minuteOf(set) ? 'next.half' : Math.floor(set / 60) === 1 ? 'next.hour' : 'next.oclock'));
+        expect(p.said).toContain(C(goesBack(set, TIMES.picnic.event, TIMES.picnic.now) ? 'next.show.back' : 'next.show'));
+        // no second try on the next day
+        expect(p.said.filter(x => x === C('try.check'))).toHaveLength(1);
+      }
     }
     expect((await day2(NEXT_DAY[1])).said).toContain(C('at.2'));
     expect((await day2(NEXT_DAY[2])).said).toContain(C('half.12'));
@@ -238,13 +246,40 @@ describe('every time a child can set', () => {
     const back = await run(KIDS['half past 3 first, the long hand dragged back']), fwd = await run(KIDS['half past 2 first']), on = await run(WRONG);
     for (const p of [back, fwd]) expect(p.said).not.toContain(C('show.short'));
     expect(back.said).toContain(C('fixed')); expect(fwd.said).toContain(C('fixed.still'));
-    expect(on.said).toContain(C('show.short'));
+    // either way round, the line after the drag says the short hand went with it
+    for (const p of [back, fwd]) expect(after(p.said, C('show'))).toBe(C('show.with'));
+    // half past 3, the long hand dragged on: the short hand went on off the 3, and that is said before it is asked for
+    expect(on.said).toContain(C('show.on')); expect(on.said).not.toContain(C('show.short'));
+    expect((await run(KIDS["4 o'clock first"])).said).toContain(C('show.oclock'));
+    expect((await run({ sets: [T(7, 30), T(5, 30)] })).said).toContain(C('show.short'));
     const alone = await run({ sets: [T(3), T(6), T(8, 30)], drags: [{ end: T(5, 30) }] });
-    expect(alone.said).toContain(C('alone.show')); expect(alone.said).not.toContain(C('alone.short'));
+    expect(alone.said).toContain(C('alone.show')); expect(alone.said).not.toContain(C('alone.short')); expect(after(alone.said, C('alone.show'))).toBe(C('alone.with'));
   });
   it('a child who tapped Done without moving a hand set half past 7, and hears so', async () => {
     const p = await run(KIDS['one who taps Done without moving a hand']);
     expect(p.said).toContain(C('late')); expect(after(p.said, C('late'))).toBe(C('half.7'));
+  });
+});
+
+describe('supper', () => {
+  it('after a miss is shown, the child sets it once more, the clocks put back first; a second miss is shown, and the lesson goes on', async () => {
+    const w = await run(WRONG), r = await run(KIDS['late for supper, then right']), twice = await run(KIDS['half past 7 for supper, twice']);
+    for (const p of [w, r, twice]) {
+      expect(p.said.filter(x => x === C('one.again'))).toHaveLength(1);
+      expect(p.said.filter(x => x === C('try.one'))).toHaveLength(2);
+      const i = p.log.indexOf(`say ${C('one.again')}`), j = p.log.findIndex((l, k) => k > i && l.startsWith('set '));
+      expect(p.log.slice(i, j)).toContain('show turn("little",120)'); expect(p.log.slice(i, j)).toContain('show turn("big",330)');
+    }
+    expect(r.said).toContain(C('one.right'));
+    // 8 o'clock: the right hour, then the long hand; 9 o'clock: late, so the big clock goes back first
+    expect(after(w.said, C('at.8'))).toBe(C('one.hour')); expect(w.said).toContain(C('one.show')); expect(w.said).toContain(C('one.show.back'));
+    expect(after(twice.said, C('half.7'))).toBe(C('one.half'));
+    expect(after(r.said, C('at.9'))).toBe(C('one.oclock'));
+  });
+  it('a finger shows the long hand dragged round on the first setting only', async () => {
+    const { log } = await run(WRONG);
+    expect(log.filter(l => l === 'guide')).toHaveLength(1);
+    expect(log.indexOf('guide')).toBeGreaterThan(log.indexOf(`say ${C('turn')}`)); expect(log.indexOf('guide')).toBeLessThan(log.indexOf(`say ${C('try.you')}`));
   });
 });
 
@@ -263,6 +298,11 @@ describe('the friends and the taps', () => {
     const p = await run(WRONG);
     expect(p.said).toContain(C('buddy.ahead')); expect(p.said).toContain(C('buddy.look')); expect(p.said).not.toContain(C('buddy.found'));
     expect(p.said).toContain(C('pal.hint')); expect(p.said).toContain(C('pal.look'));
+    // the hints light what they name: the short hand and the 4 (never the 3), the long hand and the 6
+    const i = p.log.indexOf(`say ${C('buddy.ahead')}`), ahead = p.log.slice(i, p.log.findIndex((l, k) => k > i && l.startsWith('tap ')));
+    expect(ahead).toContain('show light("big","short")'); expect(ahead).toContain('show ring("big",[4])'); expect(ahead.join(' ')).not.toContain('[3');
+    const hint = p.log.slice(p.log.indexOf(`say ${C('pal.hint')}`));
+    expect(hint).toContain('show light("big","long")'); expect(hint).toContain('show ring("big",[6])');
     const q = await run(KIDS['one whose first tap is on the 2']);
     expect(q.said).toContain(C('buddy.behind')); expect(q.said).toContain(C('buddy.found'));
   });
@@ -274,7 +314,7 @@ describe('the friends and the taps', () => {
 
 describe('nothing gives an answer away', () => {
   it('when a setting opens neither hand of the little clock is where the answer has it, and the big clock doesn\'t show it', async () => {
-    const answers: Record<string, number> = { [C('turn')]: T(3), [C('alone')]: T(5, 30), [C('one')]: T(8, 30), [C('check')]: T(1, 30) };
+    const answers: Record<string, number> = { [C('turn')]: T(3), [C('alone')]: T(5, 30), [C('one')]: T(8, 30), [C('one.again')]: T(8, 30), [C('check')]: T(1, 30) };
     for (const kid of [...Object.values(KIDS)]) for (const o of (await run(kid)).opened.filter(x => x.kind === 'set')) {
       const a = answers[o.line];
       expect(a, o.line).toBeDefined();
@@ -303,7 +343,7 @@ describe('the words', () => {
   const ours = LINES.filter(l => l.id.startsWith('ep.clock.'));
   it('every line the lesson uses exists, and nothing else is written for it', () => {
     expect(ours.map(l => l.id).sort()).toEqual([...CLOCK_LINES].sort());
-    expect(CLOCK_LINES).toHaveLength(80); expect(TIME_CLIPS).toHaveLength(24);
+    expect(CLOCK_LINES).toHaveLength(92); expect(TIME_CLIPS).toHaveLength(24);
     for (const id of CLOCK_LINES) expect(ALL_LINES.some(l => l.id === id), id).toBe(true);
     expect(CLOCK_TIMES.map(l => l.id)).toEqual(TIME_CLIPS);
   });
@@ -319,7 +359,7 @@ describe('the words', () => {
   });
   it('every line after a mistake is said lightly and kindly, and no line says what the lesson never says', () => {
     for (const k of ['early', 'early.half', 'late', 'late.half', 'show', 'show.oclock', 'buddy.ahead', 'buddy.behind', 'buddy.look', 'pal.hint', 'pal.look', 'end.gone', 'end.early',
-      'end.late', 'alone.show', 'alone.half', 'go.early', 'go.late', 'slip.twelve', 'slip.three', 'slip.six', 'slip.half']) expect(said(C(k)), k).toMatch(/^\[lightly, kindly\]/);
+      'end.late', 'alone.show', 'alone.half', 'go.early', 'go.late', 'one.hour', 'one.half', 'one.oclock', 'next.hour', 'next.half', 'next.oclock', 'slip.twelve', 'slip.three', 'slip.six', 'slip.half']) expect(said(C(k)), k).toMatch(/^\[lightly, kindly\]/);
     for (const id of CLOCK_LINES) for (const f of [shown(id), said(id)]) expect(f, id).not.toMatch(/big hand|little hand|sets? off|your long hand|read the long hand|this time|let's put|\[gently\]/i);
   });
   it('writes the script out for a cold read, when asked (rule 21)', async () => {
@@ -327,11 +367,14 @@ describe('the words', () => {
     if (!out) return;
     const parts: string[] = [];
     for (const [who, kid] of [['A CHILD WHO IS WRONG EVERY TIME', WRONG], ['A CHILD WHO IS RIGHT EVERY TIME', RIGHT], ["A CHILD WHO SETS 4 O'CLOCK FIRST AND HALF PAST 4 AT HOME TIME", { sets: [T(4), T(4, 30), T(8, 30)] }],
-      ['A CHILD WHO TAPS SHOW ME IN EVERY JOB', SHOWN]] as [string, Child][]) {
+      ['A CHILD WHO TAPS SHOW ME IN EVERY JOB', SHOWN], ['A CHILD WHO SETS HALF PAST 2 FIRST', KIDS['half past 2 first']],
+      ['A CHILD WHO SETS HALF PAST 3 FIRST AND DRAGS THE LONG HAND BACK', KIDS['half past 3 first, the long hand dragged back']],
+      ['A CHILD WHOSE FIRST TAP IS ON THE 2', KIDS['one whose first tap is on the 2']], ['A CHILD WHO IS LATE FOR SUPPER, THEN RIGHT', KIDS['late for supper, then right']],
+      ['A CHILD WHO SETS HALF PAST 7 FOR SUPPER TWICE', KIDS['half past 7 for supper, twice']]] as [string, Child][]) {
       const p = await run(kid);
       parts.push(who, '', ...p.film, '', '');
     }
-    for (const [who, kid] of [['THE NEXT DAY, RIGHT', NEXT_DAY[0]], ['THE NEXT DAY, LATE', NEXT_DAY[1]]] as const) parts.push(who, '', ...(await day2(kid)).film, '', '');
+    for (const [who, kid] of [['THE NEXT DAY, RIGHT', NEXT_DAY[0]], ['THE NEXT DAY, LATE', NEXT_DAY[1]], ['THE NEXT DAY, EARLY', NEXT_DAY[2]], ['THE NEXT DAY, 6 O\'CLOCK', NEXT_DAY[3]]] as const) parts.push(who, '', ...(await day2(kid)).film, '', '');
     writeFileSync(out.replace(/(\.txt)?$/, '.clock$1'), parts.join('\n'));
   });
 });

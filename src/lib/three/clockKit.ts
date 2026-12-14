@@ -42,7 +42,7 @@ type Run = { go: number; at: number; ev?: ClockEvent; hopped: boolean; happened:
 type Clk = { m: ClockModel; t: number; anim: Anim | null; lit: Hand | 'both' | null; shake: { hand: Hand | 'all'; until: number } | null; glowUntil: number;
   longShade: THREE.Mesh; shortShade: THREE.Mesh; shadeKey: string; matchRing: THREE.Mesh };
 type Job =
-  | { kind: 'set'; snap: number }
+  | { kind: 'set'; snap: number; guide: boolean }
   | { kind: 'hand'; hand: Hand; to: number; slip: SlipKey; misses: number; res: (r: 'done' | 'shown') => void }
   | { kind: 'number'; want: number; res: (r: { kind: 'found' | 'missed' | 'shown'; n?: number }) => void }
   | { kind: 'hour'; res: (r: 'found' | 'missed' | 'shown') => void };
@@ -215,8 +215,8 @@ export class ClockKit implements ClockWorld {
     if (ev === 'supper') this.steaming = true;
     if (ev === 'picnic') this.lidOpen = true;
   }
-  palTo(where: 'party' | 'home' | 'supper' | 'picnic') {
-    if (where === 'home') { this.sc.palHopTo(null); return; }
+  palTo(where: 'party' | 'home' | 'supper' | 'picnic' | 'shop') {
+    if (where === 'home' || where === 'shop') { this.sc.palHopTo(null); return; }
     const [x, y] = this.L.party, dx = where === 'picnic' ? -70 : -60;
     this.sc.palHopTo(this.P(x + dx, y + 40));
   }
@@ -239,9 +239,9 @@ export class ClockKit implements ClockWorld {
     for (const c of this.both('both')) c.matchRing.visible = on && same;
     if (on && same) bSfx.bell();
   }
-  free(on: boolean, snap = 30) {
+  free(on: boolean, snap = 30, guide = false) {
     const c = this.little;
-    if (on) { this.snap = snap; this.job = { kind: 'set', snap }; this.changed(); return c ? norm(c.t) : 0; }
+    if (on) { this.snap = snap; this.job = { kind: 'set', snap, guide }; this.changed(); return c ? norm(c.t) : 0; }
     if (this.job?.kind === 'set') this.job = null;
     this.drag = null;
     if (c) { this.stop(c); c.t = snapTo(c.t, this.snap); }
@@ -280,6 +280,8 @@ export class ClockKit implements ClockWorld {
   private faceShade() { const f = this.face; return f.dur ? f.from + (f.to - f.from) * smooth(clamp01((this.now - f.t0) / f.dur)) : f.to; }
   sweep(_on: null) { if (this.big) this.paintShade(this.big, null, null); }
   prop(what: 'supper' | 'picnic') {
+    // (supper's bowl, already there, stops steaming when the clocks go back before supper)
+    if (what === 'supper' && this.bowl) this.steaming = false;
     const std = (c: number) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 });
     if (what === 'supper' && !this.bowl) {
       const g = new THREE.Group(), body = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.04, 0.04, 24), std(0xf4efe6)); body.position.y = 0.02;
@@ -317,6 +319,7 @@ export class ClockKit implements ClockWorld {
     if (kind === 'up') {
       const d = this.drag; if (!d || !c) return false;
       this.drag = null;
+      if (j?.kind === 'set') j.guide = false;
       c.t = snapTo(c.t, this.snap);
       if (j?.kind === 'hand') {
         if (handRight(c.t, j.hand, j.to)) { this.job = null; bSfx.bell(); j.res('done'); }
@@ -383,6 +386,8 @@ export class ClockKit implements ClockWorld {
   }
   handPoint() {
     const j = this.job, c = this.little;
+    // (the first setting: a finger on the long hand shows it dragged round, till the child takes a hand)
+    if (j?.kind === 'set' && j.guide && c) return this.tip(c, 'long').add(new THREE.Vector3(0, -0.02 + Math.sin(this.now * 5) * 0.01, 0));
     if (j?.kind !== 'hand' || !c) return null;
     return this.tip(c, j.hand).add(new THREE.Vector3(0, -0.02 + Math.sin(this.now * 5) * 0.01, 0));
   }
@@ -395,6 +400,7 @@ export class ClockKit implements ClockWorld {
   }
   dragPath() {
     const j = this.job, c = this.little;
+    if (j?.kind === 'set' && j.guide && c) return { a: this.screenOf(this.tip(c, 'long')), b: this.screenOf(this.tip(c, 'long', c.t + 15)) };
     if (j?.kind !== 'hand' || !c) return null;
     return { a: this.screenOf(this.tip(c, j.hand)), b: this.screenOf(this.tip(c, j.hand, handTarget(snapTo(c.t, this.snap), j.hand, j.to))) };
   }
