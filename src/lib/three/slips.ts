@@ -21,13 +21,18 @@
  *  case that has a bun was tapped; `none`: a place with no case was tapped (in that job or in a find-it). */
 export type Slips = { drop?: Record<string, string>; twice?: string; count?: Record<string, string>; partner?: string; find?: Record<string, string>; match?: { first?: string; place?: string }; move?: { blue?: string; place?: string; full?: string };
   back?: { stay?: string; gone?: string; find?: string }; off?: { blue?: string }; take?: { small?: string; again?: string };
-  fill?: { other?: string; bun?: string; none?: string } };
+  fill?: { other?: string; bun?: string; none?: string };
+  /** `clock`: while one hand of a clock was to be dragged, the other hand was taken: `twelve`, the long hand was
+   *  to go to the 12; `three`, the short hand to the 3; `six`, the long hand to the 6; `half`, the short hand
+   *  halfway between two numbers */
+  clock?: { twelve?: string; three?: string; six?: string; half?: string } };
 
 /** every id in it, for the kit's `words` (the player keeps them on this computer with the lesson's lines) */
 export const slipIds = (s: Slips): string[] => [...Object.values(s.drop ?? {}), ...(s.twice ? [s.twice] : []), ...Object.values(s.count ?? {}), ...(s.partner ? [s.partner] : []), ...Object.values(s.find ?? {}),
   ...Object.values(s.match ?? {}).filter((id): id is string => !!id), ...Object.values(s.move ?? {}).filter((id): id is string => !!id),
   ...Object.values(s.back ?? {}).filter((id): id is string => !!id), ...Object.values(s.off ?? {}).filter((id): id is string => !!id),
-  ...Object.values(s.take ?? {}).filter((id): id is string => !!id), ...Object.values(s.fill ?? {}).filter((id): id is string => !!id)];
+  ...Object.values(s.take ?? {}).filter((id): id is string => !!id), ...Object.values(s.fill ?? {}).filter((id): id is string => !!id),
+  ...Object.values(s.clock ?? {}).filter((id): id is string => !!id)];
 
 /** Hands each id on the first time it is asked for, and never again. */
 export class OnceEach {

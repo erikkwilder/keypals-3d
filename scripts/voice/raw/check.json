@@ -32247,5 +32247,2237 @@
   ],
   "heard": "Let's work it out together. Eight front wheels, eight back wheels. Eight and eight make sixteen, so eight times two is sixteen.",
   "match": 1
+ },
+ "ep.clock.intro": {
+  "id": "ep.clock.intro",
+  "voice": "coach",
+  "text": "The party starts at 3 o'clock. Sunny Snail can't read a clock yet, so Sunny Snail goes when the big clock looks just like a little clock that you set.",
+  "ms": 9314,
+  "lufs": -22,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -69.6,
+  "headPeak": -58.1,
+  "tailRms": -66.7,
+  "tailPeak": -52.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.19,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 165 Hz)"
+   },
+   {
+    "t": 3.795,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 165 Hz)"
+   },
+   {
+    "t": 6.747,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 88 Hz; the clip's pitch 165 Hz)"
+   },
+   {
+    "t": 8.133,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 165 Hz)"
+   }
+  ],
+  "heard": "The party starts at three o'clock. Sunny Snail can't read a clock yet, so Sunny Snail goes when the big clock looks just like a little clock that he set.",
+  "match": 0.974
+ },
+ "ep.clock.demo": {
+  "id": "ep.clock.demo",
+  "voice": "coach",
+  "text": "The short hand tells the hour, and it's on the 1. The long hand on the 12 means o'clock: 1 o'clock.",
+  "ms": 7334,
+  "lufs": -21.1,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -47.8,
+  "headPeak": -31.6,
+  "tailRms": -66.3,
+  "tailPeak": -52.7,
+  "blips": [],
+  "warns": [],
+  "heard": "The shorthand tells the hour, and it's on the one. The longhand on the twelve means o'clock, one o'clock.",
+  "match": 1
+ },
+ "ep.clock.demo.round": {
+  "id": "ep.clock.demo.round",
+  "voice": "coach",
+  "text": "The long hand goes all the way round, and the short hand moves on to the 2: 2 o'clock.",
+  "ms": 5847,
+  "lufs": -20.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -62.8,
+  "headPeak": -46.7,
+  "tailRms": -63.5,
+  "tailPeak": -53.1,
+  "blips": [],
+  "warns": [],
+  "heard": "The long hand goes all the way round and the short hand moves on to the two. Two o'clock.",
+  "match": 1
+ },
+ "ep.clock.demo.half": {
+  "id": "ep.clock.demo.half",
+  "voice": "coach",
+  "text": "Halfway round, the long hand is on the 6, and the short hand has gone past the 2, halfway to the 3: half past 2.",
+  "ms": 8381,
+  "lufs": -21.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -38.5,
+  "headPeak": -18.8,
+  "tailRms": -65.4,
+  "tailPeak": -53,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.631,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 86 Hz; the clip's pitch 169 Hz)"
+   }
+  ],
+  "heard": "Halfway round, the long hand is on the six, and the short hand has gone past the two, halfway to the three, half past two.",
+  "match": 1
+ },
+ "ep.clock.turn": {
+  "id": "ep.clock.turn",
+  "voice": "coach",
+  "text": "The little clock is on another time now. Set it to 3 o'clock, so Sunny Snail gets there in time. Drag its hands, then tap Done.",
+  "ms": 9000,
+  "lufs": -21.8,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -66.3,
+  "headPeak": -46.7,
+  "tailRms": -64.3,
+  "tailPeak": -51.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.514,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 162 Hz)"
+   }
+  ],
+  "heard": "The little clock is on another time now. Set it to three o'clock so Sunny Snail gets there in time. Drag its hands, then tap Done.",
+  "match": 1
+ },
+ "ep.clock.try.you": {
+  "id": "ep.clock.try.you",
+  "voice": "coach",
+  "text": "The big clock keeps going. Sunny Snail goes when it looks like yours.",
+  "ms": 4706,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -62.8,
+  "headPeak": -46.4,
+  "tailRms": -66.4,
+  "tailPeak": -53.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.273,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 95 Hz; the clip's pitch 170 Hz)"
+   }
+  ],
+  "heard": "The big clock keeps going. Sammy Snail goes when it looks like yours.",
+  "match": 0.961
+ },
+ "ep.clock.right": {
+  "id": "ep.clock.right",
+  "voice": "coach",
+  "text": "Just in time! Your clock's long hand was on the 12 for o'clock, its short hand on the 3.",
+  "ms": 6218,
+  "lufs": -20,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -59.9,
+  "headPeak": -46.9,
+  "tailRms": -66.3,
+  "tailPeak": -55,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.879,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 201 Hz)"
+   },
+   {
+    "t": 3.874,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 201 Hz)"
+   },
+   {
+    "t": 4.559,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 78 Hz; the clip's pitch 201 Hz)"
+   }
+  ],
+  "heard": "Just in time! Your clock's long hand was on the twelve for a clock, its short hand on the three.",
+  "match": 0.986
+ },
+ "ep.clock.early": {
+  "id": "ep.clock.early",
+  "voice": "coach",
+  "text": "Sunny Snail came too early, and waited while the big clock kept going to 3 o'clock. Sunny Snail went at the time on your little clock:",
+  "ms": 8536,
+  "lufs": -22.2,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -69.1,
+  "headPeak": -54.6,
+  "tailRms": -68.7,
+  "tailPeak": -52.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.501,
+    "kind": "lone burst",
+    "size": -44.59142631095819,
+    "why": "10 ms of sound (10 ms within 12 dB of its peak, -45 dBFS) alone between 17 ms and 18 ms of near silence"
+   },
+   {
+    "t": 3.533,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 158 Hz)"
+   },
+   {
+    "t": 3.87,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 158 Hz)"
+   }
+  ],
+  "heard": "Sunny Snail came too early and waited while the big clock kept going to three o'clock. Sunny Snail went at the time on your little clock.",
+  "match": 1
+ },
+ "ep.clock.early.half": {
+  "id": "ep.clock.early.half",
+  "voice": "coach",
+  "text": "Sunny Snail came early. The long hand had to go halfway round to 3 o'clock. Your clock's long hand was on the 6, for half past. Its short hand was past the 2, not the 3: half past 2.",
+  "ms": 13789,
+  "lufs": -21,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -67.7,
+  "headPeak": -58.9,
+  "tailRms": -61.8,
+  "tailPeak": -49,
+  "blips": [],
+  "warns": [
+   {
+    "t": 6.002,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 168 Hz)"
+   },
+   {
+    "t": 9.863,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 168 Hz)"
+   }
+  ],
+  "heard": "Sammy Snail came early. The long hand had to go halfway round to three o'clock. Your clock's long hand was on the six, for half past. Its short hand was past the two, not the three. Half past two.",
+  "match": 0.986
+ },
+ "ep.clock.late": {
+  "id": "ep.clock.late",
+  "voice": "coach",
+  "text": "The party started at 3 o'clock without Sunny Snail, who waited for the later time on your little clock:",
+  "ms": 5952,
+  "lufs": -20.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -53.2,
+  "headPeak": -41.6,
+  "tailRms": -61.8,
+  "tailPeak": -43.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.66,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 155 Hz)"
+   },
+   {
+    "t": 5.437,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 155 Hz)"
+   }
+  ],
+  "heard": "The party started at three o'clock without Sonny Snail, who waited for the later time on your little clock.",
+  "match": 0.988
+ },
+ "ep.clock.late.half": {
+  "id": "ep.clock.late.half",
+  "voice": "coach",
+  "text": "Sunny Snail came late. After 3 o'clock, the long hand went halfway round. Your clock's short hand had gone past the 3, the right hour, but the long hand on the 6 means half past: half past 3.",
+  "ms": 13994,
+  "lufs": -21.4,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -48.2,
+  "headPeak": -30.6,
+  "tailRms": -64.2,
+  "tailPeak": -52.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.288,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 153 Hz)"
+   },
+   {
+    "t": 2.997,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 153 Hz)"
+   },
+   {
+    "t": 6.875,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 70 Hz; the clip's pitch 153 Hz)"
+   }
+  ],
+  "heard": "Summy snail came late. After three o'clock, the long hand went halfway round. Your clock's short hand had gone past the three, the right hour, but the long hand on the six means half past, half past three.",
+  "match": 0.993
+ },
+ "ep.clock.show": {
+  "id": "ep.clock.show",
+  "voice": "coach",
+  "text": "Let's set it together. O'clock means the long hand is on the 12. Drag the long hand to the 12.",
+  "ms": 6790,
+  "lufs": -20.8,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -53.9,
+  "headPeak": -37.3,
+  "tailRms": -64,
+  "tailPeak": -49.4,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's set it together. A clock means the long hand is on the twelve. Drag the long hand to the twelve.",
+  "match": 0.987
+ },
+ "ep.clock.show.oclock": {
+  "id": "ep.clock.show.oclock",
+  "voice": "coach",
+  "text": "Let's set it together. Your clock's long hand was on the 12, so it said o'clock. That part was right! But its short hand was on another number, and the party was at 3 o'clock.",
+  "ms": 11270,
+  "lufs": -22.6,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -47,
+  "headPeak": -29,
+  "tailRms": -68.2,
+  "tailPeak": -58.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.899,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 173 Hz)"
+   },
+   {
+    "t": 4.942,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 173 Hz)"
+   },
+   {
+    "t": 5.996,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 75 Hz; the clip's pitch 173 Hz)"
+   },
+   {
+    "t": 7.3,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 173 Hz)"
+   }
+  ],
+  "heard": "Let's set it together. Your clock's long hand was on the twelve, so it said o'clock. That part was right, but its short hand was on another number, and the party was at three o'clock.",
+  "match": 1
+ },
+ "ep.clock.show.short": {
+  "id": "ep.clock.show.short",
+  "voice": "coach",
+  "text": "The short hand tells the hour. Drag it to the 3.",
+  "ms": 3517,
+  "lufs": -20.2,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -38.7,
+  "headPeak": -23.9,
+  "tailRms": -64.3,
+  "tailPeak": -50.3,
+  "blips": [],
+  "warns": [],
+  "heard": "The shorthand tells the hour. Drag it to the three.",
+  "match": 1
+ },
+ "ep.clock.show.on": {
+  "id": "ep.clock.show.on",
+  "voice": "coach",
+  "text": "The short hand went on with it, to the 4. The short hand tells the hour. Drag it back to the 3.",
+  "ms": 6490,
+  "lufs": -20,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -51.9,
+  "headPeak": -35.1,
+  "tailRms": -62.9,
+  "tailPeak": -47.7,
+  "blips": [],
+  "warns": [],
+  "heard": "The shorthand went on with it, to the four. The shorthand tells the hour, drag it back to the three.",
+  "match": 1
+ },
+ "ep.clock.show.with": {
+  "id": "ep.clock.show.with",
+  "voice": "coach",
+  "text": "The long hand took the short hand with it, to the 3.",
+  "ms": 3422,
+  "lufs": -21.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -59.5,
+  "headPeak": -44,
+  "tailRms": -66.3,
+  "tailPeak": -54,
+  "blips": [],
+  "warns": [],
+  "heard": "The long hand took the short hand with it, to the three.",
+  "match": 1
+ },
+ "ep.clock.fixed": {
+  "id": "ep.clock.fixed",
+  "voice": "coach",
+  "text": "That is 3 o'clock, when the party started. The big clock goes back to then: it looked just like this.",
+  "ms": 6595,
+  "lufs": -22.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -48.8,
+  "headPeak": -32.8,
+  "tailRms": -60.4,
+  "tailPeak": -44.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.907,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 175 Hz)"
+   }
+  ],
+  "heard": "That is three o'clock, when the party started. The big clock goes back to then. It looked just like this.",
+  "match": 1
+ },
+ "ep.clock.fixed.still": {
+  "id": "ep.clock.fixed.still",
+  "voice": "coach",
+  "text": "That is 3 o'clock, when the party started. The big clock still shows it, just like this.",
+  "ms": 5697,
+  "lufs": -20.6,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -41.2,
+  "headPeak": -22.3,
+  "tailRms": -61.7,
+  "tailPeak": -46.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.224,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 98 Hz; the clip's pitch 196 Hz)"
+   },
+   {
+    "t": 3.488,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 196 Hz)"
+   }
+  ],
+  "heard": "That is three o'clock, when the party started. The big clock still shows it, just like this.",
+  "match": 1
+ },
+ "ep.clock.friends": {
+  "id": "ep.clock.friends",
+  "voice": "coach",
+  "text": "The big clock keeps going, halfway round.",
+  "ms": 3018,
+  "lufs": -22.7,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -59.1,
+  "headPeak": -43.2,
+  "tailRms": -64.3,
+  "tailPeak": -51.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.551,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 200 Hz)"
+   }
+  ],
+  "heard": "The big clock keeps going, halfway round.",
+  "match": 1
+ },
+ "ep.clock.try.buddy": {
+  "id": "ep.clock.try.buddy",
+  "voice": "coach",
+  "text": "Your buddy says it's half past 4. Here it is on the little clock.",
+  "ms": 4186,
+  "lufs": -20.2,
+  "tp": -2.9,
+  "fullScale": 0,
+  "headRms": -67.8,
+  "headPeak": -51.7,
+  "tailRms": -65.2,
+  "tailPeak": -49.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Your buddy says it's half past four. Here it is on the little clock.",
+  "match": 1
+ },
+ "ep.clock.buddy.ask": {
+  "id": "ep.clock.buddy.ask",
+  "voice": "coach",
+  "text": "The short hands don't match. Which number has the big clock's short hand just gone past? Tap it.",
+  "ms": 6495,
+  "lufs": -20.1,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -42.9,
+  "headPeak": -26.7,
+  "tailRms": -66.2,
+  "tailPeak": -53.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.09,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 82 Hz; the clip's pitch 156 Hz)"
+   },
+   {
+    "t": 6.167,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 156 Hz)"
+   }
+  ],
+  "heard": "The shorthands don't match. Which number has the big clock's shorthand just gone past? Tap it.",
+  "match": 1
+ },
+ "ep.clock.buddy.ahead": {
+  "id": "ep.clock.buddy.ahead",
+  "voice": "coach",
+  "text": "The short hand hasn't got to the 4 yet. Tap the number it has just gone past, just before the 4.",
+  "ms": 6022,
+  "lufs": -20.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -70.3,
+  "headPeak": -57.8,
+  "tailRms": -66.6,
+  "tailPeak": -54.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.496,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 63 Hz; the clip's pitch 147 Hz)"
+   },
+   {
+    "t": 4.053,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 70 Hz; the clip's pitch 147 Hz)"
+   }
+  ],
+  "heard": "The shorthand hasn't got to the 4 yet. Tap the number it has just gone past, just before the 4.",
+  "match": 1
+ },
+ "ep.clock.buddy.behind": {
+  "id": "ep.clock.buddy.behind",
+  "voice": "coach",
+  "text": "It went past the 2, and then one more number. Tap the one it went past last.",
+  "ms": 5338,
+  "lufs": -23.7,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -58.7,
+  "headPeak": -42.6,
+  "tailRms": -65,
+  "tailPeak": -50.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.433,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 65 Hz; the clip's pitch 165 Hz)"
+   }
+  ],
+  "heard": "It went past the two and then one more number. Tap the one it went past last.",
+  "match": 1
+ },
+ "ep.clock.buddy.found": {
+  "id": "ep.clock.buddy.found",
+  "voice": "coach",
+  "text": "Yes, the 3. The short hand isn't at your buddy's 4 yet. It's halfway: half past 3.",
+  "ms": 7074,
+  "lufs": -21,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -64.3,
+  "headPeak": -46.9,
+  "tailRms": -65.6,
+  "tailPeak": -53,
+  "blips": [],
+  "warns": [],
+  "heard": "Yes, the three. The shorthand isn't at your buddy's four yet. It's halfway, half past three.",
+  "match": 1
+ },
+ "ep.clock.buddy.look": {
+  "id": "ep.clock.buddy.look",
+  "voice": "coach",
+  "text": "The short hand has gone past the 3, but it isn't at the 4 yet. So it's half past 3, not half past 4.",
+  "ms": 7568,
+  "lufs": -23.6,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -65.5,
+  "headPeak": -54.8,
+  "tailRms": -67.7,
+  "tailPeak": -59.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.091,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 153 Hz)"
+   },
+   {
+    "t": 1.35,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 153 Hz)"
+   }
+  ],
+  "heard": "The shorthand has gone past the three, but it isn't at the four yet. So it's half past three, not half past four.",
+  "match": 1
+ },
+ "ep.clock.try.pal": {
+  "id": "ep.clock.try.pal",
+  "voice": "coach",
+  "text": "Sunny Snail tries, and says it's 6 o'clock! Here it is on the little clock.",
+  "ms": 5134,
+  "lufs": -22.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -65.9,
+  "headPeak": -52.1,
+  "tailRms": -64.2,
+  "tailPeak": -50.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.766,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 185 Hz)"
+   },
+   {
+    "t": 2.839,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 185 Hz)"
+   }
+  ],
+  "heard": "Sunny Snail tries and says it's six o'clock. Here it is on the little clock.",
+  "match": 1
+ },
+ "ep.clock.pal.ask": {
+  "id": "ep.clock.pal.ask",
+  "voice": "coach",
+  "text": "Both clocks have a hand on the 6, but they don't match. Tap the big clock's hand that tells the hour.",
+  "ms": 6301,
+  "lufs": -21.9,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -43.3,
+  "headPeak": -28.8,
+  "tailRms": -66.6,
+  "tailPeak": -52.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.388,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 146 Hz)"
+   }
+  ],
+  "heard": "Both clocks have a hand on the 6, but they don't match. Tap the big clock's hand that tells the hour.",
+  "match": 1
+ },
+ "ep.clock.pal.hint": {
+  "id": "ep.clock.pal.hint",
+  "voice": "coach",
+  "text": "That's the long hand. On the 6 it means half past. Tap the hand that tells the hour.",
+  "ms": 5802,
+  "lufs": -21.5,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -64.3,
+  "headPeak": -48.2,
+  "tailRms": -61.8,
+  "tailPeak": -45.5,
+  "blips": [],
+  "warns": [],
+  "heard": "That's the long hand. On the six, it means half past. Tap the hand that tells the hour.",
+  "match": 1
+ },
+ "ep.clock.pal.found": {
+  "id": "ep.clock.pal.found",
+  "voice": "coach",
+  "text": "Yes, the short hand. It has gone past the 3. Sunny Snail looked at the long hand for the hour, but on the 6 it means half past: half past 3.",
+  "ms": 10970,
+  "lufs": -20.1,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -60.9,
+  "headPeak": -43.2,
+  "tailRms": -65,
+  "tailPeak": -53,
+  "blips": [],
+  "warns": [
+   {
+    "t": 7.218,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 163 Hz)"
+   }
+  ],
+  "heard": "Yes, the short hand. It has gone past the three. Sunny Snail looked at the long hand for the hour, but on the six it means half past, half past three.",
+  "match": 1
+ },
+ "ep.clock.pal.look": {
+  "id": "ep.clock.pal.look",
+  "voice": "coach",
+  "text": "This is the short hand, and it has gone past the 3. Sunny Snail looked at the long hand for the hour, but on the 6 it means half past: half past 3.",
+  "ms": 10721,
+  "lufs": -22.2,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -61.7,
+  "headPeak": -50.2,
+  "tailRms": -67.7,
+  "tailPeak": -60.1,
+  "blips": [],
+  "warns": [],
+  "heard": "This is the short hand, and it has gone past the three. Sunny Snail looked at the long hand for the hour, but on the six it means half past, half past three.",
+  "match": 1
+ },
+ "ep.clock.alone": {
+  "id": "ep.clock.alone",
+  "voice": "coach",
+  "text": "The party ends at half past 5. Set the little clock to half past 5, so Sunny Snail goes home when the party ends.",
+  "ms": 7892,
+  "lufs": -20.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -60,
+  "headPeak": -42.6,
+  "tailRms": -60,
+  "tailPeak": -43.5,
+  "blips": [],
+  "warns": [],
+  "heard": "The party ends at half past five. Set the little clock to half past five so Sonny Snail goes home when the party ends.",
+  "match": 0.989
+ },
+ "ep.clock.try.alone": {
+  "id": "ep.clock.try.alone",
+  "voice": "coach",
+  "text": "Sunny Snail goes home when the big clock looks like yours.",
+  "ms": 3657,
+  "lufs": -20.2,
+  "tp": -5.7,
+  "fullScale": 0,
+  "headRms": -68.3,
+  "headPeak": -53.3,
+  "tailRms": -65.9,
+  "tailPeak": -52.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.224,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 68 Hz; the clip's pitch 171 Hz)"
+   }
+  ],
+  "heard": "Sunny Snail goes home when the big clock looks like yours.",
+  "match": 1
+ },
+ "ep.clock.end.right": {
+  "id": "ep.clock.end.right",
+  "voice": "coach",
+  "text": "Just in time! Your clock's long hand was on the 6 for half past, its short hand past the 5.",
+  "ms": 6635,
+  "lufs": -22,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -57.1,
+  "headPeak": -42,
+  "tailRms": -63.8,
+  "tailPeak": -48.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Just in time! Your clock's long hand was on the six for half past. Its short hand passed the five.",
+  "match": 0.973
+ },
+ "ep.clock.end.gone": {
+  "id": "ep.clock.end.gone",
+  "voice": "coach",
+  "text": "Sunny Snail went home at once, before the party ended. The time on your little clock had already come:",
+  "ms": 6296,
+  "lufs": -20.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -61.3,
+  "headPeak": -46.9,
+  "tailRms": -62.4,
+  "tailPeak": -48.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Sunny Snail went home at once before the party ended. The time on your little clock had already come.",
+  "match": 1
+ },
+ "ep.clock.end.early": {
+  "id": "ep.clock.end.early",
+  "voice": "coach",
+  "text": "Sunny Snail went home before the party ended, at the time on your little clock:",
+  "ms": 4645,
+  "lufs": -20.1,
+  "tp": -3.6,
+  "fullScale": 0,
+  "headRms": -65.2,
+  "headPeak": -52.7,
+  "tailRms": -61.7,
+  "tailPeak": -48.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 4.187,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 135 Hz)"
+   }
+  ],
+  "heard": "Sunny Snail went home before the party ended, at the time on your little clock.",
+  "match": 1
+ },
+ "ep.clock.end.late": {
+  "id": "ep.clock.end.late",
+  "voice": "coach",
+  "text": "The party ended at half past 5, but Sunny Snail waited for the later time on your little clock:",
+  "ms": 5752,
+  "lufs": -20.1,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -61.4,
+  "headPeak": -42,
+  "tailRms": -64,
+  "tailPeak": -52.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.223,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 143 Hz)"
+   },
+   {
+    "t": 5.281,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 143 Hz)"
+   }
+  ],
+  "heard": "The party ended at half past five, but Sonny Snail waited for the later time on your little clock.",
+  "match": 0.987
+ },
+ "ep.clock.alone.show": {
+  "id": "ep.clock.alone.show",
+  "voice": "coach",
+  "text": "Let's set it together. Half past means the long hand is on the 6. Drag the long hand to the 6.",
+  "ms": 6710,
+  "lufs": -22.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -66.5,
+  "headPeak": -50.3,
+  "tailRms": -64.1,
+  "tailPeak": -54.5,
+  "blips": [],
+  "warns": [],
+  "heard": "Let's set it together. Half past means the long hand is on the 6. Drag the long hand to the 6.",
+  "match": 1
+ },
+ "ep.clock.alone.half": {
+  "id": "ep.clock.alone.half",
+  "voice": "coach",
+  "text": "Let's set it together. Your clock's long hand was on the 6, so it said half past. That part was right! But its short hand was not halfway from the 5 to the 6.",
+  "ms": 10476,
+  "lufs": -22.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -48,
+  "headPeak": -31.4,
+  "tailRms": -62.9,
+  "tailPeak": -49,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.754,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 168 Hz)"
+   },
+   {
+    "t": 5.866,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 168 Hz)"
+   },
+   {
+    "t": 7.742,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 168 Hz)"
+   }
+  ],
+  "heard": "Let's set it together. Your clock's long hand was on the 6, so it said half past. That part was right, but its short hand was not halfway from the 5 to the 6.",
+  "match": 1
+ },
+ "ep.clock.alone.short": {
+  "id": "ep.clock.alone.short",
+  "voice": "coach",
+  "text": "The short hand goes halfway from the 5 to the 6. Drag it halfway from the 5 to the 6.",
+  "ms": 6525,
+  "lufs": -20.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -50.9,
+  "headPeak": -35.4,
+  "tailRms": -64.1,
+  "tailPeak": -47.5,
+  "blips": [],
+  "warns": [],
+  "heard": "The shorthand goes halfway from the 5 to the 6. Drag it halfway from the 5 to the 6.",
+  "match": 1
+ },
+ "ep.clock.alone.with": {
+  "id": "ep.clock.alone.with",
+  "voice": "coach",
+  "text": "The long hand took the short hand with it, halfway from the 5 to the 6.",
+  "ms": 4774,
+  "lufs": -20,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -59.7,
+  "headPeak": -45.7,
+  "tailRms": -53.5,
+  "tailPeak": -37.2,
+  "blips": [],
+  "warns": [],
+  "heard": "The long hand took the short hand with it, halfway from the five to the six.",
+  "match": 1
+ },
+ "ep.clock.alone.fixed": {
+  "id": "ep.clock.alone.fixed",
+  "voice": "coach",
+  "text": "That is half past 5, when the party ended. The big clock goes back to then: it looked just like this.",
+  "ms": 6765,
+  "lufs": -22.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -63.5,
+  "headPeak": -46.1,
+  "tailRms": -61.1,
+  "tailPeak": -44.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.734,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 67 Hz; the clip's pitch 162 Hz)"
+   }
+  ],
+  "heard": "That is half past five, when the party ended. The big clock goes back to then. It looked just like this.",
+  "match": 1
+ },
+ "ep.clock.alone.fixed.still": {
+  "id": "ep.clock.alone.fixed.still",
+  "voice": "coach",
+  "text": "That is half past 5, when the party ended. The big clock still shows it, just like this.",
+  "ms": 5932,
+  "lufs": -21.8,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -41.2,
+  "headPeak": -26.5,
+  "tailRms": -68.3,
+  "tailPeak": -53.7,
+  "blips": [],
+  "warns": [],
+  "heard": "That is half past five, when the party ended. The big clock still shows it, just like this.",
+  "match": 1
+ },
+ "ep.clock.one": {
+  "id": "ep.clock.one",
+  "voice": "coach",
+  "text": "One more, just for you. Supper for Sunny Snail is at half past 8. Set the little clock, then tap Done.",
+  "ms": 7608,
+  "lufs": -24.9,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -70.2,
+  "headPeak": -53.9,
+  "tailRms": -64.8,
+  "tailPeak": -51.5,
+  "blips": [],
+  "warns": [],
+  "heard": "One more, just for you. Supper for Sunny Snail is at half past eight. Set the little clock, then tap Done.",
+  "match": 1
+ },
+ "ep.clock.try.one": {
+  "id": "ep.clock.try.one",
+  "voice": "coach",
+  "text": "Sunny Snail goes to supper when the big clock looks like yours.",
+  "ms": 3876,
+  "lufs": -20.2,
+  "tp": -3.6,
+  "fullScale": 0,
+  "headRms": -63.2,
+  "headPeak": -44.8,
+  "tailRms": -62.2,
+  "tailPeak": -46,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.461,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 69 Hz; the clip's pitch 172 Hz)"
+   }
+  ],
+  "heard": "Sunny Snail goes to supper when the big clock looks like yours.",
+  "match": 1
+ },
+ "ep.clock.one.right": {
+  "id": "ep.clock.one.right",
+  "voice": "coach",
+  "text": "Just in time for supper! Your clock's long hand was on the 6 for half past, and its short hand past the 8.",
+  "ms": 6994,
+  "lufs": -20.1,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -42.2,
+  "headPeak": -25.6,
+  "tailRms": -57.3,
+  "tailPeak": -43.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.455,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 80 Hz; the clip's pitch 199 Hz)"
+   },
+   {
+    "t": 5.161,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 76 Hz; the clip's pitch 199 Hz)"
+   }
+  ],
+  "heard": "Just in time for supper! Your clock's long hand was on the six for half past, and its short hand passed the eight.",
+  "match": 0.975
+ },
+ "ep.clock.go.early": {
+  "id": "ep.clock.go.early",
+  "voice": "coach",
+  "text": "Sunny Snail got there too early, at the time on your little clock:",
+  "ms": 4096,
+  "lufs": -20.1,
+  "tp": -3.5,
+  "fullScale": 0,
+  "headRms": -62.6,
+  "headPeak": -45.7,
+  "tailRms": -65.8,
+  "tailPeak": -51.8,
+  "blips": [],
+  "warns": [],
+  "heard": "Sunny Snail got there too early, at the time on your little clock.",
+  "match": 1
+ },
+ "ep.clock.go.late": {
+  "id": "ep.clock.go.late",
+  "voice": "coach",
+  "text": "Sunny Snail got there late, at the time on your little clock:",
+  "ms": 3871,
+  "lufs": -20.1,
+  "tp": -5.8,
+  "fullScale": 0,
+  "headRms": -67.6,
+  "headPeak": -60.1,
+  "tailRms": -61.2,
+  "tailPeak": -48.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 3.357,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 79 Hz; the clip's pitch 169 Hz)"
+   }
+  ],
+  "heard": "Sunny Snail got there late, at the time on your little clock.",
+  "match": 1
+ },
+ "ep.clock.one.hour": {
+  "id": "ep.clock.one.hour",
+  "voice": "coach",
+  "text": "Your clock's short hand was on the 8, the right hour. But its long hand on the 12 said o'clock.",
+  "ms": 6046,
+  "lufs": -21.8,
+  "tp": -2,
+  "fullScale": 0,
+  "headRms": -59.2,
+  "headPeak": -46.3,
+  "tailRms": -64.7,
+  "tailPeak": -53,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.279,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 143 Hz)"
+   }
+  ],
+  "heard": "Your clock's short hand was on the eight, the right hour, but its long hand on the twelve said o'clock.",
+  "match": 1
+ },
+ "ep.clock.one.half": {
+  "id": "ep.clock.one.half",
+  "voice": "coach",
+  "text": "Your clock's long hand was on the 6, so it said half past. That part was right! But its short hand was not halfway from the 8 to the 9.",
+  "ms": 8800,
+  "lufs": -22.2,
+  "tp": -2.1,
+  "fullScale": 0,
+  "headRms": -64.8,
+  "headPeak": -50.7,
+  "tailRms": -67.3,
+  "tailPeak": -53,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.111,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 74 Hz; the clip's pitch 145 Hz)"
+   },
+   {
+    "t": 0.329,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 77 Hz; the clip's pitch 145 Hz)"
+   }
+  ],
+  "heard": "Your clock's long hand was on the six, so it said half past. That part was right, but its short hand was not halfway from the eight to the nine.",
+  "match": 1
+ },
+ "ep.clock.one.oclock": {
+  "id": "ep.clock.one.oclock",
+  "voice": "coach",
+  "text": "Your clock's long hand on the 12 said o'clock, and its short hand was on another number, not the 8.",
+  "ms": 6081,
+  "lufs": -22.1,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -68.8,
+  "headPeak": -58.1,
+  "tailRms": -68.9,
+  "tailPeak": -55.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.311,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 171 Hz)"
+   },
+   {
+    "t": 2.38,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 171 Hz)"
+   },
+   {
+    "t": 3.091,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 171 Hz)"
+   }
+  ],
+  "heard": "Your clock's long hand on the twelve said a clock, and its short hand was on another number, not the eight.",
+  "match": 0.987
+ },
+ "ep.clock.one.show": {
+  "id": "ep.clock.one.show",
+  "voice": "coach",
+  "text": "Half past 8 has the long hand on the 6, and the short hand halfway from the 8 to the 9.",
+  "ms": 6106,
+  "lufs": -21.9,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -46.3,
+  "headPeak": -26.1,
+  "tailRms": -66.9,
+  "tailPeak": -57.9,
+  "blips": [],
+  "warns": [],
+  "heard": "Half past eight has the long hand on the six and the short hand halfway from the eight to the nine.",
+  "match": 1
+ },
+ "ep.clock.one.show.back": {
+  "id": "ep.clock.one.show.back",
+  "voice": "coach",
+  "text": "The big clock goes back to half past 8. Half past 8 has the long hand on the 6, and the short hand halfway from the 8 to the 9.",
+  "ms": 8990,
+  "lufs": -22.5,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -57.2,
+  "headPeak": -38.6,
+  "tailRms": -67.4,
+  "tailPeak": -58.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.5,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 145 Hz)"
+   },
+   {
+    "t": 5.97,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 81 Hz; the clip's pitch 145 Hz)"
+   }
+  ],
+  "heard": "The big clock goes back to half past eight. Half past eight has the long hand on the six and the short hand halfway from the eight to the nine.",
+  "match": 1
+ },
+ "ep.clock.one.again": {
+  "id": "ep.clock.one.again",
+  "voice": "coach",
+  "text": "The little clock goes back to 2 o'clock, and the big clock to half past 5. Now you set it to half past 8, then tap Done.",
+  "ms": 8266,
+  "lufs": -21.5,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -69.9,
+  "headPeak": -60.6,
+  "tailRms": -66.5,
+  "tailPeak": -53.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.536,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 188 Hz)"
+   },
+   {
+    "t": 1.862,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 98 Hz; the clip's pitch 188 Hz)"
+   }
+  ],
+  "heard": "The little clock goes back to 2 o'clock and the big clock to half past 5. Now you set it to half past 8, then tap Done.",
+  "match": 1
+ },
+ "ep.clock.write": {
+  "id": "ep.clock.write",
+  "voice": "coach",
+  "text": "We write 3 o'clock like this: 3:00. The zeros say the long hand has not gone round at all yet: it's on the 12.",
+  "ms": 9449,
+  "lufs": -20.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -37.8,
+  "headPeak": -22.6,
+  "tailRms": -63.2,
+  "tailPeak": -47.1,
+  "blips": [],
+  "warns": [],
+  "heard": "We write three o'clock like this, three, zero, zero. The zeros say the long hand has not gone round at all yet. It's on the twelve.",
+  "match": 1
+ },
+ "ep.clock.write.half": {
+  "id": "ep.clock.write.half",
+  "voice": "coach",
+  "text": "Half past 5 is 5:30. All the way round is 60 minutes, so halfway is 30.",
+  "ms": 6695,
+  "lufs": -21.4,
+  "tp": -1.9,
+  "fullScale": 0,
+  "headRms": -63.5,
+  "headPeak": -46.8,
+  "tailRms": -66,
+  "tailPeak": -52.6,
+  "blips": [],
+  "warns": [],
+  "heard": "Half past five is 5.30. All the way round is 60 minutes, so halfway is 30.",
+  "match": 0.861
+ },
+ "ep.clock.off": {
+  "id": "ep.clock.off",
+  "voice": "coach",
+  "text": "You set the little clock with both hands: the long hand for o'clock or half past, the short hand for the hour.",
+  "ms": 6850,
+  "lufs": -20.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -44.1,
+  "headPeak": -26.6,
+  "tailRms": -63.2,
+  "tailPeak": -48.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.961,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 174 Hz)"
+   },
+   {
+    "t": 3.792,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 174 Hz)"
+   }
+  ],
+  "heard": "You set the little clock with both hands, the long hand for o'clock or half-past and the short hand for the hour.",
+  "match": 1
+ },
+ "ep.clock.check": {
+  "id": "ep.clock.check",
+  "voice": "coach",
+  "text": "Sunny Snail has a picnic at half past 1. Set the little clock, so Sunny Snail knows when to go. Then tap Done.",
+  "ms": 8675,
+  "lufs": -21.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -62,
+  "headPeak": -44.1,
+  "tailRms": -67.9,
+  "tailPeak": -56.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.752,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 153 Hz)"
+   },
+   {
+    "t": 8.198,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 61 Hz; the clip's pitch 153 Hz)"
+   }
+  ],
+  "heard": "Sunny Snail has a picnic at half past one. Set the little clock so Sunny Snail knows when to go. Then tap Done.",
+  "match": 1
+ },
+ "ep.clock.try.check": {
+  "id": "ep.clock.try.check",
+  "voice": "coach",
+  "text": "Sunny Snail goes to the picnic when the big clock looks like yours.",
+  "ms": 4106,
+  "lufs": -20.1,
+  "tp": -3.8,
+  "fullScale": 0,
+  "headRms": -63,
+  "headPeak": -45.9,
+  "tailRms": -62.1,
+  "tailPeak": -49.1,
+  "blips": [],
+  "warns": [
+   {
+    "t": 1.565,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 161 Hz)"
+   },
+   {
+    "t": 2.664,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 161 Hz)"
+   }
+  ],
+  "heard": "Summy Snail goes to the picnic when the big clock looks like yours.",
+  "match": 0.981
+ },
+ "ep.clock.next.right": {
+  "id": "ep.clock.next.right",
+  "voice": "coach",
+  "text": "Just in time for the picnic! Your clock's long hand was on the 6 for half past, and its short hand past the 1.",
+  "ms": 7164,
+  "lufs": -22.6,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -70.2,
+  "headPeak": -56.7,
+  "tailRms": -65.2,
+  "tailPeak": -54.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 2.411,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 226 Hz)"
+   },
+   {
+    "t": 5.264,
+    "kind": "creaky start",
+    "size": 70,
+    "why": "70 ms of creak in the first 80 ms of a word (down to 116 Hz; the clip's pitch 226 Hz)"
+   }
+  ],
+  "heard": "Just in time for the picnic! Your clock's long hand was on the six for half past, and its short hand passed the one.",
+  "match": 0.976
+ },
+ "ep.clock.next.hour": {
+  "id": "ep.clock.next.hour",
+  "voice": "coach",
+  "text": "Your clock's short hand was on the 1, the right hour. But its long hand on the 12 said o'clock.",
+  "ms": 6061,
+  "lufs": -21.3,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -59.4,
+  "headPeak": -47.7,
+  "tailRms": -64.5,
+  "tailPeak": -51,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.315,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 141 Hz)"
+   },
+   {
+    "t": 3.383,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 64 Hz; the clip's pitch 141 Hz)"
+   },
+   {
+    "t": 5.586,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 141 Hz)"
+   }
+  ],
+  "heard": "Your clock's shorthand was on the one, the right hour, but its long hand on the twelve said a clock.",
+  "match": 0.987
+ },
+ "ep.clock.next.half": {
+  "id": "ep.clock.next.half",
+  "voice": "coach",
+  "text": "Your clock's long hand was on the 6, so it said half past. That part was right! But its short hand was not halfway from the 1 to the 2.",
+  "ms": 8601,
+  "lufs": -21.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -56.2,
+  "headPeak": -36.2,
+  "tailRms": -65.1,
+  "tailPeak": -50.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.277,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 152 Hz)"
+   }
+  ],
+  "heard": "Your clock's long hand was on the six, so it said half past. That part was right, but its short hand was not halfway from the one to the two.",
+  "match": 1
+ },
+ "ep.clock.next.oclock": {
+  "id": "ep.clock.next.oclock",
+  "voice": "coach",
+  "text": "Your clock's long hand on the 12 said o'clock, and its short hand was on another number, not the 1.",
+  "ms": 6086,
+  "lufs": -20.1,
+  "tp": -2.7,
+  "fullScale": 0,
+  "headRms": -66.3,
+  "headPeak": -53.1,
+  "tailRms": -62.8,
+  "tailPeak": -48.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.299,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 148 Hz)"
+   },
+   {
+    "t": 2.399,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 148 Hz)"
+   }
+  ],
+  "heard": "Your clock's long hand on the twelve said a clock, and its short hand was on another number, not the one.",
+  "match": 0.987
+ },
+ "ep.clock.next.show": {
+  "id": "ep.clock.next.show",
+  "voice": "coach",
+  "text": "Half past 1 has the long hand on the 6, and the short hand halfway from the 1 to the 2.",
+  "ms": 6256,
+  "lufs": -21,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -44.7,
+  "headPeak": -25.9,
+  "tailRms": -65.5,
+  "tailPeak": -53.3,
+  "blips": [],
+  "warns": [],
+  "heard": "Half past one has the long hand on the six and the short hand halfway from the one to the two.",
+  "match": 1
+ },
+ "ep.clock.next.show.back": {
+  "id": "ep.clock.next.show.back",
+  "voice": "coach",
+  "text": "The big clock goes back to half past 1. Half past 1 has the long hand on the 6, and the short hand halfway from the 1 to the 2.",
+  "ms": 8980,
+  "lufs": -21.3,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -45.2,
+  "headPeak": -29.3,
+  "tailRms": -61.5,
+  "tailPeak": -48.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.959,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 71 Hz; the clip's pitch 136 Hz)"
+   }
+  ],
+  "heard": "The big clock goes back to half past one. Half past one has the long hand on the six and the short hand halfway from the one to the two.",
+  "match": 1
+ },
+ "ep.clock.slip.twelve": {
+  "id": "ep.clock.slip.twelve",
+  "voice": "coach",
+  "text": "That's the short hand. Drag the long hand to the 12.",
+  "ms": 3527,
+  "lufs": -20,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -48.5,
+  "headPeak": -26.6,
+  "tailRms": -62.7,
+  "tailPeak": -49.9,
+  "blips": [],
+  "warns": [],
+  "heard": "That's the shorthand. Drag the long hand to the 12.",
+  "match": 1
+ },
+ "ep.clock.slip.three": {
+  "id": "ep.clock.slip.three",
+  "voice": "coach",
+  "text": "That's the long hand. Drag the short hand to the 3.",
+  "ms": 3682,
+  "lufs": -21.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -59.4,
+  "headPeak": -41.8,
+  "tailRms": -58.7,
+  "tailPeak": -45.4,
+  "blips": [],
+  "warns": [],
+  "heard": "That's the long hand. Drag the short hand to the three.",
+  "match": 1
+ },
+ "ep.clock.slip.six": {
+  "id": "ep.clock.slip.six",
+  "voice": "coach",
+  "text": "That's the short hand. Drag the long hand to the 6.",
+  "ms": 3602,
+  "lufs": -20.1,
+  "tp": -2.4,
+  "fullScale": 0,
+  "headRms": -63.4,
+  "headPeak": -47.6,
+  "tailRms": -61.6,
+  "tailPeak": -45.3,
+  "blips": [],
+  "warns": [],
+  "heard": "That's the shorthand. Drag the longhand to the 6.",
+  "match": 1
+ },
+ "ep.clock.slip.half": {
+  "id": "ep.clock.slip.half",
+  "voice": "coach",
+  "text": "That's the long hand. Drag the short hand halfway from the 5 to the 6.",
+  "ms": 5059,
+  "lufs": -20.5,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -55.3,
+  "headPeak": -36.6,
+  "tailRms": -58.2,
+  "tailPeak": -40.6,
+  "blips": [],
+  "warns": [],
+  "heard": "That's the long hand. Drag the short hand halfway from the five to the six.",
+  "match": 1
+ },
+ "ep.clock.at.1": {
+  "id": "ep.clock.at.1",
+  "voice": "coach",
+  "text": "1 o'clock",
+  "ms": 1068,
+  "lufs": -21.4,
+  "tp": -1.5,
+  "fullScale": 0,
+  "headRms": -46.8,
+  "headPeak": -27.3,
+  "tailRms": -62.9,
+  "tailPeak": -48.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.416,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 105 Hz; the clip's pitch 204 Hz)"
+   }
+  ],
+  "heard": "One o'clock.",
+  "match": 1
+ },
+ "ep.clock.at.2": {
+  "id": "ep.clock.at.2",
+  "voice": "coach",
+  "text": "2 o'clock",
+  "ms": 988,
+  "lufs": -19.8,
+  "tp": -4.2,
+  "fullScale": 0,
+  "headRms": -63.5,
+  "headPeak": -46,
+  "tailRms": -57.6,
+  "tailPeak": -43.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.351,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 252 Hz)"
+   }
+  ],
+  "heard": "Two o'clock.",
+  "match": 1
+ },
+ "ep.clock.at.3": {
+  "id": "ep.clock.at.3",
+  "voice": "coach",
+  "text": "3 o'clock",
+  "ms": 1207,
+  "lufs": -20.1,
+  "tp": -2.3,
+  "fullScale": 0,
+  "headRms": -65.6,
+  "headPeak": -52.1,
+  "tailRms": -64.9,
+  "tailPeak": -51.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.488,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 226 Hz)"
+   },
+   {
+    "t": 0.88,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 226 Hz)"
+   }
+  ],
+  "heard": "Three o'clock.",
+  "match": 1
+ },
+ "ep.clock.at.4": {
+  "id": "ep.clock.at.4",
+  "voice": "coach",
+  "text": "4 o'clock",
+  "ms": 1217,
+  "lufs": -20,
+  "tp": -3.2,
+  "fullScale": 0,
+  "headRms": -61.8,
+  "headPeak": -48.5,
+  "tailRms": -64.5,
+  "tailPeak": -50.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.502,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 235 Hz)"
+   }
+  ],
+  "heard": "Four o'clock.",
+  "match": 1
+ },
+ "ep.clock.at.5": {
+  "id": "ep.clock.at.5",
+  "voice": "coach",
+  "text": "5 o'clock",
+  "ms": 1178,
+  "lufs": -19.8,
+  "tp": -2.9,
+  "fullScale": 0,
+  "headRms": -63.7,
+  "headPeak": -47.9,
+  "tailRms": -64.4,
+  "tailPeak": -47.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.517,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 106 Hz; the clip's pitch 221 Hz)"
+   }
+  ],
+  "heard": "Five o'clock.",
+  "match": 1
+ },
+ "ep.clock.at.6": {
+  "id": "ep.clock.at.6",
+  "voice": "coach",
+  "text": "6 o'clock",
+  "ms": 1292,
+  "lufs": -20.1,
+  "tp": -3.3,
+  "fullScale": 0,
+  "headRms": -66.1,
+  "headPeak": -54,
+  "tailRms": -65.5,
+  "tailPeak": -52,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.978,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 81 Hz; the clip's pitch 208 Hz)"
+   }
+  ],
+  "heard": "Six o'clock.",
+  "match": 1
+ },
+ "ep.clock.at.7": {
+  "id": "ep.clock.at.7",
+  "voice": "coach",
+  "text": "7 o'clock",
+  "ms": 1148,
+  "lufs": -20.2,
+  "tp": -5.4,
+  "fullScale": 0,
+  "headRms": -64.3,
+  "headPeak": -48.9,
+  "tailRms": -61.8,
+  "tailPeak": -45.4,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.516,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 84 Hz; the clip's pitch 200 Hz)"
+   }
+  ],
+  "heard": "Seven o'clock.",
+  "match": 1
+ },
+ "ep.clock.at.8": {
+  "id": "ep.clock.at.8",
+  "voice": "coach",
+  "text": "8 o'clock",
+  "ms": 1013,
+  "lufs": -19.8,
+  "tp": -3,
+  "fullScale": 0,
+  "headRms": -60.8,
+  "headPeak": -36.3,
+  "tailRms": -65.7,
+  "tailPeak": -50.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.716,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 85 Hz; the clip's pitch 221 Hz)"
+   }
+  ],
+  "heard": "8 o'clock.",
+  "match": 1
+ },
+ "ep.clock.at.9": {
+  "id": "ep.clock.at.9",
+  "voice": "coach",
+  "text": "9 o'clock",
+  "ms": 1023,
+  "lufs": -20.1,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -46,
+  "headPeak": -28.4,
+  "tailRms": -62.8,
+  "tailPeak": -48.7,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.419,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 83 Hz; the clip's pitch 206 Hz)"
+   }
+  ],
+  "heard": "Nine o'clock.",
+  "match": 1
+ },
+ "ep.clock.at.10": {
+  "id": "ep.clock.at.10",
+  "voice": "coach",
+  "text": "10 o'clock",
+  "ms": 1073,
+  "lufs": -20.2,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -69.6,
+  "headPeak": -58.9,
+  "tailRms": -63,
+  "tailPeak": -48.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.23,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 246 Hz)"
+   },
+   {
+    "t": 0.506,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (down to 99 Hz; the clip's pitch 246 Hz)"
+   },
+   {
+    "t": 0.823,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 246 Hz)"
+   }
+  ],
+  "heard": "10 o'clock",
+  "match": 1
+ },
+ "ep.clock.at.11": {
+  "id": "ep.clock.at.11",
+  "voice": "coach",
+  "text": "11 o'clock",
+  "ms": 1232,
+  "lufs": -20,
+  "tp": -5.6,
+  "fullScale": 0,
+  "headRms": -57,
+  "headPeak": -37.9,
+  "tailRms": -61.5,
+  "tailPeak": -46.3,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.566,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (down to 96 Hz; the clip's pitch 194 Hz)"
+   }
+  ],
+  "heard": "11 o'clock.",
+  "match": 1
+ },
+ "ep.clock.at.12": {
+  "id": "ep.clock.at.12",
+  "voice": "coach",
+  "text": "12 o'clock",
+  "ms": 1197,
+  "lufs": -20,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -54.2,
+  "headPeak": -43.1,
+  "tailRms": -61.3,
+  "tailPeak": -49.9,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.53,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 194 Hz)"
+   }
+  ],
+  "heard": "12 o'clock",
+  "match": 1
+ },
+ "ep.clock.half.1": {
+  "id": "ep.clock.half.1",
+  "voice": "coach",
+  "text": "half past 1",
+  "ms": 1442,
+  "lufs": -20.1,
+  "tp": -1.8,
+  "fullScale": 0,
+  "headRms": -65.4,
+  "headPeak": -50.3,
+  "tailRms": -66.4,
+  "tailPeak": -54.6,
+  "blips": [],
+  "warns": [],
+  "heard": "half past one",
+  "match": 1
+ },
+ "ep.clock.half.2": {
+  "id": "ep.clock.half.2",
+  "voice": "coach",
+  "text": "half past 2",
+  "ms": 1502,
+  "lufs": -20,
+  "tp": -2.6,
+  "fullScale": 0,
+  "headRms": -56.4,
+  "headPeak": -40.2,
+  "tailRms": -59.7,
+  "tailPeak": -45.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.532,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 124 Hz)"
+   }
+  ],
+  "heard": "Half past two.",
+  "match": 1
+ },
+ "ep.clock.half.3": {
+  "id": "ep.clock.half.3",
+  "voice": "coach",
+  "text": "half past 3",
+  "ms": 1407,
+  "lufs": -20.1,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -66.4,
+  "headPeak": -49.6,
+  "tailRms": -65.3,
+  "tailPeak": -51,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.48,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 113 Hz)"
+   }
+  ],
+  "heard": "Half past three.",
+  "match": 1
+ },
+ "ep.clock.half.4": {
+  "id": "ep.clock.half.4",
+  "voice": "coach",
+  "text": "half past 4",
+  "ms": 1532,
+  "lufs": -20.1,
+  "tp": -3.1,
+  "fullScale": 0,
+  "headRms": -62.6,
+  "headPeak": -46.3,
+  "tailRms": -66.6,
+  "tailPeak": -54.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.548,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 112 Hz)"
+   }
+  ],
+  "heard": "Half past four.",
+  "match": 1
+ },
+ "ep.clock.half.5": {
+  "id": "ep.clock.half.5",
+  "voice": "coach",
+  "text": "half past 5",
+  "ms": 1706,
+  "lufs": -20.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -61,
+  "headPeak": -46.1,
+  "tailRms": -64.2,
+  "tailPeak": -48.7,
+  "blips": [],
+  "warns": [],
+  "heard": "Half past five.",
+  "match": 1
+ },
+ "ep.clock.half.6": {
+  "id": "ep.clock.half.6",
+  "voice": "coach",
+  "text": "half past 6",
+  "ms": 1447,
+  "lufs": -20,
+  "tp": -2.2,
+  "fullScale": 0,
+  "headRms": -56.1,
+  "headPeak": -38.9,
+  "tailRms": -61.1,
+  "tailPeak": -46.2,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.421,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 60 Hz; the clip's pitch 145 Hz)"
+   }
+  ],
+  "heard": "half past six",
+  "match": 1
+ },
+ "ep.clock.half.7": {
+  "id": "ep.clock.half.7",
+  "voice": "coach",
+  "text": "half past 7",
+  "ms": 1538,
+  "lufs": -20.1,
+  "tp": -3.4,
+  "fullScale": 0,
+  "headRms": -67.9,
+  "headPeak": -53,
+  "tailRms": -63.8,
+  "tailPeak": -49.5,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.622,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 166 Hz)"
+   }
+  ],
+  "heard": "Half past seven.",
+  "match": 1
+ },
+ "ep.clock.half.8": {
+  "id": "ep.clock.half.8",
+  "voice": "coach",
+  "text": "half past 8",
+  "ms": 1347,
+  "lufs": -20.6,
+  "tp": -1.6,
+  "fullScale": 0,
+  "headRms": -67.2,
+  "headPeak": -53.1,
+  "tailRms": -62.6,
+  "tailPeak": -49.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.475,
+    "kind": "creaky start",
+    "size": 40,
+    "why": "40 ms of creak in the first 80 ms of a word (down to 73 Hz; the clip's pitch 151 Hz)"
+   }
+  ],
+  "heard": "Half past eight.",
+  "match": 1
+ },
+ "ep.clock.half.9": {
+  "id": "ep.clock.half.9",
+  "voice": "coach",
+  "text": "half past 9",
+  "ms": 1532,
+  "lufs": -19.8,
+  "tp": -2.6,
+  "fullScale": 0,
+  "headRms": -53.9,
+  "headPeak": -34.5,
+  "tailRms": -65.2,
+  "tailPeak": -52.2,
+  "blips": [],
+  "warns": [],
+  "heard": "Half past nine.",
+  "match": 1
+ },
+ "ep.clock.half.10": {
+  "id": "ep.clock.half.10",
+  "voice": "coach",
+  "text": "half past 10",
+  "ms": 1532,
+  "lufs": -20.1,
+  "tp": -2.5,
+  "fullScale": 0,
+  "headRms": -63.4,
+  "headPeak": -47.4,
+  "tailRms": -65.4,
+  "tailPeak": -54,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.549,
+    "kind": "creaky start",
+    "size": 50,
+    "why": "50 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 104 Hz)"
+   }
+  ],
+  "heard": "Half past ten.",
+  "match": 1
+ },
+ "ep.clock.half.11": {
+  "id": "ep.clock.half.11",
+  "voice": "coach",
+  "text": "half past 11",
+  "ms": 1552,
+  "lufs": -21.6,
+  "tp": -1.7,
+  "fullScale": 0,
+  "headRms": -59,
+  "headPeak": -40,
+  "tailRms": -67.7,
+  "tailPeak": -53.6,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.52,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 116 Hz)"
+   }
+  ],
+  "heard": "Half past eleven.",
+  "match": 1
+ },
+ "ep.clock.half.12": {
+  "id": "ep.clock.half.12",
+  "voice": "coach",
+  "text": "half past 12",
+  "ms": 1771,
+  "lufs": -19.9,
+  "tp": -3.3,
+  "fullScale": 0,
+  "headRms": -58.3,
+  "headPeak": -38.1,
+  "tailRms": -61,
+  "tailPeak": -46.8,
+  "blips": [],
+  "warns": [
+   {
+    "t": 0.676,
+    "kind": "creaky start",
+    "size": 60,
+    "why": "60 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 81 Hz)"
+   },
+   {
+    "t": 1.035,
+    "kind": "creaky start",
+    "size": 30,
+    "why": "30 ms of creak in the first 80 ms of a word (not periodic; the clip's pitch 81 Hz)"
+   }
+  ],
+  "heard": "Half past 12.",
+  "match": 1
  }
 }

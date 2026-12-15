@@ -30,6 +30,9 @@
   import Episode from '../math/ui/Episode.svelte';
   import { MEASURE_LESSON, MEASURE_LESSONS } from '../math/measure/episodes';
   import MeasureEpisode from '../math/measure/MeasureEpisode.svelte';
+  import { BEAT_LESSON } from '../math/beats/lessons';
+  /** a measuring lesson's old version, when it has been made again as a beat lesson, opens as `<id>~old` */
+  const base = (id: string) => id.replace(/~old$/, '');
 
   const p = $derived(game.profile!);
   const m = $derived(mathOf(p));
@@ -128,9 +131,10 @@
 <svelte:window onkeydown={onKey} />
 
 {#if game.learnOverlay && MARKET_LESSON[game.learnOverlay]}{#key game.learnOverlay}<Episode id={game.learnOverlay} check={game.learnCheck} onclose={() => { game.learnOverlay = null; game.learnCheck = false; }} />{/key}{/if}
-{#if game.learnOverlay && MEASURE_LESSON[game.learnOverlay]}{#key game.learnOverlay}<MeasureEpisode lesson={MEASURE_LESSON[game.learnOverlay]} check={game.learnCheck} onclose={() => { game.learnOverlay = null; game.learnCheck = false; }} />{/key}{/if}
+{#if game.learnOverlay && !MARKET_LESSON[game.learnOverlay] && BEAT_LESSON[game.learnOverlay]}{#key game.learnOverlay}<Episode id={game.learnOverlay} check={game.learnCheck} onclose={() => { game.learnOverlay = null; game.learnCheck = false; }} />{/key}
+{:else if game.learnOverlay && MEASURE_LESSON[base(game.learnOverlay)]}{#key game.learnOverlay}<MeasureEpisode lesson={MEASURE_LESSON[base(game.learnOverlay)]} check={game.learnCheck} onclose={() => { game.learnOverlay = null; game.learnCheck = false; }} />{/key}{/if}
 
-<div class="screen map" class:behind={!!(game.learnOverlay && (MEASURE_LESSON[game.learnOverlay] || MARKET_LESSON[game.learnOverlay]))}>
+<div class="screen map" class:behind={!!(game.learnOverlay && (MEASURE_LESSON[base(game.learnOverlay)] || MARKET_LESSON[game.learnOverlay]))}>
   <Bar />
 
   <div class="scroller scroll" bind:this={scroller}>
