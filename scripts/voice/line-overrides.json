@@ -571,5 +571,9 @@
   "ep.ten.buddy.yes": {
     "seed": 101,
     "why": "George's first take was heard as 'six bums' for 'six buns' (Whisper's word times)"
+  },
+  "ep.clock.go.late": {
+    "seed": 101,
+    "why": "first take had a level step inside it at 'got' (check.mjs: splice, medium)"
   }
 }

@@ -1952,6 +1952,111 @@ export const BEAT_LINES: Line[] = [
   ep("ep.twos.check", "Here are 8 bikes for Pebble's friends. Every bike needs 2 wheels.", "[calm, warm] Here are eight bikes for Pebble's friends. Every bike needs two wheels."),
   ep("ep.twos.next.show", "8 front wheels. 8 back wheels. 8 and 8 make 16, so 8 × 2 = 16.", "[clearly] Eight front wheels. Eight back wheels. Eight and eight make sixteen, so eight times two is sixteen."),
   ep("ep.twos.next.why", "Let's work it out together. 8 front wheels. 8 back wheels. 8 and 8 make 16, so 8 × 2 = 16.", "[clearly] Let's work it out together. Eight front wheels. Eight back wheels. Eight and eight make sixteen, so eight times two is sixteen."),
+  // O'clock and Half Past (math/beats/clock.ts): grade 1, the first telling-the-time lesson in this form. Two
+  // clocks in the clock shop: the big clock goes on by itself, and the little clock is the one the child sets.
+  // Sunny Snail goes when the big clock looks like the little clock. Only "short hand" and "long hand" (never
+  // "big hand" or "little hand": those words are the clocks), and "go" for Sunny Snail ("set" is the clock's).
+  // The voice key is clock: the first version's lines are ep.ms-oclock.* and stay apart.
+  // A result line that names the child's own time ends just before it, and the time follows as its own clip:
+  // ep.clock.at.<hour> ("four o'clock") or ep.clock.half.<hour> ("half past four"), one for each half hour.
+  ep('ep.clock.intro', "The party starts at 3 o'clock. Sunny Snail can't read a clock yet, so Sunny Snail goes when the big clock looks just like a little clock that you set.", "[calm, warm] The party starts at three o'clock. Sunny Snail can't read a clock yet, so Sunny Snail goes when the big clock looks just like a little clock that you set."),
+  ep('ep.clock.demo', "The short hand tells the hour, and it's on the 1. The long hand on the 12 means o'clock: 1 o'clock.", "[clearly] The short hand tells the hour, and it's on the one. The long hand on the twelve means o'clock. One o'clock."),
+  ep('ep.clock.demo.round', "The long hand goes all the way round, and the short hand moves on to the 2: 2 o'clock.", "[curious] The long hand goes all the way round, and the short hand moves on to the two. Two o'clock."),
+  ep('ep.clock.demo.half', "Halfway round, the long hand is on the 6, and the short hand has gone past the 2, halfway to the 3: half past 2.", "[clearly] Halfway round, the long hand is on the six, and the short hand has gone past the two, halfway to the three. Half past two."),
+  ep('ep.clock.turn', "The little clock is on another time now. Set it to 3 o'clock, so Sunny Snail gets there in time. Drag its hands, then tap Done.", "[warm] The little clock is on another time now. Set it to three o'clock, so Sunny Snail gets there in time. Drag its hands, then tap Done."),
+  ep('ep.clock.try.you', "The big clock keeps going. Sunny Snail goes when it looks like yours.", "[curious] The big clock keeps going. Sunny Snail goes when it looks like yours."),
+  ep('ep.clock.right', "Just in time! Your clock's long hand was on the 12 for o'clock, its short hand on the 3.", "[happy, proud] Just in time! Your clock's long hand was on the twelve for o'clock, its short hand on the three."),
+  ep('ep.clock.early', "Sunny Snail came too early, and waited while the big clock kept going to 3 o'clock. Sunny Snail went at the time on your little clock:", "[lightly, kindly] Sunny Snail came too early, and waited while the big clock kept going to three o'clock. Sunny Snail went at the time on your little clock."),
+  ep('ep.clock.early.half', "Sunny Snail came early. The long hand had to go halfway round to 3 o'clock. Your clock's long hand was on the 6, for half past. Its short hand was past the 2, not the 3: half past 2.", "[lightly, kindly] Sunny Snail came early. The long hand had to go halfway round to three o'clock. Your clock's long hand was on the six, for half past. Its short hand was past the two, not the three. Half past two."),
+  ep('ep.clock.late', "The party started at 3 o'clock without Sunny Snail, who waited for the later time on your little clock:", "[lightly, kindly] The party started at three o'clock without Sunny Snail, who waited for the later time on your little clock."),
+  ep('ep.clock.late.half', "Sunny Snail came late. After 3 o'clock, the long hand went halfway round. Your clock's short hand had gone past the 3, the right hour, but the long hand on the 6 means half past: half past 3.", "[lightly, kindly] Sunny Snail came late. After three o'clock, the long hand went halfway round. Your clock's short hand had gone past the three, the right hour, but the long hand on the six means half past. Half past three."),
+  ep('ep.clock.show', "Let's set it together. O'clock means the long hand is on the 12. Drag the long hand to the 12.", "[lightly, kindly] Let's set it together. O'clock means the long hand is on the twelve. Drag the long hand to the twelve."),
+  ep('ep.clock.show.oclock', "Let's set it together. Your clock's long hand was on the 12, so it said o'clock. That part was right! But its short hand was on another number, and the party was at 3 o'clock.", "[lightly, kindly] Let's set it together. Your clock's long hand was on the twelve, so it said o'clock. That part was right! But its short hand was on another number, and the party was at three o'clock."),
+  ep('ep.clock.show.short', "The short hand tells the hour. Drag it to the 3.", "[clearly] The short hand tells the hour. Drag it to the three."),
+  ep('ep.clock.show.on', "The short hand went on with it, to the 4. The short hand tells the hour. Drag it back to the 3.", "[clearly] The short hand went on with it, to the four. The short hand tells the hour. Drag it back to the three."),
+  ep('ep.clock.show.with', "The long hand took the short hand with it, to the 3.", "[clearly] The long hand took the short hand with it, to the three."),
+  ep('ep.clock.fixed', "That is 3 o'clock, when the party started. The big clock goes back to then: it looked just like this.", "[clearly] That is three o'clock, when the party started. The big clock goes back to then. It looked just like this."),
+  ep('ep.clock.fixed.still', "That is 3 o'clock, when the party started. The big clock still shows it, just like this.", "[clearly] That is three o'clock, when the party started. The big clock still shows it, just like this."),
+  ep('ep.clock.friends', "The big clock keeps going, halfway round.", "[curious] The big clock keeps going, halfway round."),
+  ep('ep.clock.try.buddy', "Your buddy says it's half past 4. Here it is on the little clock.", "[curious] Your buddy says it's half past four. Here it is on the little clock."),
+  ep('ep.clock.buddy.ask', "The short hands don't match. Which number has the big clock's short hand just gone past? Tap it.", "[clearly] The short hands don't match. Which number has the big clock's short hand just gone past? Tap it."),
+  ep('ep.clock.buddy.ahead', "The short hand hasn't got to the 4 yet. Tap the number it has just gone past, just before the 4.", "[lightly, kindly] The short hand hasn't got to the four yet. Tap the number it has just gone past, just before the four."),
+  ep('ep.clock.buddy.behind', "It went past the 2, and then one more number. Tap the one it went past last.", "[lightly, kindly] It went past the two, and then one more number. Tap the one it went past last."),
+  ep('ep.clock.buddy.found', "Yes, the 3. The short hand isn't at your buddy's 4 yet. It's halfway: half past 3.", "[warm] Yes, the three. The short hand isn't at your buddy's four yet. It's halfway. Half past three."),
+  ep('ep.clock.buddy.look', "The short hand has gone past the 3, but it isn't at the 4 yet. So it's half past 3, not half past 4.", "[lightly, kindly] The short hand has gone past the three, but it isn't at the four yet. So it's half past three, not half past four."),
+  ep('ep.clock.try.pal', "Sunny Snail tries, and says it's 6 o'clock! Here it is on the little clock.", "[curious] Sunny Snail tries, and says it's six o'clock! Here it is on the little clock."),
+  ep('ep.clock.pal.ask', "Both clocks have a hand on the 6, but they don't match. Tap the big clock's hand that tells the hour.", "[clearly] Both clocks have a hand on the six, but they don't match. Tap the big clock's hand that tells the hour."),
+  ep('ep.clock.pal.hint', "That's the long hand. On the 6 it means half past. Tap the hand that tells the hour.", "[lightly, kindly] That's the long hand. On the six it means half past. Tap the hand that tells the hour."),
+  ep('ep.clock.pal.found', "Yes, the short hand. It has gone past the 3. Sunny Snail looked at the long hand for the hour, but on the 6 it means half past: half past 3.", "[warm] Yes, the short hand. It has gone past the three. Sunny Snail looked at the long hand for the hour, but on the six it means half past. Half past three."),
+  ep('ep.clock.pal.look', "This is the short hand, and it has gone past the 3. Sunny Snail looked at the long hand for the hour, but on the 6 it means half past: half past 3.", "[lightly, kindly] This is the short hand, and it has gone past the three. Sunny Snail looked at the long hand for the hour, but on the six it means half past. Half past three."),
+  ep('ep.clock.alone', "The party ends at half past 5. Set the little clock to half past 5, so Sunny Snail goes home when the party ends.", "[warm] The party ends at half past five. Set the little clock to half past five, so Sunny Snail goes home when the party ends."),
+  ep('ep.clock.try.alone', "Sunny Snail goes home when the big clock looks like yours.", "[curious] Sunny Snail goes home when the big clock looks like yours."),
+  ep('ep.clock.end.right', "Just in time! Your clock's long hand was on the 6 for half past, its short hand past the 5.", "[happy, proud] Just in time! Your clock's long hand was on the six for half past, its short hand past the five."),
+  ep('ep.clock.end.gone', "Sunny Snail went home at once, before the party ended. The time on your little clock had already come:", "[lightly, kindly] Sunny Snail went home at once, before the party ended. The time on your little clock had already come."),
+  ep('ep.clock.end.early', "Sunny Snail went home before the party ended, at the time on your little clock:", "[lightly, kindly] Sunny Snail went home before the party ended, at the time on your little clock."),
+  ep('ep.clock.end.late', "The party ended at half past 5, but Sunny Snail waited for the later time on your little clock:", "[lightly, kindly] The party ended at half past five, but Sunny Snail waited for the later time on your little clock."),
+  ep('ep.clock.alone.show', "Let's set it together. Half past means the long hand is on the 6. Drag the long hand to the 6.", "[lightly, kindly] Let's set it together. Half past means the long hand is on the six. Drag the long hand to the six."),
+  ep('ep.clock.alone.half', "Let's set it together. Your clock's long hand was on the 6, so it said half past. That part was right! But its short hand was not halfway from the 5 to the 6.", "[lightly, kindly] Let's set it together. Your clock's long hand was on the six, so it said half past. That part was right! But its short hand was not halfway from the five to the six."),
+  ep('ep.clock.alone.short', "The short hand goes halfway from the 5 to the 6. Drag it halfway from the 5 to the 6.", "[clearly] The short hand goes halfway from the five to the six. Drag it halfway from the five to the six."),
+  ep('ep.clock.alone.with', "The long hand took the short hand with it, halfway from the 5 to the 6.", "[clearly] The long hand took the short hand with it, halfway from the five to the six."),
+  ep('ep.clock.alone.fixed', "That is half past 5, when the party ended. The big clock goes back to then: it looked just like this.", "[clearly] That is half past five, when the party ended. The big clock goes back to then. It looked just like this."),
+  ep('ep.clock.alone.fixed.still', "That is half past 5, when the party ended. The big clock still shows it, just like this.", "[clearly] That is half past five, when the party ended. The big clock still shows it, just like this."),
+  ep('ep.clock.one', "One more, just for you. Supper for Sunny Snail is at half past 8. Set the little clock, then tap Done.", "[warm] One more, just for you. Supper for Sunny Snail is at half past eight. Set the little clock, then tap Done."),
+  ep('ep.clock.try.one', "Sunny Snail goes to supper when the big clock looks like yours.", "[curious] Sunny Snail goes to supper when the big clock looks like yours."),
+  ep('ep.clock.one.right', "Just in time for supper! Your clock's long hand was on the 6 for half past, and its short hand past the 8.", "[happy, proud] Just in time for supper! Your clock's long hand was on the six for half past, and its short hand past the eight."),
+  ep('ep.clock.go.early', "Sunny Snail got there too early, at the time on your little clock:", "[lightly, kindly] Sunny Snail got there too early, at the time on your little clock."),
+  ep('ep.clock.go.late', "Sunny Snail got there late, at the time on your little clock:", "[lightly, kindly] Sunny Snail got there late, at the time on your little clock."),
+  ep('ep.clock.one.hour', "Your clock's short hand was on the 8, the right hour. But its long hand on the 12 said o'clock.", "[lightly, kindly] Your clock's short hand was on the eight, the right hour. But its long hand on the twelve said o'clock."),
+  ep('ep.clock.one.half', "Your clock's long hand was on the 6, so it said half past. That part was right! But its short hand was not halfway from the 8 to the 9.", "[lightly, kindly] Your clock's long hand was on the six, so it said half past. That part was right! But its short hand was not halfway from the eight to the nine."),
+  ep('ep.clock.one.oclock', "Your clock's long hand on the 12 said o'clock, and its short hand was on another number, not the 8.", "[lightly, kindly] Your clock's long hand on the twelve said o'clock, and its short hand was on another number, not the eight."),
+  ep('ep.clock.one.show', "Half past 8 has the long hand on the 6, and the short hand halfway from the 8 to the 9.", "[clearly] Half past eight has the long hand on the six, and the short hand halfway from the eight to the nine."),
+  ep('ep.clock.one.show.back', "The big clock goes back to half past 8. Half past 8 has the long hand on the 6, and the short hand halfway from the 8 to the 9.", "[clearly] The big clock goes back to half past eight. Half past eight has the long hand on the six, and the short hand halfway from the eight to the nine."),
+  ep('ep.clock.one.again', "The little clock goes back to 2 o'clock, and the big clock to half past 5. Now you set it to half past 8, then tap Done.", "[warm] The little clock goes back to two o'clock, and the big clock to half past five. Now you set it to half past eight, then tap Done."),
+  ep('ep.clock.write', "We write 3 o'clock like this: 3:00. The zeros say the long hand has not gone round at all yet: it's on the 12.", "[clearly] We write three o'clock like this. Three, zero, zero. The zeros say the long hand has not gone round at all yet. It's on the twelve."),
+  ep('ep.clock.write.half', "Half past 5 is 5:30. All the way round is 60 minutes, so halfway is 30.", "[clearly] Half past five is five thirty. All the way round is sixty minutes, so halfway is thirty."),
+  ep('ep.clock.off', "You set the little clock with both hands: the long hand for o'clock or half past, the short hand for the hour.", "[happy, proud] You set the little clock with both hands, the long hand for o'clock or half past, and the short hand for the hour."),
+  ep('ep.clock.check', "Sunny Snail has a picnic at half past 1. Set the little clock, so Sunny Snail knows when to go. Then tap Done.", "[calm, warm] Sunny Snail has a picnic at half past one. Set the little clock, so Sunny Snail knows when to go. Then tap Done."),
+  ep('ep.clock.try.check', "Sunny Snail goes to the picnic when the big clock looks like yours.", "[curious] Sunny Snail goes to the picnic when the big clock looks like yours."),
+  ep('ep.clock.next.right', "Just in time for the picnic! Your clock's long hand was on the 6 for half past, and its short hand past the 1.", "[happy, proud] Just in time for the picnic! Your clock's long hand was on the six for half past, and its short hand past the one."),
+  ep('ep.clock.next.hour', "Your clock's short hand was on the 1, the right hour. But its long hand on the 12 said o'clock.", "[lightly, kindly] Your clock's short hand was on the one, the right hour. But its long hand on the twelve said o'clock."),
+  ep('ep.clock.next.half', "Your clock's long hand was on the 6, so it said half past. That part was right! But its short hand was not halfway from the 1 to the 2.", "[lightly, kindly] Your clock's long hand was on the six, so it said half past. That part was right! But its short hand was not halfway from the one to the two."),
+  ep('ep.clock.next.oclock', "Your clock's long hand on the 12 said o'clock, and its short hand was on another number, not the 1.", "[lightly, kindly] Your clock's long hand on the twelve said o'clock, and its short hand was on another number, not the one."),
+  ep('ep.clock.next.show', "Half past 1 has the long hand on the 6, and the short hand halfway from the 1 to the 2.", "[clearly] Half past one has the long hand on the six, and the short hand halfway from the one to the two."),
+  ep('ep.clock.next.show.back', "The big clock goes back to half past 1. Half past 1 has the long hand on the 6, and the short hand halfway from the 1 to the 2.", "[clearly] The big clock goes back to half past one. Half past one has the long hand on the six, and the short hand halfway from the one to the two."),
+  ep('ep.clock.slip.twelve', "That's the short hand. Drag the long hand to the 12.", "[lightly, kindly] That's the short hand. Drag the long hand to the twelve."),
+  ep('ep.clock.slip.three', "That's the long hand. Drag the short hand to the 3.", "[lightly, kindly] That's the long hand. Drag the short hand to the three."),
+  ep('ep.clock.slip.six', "That's the short hand. Drag the long hand to the 6.", "[lightly, kindly] That's the short hand. Drag the long hand to the six."),
+  ep('ep.clock.slip.half', "That's the long hand. Drag the short hand halfway from the 5 to the 6.", "[lightly, kindly] That's the long hand. Drag the short hand halfway from the five to the six."),
+];
+
+/** O'clock and Half Past's times, each said alone just after a result line that ends before it ("...the later time
+ *  on your little clock:" then "Four o'clock."): one for each o'clock and each half past. A time alone, as a count
+ *  word is a number alone, so the lesson rules for lines don't apply to them. */
+export const CLOCK_TIMES: Line[] = [
+  ep('ep.clock.at.1', "1 o'clock", "[lightly, kindly] One o'clock."),
+  ep('ep.clock.at.2', "2 o'clock", "[lightly, kindly] Two o'clock."),
+  ep('ep.clock.at.3', "3 o'clock", "[lightly, kindly] Three o'clock."),
+  ep('ep.clock.at.4', "4 o'clock", "[lightly, kindly] Four o'clock."),
+  ep('ep.clock.at.5', "5 o'clock", "[lightly, kindly] Five o'clock."),
+  ep('ep.clock.at.6', "6 o'clock", "[lightly, kindly] Six o'clock."),
+  ep('ep.clock.at.7', "7 o'clock", "[lightly, kindly] Seven o'clock."),
+  ep('ep.clock.at.8', "8 o'clock", "[lightly, kindly] Eight o'clock."),
+  ep('ep.clock.at.9', "9 o'clock", "[lightly, kindly] Nine o'clock."),
+  ep('ep.clock.at.10', "10 o'clock", "[lightly, kindly] Ten o'clock."),
+  ep('ep.clock.at.11', "11 o'clock", "[lightly, kindly] Eleven o'clock."),
+  ep('ep.clock.at.12', "12 o'clock", "[lightly, kindly] Twelve o'clock."),
+  ep('ep.clock.half.1', "half past 1", "[lightly, kindly] Half past one."),
+  ep('ep.clock.half.2', "half past 2", "[lightly, kindly] Half past two."),
+  ep('ep.clock.half.3', "half past 3", "[lightly, kindly] Half past three."),
+  ep('ep.clock.half.4', "half past 4", "[lightly, kindly] Half past four."),
+  ep('ep.clock.half.5', "half past 5", "[lightly, kindly] Half past five."),
+  ep('ep.clock.half.6', "half past 6", "[lightly, kindly] Half past six."),
+  ep('ep.clock.half.7', "half past 7", "[lightly, kindly] Half past seven."),
+  ep('ep.clock.half.8', "half past 8", "[lightly, kindly] Half past eight."),
+  ep('ep.clock.half.9', "half past 9", "[lightly, kindly] Half past nine."),
+  ep('ep.clock.half.10', "half past 10", "[lightly, kindly] Half past ten."),
+  ep('ep.clock.half.11', "half past 11", "[lightly, kindly] Half past eleven."),
+  ep('ep.clock.half.12', "half past 12", "[lightly, kindly] Half past twelve."),
 ];
 
 /** The count words, one, two, three: heard as each thing is touched and counted (the counting lesson's cookies).
@@ -1966,11 +2071,11 @@ export const countWord = (n: number) => `n.${n}`;
  *  lines are not in the new voice yet hears the count words kept from the earlier voice (nb.1, nb.2 ...).
  *  A lesson's voice key goes in NEW_VOICE when its lines are recorded again. When every beat lesson is there,
  *  the nb.* clips, this set, OLD_COUNT_WORDS and countWordFor all go. */
-export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton', 'twin', 'nine', 'bridge', 'bars', 'back', 'dback', 'count', 'share', 'crate', 'eq', 'ten', 'teen', 'fromten', 'think', 'level', 'halves', 'twos']);
+export const NEW_VOICE: ReadonlySet<string> = new Set(['sort', 'counton', 'twin', 'nine', 'bridge', 'bars', 'back', 'dback', 'count', 'share', 'crate', 'eq', 'ten', 'teen', 'fromten', 'think', 'level', 'halves', 'clock', 'twos']);
 export const OLD_COUNT_WORDS: Line[] = COUNT_WORDS.map((l): Line => ({ ...l, id: l.id.replace('n.', 'nb.') }));
 /** the count word a lesson hears when its world asks for one (`key`: the lesson's voice key) */
 export const countWordFor = (key: string, id: string) => (NEW_VOICE.has(key) ? id : id.replace(/^n\.(\d+)$/, 'nb.$1'));
 
 export const LEARN_LINES: Line[] = [...EPISODE_LINES, ...BEAT_LINES, ...EQ_LINES, ...MARKET_EPISODE_LINES, ...FRACTION_LINES, ...MEASURE_EPISODE_LINES, ...SHAPE_EPISODE_LINES, ...RATIO_LINES, ...NEGATIVE_LINES, ...DATA_EPISODE_LINES, ...ALGEBRA_EPISODE_LINES, ...BUDDY_LINES];
 
-export const ALL_LINES: Line[] = [...HOME_TUTORIAL, ...LESSON_LINES, ...FINGER_LINES, ...REGION_LINES, ...COACH_BARKS, ...FRIEND_LINES, ...LEARN_LINES, ...COUNT_WORDS, ...OLD_COUNT_WORDS];
+export const ALL_LINES: Line[] = [...HOME_TUTORIAL, ...LESSON_LINES, ...FINGER_LINES, ...REGION_LINES, ...COACH_BARKS, ...FRIEND_LINES, ...LEARN_LINES, ...CLOCK_TIMES, ...COUNT_WORDS, ...OLD_COUNT_WORDS];
