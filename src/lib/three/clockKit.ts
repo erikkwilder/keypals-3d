@@ -27,14 +27,14 @@ import { hourOf, minuteOf } from '../math/beats/clock';
 
 /** the table top's height, in metres */
 const TY = 0.48;
-type Layout = { big: [number, number]; little: [number, number]; party: [number, number]; bigR: number; littleR: number; partyK: number; zoom: number; bounds: { x: number; y: number; w: number; h: number } };
+type Layout = { big: [number, number]; little: [number, number]; party: [number, number]; pal: [number, number]; bigR: number; littleR: number; partyK: number; zoom: number; bounds: { x: number; y: number; w: number; h: number } };
 // (board units; a larger y is nearer the child; the radii in metres. The little clock's short hand is grabbed by a
 // finger, so it reaches 45 px or more from the middle on a phone (a face about 200 px across), and on a wide screen
 // too. On a phone the little clock stands big in front, the big clock behind it to the left, raised on its stand,
 // and the party table behind it to the right, made bigger so it can be seen. On both, the big clock stands far
 // enough forward that its top is below the buddy's face behind it)
-const WIDE: Layout = { big: [215, 170], little: [385, 225], party: [535, 150], bigR: 0.3, littleR: 0.29, partyK: 1, zoom: 1.3, bounds: { x: 60, y: 20, w: 540, h: 270 } };
-const TALL: Layout = { big: [205, 115], little: [300, 345], party: [455, 120], bigR: 0.4, littleR: 0.54, partyK: 1.5, zoom: 2.2, bounds: { x: 130, y: 0, w: 340, h: 340 } };
+const WIDE: Layout = { big: [215, 170], little: [385, 225], party: [535, 150], pal: [-60, 40], bigR: 0.3, littleR: 0.29, partyK: 1, zoom: 1.3, bounds: { x: 60, y: 20, w: 540, h: 270 } };
+const TALL: Layout = { big: [205, 115], little: [300, 345], party: [455, 120], pal: [-55, -20], bigR: 0.4, littleR: 0.54, partyK: 1.5, zoom: 2.2, bounds: { x: 130, y: 0, w: 340, h: 340 } };
 const smooth = (k: number) => k * k * (3 - 2 * k);
 const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
 const norm = (t: number) => ((Math.round(t) % 720) + 720) % 720;
@@ -221,8 +221,10 @@ export class ClockKit implements ClockWorld {
   }
   palTo(where: 'party' | 'home' | 'supper' | 'picnic' | 'shop') {
     if (where === 'home' || where === 'shop') { this.sc.palHopTo(null); return; }
-    const [x, y] = this.L.party, dx = where === 'picnic' ? -70 : -60;
-    this.sc.palHopTo(this.P(x + dx, y + 40), 0.55);
+    // (beside the party table, where nothing on the table stands in front of its face: on a phone a little behind
+    // the table, so the little clock in front does not hide it)
+    const [x, y] = this.L.party, [dx, dy] = this.L.pal;
+    this.sc.palHopTo(this.P(x + dx - (where === 'picnic' ? 10 : 0), y + dy), 0.55);
   }
   light(which: Which | 'both' | 'card' | null, what: Hand | 'both' | '00' | '30' | null = null) {
     if (which === null) { for (const c of this.both('both')) c.lit = null; for (const k of this.cards) k.lit = null; this.pinCards(); return; }
