@@ -31,9 +31,10 @@ type Layout = { big: [number, number]; little: [number, number]; party: [number,
 // (board units; a larger y is nearer the child; the radii in metres. The little clock's short hand is grabbed by a
 // finger, so it reaches 45 px or more from the middle on a phone (a face about 200 px across), and on a wide screen
 // too. On a phone the little clock stands big in front, the big clock behind it to the left, raised on its stand,
-// and the party table behind it to the right, made bigger so it can be seen)
-const WIDE: Layout = { big: [215, 110], little: [385, 225], party: [535, 150], bigR: 0.3, littleR: 0.29, partyK: 1, zoom: 1.3, bounds: { x: 60, y: 20, w: 540, h: 270 } };
-const TALL: Layout = { big: [215, 60], little: [300, 330], party: [455, 120], bigR: 0.4, littleR: 0.54, partyK: 1.5, zoom: 2.2, bounds: { x: 130, y: 0, w: 340, h: 340 } };
+// and the party table behind it to the right, made bigger so it can be seen. On both, the big clock stands far
+// enough forward that its top is below the buddy's face behind it)
+const WIDE: Layout = { big: [215, 170], little: [385, 225], party: [535, 150], bigR: 0.3, littleR: 0.29, partyK: 1, zoom: 1.3, bounds: { x: 60, y: 20, w: 540, h: 270 } };
+const TALL: Layout = { big: [205, 115], little: [300, 345], party: [455, 120], bigR: 0.4, littleR: 0.54, partyK: 1.5, zoom: 2.2, bounds: { x: 130, y: 0, w: 340, h: 340 } };
 const smooth = (k: number) => k * k * (3 - 2 * k);
 const clamp01 = (k: number) => Math.max(0, Math.min(1, k));
 const norm = (t: number) => ((Math.round(t) % 720) + 720) % 720;
@@ -221,7 +222,7 @@ export class ClockKit implements ClockWorld {
   palTo(where: 'party' | 'home' | 'supper' | 'picnic' | 'shop') {
     if (where === 'home' || where === 'shop') { this.sc.palHopTo(null); return; }
     const [x, y] = this.L.party, dx = where === 'picnic' ? -70 : -60;
-    this.sc.palHopTo(this.P(x + dx, y + 40));
+    this.sc.palHopTo(this.P(x + dx, y + 40), 0.55);
   }
   light(which: Which | 'both' | 'card' | null, what: Hand | 'both' | '00' | '30' | null = null) {
     if (which === null) { for (const c of this.both('both')) c.lit = null; for (const k of this.cards) k.lit = null; this.pinCards(); return; }
@@ -449,6 +450,7 @@ export class ClockKit implements ClockWorld {
     if (this.lid) this.lid.rotation.x += ((this.lidOpen ? -1.6 : 0) - this.lid.rotation.x) * Math.min(1, dt * 4);
   }
   dispose() {
+    this.sc.palHopTo(null);
     this.job = null; this.waits.clear();
     this.root.removeFromParent();
     this.root.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); for (const mt of [m.material].flat()) { const mm = mt as THREE.MeshStandardMaterial; mm.map?.dispose(); mm.dispose(); } } });
