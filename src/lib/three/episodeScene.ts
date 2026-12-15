@@ -172,6 +172,8 @@ export class EpisodeScene implements Controller {
   private palHome = new THREE.Vector3(1.3, TY, -0.42);
   private palAt = new THREE.Vector3();
   private palFrom = new THREE.Vector3(); private palTo = new THREE.Vector3(); private palHop0 = -9; private palHopDur = 0.55;
+  /** a spot a lesson sent the Glimmer to (palHopTo): it stays there, at its size there, until sent home */
+  private palHold: THREE.Vector3 | null = null; private palHoldK = 1;
   private lookBoard = 0;
   private busyUntil = 0;
   private gest: { kind: 'point' | 'present' | 'think' | 'oops' | 'clap' | 'shrug' | 'nod' | 'talk' | 'gasp'; at: number; for: number; target?: THREE.Vector3 }[] = [];
@@ -501,7 +503,7 @@ export class EpisodeScene implements Controller {
   /** a happy little bounce (a right move) */
   bounce() { this.bounceAt = this.now; }
   /** The Glimmer hops over to stand by the buddy (or back to its place). */
-  gather(on: boolean) { if (on !== this.together) { this.together = on; this.layout(); if (!this.board?.line) this.hopPal(this.palHome.clone(), false); } }
+  gather(on: boolean) { if (on !== this.together) { this.together = on; this.layout(); if (!this.board?.line) this.hopPal((this.palHold ?? this.palHome).clone(), false); } }
   /** The Glimmer's moves: hop, happy (a spin), act (a lean), sad. */
   palDo(m: GMove) { if (this.palHop0 + this.palHopDur < this.now) this.pal.play(m); }
   private clip(names: string[], secs: number) {
@@ -676,7 +678,8 @@ export class EpisodeScene implements Controller {
       if (this.palAt.distanceTo(st) > 0.01) this.hopPal(st, instant);
     } else {
       this.clearStars(); this.hopsDrawn = 0;
-      if (this.palAt.distanceTo(this.palHome) > 0.01) this.hopPal(this.palHome.clone(), instant);
+      const rest = this.palHold ?? this.palHome;
+      if (this.palAt.distanceTo(rest) > 0.01) this.hopPal(rest.clone(), instant);
     }
     this.measureWork();
     this.onChange?.();
@@ -940,7 +943,8 @@ export class EpisodeScene implements Controller {
   }
   tickPoint(n: number): THREE.Vector3 { return this.linePoint(n).add(new THREE.Vector3(0, -0.02, this.plankDepth / 2 + 0.04)); }
   /** the Glimmer hops to a point on the table, or back to its own place (null): a lesson's story sends it there */
-  palHopTo(p: THREE.Vector3 | null) { this.hopPal(p ? p.clone() : this.palHome.clone(), false); }
+  /** the Glimmer hops to a spot and stays there (smaller by k, as it is further off), or home again (null) */
+  palHopTo(p: THREE.Vector3 | null, k = 1) { this.palHold = p ? p.clone() : null; this.palHoldK = k; this.hopPal((this.palHold ?? this.palHome).clone(), false); }
   private hopPal(to: THREE.Vector3, instant: boolean) {
     this.palFrom.copy(this.palAt); this.palTo.copy(to);
     this.palHop0 = instant ? -9 : this.now;
@@ -1428,11 +1432,11 @@ export class EpisodeScene implements Controller {
       this.palAt.lerpVectors(this.palFrom, this.palTo, smooth(k));
       this.palAt.y = this.palFrom.y + (this.palTo.y - this.palFrom.y) * k + Math.sin(k * Math.PI) * Math.min(0.32, 0.12 + this.palFrom.distanceTo(this.palTo) * 0.3);
       if (k >= 1) { this.palHop0 = -9; pal.play('hop'); }
-    } else if (!this.board?.line) this.palAt.lerp(this.palHome, Math.min(1, dt * 3));
+    } else if (!this.board?.line) this.palAt.lerp(this.palHold ?? this.palHome, Math.min(1, dt * 3));
     pal.root.position.copy(this.palAt);
     // smaller on the number line (a pin on the plank), and a floating one (the Comet Cat) a little smaller
     // on a phone, so it doesn't loom over the work; its own size elsewhere
-    const ps = this.board?.line && !this.together ? 0.38 : this.compact && pal.floats ? 0.78 : 1;
+    const ps = this.board?.line && !this.together ? 0.38 : this.palHold ? this.palHoldK : this.compact && pal.floats ? 0.78 : 1;
     pal.root.scale.setScalar(pal.root.scale.x + (ps - pal.root.scale.x) * Math.min(1, dt * 5));
     // the Glimmer faces the kid too, turned a little toward the work
     pal.face = cam.position.clone().lerp(this.focusPoint(), 0.25).setY(this.palAt.y);

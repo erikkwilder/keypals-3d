@@ -374,7 +374,7 @@ async function play(t: Teller, w: ClockWorld): Promise<Notes> {
 
   // the friends read the big clock at half past 3, each reading put on the little clock beside it
   t.beat(3);
-  await t.sayWith(C('friends'), [[0, () => { w.sweep(null); w.light(null); w.ring(null); return w.match(false); }], [AT.friends.run[0], () => w.run(TIMES.friends, {}, AT.friends.run[1])],
+  await t.sayWith(C('friends'), [[0, () => { w.sweep(null); w.light(null); w.ring(null); w.palTo('shop'); return w.match(false); }], [AT.friends.run[0], () => w.run(TIMES.friends, {}, AT.friends.run[1])],
     [AT.friends.think, () => { t.buddy('think'); t.pal('act'); }]]);
   await t.sayWith(C('try.buddy'), [[0, () => t.thought('buddy', BUDDY_IDEA)], [AT.tryBuddy[0], () => w.turn('little', buddyReads(TIMES.friends), AT.tryBuddy[1])]]);
   await t.wait(REST);
