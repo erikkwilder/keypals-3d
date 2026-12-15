@@ -167,13 +167,40 @@ export class GroupKit implements GroupWorld {
     // (with no bikes yet, the room four bikes take, so the camera does not swing out to the bare cloth between two sets)
     const n = this.rows.length || 4;
     const per = this.perCol(n), cols = Math.ceil(n / per);
-    const front = this.things.some(t => !t.row) || this.ghosts.some(g => g.parent === this.root) || this.pins.some(p => p.id === 'many');
+    const many = this.pins.some(p => p.id === 'many');
+    const front = this.things.some(t => !t.row) || this.ghosts.some(g => g.parent === this.root) || many;
     let half = ((cols - 1) / 2) * COL + ((this.size - 1) * PL) / 2 + WR + 14;
     if (front) half = Math.max(half, ((FRONT_LINE - 1) / 2) * FRONT_GAP + WR + 10);
-    const top = TOP - (this.sum ? 96 : 46);
-    const bottom = front ? this.frontY() + FRONT_GAP + WR + (this.pins.some(p => p.id === 'many') ? 40 : 12) : TOP + (per - 1) * RP + 30;
+    const under = this.under();
+    const top = TOP - (this.sum && !under ? 96 : 46);
+    // (the bikes: room in front only for the lines of wheels there are, so two wheels left over don't send the
+    // camera back for a second line that is empty)
+    const lines = this.o.look === 'bike' && !many ? Math.max(1, this.frontLines()) : 2;
+    let bottom = front ? this.frontY() + (lines - 1) * FRONT_GAP + WR + (many ? 40 : 12) : TOP + (per - 1) * RP + 30;
+    if (under) { const room = this.underRoom(); if (room) bottom = Math.max(bottom, this.underY() + room); }
     this.sc.frameBox = { x: MID_X - half, y: top, w: 2 * half, h: bottom - top };
   }
+  /** the lines of things with no row in front, as many as are in use */
+  private frontLines() {
+    let n = this.ghosts.filter(g => g.parent === this.root).length;
+    for (const t of this.things) if (!t.row) n = Math.max(n, t.over + 1);
+    return Math.ceil(n / FRONT_LINE);
+  }
+  /** on a phone, the bikes' sum and their front, back and all numbers stand under the bikes and the wheels in front:
+   *  over the top row they stood on the friends' faces */
+  private under() { return this.o.look === 'bike' && this.L === TALL; }
+  /** the board's y just under the bikes, and under the things in front when there are any */
+  private underY() {
+    if (this.pins.some(p => p.id === 'many')) return this.frontY() + 2 * FRONT_GAP + 34;
+    const lines = this.frontLines();
+    if (lines) return this.frontY() + (lines - 1) * FRONT_GAP + WR + 8;
+    return TOP + (this.perCol(this.rows.length || 4) - 1) * RP + 22;
+  }
+  /** the numbers under the bikes (two on one line, their total under them), then the sum's one or two lines */
+  private knownRoom() { return this.pins.some(p => p.id.startsWith('k-')) ? 84 : 0; }
+  private underRoom() { return this.knownRoom() + (this.pins.some(p => p.id === 'sum2') ? 150 : this.sum ? 80 : 0); }
+  /** where a sum's line stands under the bikes: `line` 0 or 1 */
+  private underSum(line: number) { return this.P(MID_X, this.underY() + this.knownRoom() + 40 + line * 70).add(new THREE.Vector3(0, WR * this.s, 0)); }
   private placeX(p: number) { return (p - (this.size - 1) / 2) * PL * this.s; }
   /** where a thing rests: on its row's place, or in front */
   private home(t: Thing) {
@@ -268,7 +295,9 @@ export class GroupKit implements GroupWorld {
     const id = `k-${where}`;
     if (n == null) { this.unpin(p => p.id === id); return; }
     const first = this.rows[0];
-    const at = () => {
+    // (on a phone: under the bikes, the front's number and the back's side by side, all of them under the two)
+    const under = () => this.P(MID_X + (where === 'front' ? -30 : where === 'back' ? 30 : 0), this.underY() + (where === 'all' ? 62 : 20)).add(new THREE.Vector3(0, WR * this.s, 0));
+    const at = this.under() ? under : () => {
       const base = first ? first.g.position.clone() : this.P(MID_X, TOP);
       const x = where === 'front' ? this.placeX(0) : where === 'back' ? this.placeX(this.size - 1) : 0;
       return base.add(new THREE.Vector3(x - (where === 'all' ? 0 : 0), WR * this.s * (where === 'all' ? 5.2 : 3.6), -RP * this.s * 0.55));
@@ -287,15 +316,15 @@ export class GroupKit implements GroupWorld {
     this.unpin(p => /^c\d+-/.test(p.id));
     this.asking = false;
     const at = this.P(MID_X, TOP - 70).add(new THREE.Vector3(0, 0.14, 0)), at2 = this.P(MID_X, TOP - 38).add(new THREE.Vector3(0, 0.1, 0));
-    const parts = this.sumParts(times, false);
-    this.sum = { id: 'sum', text: times, kind: 'sum', parts, at: () => at };
+    const parts = this.sumParts(times, false), under = this.under();
+    this.sum = { id: 'sum', text: times, kind: 'sum', parts, at: under ? () => this.underSum(0) : () => at };
     this.pin(this.sum);
-    if (plus) { const p2 = this.sumParts(plus, true).slice(0, upTo); this.pin({ id: 'sum2', text: p2.map(x => x.t).join(' '), kind: 'sum', parts: p2, at: () => at2 }); }
+    if (plus) { const p2 = this.sumParts(plus, true).slice(0, upTo); this.pin({ id: 'sum2', text: p2.map(x => x.t).join(' '), kind: 'sum', parts: p2, at: under ? () => this.underSum(1) : () => at2 }); }
   }
   writeAsk(text: string) {
     const at = this.P(MID_X, TOP - 70).add(new THREE.Vector3(0, 0.14, 0));
     this.asking = true;
-    this.sum = { id: 'sum', text, kind: 'sum', parts: this.sumParts(text, false), at: () => at };
+    this.sum = { id: 'sum', text, kind: 'sum', parts: this.sumParts(text, false), at: this.under() ? () => this.underSum(0) : () => at };
     this.pin(this.sum);
   }
   /** Pebble's pointer over a row while it counts (null: gone) */
@@ -373,14 +402,16 @@ export class GroupKit implements GroupWorld {
     t.rings = [];
     this.go(t.g, this.bench(), 0.6, { delay, spin: true, done: () => t.g.removeFromParent() });
   }
-  pairOn(k: number, over?: number) {
+  /** row k gets its missing things, and its count's number (`count` false: no number, when the line says the total
+   *  itself later) */
+  pairOn(k: number, over?: number, count = true) {
     return this.run(async () => {
       const r = this.rows[k]; if (!r) return;
       const missing: string[] = [];
       for (let p = 0; p < this.size; p++) if (!this.thingAt(r, p)) missing.push(keyOf({ row: k, place: p }));
       const slide = Math.min(0.45, this.stretch(0.4, over));
       this.comeOut(missing, slide);
-      this.addNum(r, this.size * (k + 1), true);
+      if (count) this.addNum(r, this.size * (k + 1), true);
       bSfx.tick(Math.min(8, k + 1));
       await this.wait(slide * 1000 + 60);
     });

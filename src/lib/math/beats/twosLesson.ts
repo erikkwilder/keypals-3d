@@ -32,7 +32,7 @@ export interface GroupWorld extends World {
    *  more in front, ringed (null: gone) */
   pretend(kind: 'few' | 'many' | null): void;
   /** the narrator's count: bike k gets what it lacks of its wheels from the bench, and its number of the count by twos */
-  pairOn(k: number, over?: number): Promise<void>;
+  pairOn(k: number, over?: number, count?: boolean): Promise<void>;
   /** a try: n wheels roll out together and land at once, two on each bike from the top, front first; any more stop
    *  in a row in front (at most 10, and a pin with the number past that) */
   tryWheels(n: number, over?: number): Promise<void>;
@@ -184,7 +184,7 @@ const REST = 800;
 const HOW = 'How many wheels?';
 
 /** What happened in a lesson, for the lines that depend on it */
-type Run = { overSaid: boolean };
+type Run = { overSaid: boolean; plusSaid: Set<number> };
 
 /** One try of a number of wheels on some bikes, said, acted out, and what it showed said. On the ten bikes the
  *  eighteen already on stay, and only the difference moves. `alone`: the tries on the nine bikes, first or second. */
@@ -214,7 +214,11 @@ async function tryIt(t: Teller, w: GroupWorld, run: Run, n: number, bikes: numbe
   t.buddy('shrug');
   if (m.kind === 'few') {
     await t.sayWith(H('few'), [[AT.few, () => w.showLeft()]], n);
-    if (isBuddyIdea(n, bikes)) await t.sayWith(H(PLUS_WHY[bikes]), [[AT.plusWhy[bikes], () => w.light('groups')]]);
+    // (the same bikes plus 2 typed again for the same bikes: the why was just heard, and is not said twice)
+    if (isBuddyIdea(n, bikes) && !run.plusSaid.has(bikes)) {
+      run.plusSaid.add(bikes);
+      await t.sayWith(H(PLUS_WHY[bikes]), [[AT.plusWhy[bikes], () => w.light('groups')]]);
+    }
   } else {
     const again = run.overSaid;
     run.overSaid = true;
@@ -231,7 +235,7 @@ const double = (w: GroupWorld, bikes: number, at: number[], fill: boolean): Cue[
 ];
 
 async function play(t: Teller, w: GroupWorld): Promise<Notes> {
-  const run: Run = { overSaid: false };
+  const run: Run = { overSaid: false, plusSaid: new Set() };
   // the need: Pebble builds toy bikes, every bike needs 2 wheels, and Pebble must make just enough
   t.beat(0);
   await t.wait(700);
@@ -343,7 +347,7 @@ async function play(t: Teller, w: GroupWorld): Promise<Notes> {
       // (a try under the eighteen took them off: they come back on "Eighteen", with their number)
       const gone = c < wheels(nine);
       if (!good) await t.sayWith(H('more.why'), [[AT.moreWhy[0], () => { w.showLeft(false); return gone ? undefined : w.setWheels(Math.min(c, wheels(ten))); }],
-        [AT.moreWhy[1], () => w.pairOn(ten - 1)], [AT.moreWhy[2], async () => { if (gone) await w.fillAll(); w.known('all', wheels(nine)); }],
+        [AT.moreWhy[1], () => w.pairOn(ten - 1, undefined, false)], [AT.moreWhy[2], async () => { if (gone) await w.fillAll(); w.known('all', wheels(nine)); }],
         [AT.moreWhy[3], () => tenOn(w, ten)]]);
     }
     await t.go('Next');
@@ -376,7 +380,7 @@ async function play(t: Teller, w: GroupWorld): Promise<Notes> {
 
 async function check(t: Teller, w: GroupWorld, notes: Notes | null) {
   void notes;
-  const run: Run = { overSaid: false }, b = PROBLEMS.nextDay, f = written(b);
+  const run: Run = { overSaid: false, plusSaid: new Set() }, b = PROBLEMS.nextDay, f = written(b);
   await t.wait(700);
   // (the question stands over the bikes as the keys open)
   await t.sayWith(H('check'), [[AT.check[0], () => w.bikesIn(b)], [AT.check[1], () => w.writeAsk(asked(b))]]);
