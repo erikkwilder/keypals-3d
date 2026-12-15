@@ -10,7 +10,7 @@
 // reading is put on the little clock beside the big one, and the child taps what tells the truth on the big one.
 // A child who sets home time wrong sets one more time, supper, alone, and after a miss is shown it and sets it once more.
 // docs/lesson-rules.md holds the rules for every lesson's words and pacing; rules.ts checks the ones a test can.
-import type { BeatLesson, Notes, Teller, World } from './types';
+import type { BeatLesson, Cue, Notes, Teller, World } from './types';
 import type { EpisodeScene } from '../../three/episodeScene';
 import { T, TIMES, buddyReads, goesBack, hourOf, meaning, minuteOf, nameOf, palReads, runTo, setOff, tapSide, timeClip } from './clock';
 
@@ -254,7 +254,9 @@ async function working(t: Teller, w: ClockWorld, set: number, p: { now: number; 
     if (cur % 720 === p.event) await t.sayWith(C(lines.with), [[at.with[0], () => w.light('little', 'short')], [at.with[1], () => w.ring('little', want)]]);
   }
   if (cur % 720 !== p.event) {
-    if (lines.on && at.on && cur !== set && hourOf(set) === hourOf(p.event) && hourOf(cur) !== hourOf(p.event)) {
+    // ("went on with it, to the 4" is said only when the short hand stands on the next number: after wrong drags,
+    // or Show me from there, it can stand anywhere, and then the short hand is simply asked for)
+    if (lines.on && at.on && cur !== set && hourOf(set) === hourOf(p.event) && cur % 720 === (p.event + 60) % 720) {
       const a = at.on;
       await t.sayWith(C(lines.on), [[a[0], () => w.light('little', 'short')], [a[1], () => w.ring('little', numsOf(cur))], [a[2], () => w.ring('little', want)]]);
     } else {
@@ -274,9 +276,9 @@ async function working(t: Teller, w: ClockWorld, set: number, p: { now: number; 
   await t.go('Next');
 }
 /** the right time set, said with both clocks' hands lit and ringed: the long hand, then the short hand */
-async function rightLine(t: Teller, w: ClockWorld, id: string, at: number[], short: number[]) {
+async function rightLine(t: Teller, w: ClockWorld, id: string, at: number[], short: number[], run: (() => Promise<void>) | null = null) {
   t.buddy('cheer'); t.pal('happy');
-  await t.sayWith(C(id), [[at[0], () => { w.light('both', 'long'); w.ring('both', [6]); }], [at[1], () => { w.light('both', 'short'); w.ring('both', short); return w.match(true); }]]);
+  await t.sayWith(C(id), [...(run ? [[0, run] as Cue] : []), [at[0], () => { w.light('both', 'long'); w.ring('both', [6]); }], [at[1], () => { w.light('both', 'short'); w.ring('both', short); return w.match(true); }]]);
   await t.go('Next');
 }
 /** after a last setting's miss, the child's own hands on the little clock, each lit as it is named: the right hour
@@ -304,11 +306,13 @@ async function lastSetting(t: Teller, w: ClockWorld, first: number, p: { now: nu
   rightAt: number[], again: boolean) {
   let set = first;
   for (let n = 0; ; n++) {
-    await tryRun(t, w, tryLine, set, p.now, p.event, ev);
-    if (meaning(set, p.event, p.now).kind === 'right') return rightLine(t, w, `${k}.right`, rightAt, numsOf(p.event));
+    // (the second try has no line before it, the child has just heard it: the big clock runs as its result begins)
+    const run = n ? () => w.run(runTo(set, p.event, p.now), { go: setOff(p.now, set), at: p.event, event: ev }, 0.8) : null;
+    if (!run) await tryRun(t, w, tryLine, set, p.now, p.event, ev);
+    if (meaning(set, p.event, p.now).kind === 'right') return rightLine(t, w, `${k}.right`, rightAt, numsOf(p.event), run);
     t.buddy('shrug');
     const early = meaning(set, p.event, p.now).kind === 'early';
-    await t.sayWith(C(early ? 'go.early' : 'go.late'), [[early ? AT.goEarly : AT.goLate, () => w.glow('sweep')]]);
+    await t.sayWith(C(early ? 'go.early' : 'go.late'), [...(run ? [[0, run] as Cue] : []), [early ? AT.goEarly : AT.goLate, () => w.glow('sweep')]]);
     await andTime(t, w, set);
     await yourHands(t, w, k, set, p.event);
     await showHalf(t, w, k, set, p);

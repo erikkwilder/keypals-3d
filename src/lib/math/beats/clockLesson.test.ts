@@ -11,7 +11,7 @@ import { handRight, handTarget } from '../../three/clockModel';
 import { ALL_LINES, BEAT_LINES, CLOCK_TIMES } from '../../content/voice';
 import { lineProblems, scriptProblems, stillStretches, type Step } from './rules';
 
-type Drag = { wrong?: boolean; end: number | 'shown' };
+type Drag = { wrong?: boolean; end: number | 'shown'; laps?: boolean };
 /** a child: the times set, in order; each hand dragged (a wrong hand taken first, and where it ends, or Show me;
  *  none left: dragged right); the numbers tapped on the big clock; the hands tapped */
 type Child = { sets: number[]; drags?: Drag[]; taps?: (number | 'shown')[]; hands?: ('short' | 'long' | 'shown')[] };
@@ -48,7 +48,7 @@ function pretend(child: Child) {
       if (d.wrong) { const id = CLOCK_SLIPS.clock[slip]; if (!log.includes(`slip ${id}`)) { log.push(`slip ${id}`); film.push(`(the child takes the other hand, which shakes; heard: ${text(id)})`); } }
       if (d.end === 'shown') { st.little = norm(handTarget(st.little, hand, to)); log.push(`drag(${hand}) shown`); film.push(`(the child taps Show me: the ${hand} hand turns, and the little clock shows ${name(st.little)})`); return 'shown'; }
       if (!handRight(d.end, hand, to)) throw new Error(`a drag of the ${hand} hand can't end at ${d.end}`);
-      if (hand === 'long' && Math.abs(d.end - st.little) > 30 && Math.abs(d.end - st.little) < 690) throw new Error(`the long hand can't take the clock from ${st.little} to ${d.end}`);
+      if (hand === 'long' && !d.laps && Math.abs(d.end - st.little) > 30 && Math.abs(d.end - st.little) < 690) throw new Error(`the long hand can't take the clock from ${st.little} to ${d.end}`);
       st.little = norm(d.end); log.push(`drag(${hand}) ${d.end}`); film.push(`(the child drags the ${hand} hand: the little clock shows ${name(st.little)})`);
       return 'done';
     },
@@ -251,6 +251,9 @@ describe('every time a child can set', () => {
     // half past 3, the long hand dragged on: the short hand went on off the 3, and that is said before it is asked for
     expect(on.said).toContain(C('show.on')); expect(on.said).not.toContain(C('show.short'));
     expect((await run(KIDS["4 o'clock first"])).said).toContain(C('show.oclock'));
+    // the long hand dragged round and round (or Show me after that) left the short hand on the 6, not the 4: it is simply asked for
+    const far = await run({ sets: [T(3, 30), T(5, 30)], drags: [{ end: T(6), laps: true }] });
+    expect(far.said).not.toContain(C('show.on')); expect(after(far.said, C('show'))).toBe(C('show.short'));
     expect((await run({ sets: [T(7, 30), T(5, 30)] })).said).toContain(C('show.short'));
     const alone = await run({ sets: [T(3), T(6), T(8, 30)], drags: [{ end: T(5, 30) }] });
     expect(alone.said).toContain(C('alone.show')); expect(alone.said).not.toContain(C('alone.short')); expect(after(alone.said, C('alone.show'))).toBe(C('alone.with'));
@@ -266,7 +269,8 @@ describe('supper', () => {
     const w = await run(WRONG), r = await run(KIDS['late for supper, then right']), twice = await run(KIDS['half past 7 for supper, twice']);
     for (const p of [w, r, twice]) {
       expect(p.said.filter(x => x === C('one.again'))).toHaveLength(1);
-      expect(p.said.filter(x => x === C('try.one'))).toHaveLength(2);
+      // the line before the run is heard once: the second try runs the big clock without it
+      expect(p.said.filter(x => x === C('try.one'))).toHaveLength(1);
       const i = p.log.indexOf(`say ${C('one.again')}`), j = p.log.findIndex((l, k) => k > i && l.startsWith('set '));
       expect(p.log.slice(i, j)).toContain('show turn("little",120)'); expect(p.log.slice(i, j)).toContain('show turn("big",330)');
     }
