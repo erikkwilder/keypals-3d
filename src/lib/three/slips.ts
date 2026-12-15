@@ -33,8 +33,10 @@ export const slipIds = (s: Slips): string[] => [...Object.values(s.drop ?? {}), 
 export class OnceEach {
   private said = new Set<string>();
   constructor(private out: (id: string) => void) {}
+  /** true when the line is said now (the first time) */
   say(id: string | undefined) {
-    if (!id || this.said.has(id)) return;
+    if (!id || this.said.has(id)) return false;
     this.said.add(id); this.out(id);
+    return true;
   }
 }

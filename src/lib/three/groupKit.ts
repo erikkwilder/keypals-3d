@@ -32,6 +32,10 @@ export type GroupOptions = {
   /** the short lines for a wrong tap, heard once a lesson (slips.ts): `full`, a group that has its things already;
    *  `place`, a thing in the wrong place of its group */
   slips?: { full?: string; place?: string };
+  /** Show me's pace: `gap`, ms from one group's things to the next (650 if not given): past the longest count word,
+   *  every number is heard to its end; `slipLen`, seconds: a wrong tap's line said just before Show me is asked is
+   *  heard to its end before Show me's hand starts (0 if not given: it starts at once) */
+  showMe?: { gap?: number; slipLen?: number };
 };
 
 /** the table top's height, in metres */
@@ -72,6 +76,8 @@ export class GroupKit implements GroupWorld {
   /** the count words (heard as each group is filled) and the short lines for a wrong tap */
   readonly words: readonly string[];
   private once = new OnceEach(id => this.onWord?.(id));
+  /** when a wrong tap's line was last said (scene seconds) */
+  private slipAt = -Infinity;
   private readonly size: number;
   private now = 0;
   private s = 0.0032;
@@ -520,6 +526,13 @@ export class GroupKit implements GroupWorld {
   finish() {
     const j = this.job;
     if (!j) return;
+    // (a wrong tap's line still being said is heard out first)
+    const hold = (this.slipAt + (this.o.showMe?.slipLen ?? 0) - this.now) * 1000;
+    if (hold > 0) {
+      const run = ++this.auto;
+      this.later(hold, () => { if (run === this.auto && this.job === j) { this.slipAt = -Infinity; this.finish(); } });
+      return;
+    }
     if (j.kind === 'row') { this.lightCol(j); return; }
     if (j.kind === 'slip') {
       this.job = null;
@@ -535,7 +548,7 @@ export class GroupKit implements GroupWorld {
       if (run !== this.auto || this.job !== j) return;
       const r = this.rows.find(x => !this.full(x));
       if (r) this.give(r, j);
-      if (this.job === j) this.later(650, step);
+      if (this.job === j) this.later(this.o.showMe?.gap ?? 650, step);
     };
     step();
   }
@@ -553,7 +566,7 @@ export class GroupKit implements GroupWorld {
       if (!best) return false;
       if (best.place === j.place) { this.lightCol(j); return true; }
       best.row!.shakeUntil = this.now + 0.5; bSfx.tick(0);
-      this.once.say(this.o.slips?.place);
+      if (this.once.say(this.o.slips?.place)) this.slipAt = this.now;
       if (j.misses.miss()) this.onStuck?.();
       return true;
     }
@@ -562,7 +575,7 @@ export class GroupKit implements GroupWorld {
     if (j.kind === 'slip') { this.job = null; this.changed(); j.done(this.rows.indexOf(r) === j.want ? 'yes' : 'no'); return true; }
     if (this.full(r)) {
       r.shakeUntil = this.now + 0.5; bSfx.tick(0);
-      this.once.say(this.o.slips?.full);
+      if (this.once.say(this.o.slips?.full)) this.slipAt = this.now;
       if (j.misses.miss()) this.onStuck?.();
       return true;
     }

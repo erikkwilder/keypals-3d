@@ -88,6 +88,13 @@ export const TWOS_LINES = ['intro', 'need', 'demo', 'demo.groups', 'demo.double'
   'sum.add.9', 'off', 'off.we', 'check', 'next.show', 'next.why'].map(H);
 /** the short lines for a wrong tap, which the kit says once a lesson (slips.ts): a bike that has its wheels, a back wheel */
 export const TWOS_SLIPS = { full: H('slip.done'), place: H('slip.back') };
+/** Show me's pace: a bike every second, so each count word (the longest, "six" and "twelve", 0.8 s) is heard to
+ *  its end; and the wrong tap's line (slip.done 3.8 s, slip.back 3.7 s, with a little for the clip to start) heard
+ *  to its end before Show me's hand starts */
+export const SHOW_ME = { gap: 1000, slipLen: 4.4 };
+/** the ten bikes' wheels on "twenty": the nine bikes' front and back counts (9 and 9) go, so no 9 and 9 stand
+ *  beside the 20 */
+const tenOn = (w: GroupWorld, bikes: number) => { w.known('front', null); w.known('back', null); w.known('all', wheels(bikes)); };
 /** the line after `few` for a child who added the two numbers, by the bikes it was tried on */
 const PLUS_WHY: Record<number, string> = { 7: 'plus.why', 9: 'plus.why.9', 10: 'plus.why.10', 8: 'plus.why.8' };
 
@@ -200,7 +207,7 @@ async function tryIt(t: Teller, w: GroupWorld, run: Run, n: number, bikes: numbe
   const m = meaning(n, bikes);
   if (m.kind === 'fit') {
     t.buddy('cheer'); t.pal('happy');
-    if (ten) await t.sayWith(H('alone.more.right'), [[AT.moreRight, () => w.known('all', wheels(bikes))]]);
+    if (ten) await t.sayWith(H('alone.more.right'), [[AT.moreRight, () => tenOn(w, bikes)]]);
     else await t.say(H(alone === 1 ? 'alone.right' : alone === 2 ? 'alone.then' : 'right'), n);
     return true;
   }
@@ -337,7 +344,7 @@ async function play(t: Teller, w: GroupWorld): Promise<Notes> {
       const gone = c < wheels(nine);
       if (!good) await t.sayWith(H('more.why'), [[AT.moreWhy[0], () => { w.showLeft(false); return gone ? undefined : w.setWheels(Math.min(c, wheels(ten))); }],
         [AT.moreWhy[1], () => w.pairOn(ten - 1)], [AT.moreWhy[2], async () => { if (gone) await w.fillAll(); w.known('all', wheels(nine)); }],
-        [AT.moreWhy[3], () => w.known('all', wheels(ten))]]);
+        [AT.moreWhy[3], () => tenOn(w, ten)]]);
     }
     await t.go('Next');
   }
@@ -391,7 +398,7 @@ export const TWOS_LESSON: BeatLesson<GroupWorld> = {
   id: 'times-2', title: 'The 2s: Doubles', blurb: '7 × 2 is 7 groups of 2. It is 7 + 7, a double.', set: 'workshop', star: 'pebbletort', color: '#b8743a',
   // (a stand-in: the workshop's only card, until a card of toy bikes exists)
   art: 'learn/frac/card-choc.webp', voice: 'twos', beats: 7,
-  world: async (sc: EpisodeScene) => { const { GroupKit } = await import('../../three/groupKit'); return new GroupKit(sc, { size: GROUP, look: 'bike', many: 'wheels', slips: TWOS_SLIPS }); },
+  world: async (sc: EpisodeScene) => { const { GroupKit } = await import('../../three/groupKit'); return new GroupKit(sc, { size: GROUP, look: 'bike', many: 'wheels', slips: TWOS_SLIPS, showMe: SHOW_ME }); },
   play, check,
   card: n => [`Your first answer: ${n.first} wheels for ${PROBLEMS.first} bikes.`, `${PROBLEMS.first} × ${GROUP} is ${PROBLEMS.first} groups of ${GROUP}. It is ${written(PROBLEMS.first).plus}, a double.`],
 };

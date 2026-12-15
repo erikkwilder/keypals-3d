@@ -260,7 +260,8 @@ describe('nothing gives an answer away', () => {
       const { log } = await run(KIDS[name]), more = at(log, `say ${H('alone.more')}`), went = log.findIndex((l, i) => i > more && /^setWheels\((0|12)\)$/.test(l));
       expect(log.slice(went - 3, went), name).toEqual(['show known("front",null)', 'show known("back",null)', 'show known("all",null)']);
       const why = at(log, `say ${H('more.why')}`);
-      expect(log.slice(why).filter(l => /pairOn|fillAll|known|setWheels/.test(l)).slice(0, 4), name).toEqual(['show pairOn(9)', 'show fillAll()', 'show known("all",18)', 'show known("all",20)']);
+      // (on "twenty" the nine bikes' 9 and 9 go, so no 9 and 9 stand beside the 20)
+      expect(log.slice(why).filter(l => /pairOn|fillAll|known|setWheels/.test(l)).slice(0, 6), name).toEqual(['show pairOn(9)', 'show fillAll()', 'show known("all",18)', 'show known("front",null)', 'show known("back",null)', 'show known("all",20)']);
     }
     // (from the eighteen or more, they stay)
     const { log } = await run(KIDS['alone, 9999 on the ten bikes']);
