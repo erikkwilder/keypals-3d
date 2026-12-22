@@ -24,9 +24,7 @@ hdiutil create -volname "$NAME" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/de
 rm -rf "$STAGE"
 echo "built $DMG ($(du -h "$DMG" | cut -f1))"
 
-# hand-off copies
-mkdir -p "$HOME/Documents/mini-share/builds"
-cp "$DMG" "$HOME/Documents/mini-share/builds/"
+# hand-off copy: Drive only (the second copy on the external drive was dropped 2026-12-21)
 # (the Drive for desktop folder is named after the signed-in Google account: take the first one there)
 DRIVE="$(ls -d "$HOME"/Library/CloudStorage/GoogleDrive-*/"My Drive/Mini Builds" 2>/dev/null | head -1)"
 if [ -d "$DRIVE" ]; then cp "$DMG" "$DRIVE/" && echo "copied to Drive: Mini Builds"; else echo "Drive folder not found; skipped Drive copy"; fi
